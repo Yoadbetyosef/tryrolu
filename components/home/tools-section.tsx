@@ -77,6 +77,27 @@ export function ToolsSection() {
   }, []);
 
   return (
-    <div ref={root} className="ns" data-m="2" dangerouslySetInnerHTML={{ __html: NEXT_SECTION_HTML }} />
+    <>
+      <div ref={root} className="ns" data-m="2" dangerouslySetInnerHTML={{ __html: NEXT_SECTION_HTML }} />
+      <Pick name="Size" attr="lsz" first="2" options={[["1", "Same size"], ["2", "Bigger, rises"]]} />
+      <Pick name="Frost" attr="lc" first="sky" options={[["sky", "Sky"], ["lilac", "Lilac"], ["blush", "Blush"], ["peach", "Peach"], ["lagoon", "Lagoon"], ["cream", "Cream"], ["yellow", "Yellow"]]} />
+    </>
+  );
+}
+
+// Preview-only switches for the Tirzepatide Tablets card (round 7). Not for the live site.
+function Pick({ name, attr, first, options }: { name: string; attr: string; first: string; options: string[][] }) {
+  const [c, setC] = React.useState(first);
+  React.useEffect(() => {
+    const row = document.querySelector<HTMLElement>(".ns .hm-row");
+    if (row) row.dataset[attr] = c;
+  }, [c, attr]);
+  return (
+    <div className="lfb" role="group" aria-label={name}>
+      {name}
+      {options.map(([id, label]) => (
+        <button key={id} type="button" aria-pressed={c === id} onClick={() => setC(id)}>{label}</button>
+      ))}
+    </div>
   );
 }
