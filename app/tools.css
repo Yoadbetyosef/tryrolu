@@ -397,5 +397,18 @@ body[data-secbg] .frost{border-radius:0 0 var(--blockr) var(--blockr)}
  .ns .glp[data-kind="hm"] .hm-h{font-size:12.5vw!important;max-width:none}
  .ns .glp[data-kind="hm"] .hm-sub{padding:0 16px}
  .ns .glp[data-kind="hm"] .hm-fn{padding:16px 16px 26px}
- .ns .glp[data-kind="hm"] .glp-img{-webkit-mask-image:none;mask-image:none;top:76vw!important}
+ .ns .glp[data-kind="hm"] .glp-img{-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 90%);mask-image:linear-gradient(180deg,#000 62%,transparent 90%);top:76vw!important}
+}
+
+/* round 2+3 (approved): her bigger and centred, smaller headline, the block pulled down so more of her shows.
+   Her body cross-fades into a blurred copy under the cards and dissolves into the block below — no cut, no line. */
+.ns .glp-blur{display:none}
+@media (min-width:981px){
+ .ns .glp[data-glp="k"]{--a:66%;--b:84%}
+ .ns .glp[data-glp="k"] .glp-img{width:80vw;transform:translateX(-60%);top:-5vw;-webkit-mask-image:linear-gradient(180deg,#000 var(--a),transparent var(--b));mask-image:linear-gradient(180deg,#000 var(--a),transparent var(--b))}
+ .ns .glp[data-glp="k"] .glp-img.glp-blur{display:block;filter:blur(42px) saturate(1.2);-webkit-mask-image:linear-gradient(180deg,transparent var(--a),#000 var(--b),transparent 98%);mask-image:linear-gradient(180deg,transparent var(--a),#000 var(--b),transparent 98%)}
+ .ns .glp[data-glp="k"] .hm-top{min-height:60vw}
+ .ns .glp[data-glp="k"] .hm-h{font-size:clamp(28px,3.4vw,60px)}
+ .ns .glp[data-glp="k"] .hm-sub{font-size:clamp(18px,1.8vw,30px)}
+ .ns .glp[data-glp="k"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(249,246,234,0) 0,rgba(249,246,234,.55) 60%,#F9F6EA 100%)}
 }
