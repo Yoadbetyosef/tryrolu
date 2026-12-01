@@ -453,3 +453,29 @@ body .nv .t-h1{font-family:var(--mono);text-transform:uppercase;letter-spacing:.
 
 /* treatment cards: Peptides (woman with glasses) now sits third, Testosterone (man from behind) fifth — each keeps its own colour */
 [data-t=g] .rowc a.glass.k-pp{--c:#BDE7DF;--c2:#A9DFD5;background:linear-gradient(180deg,rgba(248,241,232,.5) 0,color-mix(in srgb,var(--c) 62%,transparent) 62%,color-mix(in srgb,var(--c2) 72%,transparent) 100%);color:inherit;border-color:rgba(255,255,255,.7)}
+
+/* three weight-loss products: Semaglutide, Tirzepatide and the daily tablet. data-w on .hm-row: (none) = three wide cards · "c" = compact cards at the left, more of her showing */
+@media (min-width:981px){
+ .ns .glp[data-glp="k"] .hm-row[data-w="c"]{justify-content:flex-start}
+ .ns .glp[data-glp="k"] .hm-row[data-w="c"] .hm-c{flex:0 0 calc((100% - 4*clamp(8px,.9vw,14px))/5)}
+}
+/* three wide, a little smaller: data-w="s1" (a bit) · "s2" (more) */
+@media (min-width:981px){
+ .ns .glp[data-glp="k"] .hm-row[data-w="s1"]{max-width:86%}
+ .ns .glp[data-glp="k"] .hm-row[data-w="s1"] .hm-c{min-height:clamp(250px,23vw,380px)}
+ .ns .glp[data-glp="k"] .hm-row[data-w="s2"]{max-width:74%}
+ .ns .glp[data-glp="k"] .hm-row[data-w="s2"] .hm-c{min-height:clamp(230px,21vw,350px)}
+ .ns .glp[data-glp="k"] .hm-row[data-w^="s"] .hm-art>img.vf{height:clamp(120px,12vw,200px)}
+ .ns .glp[data-glp="k"] .hm-row[data-w^="s"] .hm-art>svg{height:clamp(100px,10.5vw,180px)}
+}
+/* three cards, a bit smaller, centred under her; the sub-head lines up with the first card */
+@media (min-width:981px){
+ .ns .glp[data-glp="k"] .hm-row[data-w="s1"]{margin-inline:auto}
+ .ns .glp[data-glp="k"]:has(.hm-row[data-w="s1"]) .hm-sub{padding-left:calc(7% + var(--gut))}
+}
+/* how the cards close against the background — data-edge on .glp: 1 shadow · 2 blue runs lower · 3 whiter ice + hairline · 4 ink outline · 5 blue lower + shadow */
+.ns .glp[data-edge="1"] .hm-c,.ns .glp[data-edge="5"] .hm-c{border-color:rgba(255,255,255,.95);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 28px 54px -22px rgba(36,60,90,.5)}
+.ns .glp[data-glp="k"][data-edge="2"],.ns .glp[data-glp="k"][data-edge="5"]{background:linear-gradient(180deg,#BCD8F3 0,#BCD8F3 74%,#F9F6EA 100%)}
+.ns .glp[data-glp="k"][data-edge="2"]::after,.ns .glp[data-glp="k"][data-edge="5"]::after{height:12%}
+.ns .glp[data-edge="3"] .hm-c{background:linear-gradient(170deg,rgba(255,255,255,.82),rgba(255,255,255,.58));border:1px solid rgba(36,36,36,.16);box-shadow:none}
+.ns .glp[data-edge="4"] .hm-c{border:1.5px solid #242424;box-shadow:none}
