@@ -66,17 +66,17 @@ export function ToolsSection() {
     const v = el.querySelector<HTMLVideoElement>(".tl-film video");
     if (v) { v.muted = true; v.play().catch(() => {}); }
 
-    // curve: the row leans a little toward the mouse
+    // curve: the product row unfolds into its arc once, when it scrolls into view
     const row = el.querySelector<HTMLElement>(".hm-row");
+    let io: IntersectionObserver | undefined;
     if (row) {
-      row.addEventListener("mousemove", (e) => {
-        const r = row.getBoundingClientRect();
-        row.style.setProperty("--mx", (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
-      }, on);
-      row.addEventListener("mouseleave", () => row.style.setProperty("--mx", "0"), on);
+      io = new IntersectionObserver((es) => {
+        if (es.some((e) => e.isIntersecting)) { row.classList.add("in"); io?.disconnect(); }
+      }, { threshold: 0.35 });
+      io.observe(row);
     }
 
-    return () => ac.abort();
+    return () => { ac.abort(); io?.disconnect(); };
   }, []);
 
   return (
