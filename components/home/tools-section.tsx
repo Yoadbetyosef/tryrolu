@@ -80,26 +80,6 @@ export function ToolsSection() {
   }, []);
 
   return (
-    <>
-      <div ref={root} className="ns" data-m="2" dangerouslySetInnerHTML={{ __html: NEXT_SECTION_HTML }} />
-      <CurveSwitch />
-    </>
-  );
-}
-
-// Preview-only switch for the product-card curve. Not for the live site.
-function CurveSwitch() {
-  const [c, setC] = React.useState("1");
-  React.useEffect(() => {
-    const row = document.querySelector<HTMLElement>(".ns .hm-row");
-    if (row) row.dataset.curve = c;
-  }, [c]);
-  return (
-    <div className="cvb" role="group" aria-label="Card curve">
-      Cards
-      {[["0", "Flat"], ["1", "Curve"], ["2", "Deep curve"]].map(([id, label]) => (
-        <button key={id} type="button" aria-pressed={c === id} onClick={() => setC(id)}>{label}</button>
-      ))}
-    </div>
+    <div ref={root} className="ns" data-m="2" dangerouslySetInnerHTML={{ __html: NEXT_SECTION_HTML }} />
   );
 }
