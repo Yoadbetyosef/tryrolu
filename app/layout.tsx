@@ -16,6 +16,11 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">
+      <head>
+        {["SupremeLLWeb-Regular", "PPSupplyMono-Light", "soehne-breit-buch"].map((f) => (
+          <link key={f} rel="preload" as="font" type="font/woff2" crossOrigin="anonymous" href={`/assets/fonts/${f}.woff2`} />
+        ))}
+      </head>
       <body {...BODY_ATTRS}>{children}</body>
     </html>
   );

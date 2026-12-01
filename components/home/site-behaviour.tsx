@@ -1,9 +1,46 @@
 "use client";
 
 import { useEffect } from "react";
+import Lenis from "lenis";
 import { initHome } from "@/lib/legacy/home";
 
 let started = false;
+
+declare global {
+  interface Window { roluLenis?: Lenis }
+}
+
+// Smooth scrolling, set up exactly as on the Heal'o site: the page glides to where the wheel sends it and
+// every scroll-linked piece moves in the same frame. Computers only; phones keep their own native scroll.
+function smoothScroll() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || matchMedia("(max-width:700px)").matches) return;
+  const l = (window.roluLenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9, anchors: true, autoRaf: false }));
+  let busy = false;
+  l.on("scroll", () => {
+    if (busy || l.isScrolling !== "smooth") return;
+    busy = true;
+    try { window.dispatchEvent(new Event("scroll")); } finally { busy = false; }
+  });
+  requestAnimationFrame(function raf(t) { l.raf(t); requestAnimationFrame(raf); });
+}
+
+// Films only download and play while they are on screen, and pick up again when the tab comes back.
+function films() {
+  const all = Array.from(document.querySelectorAll("video"));
+  const seen = new Set<HTMLVideoElement>();
+  const play = (v: HTMLVideoElement) => { v.muted = true; v.play().catch(() => {}); };
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => {
+      const v = e.target as HTMLVideoElement;
+      if (e.isIntersecting) { seen.add(v); play(v); } else { seen.delete(v); v.pause(); }
+    });
+  }, { rootMargin: "200px 0px" });
+  // React leaves `muted` off server-rendered videos, and browsers only autoplay muted ones.
+  all.forEach((v) => { v.muted = true; io.observe(v); });
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) seen.forEach(play);
+  });
+}
 
 // Starts the page's behaviour once, in the browser.
 export function SiteBehaviour() {
@@ -12,12 +49,11 @@ export function SiteBehaviour() {
     started = true;
     const mode = new URLSearchParams(window.location.search).get("cards");
     if (mode === "tilt" || mode === "curve") document.body.dataset.cards = mode;
-    // React leaves `muted` off server-rendered videos, and browsers only autoplay muted ones.
-    document.querySelectorAll("video").forEach((video) => {
-      video.muted = true;
-      video.play().catch(() => {});
-    });
+    smoothScroll();
     initHome();
+    // the photos come first; films start once the page itself has loaded
+    if (document.readyState === "complete") films();
+    else window.addEventListener("load", films, { once: true });
   }, []);
   return null;
 }

@@ -63,9 +63,6 @@ export function ToolsSection() {
     range.addEventListener("input", upd, on);
     upd();
 
-    const v = el.querySelector<HTMLVideoElement>(".tl-film video");
-    if (v) { v.muted = true; v.play().catch(() => {}); }
-
     // curve: the product row unfolds into its arc once, when it scrolls into view
     const row = el.querySelector<HTMLElement>(".hm-row");
     let io: IntersectionObserver | undefined;
