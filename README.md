@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Rolu — site (Next.js)
 
-## Getting Started
+The Rolu home page, moved from a single static HTML file to Next.js (App Router, TypeScript, Tailwind), ready for GitHub → Vercel.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build (what Vercel runs)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Put it on Vercel
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Create an empty GitHub repository and push this folder to it.
+2. In Vercel: Add New → Project → import that repository. Framework is detected as Next.js; no settings to change.
+3. Every push to `main` deploys.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## What is where
 
-## Learn More
+| Path | What it is |
+| --- | --- |
+| `app/page.tsx` | The home page: the sections in order |
+| `app/layout.tsx` | Page title, description, and the locked design choices on `<body>` |
+| `app/site.css` | The site's styles (type rules, hero, cards, menu, phone layout) |
+| `app/curve.css` | Styles of the curved card row |
+| `app/fonts.css` | The three brand fonts (files in `public/assets/fonts`) |
+| `components/home/*` | One file per section: intro, header, hero, treatments (cards), menu |
+| `components/home/curved-cards.tsx` | The six cards on the curve, at our card size |
+| `components/ui/tilted-grid-hero.tsx` | The curved-row component (shadcn-style `components/ui`) |
+| `lib/site-config.ts` | `CARDS_MODE`: `"curve"` or `"tilt"` for computers |
+| `lib/legacy/home.js` | The page's behaviour, moved over as is |
+| `public/assets` | Photos, card pictures, film, fonts |
 
-To learn more about Next.js, take a look at the following resources:
+## Cards on computers
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`lib/site-config.ts` → `CARDS_MODE`:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `"curve"` — the cards run round the inside of a curve and hold still while the pointer is over them.
+- `"tilt"` — the flat row; cards rise tilted one after another on scroll.
 
-## Deploy on Vercel
+Add `?cards=tilt` or `?cards=curve` to the address to compare without changing the file. Phones always use the swipe carousel.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Still to do before launch
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Fonts: Söhne Breit and Supreme LL are licensed for gethealo.com only; the licences must cover the Rolu domain.
+- Log in has no address yet; every card and button goes to `https://tryrolu.com/intake`.
+- `lib/legacy/home.js` is the old page script running as one block. It works, and is to be split into React components section by section.
+- The card pictures in `public/assets/cards` are flat pictures of our glass cards. If a card's photo or colour changes, its picture has to be made again.

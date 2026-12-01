@@ -1,0 +1,16 @@
+/*
+ * Legal Disclaimer for Web licence (Lineto, Supreme LL)
+ * Licence to use self-hosted webfonts for displaying dynamic text on specified website domains.
+ * It is strictly prohibited to rename the font and to download or use these fonts in any other media.
+ * These Web fonts are licensed exclusively for the use on the following domain(s) and their subdomains:
+ * gethealo.com (monthly pageviews: <50K)
+ *
+ * Söhne Breit Buch — Klim Type Foundry, web licence for gethealo.com (order 26070881).
+ * PP Supply Mono Light — Pangram Pangram.
+ *
+ * NOTE (Rolu preview): these are the Heal'o licences. Before Rolu goes live on tryrolu.com the
+ * Söhne Breit and Supreme LL web licences need to cover that domain too.
+ */
+@font-face{font-family:"SupremeLLWeb-Regular";src:url("/assets/fonts/SupremeLLWeb-Regular.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Sohne Breit";src:url("/assets/fonts/soehne-breit-buch.woff2") format("woff2");font-weight:100 900;font-stretch:50% 200%;font-style:normal;font-display:swap}
+@font-face{font-family:"PP Supply Mono";src:url("/assets/fonts/PPSupplyMono-Light.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}

@@ -1,0 +1,14 @@
+/* The curved card row (components/home/curved-cards.tsx). Computers only; phones keep the swipe carousel.
+   body[data-cards="curve"] shows it, body[data-cards="tilt"] brings the flat row with the tilt arrival back. */
+.cv{display:none}
+@media (min-width:761px){
+  [data-cards="curve"] .cv{display:block;--cw:clamp(200px,18.3vw,330px);height:calc(var(--cw) * 1.25 * 2.3);margin:-4vh calc(var(--gut) * -1) 0}
+  [data-cards="curve"] .rowc{display:none}
+}
+.cv a{color:inherit;text-decoration:none}
+.cv .cap{display:flex;justify-content:center;align-items:center;gap:.75em;padding-top:12px;white-space:nowrap;color:var(--white)}
+.cv .lab{font-family:var(--mono);text-transform:uppercase;letter-spacing:.095em;font-size:clamp(11px,.9vw,15px);line-height:1.4}
+.cv .lg2{display:block;flex:none;width:3.2em;font-size:13px;overflow:visible;fill:currentColor}
+.cv a:hover .rg{fill:var(--yellow);stroke:var(--yellow)}
+.cv a:hover .lf{fill:var(--yellow)}
+.cv a:hover .aw{stroke:var(--ink);transform:translateX(4px)}

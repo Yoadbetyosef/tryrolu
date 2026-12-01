@@ -1,0 +1,439 @@
+/* Rolu site styles, moved over from the static home page. */
+
+:root{--yellow:#EFFF00;--white:#F9F6EA;--ink:#242424;--blue:#BCD8F3;--mono:"PP Supply Mono","Supply Mono",ui-monospace,Menlo,monospace;--breit:"Sohne Breit",system-ui,sans-serif;--gut:1.9vw;--body:"SupremeLLWeb-Regular","Supreme LL",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html.introing,html.introing body{overflow:hidden}
+body{background:#fff;color:var(--ink);-webkit-font-smoothing:antialiased}
+svg,img{display:block}
+
+/* opening (approved): yellow, growing ring turns, corners copy A, slides up */
+.intro{position:fixed;inset:0;z-index:100;background:var(--yellow);animation:up .62s cubic-bezier(.7,0,.2,1) .94s forwards}
+.icl{position:absolute;left:50%;top:50%;width:15.6vw;height:15.6vw;margin:-7.8vw 0 0 -7.8vw;fill:var(--ink)}
+.icl svg{width:100%;height:100%;animation:turn .82s cubic-bezier(.65,0,.35,1) both}
+.intro p{position:absolute;font-family:var(--mono);font-size:clamp(9px,1.12vw,20px);line-height:1.3;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;animation:fin .3s .06s both}
+.i1{left:2.9vw;top:3.1vw}.i2{right:2.9vw;top:3.1vw;text-align:right}.i3{left:2.9vw;bottom:3.8vw}.i4{right:2.9vw;bottom:3.8vw;text-align:right}
+.i2 i{display:inline-block;width:.62em;height:.62em;background:var(--ink);margin-left:.7em;vertical-align:.05em}
+@keyframes turn{from{transform:rotate(0)}to{transform:rotate(180deg)}}
+@keyframes up{to{transform:translateY(-100%)}}
+@keyframes fin{from{opacity:0}}
+
+/* frosted "ice" menu */
+.menu{position:fixed;z-index:50;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:clamp(14px,1.25vw,22px) var(--gut);
+  color:#fff;background:rgba(255,255,255,0);border-bottom:1px solid rgba(255,255,255,0);transition:background .35s,color .35s,border-color .35s,backdrop-filter .35s,-webkit-backdrop-filter .35s}
+/* clear over the photo at the top of the page; turns to frosted ice once scrolling starts */
+.scrolled .menu{color:var(--ink);background:rgba(255,255,255,.62);backdrop-filter:blur(22px) saturate(1.35);-webkit-backdrop-filter:blur(22px) saturate(1.35);border-bottom-color:rgba(255,255,255,.55);box-shadow:0 1px 0 rgba(36,36,36,.06)}
+.menu .wm{width:clamp(84px,7.4vw,128px);height:auto;fill:currentColor;transition:fill .35s}
+.menu nav{display:flex;align-items:center;gap:clamp(18px,2.6vw,48px);font-family:var(--mono);font-size:clamp(12px,1vw,16px);letter-spacing:.12em;text-transform:uppercase}
+.menu a{color:inherit;text-decoration:none}
+.menu nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.menu nav a.on{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px}
+.menu a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+/* top bar: layout B is locked (glass capsule). The other four stay here so they can be switched back with data-m on body. Type never changes: mono caps for links, mono pills for buttons. */
+.menu{display:grid;grid-template-columns:auto 1fr auto;column-gap:clamp(16px,2vw,40px)}
+.menu .mn,.menu .lg,.menu .cats{font-family:var(--mono);text-transform:uppercase;letter-spacing:.095em;font-size:clamp(11px,.86vw,14px);line-height:1.55}
+.menu .mn{letter-spacing:.12em;font-size:clamp(12px,1vw,16px);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px}
+.menu .lg:hover,.menu .cats a:hover{text-decoration:underline;text-underline-offset:6px}
+.menu .cats{display:flex;align-items:center;justify-content:center;gap:clamp(14px,1.9vw,36px);white-space:nowrap}
+.menu .cats i{font-style:normal;opacity:.55;margin-right:.8em;display:none}
+.menu .acts{display:flex;align-items:center;gap:clamp(14px,1.6vw,30px);justify-self:end;white-space:nowrap}
+.menu .pill{color:var(--ink);padding:.85em 1.6em;font-size:clamp(11px,.86vw,14px)}
+.menu .pill:hover{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.menu .mnl{display:none}
+/* A · categories in one clean line, centred */
+[data-m=a] .mnr,[data-m=b] .mnr,[data-m=c] .mnr{display:none}
+/* B · categories in a floating glass capsule; log in as an outlined pill */
+[data-m=b] .cats{justify-self:center;padding:.95em 1.7em;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);transition:background .35s,border-color .35s}
+[data-m=b].scrolled .cats{background:rgba(255,255,255,.45);border-color:rgba(36,36,36,.14);-webkit-backdrop-filter:none;backdrop-filter:none}
+[data-m=b] .lg,[data-m=d] .lg{padding:.85em 1.6em;border:1.5px solid currentColor;border-radius:999px;letter-spacing:-.01em}
+[data-m=b] .lg:hover,[data-m=d] .lg:hover{text-decoration:none;background:#fff;color:var(--ink);border-color:#fff}
+/* C · two lines: logo and buttons on top, a numbered index of categories across the full width below */
+[data-m=c] .menu{grid-template-columns:auto 1fr;row-gap:clamp(10px,1vw,16px);padding-bottom:0}
+[data-m=c] .cats{grid-row:2;grid-column:1/-1;justify-content:space-between;border-top:1px solid currentColor;padding:1em 0;border-color:rgba(255,255,255,.45)}
+[data-m=c].scrolled .cats{border-color:rgba(36,36,36,.16)}
+[data-m=c] .cats i{display:inline}
+[data-m=c] .acts{grid-column:2}
+/* D · Menu on the right with the two buttons; categories stay in the corner note */
+[data-m=d] .cats,[data-m=e] .cats{display:none}[data-m=d] .acts{grid-column:3}
+/* E · Menu on the left, logo in the middle, buttons on the right */
+[data-m=e] .menu{grid-template-columns:1fr auto 1fr}
+[data-m=e] .mnl{display:block;justify-self:start;grid-column:1;grid-row:1}[data-m=e] .mnr{display:none}[data-m=e] .lk{grid-column:2;grid-row:1}[data-m=e] .acts{grid-column:3;grid-row:1}
+@media (max-width:1180px){.menu .cats{display:none!important}.menu .mnr{display:block!important}[data-m=e] .mnr{display:none!important}.menu{grid-template-columns:auto 1fr auto!important}.menu .acts{grid-column:3!important;grid-row:1!important}[data-m=e] .menu{grid-template-columns:1fr auto 1fr!important}}
+@media (max-width:760px){.menu .lg{display:none}.menu .pill{padding:.8em 1.2em}}
+.menu .lk{display:flex;align-items:center;gap:clamp(8px,.8vw,14px)}
+.menu .mk{width:clamp(26px,2.3vw,40px);height:auto;fill:currentColor;transition:fill .35s}
+.menu .m1,.menu .m2{display:none}
+body[data-lg=b] .menu .m1{display:block}
+body[data-lg=c] .menu .m2{display:block;align-self:flex-start;width:clamp(16px,1.4vw,24px);margin-left:-.3vw}
+.menu nav a.on{text-decoration:none;padding-bottom:.55em;border-bottom:2.5px solid currentColor;letter-spacing:.2em;font-size:clamp(13px,1.15vw,19px)}
+.hero .ph{position:absolute;inset:0;opacity:0;transition:opacity .5s}
+body[data-ph=man] .ph.man,body[data-ph=woman] .ph.woman{opacity:1}
+.hero .woman{object-position:62% 50%}
+
+/* ===== after the photo: the page carries on over frosted ice (the same photo, mirrored and blurred), with rounded cards on it ===== */
+.ice{--peek:24vh;display:flow-root;transition:margin-top .5s cubic-bezier(.2,.7,.2,1);position:relative;z-index:3;margin-top:calc(var(--peek) * -1);padding:0 var(--gut) clamp(64px,8vw,140px);color:var(--ink)}
+/* no seam, photo stays sharp: at the photo's bottom edge the same photo carries on as a sharp mirror image (b), and the ice (blurred copy, i) fades in over it further down */
+.frost{position:absolute!important;inset:var(--peek) 0 0 0;overflow:hidden;z-index:0!important;pointer-events:none;background:#aebfca}
+.frost b{position:absolute;left:0;right:0;top:0;height:100vh;height:100svh;min-height:520px;background:url(/assets/img/hero-woman.jpg) 62% 50%/cover;transform:scaleY(-1)}
+.frost i{position:absolute;left:-220px;right:-220px;top:-220px;height:calc(100svh + 440px);-webkit-mask-image:linear-gradient(0deg,transparent 220px,#000 calc(220px + 5vh));mask-image:linear-gradient(0deg,transparent 220px,#000 calc(220px + 5vh));background:url(/assets/img/hero-woman.jpg) 62% 50%/cover;transform:scaleY(-1);filter:blur(64px) saturate(1.3)}
+.frost::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,40,64,.42) 0,rgba(18,40,64,.12) 22vh,rgba(249,246,234,.42) 60vh,rgba(249,246,234,.55) 100%)}
+.frost::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(20,45,70,.3),rgba(20,45,70,0) 58%);-webkit-mask-image:linear-gradient(180deg,#000 0,transparent 45vh);mask-image:linear-gradient(180deg,#000 0,transparent 45vh)}.frost::after{z-index:1}
+.ice>*{position:relative;z-index:1}
+.ice .hd{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px;margin-bottom:clamp(24px,3vw,52px)}
+.ice .hd h2{font-size:clamp(30px,3.8vw,70px);max-width:13em;margin-top:.35em}
+.glass{background:rgba(255,255,255,.34);backdrop-filter:blur(26px) saturate(1.3);-webkit-backdrop-filter:blur(26px) saturate(1.3);border:1px solid rgba(255,255,255,.6);border-radius:clamp(22px,2.2vw,38px)}
+.photo{border-radius:clamp(22px,2.2vw,38px);overflow:hidden;background:#dbe8f6}
+.photo img{width:100%;height:100%;object-fit:cover}
+.arrow{flex:none;display:grid;place-items:center;width:2.9em;height:2.9em;border-radius:50%;background:var(--ink);color:var(--white);font-family:var(--mono);transition:transform .3s,background .2s,color .2s}
+a:hover>.arrow,a:hover .ft .arrow{transform:translateX(5px)}
+/* A · row of cards (Hims-like): the product photo card first, then one frosted card per category */
+.rowc{display:flex;gap:clamp(10px,1.1vw,18px);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--gut);margin:0 calc(var(--gut) * -1);padding:18vh var(--gut) 12vh;margin-top:-18vh;pointer-events:none;scrollbar-width:none}
+.rowc a{pointer-events:auto}
+.rowc a:first-child{box-shadow:0 30px 70px -20px rgba(36,36,36,.35)}
+.rowc::-webkit-scrollbar{display:none}
+.rowc a{flex:none;scroll-snap-align:start;width:clamp(250px,23.4vw,420px);min-width:0;aspect-ratio:4/5;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,1.6vw,28px);color:inherit;text-decoration:none;transform:translate(var(--dx,0vw),var(--dy,0vh)) rotate(var(--rot,0deg)) scale(var(--sc,1));filter:blur(var(--bl,0px));transform-origin:0% 100%;opacity:var(--op,1);animation:cardup 1s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(1.25s + var(--i,0) * .09s)}
+@keyframes cardup{from{opacity:0;transform:translate(var(--dx,0vw),calc(var(--dy,0vh) + 16vh)) rotate(var(--rot,0deg))}}
+.rowc a:nth-child(2){--i:1}.rowc a:nth-child(3){--i:2}.rowc a:nth-child(4){--i:3}.rowc a:nth-child(5){--i:4}.rowc a:nth-child(6){--i:5}
+.rowc a:hover{transform:translate(var(--dx,0vw),calc(var(--dy,0vh) - 8px)) rotate(var(--rot,0deg)) scale(var(--sc,1));transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.rowc a.photo{padding:0}.rowc a.photo .ft{position:absolute;left:10px;right:10px;bottom:10px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.rowc h3{font-size:clamp(22px,2.1vw,38px);margin-bottom:.4em}
+.rowc .ft h3{font-size:clamp(18px,1.5vw,26px);margin:0}
+.rowc .bt{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.rowc .tag{position:absolute;left:14px;top:14px;padding:.5em .9em;border-radius:999px;background:rgba(255,255,255,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+/* the four ways the cards meet the first screen */
+.rowc a:hover .arrow{background:var(--yellow);color:var(--ink)}
+/* card designs: four options (temporary choice). Same type roles in all: mono label, Breit name, Supreme line. */
+@media (min-width:761px){
+[data-c] .rowc .arrow{font-size:13px}
+[data-c] .rowc .t-b1{font-size:clamp(13px,1vw,17px)}
+/* 1 · the same card, smaller: five fit across */
+[data-c="1"] .rowc a,[data-c="2"] .rowc a{width:clamp(200px,18.3vw,330px)}
+[data-c="1"] .rowc h3,[data-c="2"] .rowc h3{font-size:clamp(17px,1.45vw,26px)}
+[data-c="1"] .rowc .ft h3,[data-c="2"] .rowc .ft h3{font-size:clamp(15px,1.15vw,20px)}
+/* 2 · name at the top under the label, arrow alone at the bottom */
+[data-c="2"] .rowc a.glass{justify-content:flex-start}
+[data-c="2"] .rowc .bt{flex:1;flex-direction:column;align-items:stretch;justify-content:space-between;margin-top:1.4em}
+[data-c="2"] .rowc .bt .arrow{align-self:flex-end}
+/* 3 · squares: label on top, only the name and the arrow below, no description line */
+[data-c="3"] .rowc a{width:clamp(190px,17.2vw,310px);aspect-ratio:1}
+[data-c="3"] .rowc h3{font-size:clamp(17px,1.45vw,26px);margin:0}
+[data-c="3"] .rowc .glass .t-b1{display:none}
+[data-c="3"] .rowc .ft h3{font-size:clamp(15px,1.15vw,20px)}[data-c="3"] .rowc .ft .t-h2{display:none}
+/* 4 · slim: all six fit on the screen at once, nothing to scroll */
+[data-c="4"] .rowc a{width:calc((100vw - var(--gut) * 2 - clamp(10px,1.1vw,18px) * 5) / 6);aspect-ratio:3/4.3}
+[data-c="4"] .rowc a.glass{padding:clamp(14px,1.2vw,22px)}
+[data-c="4"] .rowc h3{font-size:clamp(15px,1.2vw,22px)}
+[data-c="4"] .rowc .t-h2{font-size:clamp(9px,.72vw,12px)}
+[data-c="4"] .rowc .t-b1{font-size:clamp(12px,.9vw,15px)}
+[data-c="4"] .rowc .bt{flex-direction:column;align-items:stretch;gap:14px}[data-c="4"] .rowc .bt .arrow{align-self:flex-end}
+[data-c="4"] .rowc .ft{padding:10px 12px!important;left:8px!important;right:8px!important;bottom:8px!important}[data-c="4"] .rowc .ft h3{font-size:clamp(13px,1vw,18px)}[data-c="4"] .rowc .ft .t-h2{display:none}
+[data-c="4"] .rowc .tag{left:10px;top:10px}
+}
+/* clean cards: nothing sits on the product. Label and name at the top, the product below, the arrow alone in the corner.
+   Every card has its own colour, built like the vial photo: warm off-white at the top melting into the category colour. */
+.rowc a{justify-content:flex-start;--c:#BCD8F3;--c2:#B2D4F9;overflow:hidden}
+.rowc a>.t-h2,.rowc a>.bt{position:relative;z-index:1}
+.rowc .bt{flex:1;flex-direction:column;align-items:stretch;justify-content:space-between;margin-top:.9em}
+.rowc .bt .arrow{align-self:flex-end}
+.rowc a.photo{padding:clamp(18px,1.6vw,28px);background:#F8F1E8}
+.rowc a.photo img{position:absolute;left:0;right:0;bottom:0;width:100%;height:88%;object-fit:cover;object-position:50% 100%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 9%);mask-image:linear-gradient(180deg,transparent 0,#000 9%)}
+.rowc a.photo.dark{background:#403E40;color:var(--white)}.rowc a.photo.dark img{height:100%;-webkit-mask-image:none;mask-image:none}
+/* captions are hidden for now while the pictures are being dressed (they stay in the page for screen readers) */
+.rowc a>.t-h2,.rowc .bt>div{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.rowc .bt{margin-top:0;justify-content:flex-end}
+.rowc a.photo img{height:100%!important;-webkit-mask-image:none!important;mask-image:none!important}
+/* every product is scaled inside its card to the same size and the same baseline (per-picture numbers, measured from each photo) */
+.rowc a.k-sema img{transform:scale(1.24);transform-origin:46.4% 53.8%}
+.rowc a.k-man img{object-position:53% 50%}
+.rowc a.k-testo img{transform:scale(1.21);transform-origin:47% 105.4%}
+/* arrow: an empty ring until hover, then our yellow */
+.rowc .arrow{background:transparent!important;border:1.5px solid currentColor;color:inherit!important;z-index:1}
+.rowc a:hover .arrow{background:var(--yellow)!important;border-color:var(--yellow);color:var(--ink)!important}
+.rowc a:nth-child(2){--c:#CEC4F1;--c2:#C2B5EE}
+.rowc a:nth-child(3){--c:#3A3A3A;--c2:#242424}
+.rowc a:nth-child(4){--c:#F3C5CD;--c2:#F0B6C0}
+.rowc a:nth-child(5){--c:#BDE7DF;--c2:#A9DFD5}
+.rowc a:nth-child(6){--c:#EFFF00;--c2:#EFFF00}
+/* colour treatment: S solid tiles / G tinted glass that lets the photo through (temporary choice) */
+[data-t=s] .rowc a.glass{background:linear-gradient(180deg,#F8F1E8 0,#F8F1E8 14%,var(--c) 64%,var(--c2) 100%);-webkit-backdrop-filter:none;backdrop-filter:none;border-color:transparent}
+[data-t=s] .rowc a:nth-child(3){background:linear-gradient(180deg,#4A4A4A 0,#3A3A3A 40%,#242424 100%);color:var(--white)}
+[data-t=g] .rowc a.glass{background:linear-gradient(180deg,rgba(248,241,232,.5) 0,color-mix(in srgb,var(--c) 62%,transparent) 62%,color-mix(in srgb,var(--c2) 72%,transparent) 100%)}
+[data-t=g] .rowc a:nth-child(3){background:linear-gradient(180deg,rgba(58,58,58,.55),rgba(36,36,36,.82));color:var(--white);border-color:rgba(255,255,255,.25)}
+.rowc a:nth-child(3) .arrow{background:var(--white);color:var(--ink)}
+.rowc a:nth-child(6):hover .arrow{background:var(--ink);color:var(--yellow)}
+.rowc a:nth-child(3):hover .arrow{background:var(--yellow);color:var(--ink)}
+/* THE OPENED MENU: frosted ice. Design A is locked (side sheet); B full screen and C small drop-down stay switchable with data-o on body. Mono numbers, Breit names, mono pills. */
+.nv{position:fixed;inset:0;z-index:70;visibility:hidden;pointer-events:none;color:var(--ink);transition:visibility 0s .5s}
+.nav-open .nv{visibility:visible;pointer-events:auto;transition-delay:0s}
+.nv-s{position:absolute;inset:0;background:rgba(18,40,64,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .45s}
+.nav-open .nv-s{opacity:1}
+.nv-p{position:absolute;display:flex;flex-direction:column;overflow:auto;background:linear-gradient(160deg,rgba(255,255,255,.72),rgba(255,255,255,.5));-webkit-backdrop-filter:blur(34px) saturate(1.4);backdrop-filter:blur(34px) saturate(1.4);border:1px solid rgba(255,255,255,.75);box-shadow:0 40px 100px -30px rgba(18,40,64,.5),inset 0 1px 0 rgba(255,255,255,.8);transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.nv-top{display:flex;justify-content:space-between;align-items:center;opacity:.9}
+.nv-x{background:none;border:0;color:inherit;cursor:pointer;padding:.4em 0;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px}
+.nv-x:focus-visible,.nv a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.nv-l{list-style:none;margin:0;padding:0}
+.nv-l li{opacity:0;transform:translateY(18px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.nav-open .nv-l li{opacity:1;transform:none;transition-delay:calc(.12s + var(--i) * .05s)}
+.nv-l a{display:grid;grid-template-columns:2.6em 1fr auto;align-items:center;gap:.4em;color:inherit;text-decoration:none;border-bottom:1px solid rgba(36,36,36,.16)}
+.nv-l i{font-style:normal;opacity:.5}
+.nv-l .t-h1{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.nv-l .arrow{font-size:12px;background:transparent;border:1.5px solid currentColor;color:inherit;opacity:0;transform:translateX(-8px);transition:opacity .25s,transform .35s,background .2s,border-color .2s}
+.nv-l a:hover .t-h1,.nv-l a:focus-visible .t-h1{transform:translateX(.35em)}
+.nv-l a:hover .arrow,.nv-l a:focus-visible .arrow{opacity:1;transform:none;background:var(--yellow);border-color:var(--yellow)}
+.nv-b{display:flex;flex-wrap:wrap;gap:10px}.nv .pill.line:hover{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.nv-n{opacity:.6}
+.nv-k{position:absolute;fill:var(--ink);opacity:.08;pointer-events:none;animation:nvk 40s linear infinite}@keyframes nvk{to{transform:rotate(360deg)}}
+/* A · a floating sheet of ice on the right */
+[data-o=a] .nv-p{top:12px;right:12px;bottom:12px;width:min(540px,calc(100vw - 24px));border-radius:clamp(22px,2.2vw,38px);padding:clamp(20px,2vw,34px);gap:clamp(18px,3vh,36px);transform:translateX(calc(100% + 30px))}
+[data-o=a].nav-open .nv-p{transform:none}
+[data-o=a] .nv-l{margin-top:auto}[data-o=a] .nv-l a{padding:.62em 0}[data-o=a] .nv-l .t-h1{font-size:clamp(24px,2.5vw,42px)}
+[data-o=a] .nv-k{width:300px;right:-90px;top:60px}
+/* B · the whole screen turns to ice, names very large */
+[data-o=b] .nv-s{display:none}
+[data-o=b] .nv-p{inset:0;border:0;border-radius:0;padding:clamp(18px,1.6vw,28px) var(--gut) clamp(24px,4vh,48px);background:linear-gradient(160deg,rgba(255,255,255,.62),rgba(214,230,246,.5));-webkit-backdrop-filter:blur(44px) saturate(1.5);backdrop-filter:blur(44px) saturate(1.5);opacity:0;transform:translateY(-14px)}
+[data-o=b].nav-open .nv-p{opacity:1;transform:none}
+[data-o=b] .nv-l{margin:auto 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:5vw;width:min(100%,1320px)}
+[data-o=b] .nv-l a{padding:.38em 0}[data-o=b] .nv-l .t-h1{font-size:clamp(28px,3.5vw,62px);white-space:nowrap}
+[data-o=b] .nv-b{margin-top:auto}[data-o=b] .nv-n{position:absolute;right:var(--gut);bottom:clamp(24px,4vh,48px);margin:0}
+[data-o=b] .nv-k{width:min(46vw,620px);right:-8vw;top:8vh;opacity:.06}
+/* C · a small glass card that drops from the word Menu */
+[data-o=c] .nv-s{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+[data-o=c] .nv-p{top:clamp(64px,5.6vw,92px);right:var(--gut);width:min(400px,calc(100vw - var(--gut) * 2));max-height:calc(100vh - 110px);border-radius:clamp(20px,1.8vw,30px);padding:clamp(16px,1.4vw,24px);gap:16px;transform-origin:85% 0;transform:scale(.9) translateY(-12px);opacity:0}
+[data-o=c].nav-open .nv-p{transform:none;opacity:1}
+[data-o=c] .nv-top,[data-o=c] .nv-k,[data-o=c] .nv-n{display:none}
+[data-o=c] .nv-l a{padding:.7em 0}[data-o=c] .nv-l .t-h1{font-size:clamp(18px,1.5vw,24px)}
+[data-o=c] .nv-l li:last-child a{border-bottom:0}
+[data-o=c] .nv-b .pill{flex:1;text-align:center;padding:.9em 1em}
+@media (max-width:760px){[data-o=b] .nv-l{grid-template-columns:1fr}[data-o=b] .nv-n{position:static}}
+@media (prefers-reduced-motion:reduce){.nv-p,.nv-l li,.nv-s{transition:none!important}.nv-k{animation:none}}
+/* NAME UNDER EACH CARD, centred, with a small sign next to it. Sign 6 is locked (our mark as the button), type is mono; the other five signs and two type styles stay switchable with data-la / data-lf on body. The picture itself stays clean. */
+.rowc a{overflow:visible!important}.rowc .im{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
+.rowc a>.bt{position:static!important}
+.rowc .cap{position:absolute;left:50%;top:calc(100% + 12px);transform:translateX(-50%);display:inline-flex;align-items:center;gap:.75em;white-space:nowrap;color:var(--white)}
+[data-lf=m] .lab{font-family:var(--mono);text-transform:uppercase;letter-spacing:.095em;font-size:clamp(11px,.9vw,15px);line-height:1.4}
+[data-lf=b] .lab{font-family:var(--breit);letter-spacing:-.02em;font-size:clamp(15px,1.2vw,21px);line-height:1.05}
+[data-lf=s] .lab{font-family:var(--body);letter-spacing:-.03em;text-transform:lowercase;font-size:clamp(17px,1.5vw,26px);line-height:1.1}
+.rowc .ico{display:inline-grid;place-items:center;flex:none;font-size:13px}
+.rowc .ico>*{grid-area:1/1;display:none}
+.rowc .ico svg{fill:currentColor;transition:transform .5s cubic-bezier(.2,.8,.2,1),fill .2s,color .2s}
+.rowc .ico .arrow{align-self:auto!important;position:static;width:2.5em;height:2.5em}
+.rowc .ico .ar{font-style:normal;font-family:var(--mono);transition:transform .3s}
+/* 1 · ring with an arrow */
+[data-la="1"] .ico .arrow{display:grid}
+/* 2 · our mark after the name   3 · our mark before the name */
+[data-la="2"] .ico .mk2,[data-la="3"] .ico .mk2{display:block;width:2.1em}
+[data-la="3"] .ico{order:-1}
+[data-la="2"] .rowc a:hover .mk2,[data-la="3"] .rowc a:hover .mk2{fill:var(--yellow);transform:rotate(-18deg) scale(1.12)}
+/* 4 · the growing ring of dots   5 · the ring of dots with an arrow inside */
+[data-la="4"] .ico .kr,[data-la="5"] .ico .kr{display:block;width:2.3em}
+[data-la="5"] .ico .kr{width:3em}[data-la="5"] .ico .ar{display:block;font-size:11px}
+[data-la="4"] .rowc a:hover .kr,[data-la="5"] .rowc a:hover .kr{fill:var(--yellow);transform:rotate(180deg)}
+[data-la="5"] .rowc a:hover .ar{transform:translateX(3px)}
+/* 6 · our mark drawn as the button: the ring holds the arrow, the leaf sits on top */
+[data-la="6"] .ico .lg2{display:block;width:3.2em;overflow:visible}
+.lg2 .rg,.lg2 .lf,.lg2 .aw{transition:fill .2s,stroke .2s,transform .35s}
+[data-la="6"] .rowc a:hover .rg{fill:var(--yellow);stroke:var(--yellow)}[data-la="6"] .rowc a:hover .lf{fill:var(--yellow)}[data-la="6"] .rowc a:hover .aw{stroke:var(--ink);transform:translateX(4px)}
+[data-la="6"] .rowc a.on .rg{fill:var(--yellow);stroke:var(--yellow)}[data-la="6"] .rowc a.on .lf{fill:var(--yellow)}[data-la="6"] .rowc a.on .aw{stroke:var(--ink);transform:translateX(4px)}
+/* a cut-out person on a glass card: the frosted card stays, the figure stands on it */
+.rowc .im.cut img{position:absolute;left:50%;bottom:0;height:97%;width:auto;max-width:none;transform:translateX(-50%)}
+/* the man: photo with its sky, or cut out on frosted glass in a colour (locked: runner cut out on Lilac glass) */
+.k-man .im.cut{display:none}.k-man .im.cut img{height:100%;transform:translateX(-50%)}
+body[data-mb]:not([data-mb="0"]) .k-man .im:not(.cut){display:none}
+body[data-mb]:not([data-mb="0"]) .k-man .im.cut{display:block}
+body[data-mb]:not([data-mb="0"]) .rowc a.k-man{background:linear-gradient(180deg,rgba(248,241,232,.5) 0,color-mix(in srgb,var(--mc) 62%,transparent) 62%,color-mix(in srgb,var(--mc2,var(--mc)) 74%,transparent) 100%);-webkit-backdrop-filter:blur(26px) saturate(1.3);backdrop-filter:blur(26px) saturate(1.3);border:1px solid rgba(255,255,255,.6)}
+[data-mb="1"]{--mc:#CEC4F1;--mc2:#C2B5EE}[data-mb="2"]{--mc:#BCD8F3;--mc2:#B2D4F9}[data-mb="3"]{--mc:#EFFF00}[data-mb="4"]{--mc:#F7C6B4}[data-mb="5"]{--mc:#242424}
+[data-mb="5"] .rowc a.k-man{background:linear-gradient(180deg,rgba(58,58,58,.5),rgba(36,36,36,.82))!important;border-color:rgba(255,255,255,.25)!important}
+[data-mb="6"] .rowc a.k-man{background:rgba(255,255,255,.3)!important}
+/* the small film in the semaglutide card */
+.rowc .im video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.14);transform-origin:48% 62%}
+.rowc a.k-tg{background:linear-gradient(180deg,rgba(248,241,232,.5) 0,color-mix(in srgb,var(--tc) 62%,transparent) 62%,color-mix(in srgb,var(--tc) 74%,transparent) 100%)!important;border-color:rgba(255,255,255,.6)!important}
+[data-tb="1"] .rowc a.k-tg{background:linear-gradient(180deg,rgba(58,58,58,.5),rgba(36,36,36,.82))!important;border-color:rgba(255,255,255,.25)!important}
+[data-tb="2"]{--tc:#BCD8F3}[data-tb="3"]{--tc:#CEC4F1}[data-tb="4"]{--tc:#EFFF00}[data-tb="5"]{--tc:#F7C6B4}[data-tb="6"]{--tc:#BDE7DF}
+[data-tb="7"] .rowc a.k-tg{background:rgba(255,255,255,.3)!important}[data-tb="8"]{--tc:#F3C5CD}
+.k-wh .im.cut img{height:auto;width:100%;left:0;bottom:0;transform:none}
+.k-tg .im.cut img{height:108%;bottom:-12%}
+.rowc a.k-wh{background:linear-gradient(180deg,rgba(248,241,232,.5) 0,color-mix(in srgb,var(--wc) 62%,transparent) 62%,color-mix(in srgb,var(--wc) 74%,transparent) 100%)!important}
+[data-wb="1"]{--wc:#F3C5CD}[data-wb="2"]{--wc:#BCD8F3}[data-wb="3"]{--wc:#F7C6B4}[data-wb="4"]{--wc:#CEC4F1}[data-wb="5"]{--wc:#EFFF00}
+[data-wb="6"] .rowc a.k-wh{background:rgba(255,255,255,.3)!important}
+/* Weight loss card: the film on its own sky (0), or on frosted glass as a still (1) or as the film with no background (2) (temporary choice) */
+.k-sema .im.cut{display:none}
+.k-sema .im.cut img{left:0;bottom:auto;top:0;width:100%;height:100%;object-fit:cover;transform:scale(1.24);transform-origin:46.4% 53.8%}
+.k-sema .im.cut video{background:none}
+[data-sv="1"] .k-sema .im:not(.st),[data-sv="2"] .k-sema .im:not(.fv){display:none}
+[data-sv="1"] .k-sema .im.st,[data-sv="2"] .k-sema .im.fv{display:block}
+[data-sv="1"] .rowc a.k-sema,[data-sv="2"] .rowc a.k-sema{background:linear-gradient(180deg,rgba(248,241,232,.5) 0,color-mix(in srgb,#BCD8F3 62%,transparent) 62%,color-mix(in srgb,#B2D4F9 74%,transparent) 100%);-webkit-backdrop-filter:blur(26px) saturate(1.3);backdrop-filter:blur(26px) saturate(1.3);border:1px solid rgba(255,255,255,.6)}
+.k-nad .im.cut img{left:0;bottom:auto;top:0;width:100%;height:100%;object-fit:cover;transform:scale(1.3);transform-origin:50% 64%}
+.rowc a.k-nad{background:linear-gradient(180deg,rgba(248,241,232,.5) 0,color-mix(in srgb,var(--nc) 62%,transparent) 62%,color-mix(in srgb,var(--nc) 74%,transparent) 100%)!important}
+[data-nb="1"]{--nc:#EFFF00}[data-nb="2"]{--nc:#BDE7DF}[data-nb="3"]{--nc:#BCD8F3}[data-nb="4"]{--nc:#F3C5CD}[data-nb="5"]{--nc:#F7C6B4}[data-nb="6"]{--nc:#CEC4F1}
+[data-nb="7"] .rowc a.k-nad{background:linear-gradient(180deg,rgba(58,58,58,.5),rgba(36,36,36,.82))!important;border-color:rgba(255,255,255,.25)!important}
+[data-nb="8"] .rowc a.k-nad{background:rgba(255,255,255,.3)!important}
+/* the vial card on the first screen: peeks up to the yellow cap, straight (locked) */
+[data-p="1"] .ice{--peek:0vh}[data-p="1"] .note.bl{bottom:5vh}   /* peeks up to the yellow cap, sitting straight */
+/* B · one big feature (Seed-like): photo on one side, the product on glass on the other */
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(10px,1.1vw,18px)}
+.feat .photo{aspect-ratio:1/1}
+.feat .glass{display:flex;flex-direction:column;justify-content:space-between;gap:2em;padding:clamp(22px,2.6vw,48px)}
+.feat h3{font-size:clamp(34px,4.6vw,86px);margin:.3em 0 .35em}
+.spec{list-style:none;padding:0;margin-top:1.6em;border-top:1px solid rgba(36,36,36,.3)}
+.spec li{display:flex;justify-content:space-between;gap:16px;padding:.9em 0;border-bottom:1px solid rgba(36,36,36,.3)}
+.spec span:last-child{text-align:right}
+.ice .cta{margin-top:0}
+/* C · bento: tall photo card, glass tiles around it */
+.bento{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,3fr);grid-template-rows:auto auto;gap:clamp(10px,1.1vw,18px)}
+.bento .photo{grid-row:1/3;min-height:clamp(420px,46vw,820px)}
+.bento .glass,.bento .yel{padding:clamp(20px,2vw,36px);display:flex;flex-direction:column;justify-content:space-between;gap:1.6em}
+.bento .wide{grid-column:2/4}
+.bento h3{font-size:clamp(24px,2.5vw,46px)}
+.bento .yel{background:var(--yellow);border-radius:clamp(22px,2.2vw,38px)}
+.steps3{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,28px)}
+.steps3 b{display:block;font-family:var(--breit);font-weight:400;letter-spacing:-.02em;font-size:clamp(28px,3vw,54px);margin-bottom:.3em}
+.idx{list-style:none;padding:0}.idx li{display:flex;gap:1.2em;padding:.5em 0}.idx b{font-weight:400;opacity:.55}
+.ice .fn{margin-top:0;opacity:.7;max-width:70em}
+/* ===== TYPE RULES (Heal'o brand book, used everywhere on this site) =====
+   H1  Sohne Breit Buch, sentence case, -2%      .t-h1
+   Eyebrow  Supreme LL, lower case               .t-eye
+   H2  Supply Mono Light, ALL CAPS, +9.5%        .t-h2
+   H3  Supreme LL, lower case, key words in an outlined oval   .t-h3
+   B1  Supreme LL, sentence case, -3%            .t-b1
+   CTA Supply Mono Light, ALL CAPS, -1%, yellow pill / outlined pill   .pill
+   Footnotes  Supreme LL, ALL CAPS               .t-fn */
+.t-h1{font-family:var(--breit);font-weight:400;letter-spacing:-.02em;line-height:1.02;text-transform:none}
+.t-eye{font-family:var(--body);letter-spacing:-.03em;text-transform:lowercase;font-size:clamp(15px,1.2vw,20px)}
+.t-h2{font-family:var(--mono);text-transform:uppercase;letter-spacing:.095em;font-size:clamp(11px,.9vw,15px);line-height:1.55}
+.t-h3{font-family:var(--body);letter-spacing:-.03em;text-transform:lowercase;line-height:1.3}
+.t-h3 em{font-style:normal;display:inline-block;padding:0 .5em .06em;border:1.5px solid currentColor;border-radius:999px}
+.t-b1{font-family:var(--body);letter-spacing:-.03em;font-size:clamp(15px,1.2vw,20px);line-height:1.42}
+.t-fn{font-family:var(--body);text-transform:uppercase;letter-spacing:0;font-size:clamp(11px,.8vw,13px);line-height:1.5}
+.pill{display:inline-block;font-family:var(--mono);font-size:clamp(12px,1vw,16px);letter-spacing:-.01em;text-transform:uppercase;text-decoration:none;color:var(--ink);padding:1.05em 2.3em;border-radius:999px;background:var(--yellow);border:1.5px solid var(--yellow);transition:background .2s,color .2s,border-color .2s}
+.pill.line{background:none;border-color:currentColor;color:inherit}
+.pill:hover{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.pill:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+/* headline on the photo: five designs, switched with the bar. Fonts never change between them, only layout and motion. */
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,45,70,.3),rgba(20,45,70,0) 58%),linear-gradient(0deg,rgba(18,40,64,.42),rgba(18,40,64,0) 30%);pointer-events:none}
+.hl{position:absolute;z-index:2;left:var(--gut);color:#fff}
+.hl .t-eye{margin-bottom:1em}
+.hl h1 .ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.hl h1 .ln i{display:block;font-style:normal}
+/* one entrance only, timed to the yellow screen lifting (it starts moving at .94s): hidden until then, so nothing shows and then jumps */
+.hl .t-eye,.hl .t-h3,.hl .t-b1,.hl .cta,.note{animation:fadeup .8s cubic-bezier(.2,.7,.2,1) 1.15s both}
+.hl .t-h3{animation-delay:1.22s}.hl .t-b1{animation-delay:1.3s}.hl .cta{animation-delay:1.38s}.note{animation-delay:1.5s}
+@keyframes rise{from{transform:translateY(105%)}}
+@keyframes fadeup{from{opacity:0;transform:translateY(16px)}}
+.hl .t-b1{margin-top:1.2em;max-width:27em;opacity:.94}
+.hl .t-h3{display:none}
+.cta{display:flex;flex-wrap:wrap;gap:clamp(8px,.9vw,14px);margin-top:clamp(18px,2vw,32px)}
+.note{position:absolute;z-index:2;color:#fff;display:none}
+.mq,.badge,.band{display:none}
+/* A · Cinema: big headline low left, rising line by line, mono notes in the corners */
+[data-h=a] .hl{bottom:7vh;width:min(60vw,1100px)}[data-h=a] .hl h1{font-size:clamp(38px,5.6vw,108px)}
+/* mono notes in the corners: four sets, switched with the bar */
+.note{line-height:1.6}
+.note.bl{left:var(--gut);bottom:28vh}.note.br{right:var(--gut);bottom:5vh;text-align:right}.note.bc{left:50%;bottom:5vh;transform:translateX(-50%);text-align:center}
+.note.tr{right:var(--gut);top:15vh;text-align:right}.note.mr{right:var(--gut);top:50%;transform:translateY(-50%);text-align:right}
+.note i{display:inline-block;width:.6em;height:.6em;background:currentColor;margin-left:.7em;vertical-align:.02em}
+.note b{font-weight:400;opacity:.6;margin-right:1.2em}
+[data-n=a] .na,[data-n=b] .nb,[data-n=c] .nc,[data-n=d] .nd{display:block}
+/* B · Split: the sentence starts at the top, the last word lands huge at the bottom */
+[data-h=b] .hl{top:15vh;bottom:6vh;width:min(54vw,1000px);display:flex;flex-direction:column}
+[data-h=b] .hl h1{display:contents}[data-h=b] .hl h1 .ln:first-child{order:1;font-size:clamp(30px,4.2vw,80px)}
+[data-h=b] .hl .t-eye{order:0}[data-h=b] .hl .t-b1{order:2}[data-h=b] .hl .cta{order:3}
+[data-h=b] .hl h1 .ln:nth-child(2){order:4;margin-top:auto;font-size:clamp(54px,8vw,154px);letter-spacing:-.035em;line-height:.95}
+/* C · Ice band: one frosted strip along the bottom holding everything */
+[data-h=c] .hl{left:var(--gut);right:var(--gut);bottom:var(--gut);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;align-items:end;gap:clamp(18px,3vw,56px);padding:clamp(20px,2vw,36px);border-radius:clamp(22px,2.2vw,38px);background:rgba(255,255,255,.2);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);border:1px solid rgba(255,255,255,.42)}
+[data-h=c] .hl h1{font-size:clamp(30px,3.7vw,70px)}[data-h=c] .hl .t-eye{grid-column:1/-1;margin:0}[data-h=c] .hl .t-b1,[data-h=c] .hl .cta{margin:0}
+/* D · Running line: the headline travels across the bottom, the oval line and buttons sit above it */
+[data-h=d] .hl{top:50%;transform:translateY(-58%);width:min(44vw,760px)}
+[data-h=d] .hl h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[data-h=d] .hl .t-h3{display:block;font-size:clamp(26px,3.3vw,62px)}
+[data-h=zz] .mq{display:block;position:absolute;z-index:2;left:0;right:0;bottom:3vh;overflow:hidden;color:#fff;pointer-events:none}
+.mq div{display:flex;align-items:center;width:max-content;gap:.5em;animation:run 34s linear infinite;font-size:clamp(60px,10.5vw,200px);white-space:nowrap}
+.mq svg{width:.62em;height:.62em;fill:var(--yellow);flex:none}
+@keyframes run{to{transform:translateX(-50%)}}
+/* E · Badge: headline low left with a turning yellow seal */
+[data-h=e] .hl{bottom:7vh;width:min(56vw,1000px)}[data-h=e] .hl h1{font-size:clamp(36px,5.2vw,100px)}
+[data-h=e] .badge{display:grid;place-items:center;position:absolute;z-index:3;left:min(47vw,880px);bottom:calc(7vh + clamp(150px,17vw,330px));width:clamp(110px,11.5vw,220px);aspect-ratio:1;border-radius:50%;background:var(--yellow);color:var(--ink)}
+.badge .tx{position:absolute;inset:0;width:100%;height:100%;animation:spin 16s linear infinite;fill:var(--ink)}
+.badge .tx text{font-family:var(--mono);text-transform:uppercase;letter-spacing:.095em;font-size:13.4px}
+.badge .mkc{width:34%;height:auto;fill:var(--ink)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mix,.mtk{display:none;list-style:none;margin:0;padding:0}@keyframes mtk{to{transform:translateX(-50%)}}
+/* hero cleanliness options */
+.hl .t-b1{max-width:none}[data-bl="2"] .hl .t-b1 .b2{display:none}
+
+.hl .t-h3{line-height:1.22}.hl .t-h3 em{margin-top:.1em}
+[data-cz="2"] .hl .t-eye,[data-cz="2"] .note.mr{display:none}
+[data-cz="3"] .hl .t-eye,[data-cz="3"] .hl .t-b1,[data-cz="3"] .note.mr{display:none}[data-cz="3"] .hl .cta{margin-top:2.2em}
+[data-cz="4"] .hl .t-eye,[data-cz="4"] .note{display:none}
+[data-cz="4"] .hl{top:auto;bottom:6vh;transform:none;right:var(--gut);width:auto;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:1.6vw}
+[data-cz="4"] .hl .t-h3{grid-column:1/-1}[data-cz="4"] .hl .cta{grid-column:1;grid-row:2;margin-top:1.8em}[data-cz="4"] .hl .t-b1{grid-column:2;grid-row:2;margin:1.8em 0 0;max-width:24em;font-size:clamp(14px,1.05vw,18px)}
+.note i{animation:blink 1.1s steps(1,end) infinite}@keyframes blink{0%,55%{opacity:1}56%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.note i{animation:none}}
+@media (prefers-reduced-motion:reduce){.hl *,.note,.rowc a{animation:none!important}.mq div,.badge .tx{animation:none}}
+/* first screen: the photograph, full screen */
+.hero{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:var(--blue)}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+
+@media (max-width:760px){
+  :root{--gut:18px}
+  .icl{width:30vw;height:30vw;margin:-15vw 0 0 -15vw}.intro p{font-size:2.5vw;letter-spacing:.12em}.i1,.i2{top:7vw}.i3,.i4{bottom:8vw}.i1,.i3{left:5vw}.i2,.i4{right:5vw}
+  
+  /* phones: the photo on top, the headline on an off-white panel under it (never over her face) */
+  .hero{height:auto;min-height:0;background:var(--white)}
+  .hero::after{display:none}
+  .hero .ph{position:relative;inset:auto;height:58vh;height:58svh;object-position:66% 50%}
+  .hl,[data-h] .hl{position:static;display:block;transform:none;width:auto;color:var(--ink);padding:26px var(--gut) 96px;background:none;border:0;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+  [data-h] .hl h1{display:block;font-size:40px}[data-h] .hl h1 .ln{font-size:inherit!important;margin-top:0!important;letter-spacing:inherit!important;line-height:inherit!important}
+  [data-h=b] .hl h1 .ln:nth-child(2){font-size:58px!important;letter-spacing:-.035em!important}
+  [data-h=c] .hl .t-b1,[data-h=c] .hl .cta{margin-top:18px}[data-h=c] .hl .t-eye{margin-bottom:1em}
+  [data-h=d] .hl .t-h3{font-size:34px}
+  [data-h=d] .mq{position:absolute;top:calc(58svh - 62px);bottom:auto}[data-h=d] .mq div{font-size:54px}
+  [data-h=e] .badge{left:auto;right:var(--gut);bottom:auto;top:calc(58svh - 62px);width:124px}
+  .note{display:none!important}
+  .ice{margin-top:0;padding-top:28px}.frost{inset:0}.frost b{display:none}.frost i{-webkit-mask-image:none;mask-image:none}
+  .rowc{padding-bottom:28px}.rowc a{animation:none}
+  .rowc a{width:78vw}
+  .feat,.bento{grid-template-columns:1fr}.bento .photo{grid-row:auto;min-height:0;aspect-ratio:4/5}.bento .wide{grid-column:auto}.steps3{grid-template-columns:1fr}
+  .hl .t-b1{font-size:16px;opacity:.75}
+
+  /* phones: her portrait photo fills the whole first screen; everything the desktop hero has sits on it (four layouts, body[data-mh]) */
+  .hero{height:100vh;height:100svh;min-height:560px;background:var(--blue)}
+  .hero .ph{position:absolute;inset:0;height:100%;object-position:60% 50%}
+  .hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(14,32,52,.42) 0,rgba(14,32,52,.12) 38%,transparent 55%,transparent 72%,rgba(14,32,52,.55))}
+  .hl,[data-h] .hl{position:absolute;left:var(--gut);right:var(--gut);top:88px;bottom:auto;color:#fff;padding:0;display:block}
+  [data-h=d] .hl .t-h3{font-size:38px}
+  .hl .t-b1{opacity:.95;font-size:15px;margin-top:1em}.hl .cta{margin-top:1.3em}
+  .frost b,.frost i{background-image:url(/assets/img/hero-woman-mobile.jpg);background-position:60% 50%}.frost b{display:block;min-height:560px}.frost i{-webkit-mask-image:linear-gradient(0deg,transparent 220px,#000 calc(220px + 5vh));mask-image:linear-gradient(0deg,transparent 220px,#000 calc(220px + 5vh))}
+  .ice{padding-top:0}.rowc{padding-bottom:84px}
+  .note.bl.nb{display:block!important;left:var(--gut);bottom:22px;top:auto;font-size:10.5px}
+  .mix{display:block;position:absolute;z-index:2;color:#fff;font-size:10.5px;line-height:1.75;animation:fadeup .8s cubic-bezier(.2,.7,.2,1) 1.5s both}
+  .mix a{color:inherit;text-decoration:none}.mix b{font-weight:400;opacity:.6;margin-right:1.1em}
+  /* the first screen is only the photo on every phone: fill the largest viewport (browser bars hidden), and keep the low items above the browser bar when it shows */
+  :root{--bar:0px}
+  @supports (height:100lvh){:root{--bar:calc(100lvh - 100svh)}.hero{height:100lvh}.frost b{height:100lvh}.frost i{height:calc(100lvh + 440px)}}
+  .note.bl.nb{bottom:calc(22px + var(--bar))}
+  /* phones: the card row is a finger-driven carousel (no native sideways scroll, so nothing fights or jitters): the row follows the finger, and on release glides to the next card */
+  .rowc{pointer-events:auto;overflow:hidden;touch-action:pan-y;scroll-snap-type:none;padding-top:8px;margin-top:0;gap:12px}
+  .rowc a{width:80vw;filter:none!important;opacity:1!important;animation:none!important;box-shadow:none;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transform:translate3d(var(--tx,0px),0,0)!important;transition:transform .55s cubic-bezier(.22,.9,.24,1)!important;will-change:transform;-webkit-user-drag:none;-webkit-touch-callout:none}
+  .rowc.drag a{transition:none!important}
+  .rowc a img,.rowc a video{pointer-events:none;-webkit-user-drag:none}
+  .frost i{will-change:transform}
+  /* no seam and no mirrored strip on phones: the photo's last part sinks into one deep blue, the ice starts in that same blue and the frost fades in below it */
+  .hero::before{background:linear-gradient(180deg,rgba(14,32,52,.42) 0,rgba(14,32,52,.12) 36%,transparent 52%,transparent 66%,rgba(31,52,76,.55) 86%,#1f344c 100%)}
+  .frost{background:#1f344c}.frost b{display:none!important}.frost::before{display:none}
+  .frost i{-webkit-mask-image:linear-gradient(0deg,transparent 228px,#000 calc(228px + 20vh));mask-image:linear-gradient(0deg,transparent 228px,#000 calc(228px + 20vh))}
+  .frost::after{background:linear-gradient(180deg,rgba(18,40,64,0) 0,rgba(18,40,64,.14) 26vh,rgba(249,246,234,.42) 66vh,rgba(249,246,234,.55) 100%)}
+  /* 1 cover: words on the sky, contents list low on the left */
+  [data-mh="1"] .mix{left:var(--gut);bottom:calc(58px + var(--bar))}
+  /* 2 ticker: the categories run along the bottom edge */
+  [data-mh="2"] .mix{display:none}[data-mh="2"] .note.bl.nb{bottom:58px}
+  [data-mh="2"] .mtk{display:block;position:absolute;z-index:2;left:0;right:0;bottom:0;overflow:hidden;color:#fff;font-size:11px;padding:13px 0;border-top:1px solid rgba(255,255,255,.35);background:rgba(14,32,52,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  [data-mh="2"] .mtk div{display:flex;width:max-content;animation:mtk 26s linear infinite}.mtk span{padding-right:2.6em;white-space:nowrap}.mtk b{font-weight:400;opacity:.6;margin-right:.9em}
+  /* 3 glass: the contents on a sheet of frosted glass, two columns */
+  [data-mh="3"] .mix{left:10px;right:10px;bottom:10px;display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;padding:14px 16px;border-radius:24px;background:rgba(255,255,255,.18);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);border:1px solid rgba(255,255,255,.42)}
+  [data-mh="3"] .note.bl.nb{bottom:112px}
+  /* 4 contents first: list top right like the desktop, big headline under it */
+  [data-mh="4"] .mix{right:var(--gut);top:84px;text-align:right}[data-mh="4"] .hl{top:214px}[data-mh="4"][data-h=d] .hl .t-h3{font-size:42px}
+}
+@media (prefers-reduced-motion:reduce){.intro{animation:fade .3s .5s forwards}.icl svg{animation:none}}
+@keyframes fade{to{opacity:0;visibility:hidden}}
+
