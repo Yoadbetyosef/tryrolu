@@ -283,8 +283,16 @@ export function TiltedGridHero({
                 animation: `${orbit} ${duration}s linear ${-t * speed}s infinite`,
               }}
               onAnimationIteration={(e) => {
-                // elapsedTime counts whole loops, missed events included.
-                const lap = Math.round(e.elapsedTime / duration);
+                // Rolu: the row can be dragged back and forth, so the lap is read
+                // from the animation itself, which is right in both directions.
+                // elapsedTime (whole loops, missed events included) is the fallback.
+                const iteration = e.currentTarget
+                  .getAnimations?.()[0]
+                  ?.effect?.getComputedTiming().currentIteration;
+                const lap =
+                  typeof iteration === "number"
+                    ? iteration
+                    : Math.round(e.elapsedTime / duration);
                 setShown((prev) => {
                   const next = lap * columns + first;
                   return prev[t] === next ? prev : { ...prev, [t]: next };

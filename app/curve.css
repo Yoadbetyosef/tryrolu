@@ -1,14 +1,44 @@
 /* The curved card row (components/home/curved-cards.tsx). Computers only; phones keep the swipe carousel.
    body[data-cards="curve"] shows it, body[data-cards="tilt"] brings the flat row with the tilt arrival back. */
+body{--cw:clamp(200px,18.3vw,330px);--bandh:calc(var(--cw) * 1.25 * 2.3)}
 .cv{display:none}
 @media (min-width:761px){
-  [data-cards="curve"] .cv{display:block;--cw:clamp(200px,18.3vw,330px);height:calc(var(--cw) * 1.25 * 2.3);margin:-4vh calc(var(--gut) * -1) 0}
+  [data-cards="curve"] .cv{display:block;position:relative;height:var(--bandh);margin:-4vh calc(var(--gut) * -1) 0;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+  [data-cards="curve"] .cv.dragging{cursor:grabbing}
+  [data-cards="curve"] .cv.dragging a{cursor:grabbing}
   [data-cards="curve"] .rowc{display:none}
+  .cvb{height:100%}
+
+  /* what is behind the cards — body[data-bg] */
+  /* pin: the photo stays put and the cards come up over it, sharp; the ice only starts low, under the cards */
+  [data-cards="curve"][data-bg="pin"] .hero{position:sticky;top:0}
+  [data-cards="curve"][data-bg="pin"] .frost{top:calc(var(--bandh) * .56);-webkit-mask-image:linear-gradient(180deg,transparent,#000 30vh);mask-image:linear-gradient(180deg,transparent,#000 30vh)}
+  [data-cards="curve"][data-bg="pin"] .frost b{display:none}
+  [data-cards="curve"][data-bg="pin"] .frost i{-webkit-mask-image:none;mask-image:none}
+  [data-cards="curve"][data-bg="pin"] .hl,[data-cards="curve"][data-bg="pin"] .note{opacity:var(--ho,1)}
+  /* over: the cards ride up over the bottom of the photo, so the line where the ice starts is behind them */
+  [data-cards="curve"][data-bg="over"] .cv{margin-top:calc(var(--bandh) * -.46)}
+  [data-cards="curve"][data-bg="over"] .note.bl{display:none}
+
+  /* the ends of the row under frosted glass instead of a plain fade */
+  .cv[data-sides="ice"]::before,.cv[data-sides="ice"]::after{content:"";position:absolute;z-index:2;top:0;bottom:0;width:17%;pointer-events:none;-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);background:rgba(255,255,255,.08)}
+  .cv[data-sides="ice"]::before{left:0;-webkit-mask-image:linear-gradient(90deg,#000 30%,transparent);mask-image:linear-gradient(90deg,#000 30%,transparent)}
+  .cv[data-sides="ice"]::after{right:0;-webkit-mask-image:linear-gradient(270deg,#000 30%,transparent);mask-image:linear-gradient(270deg,#000 30%,transparent)}
 }
-.cv a{color:inherit;text-decoration:none}
+.cv a{color:inherit;text-decoration:none;-webkit-user-drag:none}
+.cv img{-webkit-user-drag:none}
 .cv .cap{display:flex;justify-content:center;align-items:center;gap:.75em;padding-top:12px;white-space:nowrap;color:var(--white)}
 .cv .lab{font-family:var(--mono);text-transform:uppercase;letter-spacing:.095em;font-size:clamp(11px,.9vw,15px);line-height:1.4}
 .cv .lg2{display:block;flex:none;width:3.2em;font-size:13px;overflow:visible;fill:currentColor}
-.cv a:hover .rg{fill:var(--yellow);stroke:var(--yellow)}
-.cv a:hover .lf{fill:var(--yellow)}
-.cv a:hover .aw{stroke:var(--ink);transform:translateX(4px)}
+.cv a:hover .rg,.cv a.on .rg{fill:var(--yellow);stroke:var(--yellow)}
+.cv a:hover .lf,.cv a.on .lf{fill:var(--yellow)}
+.cv a:hover .aw,.cv a.on .aw{stroke:var(--ink);transform:translateX(4px)}
+
+/* TEMPORARY options bar (components/home/options-bar.tsx) */
+.optbar{position:fixed;z-index:60;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:2px 4px;max-width:calc(100vw - 24px);padding:6px 10px;border-radius:26px;background:var(--ink);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--white)}
+.optbar .lb{padding:0 4px 0 12px;opacity:.6}
+.optbar button{font:inherit;letter-spacing:inherit;text-transform:inherit;border:0;border-radius:999px;height:32px;padding:0 11px;background:none;color:var(--white);cursor:pointer;white-space:nowrap}
+.optbar button[aria-pressed=true]{background:var(--yellow);color:var(--ink)}
+.optbar button:focus-visible{outline:2px solid var(--white);outline-offset:2px}
+@media (max-width:760px){.optbar{display:none}}
+[data-cards="tilt"] .optbar{display:none}

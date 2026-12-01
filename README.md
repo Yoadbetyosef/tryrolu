@@ -41,6 +41,10 @@ npm run build    # production build (what Vercel runs)
 
 Add `?cards=tilt` or `?cards=curve` to the address to compare without changing the file. Phones always use the swipe carousel.
 
+## Options bar (temporary)
+
+`components/home/options-bar.tsx` puts a bar at the bottom of the page on computers for trying the open design choices on the live site (what is behind the cards, the sides, the yellow sign, speed, bend). When a choice is locked, its value moves into `CURVE_DEFAULTS` in `components/home/curved-cards.tsx` (or the styles) and its group leaves the bar; when nothing is open, `<OptionsBar />` comes out of `app/page.tsx`.
+
 ## Still to do before launch
 
 - Fonts: Söhne Breit and Supreme LL are licensed for gethealo.com only; the licences must cover the Rolu domain.
