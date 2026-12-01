@@ -5,7 +5,6 @@ import { Hero } from "@/components/home/hero";
 import { Treatments } from "@/components/home/treatments";
 import { MenuDialog } from "@/components/home/menu-dialog";
 import { SiteBehaviour } from "@/components/home/site-behaviour";
-import { OptionsBar } from "@/components/home/options-bar";
 
 export default function Home() {
   return (
@@ -17,7 +16,6 @@ export default function Home() {
       <Treatments />
       <MenuDialog />
       <SiteBehaviour />
-      <OptionsBar />
     </>
   );
 }

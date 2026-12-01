@@ -34,16 +34,9 @@ npm run build    # production build (what Vercel runs)
 
 ## Cards on computers
 
-`lib/site-config.ts` → `CARDS_MODE`:
+Locked: the flat row of six frosted-glass cards, rising tilted one after another as you scroll (`CARDS_MODE = "tilt"` in `lib/site-config.ts`). Phones use the swipe carousel.
 
-- `"curve"` — the cards run round the inside of a curve and hold still while the pointer is over them.
-- `"tilt"` — the flat row; cards rise tilted one after another on scroll.
-
-Add `?cards=tilt` or `?cards=curve` to the address to compare without changing the file. Phones always use the swipe carousel.
-
-## Options bar (temporary)
-
-`components/home/options-bar.tsx` puts a bar at the bottom of the page on computers for trying the open design choices on the live site (what is behind the cards, the sides, the yellow sign, speed, bend). When a choice is locked, its value moves into `CURVE_DEFAULTS` in `components/home/curved-cards.tsx` (or the styles) and its group leaves the bar; when nothing is open, `<OptionsBar />` comes out of `app/page.tsx`.
+Tried and dropped, kept in the code so it can come back: the cards running in an endless loop / round a curve (`components/home/cards-stage.tsx`, `card-loop.tsx`, `curved-cards.tsx`, `components/ui/tilted-grid-hero.tsx`). Add `?cards=curve` to the address to see it again, with its options bar.
 
 ## Still to do before launch
 
