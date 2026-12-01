@@ -66,8 +66,40 @@ export function ToolsSection() {
     const v = el.querySelector<HTMLVideoElement>(".tl-film video");
     if (v) { v.muted = true; v.play().catch(() => {}); }
 
+    // curve: the row leans a little toward the mouse
+    const row = el.querySelector<HTMLElement>(".hm-row");
+    if (row) {
+      row.addEventListener("mousemove", (e) => {
+        const r = row.getBoundingClientRect();
+        row.style.setProperty("--mx", (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
+      }, on);
+      row.addEventListener("mouseleave", () => row.style.setProperty("--mx", "0"), on);
+    }
+
     return () => ac.abort();
   }, []);
 
-  return <div ref={root} className="ns" data-m="2" dangerouslySetInnerHTML={{ __html: NEXT_SECTION_HTML }} />;
+  return (
+    <>
+      <div ref={root} className="ns" data-m="2" dangerouslySetInnerHTML={{ __html: NEXT_SECTION_HTML }} />
+      <CurveSwitch />
+    </>
+  );
+}
+
+// Preview-only switch for the product-card curve. Not for the live site.
+function CurveSwitch() {
+  const [c, setC] = React.useState("1");
+  React.useEffect(() => {
+    const row = document.querySelector<HTMLElement>(".ns .hm-row");
+    if (row) row.dataset.curve = c;
+  }, [c]);
+  return (
+    <div className="cvb" role="group" aria-label="Card curve">
+      Cards
+      {[["0", "Flat"], ["1", "Curve"], ["2", "Deep curve"]].map(([id, label]) => (
+        <button key={id} type="button" aria-pressed={c === id} onClick={() => setC(id)}>{label}</button>
+      ))}
+    </div>
+  );
 }

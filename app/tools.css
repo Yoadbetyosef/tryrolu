@@ -479,3 +479,21 @@ body .nv .t-h1{font-family:var(--mono);text-transform:uppercase;letter-spacing:.
 .ns .glp[data-glp="k"][data-edge="2"]::after,.ns .glp[data-glp="k"][data-edge="5"]::after{height:12%}
 .ns .glp[data-edge="3"] .hm-c{background:linear-gradient(170deg,rgba(255,255,255,.82),rgba(255,255,255,.58));border:1px solid rgba(36,36,36,.16);box-shadow:none}
 .ns .glp[data-edge="4"] .hm-c{border:1.5px solid #242424;box-shadow:none}
+
+/* four products on the inside of a curve (computers). data-curve on .hm-row: 0 flat · 1 curve · 2 deep curve. The row leans a little with the mouse; a hovered card straightens and comes forward. */
+.ns .hm-art>img.vc{height:clamp(150px,15vw,250px)}
+@media (min-width:981px){
+ .ns .glp[data-glp="k"] .hm-row[data-w="s1"]{max-width:92%}
+ .ns .glp[data-glp="k"]:has(.hm-row[data-w="s1"]) .hm-sub{padding-left:calc(4% + var(--gut))}
+ .ns .hm-row[data-curve="1"],.ns .hm-row[data-curve="2"]{perspective:1500px;overflow:visible}
+ .ns .hm-row[data-curve="1"] .hm-c,.ns .hm-row[data-curve="2"] .hm-c{transform:rotateY(calc(var(--ry) + var(--mx,0)*-6deg)) translateZ(var(--tz));transition:transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .5s;will-change:transform}
+ .ns .hm-row[data-curve="1"] .hm-c:nth-child(1){--ry:24deg;--tz:46px}.ns .hm-row[data-curve="1"] .hm-c:nth-child(2){--ry:8deg;--tz:-26px}
+ .ns .hm-row[data-curve="1"] .hm-c:nth-child(3){--ry:-8deg;--tz:-26px}.ns .hm-row[data-curve="1"] .hm-c:nth-child(4){--ry:-24deg;--tz:46px}
+ .ns .hm-row[data-curve="2"] .hm-c:nth-child(1){--ry:40deg;--tz:110px}.ns .hm-row[data-curve="2"] .hm-c:nth-child(2){--ry:13deg;--tz:-40px}
+ .ns .hm-row[data-curve="2"] .hm-c:nth-child(3){--ry:-13deg;--tz:-40px}.ns .hm-row[data-curve="2"] .hm-c:nth-child(4){--ry:-40deg;--tz:110px}
+ .ns .hm-row[data-curve="1"] .hm-c:hover,.ns .hm-row[data-curve="2"] .hm-c:hover{transform:rotateY(0deg) translateZ(90px) translateY(-6px)}
+}
+.cvb{position:fixed;z-index:90;left:50%;top:auto;bottom:14px;height:auto;transform:translateX(-50%);display:flex;gap:4px;align-items:center;background:#242424;color:#F9F6EA;border-radius:999px;padding:5px 5px 5px 16px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.cvb button{font:inherit;text-transform:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;border-radius:999px;padding:.7em 1.1em;cursor:pointer}
+.cvb button[aria-pressed="true"]{background:#EFFF00;color:#242424}
+@media (max-width:980px){.cvb{display:none}}
