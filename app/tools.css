@@ -527,3 +527,8 @@ body .nv .t-h1{font-family:var(--mono);text-transform:uppercase;letter-spacing:.
    - Endless animations only run while their section is on screen (.off is set by components/home/site-behaviour.tsx). */
 @media (min-width:981px){.ns .glp[data-glp="k"] .hm-c{-webkit-backdrop-filter:none;backdrop-filter:none}}
 .ns .hm-row.off .hm-life,.ns .hm-row.off .hm-c *{animation-play-state:paused!important}
+
+/* middle tools card: the lifestyle photo instead of the vial film.
+   To bring the film back, put this inside .tl-film in lib/next-section-html.ts:
+   <video src="/assets/vid/rolu-bottle.mp4" poster="/assets/img/rolu-bottle-poster.jpg" loop muted playsinline preload="none"></video> */
+.ns .tl-film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
