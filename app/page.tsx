@@ -5,6 +5,7 @@ import { Hero } from "@/components/home/hero";
 import { Treatments } from "@/components/home/treatments";
 import { MenuDialog } from "@/components/home/menu-dialog";
 import { ToolsSection } from "@/components/home/tools-section";
+import { TypeSwitch } from "@/components/home/type-switch";
 import { SiteBehaviour } from "@/components/home/site-behaviour";
 
 export default function Home() {
@@ -18,6 +19,7 @@ export default function Home() {
       <ToolsSection />
       <MenuDialog />
       <SiteBehaviour />
+      <TypeSwitch />
     </>
   );
 }

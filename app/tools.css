@@ -412,3 +412,34 @@ body[data-secbg] .frost{border-radius:0 0 var(--blockr) var(--blockr)}
  .ns .glp[data-glp="k"] .hm-sub{font-size:clamp(18px,1.8vw,30px)}
  .ns .glp[data-glp="k"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(249,246,234,0) 0,rgba(249,246,234,.55) 60%,#F9F6EA 100%)}
 }
+
+/* ───── Type review (temporary): body[data-ty] = a | b | c, switched by components/home/type-switch.tsx.
+   Brand-book hierarchy only: H1 Breit sentence case -2% · eyebrow Supreme lower case · H2 mono caps 9.5% · H3 Supreme lower case + oval · B1 Supreme -3%. */
+.tyb{position:fixed;z-index:90;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:4px;align-items:center;background:#242424;color:#F9F6EA;border-radius:999px;padding:5px 5px 5px 16px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;max-width:96vw;overflow-x:auto}
+.tyb.min{padding:5px}
+.tyb button{font:inherit;text-transform:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;border-radius:999px;padding:.7em 1.1em;cursor:pointer}
+.tyb button[aria-pressed="true"]{background:#EFFF00;color:#242424}
+.tyb span{margin-right:8px;opacity:.6}.tyb-t{opacity:.7}
+.ty-h1{display:block;font-family:var(--breit);text-transform:none;letter-spacing:-.02em;line-height:1.02}
+.ty-h3{display:block;font-family:var(--body);text-transform:lowercase;letter-spacing:-.03em;line-height:1.22}
+/* eyebrow above the weight-loss headline: Supreme lower case (all three) */
+body[data-ty] .ns .hm-k{font-family:var(--body);text-transform:lowercase;letter-spacing:-.03em;font-size:clamp(15px,1.2vw,20px);margin-bottom:1em}
+body[data-ty] .ns .hm-h em{padding:0 .5em .06em;margin:.1em 0 0}
+/* A + C · the section headline is H3, exactly as on the first screen; the sub-head is H2 */
+body[data-ty="a"] .ns .hm-h,body[data-ty="c"] .ns .hm-h{font-family:var(--body)!important;text-transform:lowercase;letter-spacing:-.03em!important;line-height:1.22!important;font-size:clamp(26px,3.3vw,62px)!important;max-width:9em}
+body[data-ty="a"] .ns .hm-sub,body[data-ty="c"] .ns .hm-sub{font-family:var(--mono);text-transform:uppercase;letter-spacing:.095em;font-size:clamp(11px,.9vw,15px)!important;line-height:1.55;text-shadow:none}
+/* B · H1 leads and H3 answers, on the first screen and in the section */
+body[data-ty="b"] .hl .t-h3 .ty-h1{margin-bottom:.12em}
+body[data-ty="b"] .ns .hm-h{font-size:clamp(30px,3.9vw,70px)!important;line-height:1.02!important;max-width:none}
+body[data-ty="b"] .ns .hm-h .ty-h3{font-size:clamp(22px,2.6vw,48px);margin-top:.35em}
+body[data-ty="b"] .ns .hm-sub{font-family:var(--body);text-transform:lowercase;letter-spacing:-.03em;line-height:1.3;font-size:clamp(20px,2.1vw,38px)!important}
+/* C · quiet: product names in H2 like the labels under the treatment cards; card title in H3; Breit only for the big numbers */
+body[data-ty="c"] .ns .hm-c b{font-family:var(--mono)!important;text-transform:uppercase;letter-spacing:.095em!important;font-size:clamp(13px,1.15vw,19px)!important;line-height:1.4}
+body[data-ty="c"] .ns .hm-c sup{font-size:.6em}
+body[data-ty="c"] .ns .tl-bmi h3{font-family:var(--body);text-transform:lowercase;letter-spacing:-.03em;font-size:clamp(22px,2.1vw,36px);line-height:1.2}
+@media (max-width:980px){
+ body[data-ty="a"] .ns .glp[data-kind="hm"] .hm-h,body[data-ty="c"] .ns .glp[data-kind="hm"] .hm-h{font-size:11vw!important}
+ body[data-ty="b"] .ns .hm-h .ty-h3{font-size:8.4vw}
+ body[data-ty="c"] .ns .hm-c b{font-size:15px!important}
+ .tyb{bottom:10px;font-size:10px}
+}
