@@ -22,6 +22,13 @@ function smoothScroll() {
     try { window.dispatchEvent(new Event("scroll")); } finally { busy = false; }
   });
   requestAnimationFrame(function raf(t) { l.raf(t); requestAnimationFrame(raf); });
+  // A sideways swipe over a card row belongs to that row: keep it away from the page's smooth scroll,
+  // which would otherwise swallow it and nudge the page up and down instead.
+  document.querySelectorAll<HTMLElement>(".rowc, .hm-row, .tl-grid").forEach((row) => {
+    row.addEventListener("wheel", (e) => {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) e.stopPropagation();
+    }, { passive: true });
+  });
 }
 
 // Films only download and play while they are on screen, and pick up again when the tab comes back.
