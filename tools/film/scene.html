@@ -1,0 +1,184 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Rolu film scene</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const Q = new URLSearchParams(location.search);
+const W = +(Q.get('w') || 1080), H = +(Q.get('h') || 1350);
+const C = { yellow:'#EFFF00', white:'#F9F6EA', ink:'#242424', sky:'#BCD8F3', lilac:'#CEC4F1', blush:'#F3C5CD', peach:'#F7C6B4', lagoon:'#BDE7DF' };
+const TAU = Math.PI * 2;
+const deep = (hex, k = 1.28) => { const c = new THREE.Color(hex), h = {}; c.getHSL(h); c.setHSL(h.h, Math.min(1, h.s * k), h.l * .93); return '#' + c.getHexString(); };
+
+const renderer = new THREE.WebGLRenderer({ antialias:true, preserveDrawingBuffer:true });
+renderer.setSize(W, H); renderer.setPixelRatio(1);
+renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.0;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(28, W / H, 0.1, 100); camera.position.set(0, 0, 16);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.42;
+const key = new THREE.DirectionalLight(0xfff6e6, 1.7); key.position.set(-5, 7, 8); scene.add(key);
+const rim = new THREE.DirectionalLight(0xcfe6ff, .6); rim.position.set(6, -2, -4); scene.add(rim);
+scene.add(new THREE.HemisphereLight(0xdcefff, 0xe9cdb8, 0.5));
+
+/* ---------- sky ---------- */
+function skyTexture(){
+  const w = 2048, h = 1280, c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#3c82cf'); g.addColorStop(.55, '#6aa9e2'); g.addColorStop(1, '#a9d3f1'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+  let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  x.filter = 'blur(38px)';
+  for (let k = 0; k < 9; k++){
+    const cx = rnd() * w, cy = 120 + rnd() * (h - 240), len = 320 + rnd() * 620, th = 26 + rnd() * 60, a = .07 + rnd() * .12, tilt = -.22 + rnd() * .16, puffs = 10 + Math.floor(rnd() * 10);
+    for (let i = 0; i < puffs; i++){
+      const px = (rnd() - .5) * len, py = px * Math.tan(tilt) + (rnd() - .5) * th * 2.2, rx = 60 + rnd() * 150, ry = th * (.5 + rnd() * .9);
+      for (const dx of [-w, 0, w]){ x.fillStyle = `rgba(255,255,255,${a})`; x.beginPath(); x.ellipse(cx + dx + px, cy + py, rx, ry, tilt, 0, TAU); x.fill(); }
+    }
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; return t;
+}
+const skyTex = skyTexture();
+const sky = new THREE.Mesh(new THREE.PlaneGeometry(26, 26 * 1280 / 2048 * 1.0), new THREE.MeshBasicMaterial({ map: skyTex, toneMapped:false }));
+sky.scale.set(1.5, 1.5, 1); sky.position.z = -12; scene.add(sky);
+
+/* ---------- our marks, drawn from the site's own SVG ---------- */
+const sprite = new DOMParser().parseFromString(await (await fetch('sprite.svg.txt')).text(), 'image/svg+xml');
+async function svgImage(id){
+  const sym = sprite.getElementById(id), defs = sprite.querySelector('defs');
+  const vb = sym.getAttribute('viewBox').split(/\s+/).map(Number), ser = new XMLSerializer();
+  const inner = [...sym.childNodes].map(n => ser.serializeToString(n)).join('');
+  const src = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(' ')}" width="1600" height="${Math.round(1600 * vb[3] / vb[2])}" fill="#000">${defs ? ser.serializeToString(defs) : ''}${inner}</svg>`;
+  const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(src); await im.decode(); return im;
+}
+const WORD = await svgImage('rolu'), MARK = await svgImage('mk');
+function tinted(im, color, w, h){ const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.drawImage(im, 0, 0, w, h); x.globalCompositeOperation = 'source-in'; x.fillStyle = color; x.fillRect(0, 0, w, h); return c; }
+function tex(c){ const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
+
+/* a pressed-in mark for the tablets: darker fill, shadow on the upper edge, light on the lower edge */
+function debossed(im, base, w, h, pad){
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
+  const col = new THREE.Color(base), dark = '#' + col.clone().multiplyScalar(.74).getHexString(), deep = '#' + col.clone().multiplyScalar(.5).getHexString();
+  const iw = w - pad * 2, ih = iw * im.height / im.width, ox = pad, oy = (h - ih) / 2;
+  x.globalAlpha = .75; x.drawImage(tinted(im, '#ffffff', iw, ih), ox + 3, oy + 3);
+  x.globalAlpha = .9; x.drawImage(tinted(im, deep, iw, ih), ox - 2.5, oy - 2.5);
+  x.globalAlpha = 1; x.drawImage(tinted(im, dark, iw, ih), ox, oy);
+  return tex(c);
+}
+
+/* ---------- materials ---------- */
+const plastic = (color, o = {}) => new THREE.MeshPhysicalMaterial({ color, roughness:.42, clearcoat:.35, clearcoatRoughness:.4, ...o });
+const chalk = (color) => new THREE.MeshStandardMaterial({ color, roughness:.92 });
+
+/* ---------- tablets ---------- */
+function tablet(kind, color){
+  const g = new THREE.Group(), s = new THREE.Shape();
+  if (kind === 'oblong'){ const L = .62, R = .5; s.absarc(L, 0, R, -Math.PI / 2, Math.PI / 2, false); s.absarc(-L, 0, R, Math.PI / 2, Math.PI * 1.5, false); }
+  else s.absarc(0, 0, .62, 0, TAU, false);
+  const depth = .2, bev = .11;
+  const geo = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled:true, bevelSize:.1, bevelThickness:bev, bevelSegments:10, curveSegments:48 }); geo.center();
+  color = color === C.white || color === C.yellow ? color : deep(color);
+  g.add(new THREE.Mesh(geo, chalk(color)));
+  const top = depth / 2 + bev + .004;
+  const isWord = kind === 'oblong', dw = isWord ? 1.45 : .78, dh = isWord ? dw * WORD.height / WORD.width : .78;
+  const decal = new THREE.Mesh(new THREE.PlaneGeometry(dw, dh), new THREE.MeshStandardMaterial({ map: isWord ? debossed(WORD, color, 900, Math.round(900 * WORD.height / WORD.width), 20) : debossed(MARK, color, 600, 600, 20), transparent:true, roughness:.95 }));
+  decal.position.z = top; g.add(decal);
+  return g;
+}
+
+/* ---------- injector pens (the two shapes from the reference) ---------- */
+function lathe(pts, mat){ return new THREE.Mesh(new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(p[0], p[1])), 72), mat); }
+function rounded(w, h, d, r, mat){ const s = new THREE.Shape(), x = -w / 2, y = -h / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.absarc(x + w - r, y + r, r, -Math.PI / 2, 0); s.lineTo(x + w, y + h - r); s.absarc(x + w - r, y + h - r, r, 0, Math.PI / 2); s.lineTo(x + r, y + h); s.absarc(x + r, y + h - r, r, Math.PI / 2, Math.PI); s.lineTo(x, y + r); s.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5); const g = new THREE.ExtrudeGeometry(s, { depth:d, bevelEnabled:true, bevelSize:.012, bevelThickness:.012, bevelSegments:3, curveSegments:16 }); g.translate(0, 0, -d / 2); return new THREE.Mesh(g, mat); }
+function wordOn(radius, height, color, y, angle = 0){
+  const iw = 700, ih = Math.round(700 * WORD.height / WORD.width), c = document.createElement('canvas'); c.width = ih + 40; c.height = iw + 40; const x = c.getContext('2d');
+  x.translate(c.width / 2, c.height / 2); x.rotate(-Math.PI / 2); x.drawImage(tinted(WORD, color, iw, ih), -iw / 2, -ih / 2);
+  const theta = (height * c.width / c.height) / radius;
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, height, 48, 1, true, -theta / 2 + angle, theta), new THREE.MeshStandardMaterial({ map: tex(c), transparent:true, roughness:.5 }));
+  m.position.y = y; return m;
+}
+function penA(color){ // long tapered cap, thin ring, dose window, ridged dial
+  const g = new THREE.Group(), body = plastic(color), pale = plastic('#eef0f2'), grey = plastic('#b8bcc0');
+  g.add(lathe([[0, -3.62], [.3, -3.62], [.345, -3.56], [.345, -3.3], [0, -3.3]], grey));
+  g.add(lathe([[0, -3.3], [.45, -3.3], [.455, -3.26], [.455, -2.62], [.43, -2.56], [0, -2.56]], body));
+  for (let k = 0; k < 14; k++){ const a = k / 14 * TAU, r = new THREE.Mesh(new THREE.BoxGeometry(.045, .56, .03), plastic(new THREE.Color(color).multiplyScalar(.86))); r.position.set(Math.sin(a) * .456, -2.94, Math.cos(a) * .456); r.rotation.y = a; g.add(r); }
+  g.add(lathe([[0, -2.56], [.42, -2.56], [.42, .5], [0, .5]], body));
+  g.add(lathe([[0, .5], [.432, .5], [.432, .58], [0, .58]], pale));
+  g.add(lathe([[0, .58], [.42, .58], [.415, 1.6], [.36, 2.9], [.31, 3.36], [.24, 3.56], [.12, 3.66], [0, 3.68]], body));
+  const frame = rounded(.5, 1.0, .16, .2, plastic(new THREE.Color(color).multiplyScalar(.9))); frame.position.set(0, -1.45, .36); g.add(frame);
+  const plate = rounded(.3, .34, .02, .06, new THREE.MeshStandardMaterial({ color:'#ffffff', roughness:.5 })); plate.position.set(0, -1.2, .452); g.add(plate);
+  const notch = rounded(.16, .3, .06, .05, plastic('#3b3f46')); notch.position.set(0, 3.0, .325); notch.rotation.x = -.09; g.add(notch);
+  g.add(wordOn(.424, 1.25, C.ink, -.35, 0));
+  return g;
+}
+function penB(color, cap){ // straight body, ribbed cap, window with the plunger inside
+  const g = new THREE.Group(), body = plastic(color), capM = plastic(cap, { roughness:.5 });
+  g.add(lathe([[0, -3.5], [.3, -3.5], [.42, -3.42], [.47, -3.25], [.47, 2.1], [0, 2.1]], body));
+  g.add(lathe([[0, 2.1], [.5, 2.1], [.5, 3.2], [.46, 3.42], [.34, 3.54], [0, 3.56]], capM));
+  for (let k = 0; k < 5; k++){ const r = new THREE.Mesh(new THREE.TorusGeometry(.5, .022, 10, 72), plastic(new THREE.Color(cap).multiplyScalar(.82))); r.rotation.x = Math.PI / 2; r.position.y = 2.42 + k * .17; g.add(r); }
+  const slot = rounded(.3, 1.15, .1, .15, plastic('#cfd5da')); slot.position.set(0, .75, .43); g.add(slot);
+  const tube = new THREE.Mesh(new THREE.CapsuleGeometry(.085, .78, 8, 24), new THREE.MeshPhysicalMaterial({ color:'#dbeaf5', roughness:.08, transmission:.6, thickness:.2, clearcoat:1 })); tube.position.set(0, .75, .47); g.add(tube);
+  const plunger = new THREE.Mesh(new THREE.CylinderGeometry(.075, .075, .2, 24), plastic(C.yellow)); plunger.position.set(0, 1.12, .47); g.add(plunger);
+  g.add(wordOn(.474, 1.3, C.ink, -1.35, 0));
+  return g;
+}
+
+/* ---------- our vial, with the approved label wording ---------- */
+function labelTexture(){
+  const w = 1180, h = 1000, c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
+  x.fillStyle = '#ffffff'; x.fillRect(0, 0, w, h);
+  x.drawImage(tinted(MARK, C.ink, 170, 170), 96, 96);
+  x.fillStyle = C.ink; x.font = '700 58px "Montserrat","Helvetica Neue",Arial,sans-serif'; x.textBaseline = 'alphabetic';
+  x.fillText('semaglutide', 96, 470); x.fillText('GLP-1 injection', 96, 544);
+  x.fillText('Rx only', 96, 890);
+  const ih = 330, iw = Math.round(ih * WORD.width / WORD.height); // the wordmark reads upward along the vial
+  x.save(); x.translate(880, h / 2); x.rotate(-Math.PI / 2); x.drawImage(tinted(WORD, C.ink, iw, ih), -iw / 2, -ih / 2); x.restore();
+  return tex(c);
+}
+function vial(){
+  const g = new THREE.Group();
+  const glass = new THREE.MeshPhysicalMaterial({ color:'#ffffff', roughness:.03, transmission:1, thickness:.35, ior:1.5, attenuationColor:'#dff0ff', attenuationDistance:6, clearcoat:1 });
+  g.add(lathe([[0, -1.55], [.92, -1.55], [1.0, -1.48], [1.02, -1.36], [1.02, .62], [.98, .8], [.72, 1.0], [.6, 1.08], [.58, 1.3], [.66, 1.36], [.66, 1.5], [0, 1.5]], glass));
+  const liquid = new THREE.Mesh(new THREE.CylinderGeometry(.9, .9, 1.75, 64), new THREE.MeshPhysicalMaterial({ color:'#eaf5ff', roughness:.02, transmission:1, thickness:1.2, ior:1.33, attenuationColor:'#cfe6fb', attenuationDistance:3 })); liquid.position.y = -.55; g.add(liquid);
+  const th = 3.5, lab = labelTexture();
+  const front = new THREE.Mesh(new THREE.CylinderGeometry(1.026, 1.026, 1.72, 96, 1, true, -th / 2, th), new THREE.MeshStandardMaterial({ map: lab, roughness:.55 })); front.position.y = -.38; g.add(front);
+  const back = new THREE.Mesh(new THREE.CylinderGeometry(1.023, 1.023, 1.72, 96, 1, true, -th / 2, th), new THREE.MeshStandardMaterial({ color:'#f4f4f2', roughness:.7, side:THREE.BackSide })); back.position.y = -.38; g.add(back);
+  g.add(lathe([[0, 1.3], [.7, 1.3], [.72, 1.34], [.72, 1.66], [.68, 1.7], [0, 1.7]], new THREE.MeshStandardMaterial({ color:'#c9cdd2', metalness:1, roughness:.32 })));
+  g.add(lathe([[0, 1.7], [.78, 1.7], [.8, 1.74], [.8, 1.9], [.76, 1.96], [0, 1.97]], plastic(C.yellow, { roughness:.55, clearcoat:.1 })));
+  return g;
+}
+
+/* ---------- three shots, cut together like the reference film ---------- */
+const shots = [];
+{ // 1 · the tablets drift up through the sky
+  const G = new THREE.Group(), items = [
+    ['oblong', C.lilac, -1.55, 1.9, .2, .5], ['round', C.lagoon, 1.5, 2.55, -.4, .9], ['oblong', C.peach, 1.25, -.35, .9, 1.3],
+    ['round', C.blush, -1.7, -.9, .3, 2.1], ['round', C.white, .35, 1.0, -1.2, 2.9], ['oblong', C.lagoon, -.35, -2.6, -.3, 3.6], ['round', C.yellow, 1.9, -2.5, -1.0, 4.4] ];
+  const ms = items.map(([k, col, x, y, z, ph]) => { const m = tablet(k, col); m.userData = { x, y, z, ph }; G.add(m); return m; });
+  shots.push({ G, at(u){ ms.forEach((m, i) => { const d = m.userData; m.position.set(d.x + Math.sin(u * 1.6 + d.ph) * .12, d.y + u * (.75 + (i % 3) * .18) - .5, d.z); m.rotation.set(-.35 + Math.sin(d.ph) * .32 + u * (.42 + (i % 2) * .25), .3 * Math.cos(d.ph * 1.7) + u * (.6 - (i % 3) * .28), Math.sin(d.ph * 2.3) * .55 + u * (.3 - (i % 2) * .55)); }); } });
+}
+{ // 2 · the two pens, crossed, turning slowly
+  const G = new THREE.Group(), a = penA(deep(C.lilac, 1.5)), b = penB(C.white, C.yellow); G.add(a, b);
+  shots.push({ G, at(u){ G.scale.setScalar(1.28 + u * .05); G.rotation.z = -.05 + u * .16; G.position.y = -.15 + u * .15;
+    a.position.set(-.15, .1, .7); a.rotation.set(.12, -.5 + u * 1.25, .6);
+    b.position.set(.25, -.05, -.5); b.rotation.set(-.1, .55 - u * 1.3, -.58); } });
+}
+{ // 3 · our vial makes a full turn
+  const G = new THREE.Group(), v = vial(); G.add(v);
+  const p1 = tablet('round', C.blush), p2 = tablet('oblong', C.lilac), p3 = tablet('round', C.lagoon); G.add(p1, p2, p3);
+  shots.push({ G, at(u){ v.scale.setScalar(1.42); v.position.set(0, -.1 + Math.sin(u * 2.2) * .1, 0); v.rotation.set(.14, -1.75 + u * 3.5, -.1 + u * .08);
+    p1.position.set(-2.25, 2.5 + u * .5, -1.5); p1.rotation.set(-.6 + u * .5, .4 + u * .6, .3); p1.scale.setScalar(.8);
+    p2.position.set(2.2, -2.7 + u * .55, -1.2); p2.rotation.set(-.8 - u * .4, -.3 + u * .5, .9); p2.scale.setScalar(.8);
+    p3.position.set(2.35, 2.9 + u * .4, -2.4); p3.rotation.set(-.4 + u * .6, .2 - u * .5, 1.4); p3.scale.setScalar(.7); } });
+}
+shots.forEach(s => { s.G.visible = false; scene.add(s.G); });
+
+window.SHOTS = shots.length;
+// draw one frame: `shot` at its own time u (0 at its start, 1 where the next one takes over), sky at loop time T (0..1)
+window.frame = (shot, u, T) => { shots.forEach((s, i) => s.G.visible = i === shot); shots[shot].at(u); skyTex.offset.x = T * .5; skyTex.needsUpdate = false; renderer.render(scene, camera); };
+window.frame(+(Q.get('shot') || 0), +(Q.get('u') || .4), 0);
+window.READY = true;
+</script></body></html>

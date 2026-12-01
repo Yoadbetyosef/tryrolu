@@ -7,8 +7,8 @@ import * as React from "react";
 // While its colour, the strip between the blocks and its cards are open, a bar at the bottom of the page switches them.
 
 const INTAKE = "https://tryrolu.com/intake";
-const FILM = "https://d8j0ntlcm91z4.cloudfront.net/user_3DSL63TGngiexHNYyHPnuPUiRZB/hf_20261201_071317_0ec11b9a-c24a-421e-9787-35e1c41c7a23.mp4";
-const FILM_STILL = "https://d8j0ntlcm91z4.cloudfront.net/user_3DSL63TGngiexHNYyHPnuPUiRZB/hf_20261201_071159_408df06c-d952-43ee-8dc9-684cf1c32a3e.png";
+const FILM = "/assets/vid/rolu-products.mp4";
+const FILM_STILL = "/assets/img/rolu-products-poster.jpg";
 
 // Share of starting weight shown as "you could lose". PLACEHOLDER: this has to come from the
 // clinical source for what Rolu actually prescribes, with its footnote, before the section goes live.
@@ -153,9 +153,9 @@ export function ToolsSection() {
         <div className="tl-grid">
           <BmiCard />
           <div className="tl-card tl-film">
-            {/* DRAFT film (low resolution) made in Higgsfield from our own still. Served from Higgsfield for now;
-                the final render is to be saved into public/assets/vid before the section goes live. */}
-            <video ref={film} src={FILM} poster={FILM_STILL} autoPlay loop muted playsInline aria-label="A Rolu vial, tablets and an injector pen floating against a blue sky" />
+            {/* Our own film: three shots (tablets, the two pens, the vial turning), drawn and rendered by us in 3D.
+                The scene and the render script are in tools/film, so any object, colour or timing can be changed and rendered again. */}
+            <video ref={film} src={FILM} poster={FILM_STILL} autoPlay loop muted playsInline aria-label="Rolu tablets, two injector pens and a vial floating and turning against a blue sky" />
           </div>
           <LoseCard />
         </div>
