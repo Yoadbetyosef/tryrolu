@@ -1,182 +1,73 @@
 "use client";
 
 import * as React from "react";
+import { NEXT_SECTION_HTML } from "@/lib/next-section-html";
 
-// The section after the cards: three cards on a field of colour —
-// a BMI check, a film, and a "you could lose" estimate with a starting-weight slider.
-// While its colour, the strip between the blocks and its cards are open, a bar at the bottom of the page switches them.
+// After the treatment cards: the GLP-1 block (Split layout) running into the Sky-gradient block
+// with three ice cards — BMI check, the vial film, and the "you could lose" estimate.
+// Layout switches kept for later: data-m (phone: 1 stack · 2 photo first + swipe · 3 big type).
 
-const INTAKE = "https://tryrolu.com/intake";
-const FILM = "/assets/vid/rolu-products.mp4";
-const FILM_STILL = "/assets/img/rolu-products-poster.jpg";
-
-// Share of starting weight shown as "you could lose". PLACEHOLDER: this has to come from the
-// clinical source for what Rolu actually prescribes, with its footnote, before the section goes live.
-const AVERAGE_LOSS = 0.15;
-const MIN_WEIGHT = 150;
-const MAX_WEIGHT = 400;
-
-function bmiNote(bmi: number) {
-  if (bmi < 18.5) return "Below the healthy range. A licensed provider can help you understand why.";
-  if (bmi < 25) return "Within the healthy range.";
-  if (bmi < 30) return "Above the recommended range. See which options may fit you.";
-  return "In a range where extra support may help. See which options may fit you.";
+function note(b: number) {
+  return b < 18.5
+    ? "Below the healthy range. A licensed provider can help you understand why."
+    : b < 25
+      ? "Within the healthy range."
+      : b < 30
+        ? "Above the recommended range. See which options may fit you."
+        : "In a range where extra support may help. See which options may fit you.";
 }
-
-function BmiCard() {
-  const [feet, setFeet] = React.useState("");
-  const [inches, setInches] = React.useState("");
-  const [pounds, setPounds] = React.useState("");
-  const [bmi, setBmi] = React.useState<number | null>(null);
-  const [missing, setMissing] = React.useState(false);
-
-  const calculate = (e: React.FormEvent) => {
-    e.preventDefault();
-    const total = Number(feet) * 12 + Number(inches || 0);
-    const lb = Number(pounds);
-    if (!(total > 0) || !(lb > 0)) {
-      setMissing(true);
-      setBmi(null);
-      return;
-    }
-    setMissing(false);
-    setBmi(Math.round(((703 * lb) / (total * total)) * 10) / 10);
-  };
-
-  return (
-    <form className="tl-card tl-bmi" onSubmit={calculate} noValidate>
-      <div>
-        <h3 className="t-h1">Check your BMI</h3>
-        <p className="t-b1">Enter your height and weight below</p>
-      </div>
-      <p className="tl-big t-h1" aria-live="polite">{bmi ?? 0}</p>
-      {bmi !== null ? <p className="tl-note t-b1">{bmiNote(bmi)}</p> : null}
-      <div className="tl-fields">
-        <span className="tl-lab t-b1">Height</span>
-        <div className="tl-two">
-          <label className="tl-in">
-            <input inputMode="numeric" placeholder="Feet" aria-label="Height, feet" value={feet} onChange={(e) => setFeet(e.target.value.replace(/[^0-9]/g, ""))} />
-            <span>ft</span>
-          </label>
-          <label className="tl-in">
-            <input inputMode="numeric" placeholder="Inches" aria-label="Height, inches" value={inches} onChange={(e) => setInches(e.target.value.replace(/[^0-9.]/g, ""))} />
-            <span>in</span>
-          </label>
-        </div>
-        <span className="tl-lab t-b1">Weight</span>
-        <label className="tl-in">
-          <input inputMode="decimal" placeholder="Weight (pounds)" aria-label="Weight, pounds" value={pounds} onChange={(e) => setPounds(e.target.value.replace(/[^0-9.]/g, ""))} />
-          <span>lbs</span>
-        </label>
-        {missing ? <p className="tl-err t-b1" role="alert">Enter your height and weight to see your BMI.</p> : null}
-      </div>
-      <div className="tl-act">
-        {bmi === null ? (
-          <button type="submit" className="pill line">Calculate BMI</button>
-        ) : (
-          <>
-            <a className="pill" href={INTAKE}>Check your options</a>
-            <button type="submit" className="tl-again t-h2">Calculate again</button>
-          </>
-        )}
-      </div>
-    </form>
-  );
-}
-
-function LoseCard() {
-  const [weight, setWeight] = React.useState(234);
-  const lose = Math.round(weight * AVERAGE_LOSS);
-  const share = (weight - MIN_WEIGHT) / (MAX_WEIGHT - MIN_WEIGHT);
-
-  return (
-    <div className="tl-card tl-lose">
-      <p className="t-b1">You could lose:</p>
-      <p className="tl-big t-h1" aria-live="polite">
-        {lose}
-        <small>lbs</small>
-      </p>
-      <div className="tl-ruler" aria-hidden="true">
-        <i className="tl-mark" />
-        <div className="tl-bars" style={{ transform: `translateX(${(-share * 46).toFixed(2)}%)` }}>
-          {Array.from({ length: 72 }, (_, k) => (
-            <b key={k} className={k % 3 === 0 ? "tall" : undefined} />
-          ))}
-        </div>
-      </div>
-      <p className="t-b1">Starting weight:</p>
-      <p className="tl-badge t-h1">
-        {weight}
-        <small>lbs</small>
-      </p>
-      <input
-        className="tl-range"
-        type="range"
-        min={MIN_WEIGHT}
-        max={MAX_WEIGHT}
-        step={1}
-        value={weight}
-        aria-label="Starting weight in pounds"
-        onChange={(e) => setWeight(Number(e.target.value))}
-      />
-    </div>
-  );
-}
-
-const GROUPS = [
-  { key: "secbg", label: "Section", choices: [["sky", "Sky"], ["lilac", "Lilac"], ["lagoon", "Lagoon"], ["blush", "Blush"], ["peach", "Peach"], ["white", "Off-white"], ["yellow", "Neon"], ["ink", "Black"]] },
-  { key: "page", label: "Between", choices: [["white", "White"], ["offwhite", "Off-white"]] },
-  { key: "gap", label: "Gap", choices: [["hims", "Like Hims"], ["tight", "Tight"]] },
-  { key: "cards", label: "Cards", choices: [["white", "Off-white"], ["pure", "White"], ["glass", "Glass"]] },
-] as const;
 
 export function ToolsSection() {
-  const [pick, setPick] = React.useState<Record<string, string>>({ secbg: "sky", page: "white", gap: "hims", cards: "white" });
-  const film = React.useRef<HTMLVideoElement>(null);
+  const root = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
-    document.body.dataset.secbg = pick.secbg;
-    document.body.dataset.page = pick.page;
-    document.body.dataset.gap = pick.gap;
-  }, [pick.secbg, pick.page, pick.gap]);
+    const el = root.current;
+    if (!el) return;
+    document.body.dataset.secbg = "sky";
+    const $ = <T extends HTMLElement>(id: string) => el.querySelector<T>("#" + id)!;
+    const ac = new AbortController();
+    const on = { signal: ac.signal };
 
-  React.useEffect(() => {
-    const v = film.current;
-    if (!v) return;
-    v.muted = true;
-    v.play().catch(() => {});
+    const lb = $<HTMLInputElement>("lb");
+    lb.addEventListener("input", () => { lb.value = lb.value.replace(/[^0-9.]/g, ""); }, on);
+
+    $<HTMLFormElement>("bmi").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const t = +$<HTMLSelectElement>("ft").value * 12 + (+$<HTMLSelectElement>("in").value || 0);
+      const w = +lb.value;
+      if (!(t > 0) || !(w > 0)) { $("bmiErr").hidden = false; return; }
+      const b = Math.round((703 * w) / (t * t) * 10) / 10;
+      $("bmiErr").hidden = true;
+      $("bmiNum").textContent = String(b);
+      $("bmiNote").textContent = note(b);
+      $("bmiNote").hidden = false;
+      $("bmiGo").hidden = false;
+      $("bmiBtn").textContent = "Calculate again";
+    }, on);
+
+    const bars = $("bars");
+    bars.textContent = "";
+    for (let k = 0; k < 72; k++) {
+      const b = document.createElement("b");
+      if (k % 3 === 0) b.className = "tall";
+      bars.appendChild(b);
+    }
+    const range = $<HTMLInputElement>("range");
+    const upd = () => {
+      const w = +range.value;
+      $("wNum").textContent = String(w);
+      $("loseNum").textContent = String(Math.round(w * 0.15));
+      bars.style.transform = "translateX(" + (-((w - 150) / 250) * 46).toFixed(2) + "%)";
+      range.style.setProperty("--p", (((w - 150) / 250) * 100).toFixed(1) + "%");
+    };
+    range.addEventListener("input", upd, on);
+    upd();
+
+    const v = el.querySelector<HTMLVideoElement>(".tl-film video");
+    if (v) { v.muted = true; v.play().catch(() => {}); }
+
+    return () => ac.abort();
   }, []);
 
-  return (
-    <>
-      <section className="tl" id="tools" data-cards={pick.cards}>
-        <div className="tl-grid">
-          <BmiCard />
-          <div className="tl-card tl-film">
-            {/* Our own film: three shots (tablets, the two pens, the vial turning), drawn and rendered by us in 3D.
-                The scene and the render script are in tools/film, so any object, colour or timing can be changed and rendered again. */}
-            <video ref={film} src={FILM} poster={FILM_STILL} autoPlay loop muted playsInline aria-label="Rolu tablets, two injector pens and a vial floating and turning against a blue sky" />
-          </div>
-          <LoseCard />
-        </div>
-        <p className="tl-fine t-fn">
-          Illustrative only. Individual results vary. Prescription products require an online consultation with a licensed provider, who decides whether treatment is appropriate. Compounded drug products are not approved or evaluated for safety, effectiveness, or quality by the FDA.
-        </p>
-      </section>
-
-      {/* TEMPORARY — choosing the section colour, the strip between blocks, the gap and the cards */}
-      <div className="optbar" role="group" aria-label="Section options">
-        {GROUPS.map((group) => (
-          <React.Fragment key={group.key}>
-            <span className="lb">{group.label}</span>
-            {group.choices.map(([value, label]) => (
-              <button key={value} type="button" aria-pressed={pick[group.key] === value} onClick={() => setPick((p) => ({ ...p, [group.key]: value }))}>
-                {label}
-              </button>
-            ))}
-          </React.Fragment>
-        ))}
-      </div>
-    </>
-  );
+  return <div ref={root} className="ns" data-m="2" dangerouslySetInnerHTML={{ __html: NEXT_SECTION_HTML }} />;
 }
