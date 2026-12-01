@@ -4,9 +4,11 @@ import * as React from "react";
 
 // The section after the cards: three cards on a field of colour —
 // a BMI check, a film, and a "you could lose" estimate with a starting-weight slider.
-// While its background and the way it joins the frost are open, a bar at the bottom of the page switches them.
+// While its colour, the strip between the blocks and its cards are open, a bar at the bottom of the page switches them.
 
 const INTAKE = "https://tryrolu.com/intake";
+const FILM = "https://d8j0ntlcm91z4.cloudfront.net/user_3DSL63TGngiexHNYyHPnuPUiRZB/hf_20261201_071317_0ec11b9a-c24a-421e-9787-35e1c41c7a23.mp4";
+const FILM_STILL = "https://d8j0ntlcm91z4.cloudfront.net/user_3DSL63TGngiexHNYyHPnuPUiRZB/hf_20261201_071159_408df06c-d952-43ee-8dc9-684cf1c32a3e.png";
 
 // Share of starting weight shown as "you could lose". PLACEHOLDER: this has to come from the
 // clinical source for what Rolu actually prescribes, with its footnote, before the section goes live.
@@ -122,19 +124,21 @@ function LoseCard() {
 }
 
 const GROUPS = [
-  { key: "join", label: "Join", choices: [["fade", "Fade into colour"], ["sheet", "Rounded sheet"]] },
-  { key: "secbg", label: "Background", choices: [["sky", "Sky"], ["white", "Off-white"], ["lilac", "Lilac"], ["lagoon", "Lagoon"], ["blush", "Blush"], ["peach", "Peach"]] },
-  { key: "cards", label: "Cards", choices: [["white", "Off-white"], ["glass", "Glass"]] },
+  { key: "secbg", label: "Section", choices: [["sky", "Sky"], ["lilac", "Lilac"], ["lagoon", "Lagoon"], ["blush", "Blush"], ["peach", "Peach"], ["white", "Off-white"], ["yellow", "Neon"], ["ink", "Black"]] },
+  { key: "page", label: "Between", choices: [["white", "White"], ["offwhite", "Off-white"]] },
+  { key: "gap", label: "Gap", choices: [["hims", "Like Hims"], ["tight", "Tight"]] },
+  { key: "cards", label: "Cards", choices: [["white", "Off-white"], ["pure", "White"], ["glass", "Glass"]] },
 ] as const;
 
 export function ToolsSection() {
-  const [pick, setPick] = React.useState<Record<string, string>>({ join: "fade", secbg: "sky", cards: "white" });
+  const [pick, setPick] = React.useState<Record<string, string>>({ secbg: "sky", page: "white", gap: "hims", cards: "white" });
   const film = React.useRef<HTMLVideoElement>(null);
 
   React.useEffect(() => {
-    document.body.dataset.join = pick.join;
     document.body.dataset.secbg = pick.secbg;
-  }, [pick.join, pick.secbg]);
+    document.body.dataset.page = pick.page;
+    document.body.dataset.gap = pick.gap;
+  }, [pick.secbg, pick.page, pick.gap]);
 
   React.useEffect(() => {
     const v = film.current;
@@ -149,8 +153,9 @@ export function ToolsSection() {
         <div className="tl-grid">
           <BmiCard />
           <div className="tl-card tl-film">
-            {/* Stand-in: our floating vial film. To be replaced by the branded film made for this card. */}
-            <video ref={film} src="/assets/vid/vial-semaglutide-float.mp4" poster="/assets/img/vial-semaglutide.jpg" autoPlay loop muted playsInline aria-label="A Rolu vial floating against a blue sky" />
+            {/* DRAFT film (low resolution) made in Higgsfield from our own still. Served from Higgsfield for now;
+                the final render is to be saved into public/assets/vid before the section goes live. */}
+            <video ref={film} src={FILM} poster={FILM_STILL} autoPlay loop muted playsInline aria-label="A Rolu vial, tablets and an injector pen floating against a blue sky" />
           </div>
           <LoseCard />
         </div>
@@ -159,7 +164,7 @@ export function ToolsSection() {
         </p>
       </section>
 
-      {/* TEMPORARY — choosing how the section joins the frost, its colour and its cards */}
+      {/* TEMPORARY — choosing the section colour, the strip between blocks, the gap and the cards */}
       <div className="optbar" role="group" aria-label="Section options">
         {GROUPS.map((group) => (
           <React.Fragment key={group.key}>
