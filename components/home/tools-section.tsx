@@ -77,6 +77,26 @@ export function ToolsSection() {
   }, []);
 
   return (
-    <div ref={root} className="ns" data-m="2" dangerouslySetInnerHTML={{ __html: NEXT_SECTION_HTML }} />
+    <>
+      <div ref={root} className="ns" data-m="2" dangerouslySetInnerHTML={{ __html: NEXT_SECTION_HTML }} />
+      <LifeSwitch />
+    </>
+  );
+}
+
+// Preview-only switch for the Tirzepatide Tablets photo swap. Not for the live site.
+function LifeSwitch() {
+  const [c, setC] = React.useState("a");
+  React.useEffect(() => {
+    const row = document.querySelector<HTMLElement>(".ns .hm-row");
+    if (row) row.dataset.life = c;
+  }, [c]);
+  return (
+    <div className="lfb" role="group" aria-label="Photo swap">
+      Photo
+      {[["a", "Whole card"], ["b", "Picture only"], ["0", "Off"]].map(([id, label]) => (
+        <button key={id} type="button" aria-pressed={c === id} onClick={() => setC(id)}>{label}</button>
+      ))}
+    </div>
   );
 }
