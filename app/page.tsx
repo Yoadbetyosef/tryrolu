@@ -4,7 +4,7 @@ import { SiteHeader } from "@/components/home/site-header";
 import { Hero } from "@/components/home/hero";
 import { Treatments } from "@/components/home/treatments";
 import { MenuDialog } from "@/components/home/menu-dialog";
-import { SkyOptions } from "@/components/home/sky-options";
+import { ToolsSection } from "@/components/home/tools-section";
 import { SiteBehaviour } from "@/components/home/site-behaviour";
 
 export default function Home() {
@@ -15,9 +15,9 @@ export default function Home() {
       <SiteHeader />
       <Hero />
       <Treatments />
+      <ToolsSection />
       <MenuDialog />
       <SiteBehaviour />
-      <SkyOptions />
     </>
   );
 }
