@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/home/site-header";
 import { Hero } from "@/components/home/hero";
 import { Treatments } from "@/components/home/treatments";
 import { MenuDialog } from "@/components/home/menu-dialog";
+import { NextSection } from "@/components/home/next-section";
 import { SiteBehaviour } from "@/components/home/site-behaviour";
 
 export default function Home() {
@@ -14,6 +15,7 @@ export default function Home() {
       <SiteHeader />
       <Hero />
       <Treatments />
+      <NextSection />
       <MenuDialog />
       <SiteBehaviour />
     </>

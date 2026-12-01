@@ -54,4 +54,3 @@ body[data-shape="cyl"]{--bandh:calc(var(--cw) * 1.25 * 2.3)}
 .optbar button[aria-pressed=true]{background:var(--yellow);color:var(--ink)}
 .optbar button:focus-visible{outline:2px solid var(--white);outline-offset:2px}
 @media (max-width:760px){.optbar{display:none}}
-[data-cards="tilt"] .optbar{display:none}

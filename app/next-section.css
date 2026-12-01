@@ -1,0 +1,34 @@
+/* The section after the cards (components/home/next-section.tsx): a full-bleed film, the words on its left. */
+.nx{position:relative;z-index:4;min-height:100vh;min-height:100svh;overflow:hidden;background:#27425c;color:#fff}
+.nx[data-edge="sheet"]{margin-top:calc(clamp(22px,2.2vw,38px) * -1);border-radius:clamp(22px,2.2vw,38px) clamp(22px,2.2vw,38px) 0 0}
+.nx-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
+.nx-in{position:relative;z-index:1;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;padding:clamp(72px,9vh,120px) var(--gut) clamp(22px,3.4vh,36px)}
+.nx-copy{margin:auto 0;max-width:min(92vw,34em)}
+.nx-copy h2{font-size:clamp(34px,4.3vw,78px)}
+.nx-copy .t-b1{margin-top:1.1em;max-width:27em;font-size:clamp(15px,1.2vw,20px);opacity:.92}
+.nx-copy .cta{margin-top:1.7em}
+.nx-points{list-style:none;margin:1.9em 0 0;padding:0;display:grid;gap:.7em}
+.nx-points li{display:flex;align-items:center;gap:.8em;font-size:clamp(11px,.86vw,14px);opacity:.92}
+.nx-points svg{flex:none;width:1.25em;height:1.25em;opacity:.7}
+.nx-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.nx-bottom .t-fn{font-size:clamp(10px,.72vw,12px);opacity:.6;margin-bottom:.7em}
+.nx-list{display:flex;flex-wrap:wrap;gap:.5em 2em;font-size:clamp(11px,.86vw,14px);opacity:.85}
+.nx-hint{flex:none;color:inherit;text-decoration:none;font-size:clamp(11px,.86vw,14px);opacity:.8;transition:opacity .2s}
+.nx-hint:hover{opacity:1}
+.nx-hint span{display:inline-block;transition:transform .3s}
+.nx-hint:hover span{transform:translateX(4px)}
+
+/* layout: the words on a card of frosted glass */
+.nx[data-layout="glass"] .nx-copy{padding:clamp(22px,2.4vw,40px);border-radius:clamp(22px,2.2vw,38px);background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(26px) saturate(1.3);backdrop-filter:blur(26px) saturate(1.3);border:1px solid rgba(255,255,255,.42);max-width:min(92vw,31em)}
+.nx[data-layout="glass"] .nx-copy h2{font-size:clamp(30px,3.5vw,62px)}
+/* layout: the words low on the left, the points in a row */
+.nx[data-layout="low"] .nx-copy{margin:auto 0 clamp(28px,5vh,60px);max-width:min(92vw,52em)}
+.nx[data-layout="low"] .nx-copy h2{font-size:clamp(38px,5.4vw,100px)}
+.nx[data-layout="low"] .nx-points{grid-auto-flow:column;justify-content:start;gap:.7em 2.4em}
+
+@media (max-width:760px){
+  .nx-bottom{flex-direction:column;align-items:flex-start;gap:16px}
+  .nx-list{gap:.4em 1.4em}
+  .nx[data-layout="low"] .nx-points{grid-auto-flow:row}
+  .nx + .optbar{display:flex;font-size:9px;bottom:8px}
+}
