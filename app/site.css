@@ -440,3 +440,12 @@ body[data-mb]:not([data-mb="0"]) .rowc a.k-man{background:linear-gradient(180deg
 
 /* smooth scrolling (Lenis), same settings as the Heal'o site; computers only */
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}.lenis.lenis-stopped{overflow:hidden}
+
+/* card row, computers: a card must never blank out while the row is scrolled sideways or hovered.
+   Each card keeps one steady layer, its picture sits on a layer of its own (so a hover repaint of the arrow never redraws the picture),
+   and the unused blur filter is off (only the "Focus" arrival, data-d=4, needs it). */
+@media (min-width:761px){
+  .rowc a{filter:none;will-change:transform}
+  body[data-d="4"] .rowc a{filter:blur(var(--bl,0px))}
+  .rowc .im{transform:translateZ(0);will-change:transform;backface-visibility:hidden}
+}
