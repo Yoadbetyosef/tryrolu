@@ -520,6 +520,10 @@ body .nv .t-h1{font-family:var(--mono);text-transform:uppercase;letter-spacing:.
 .ns .hm-row[data-life="a"] .hm-c:has(.hm-life) .of-arr,.ns .hm-row[data-life="b"] .hm-c:has(.hm-life) .of-arr{animation:hmlife-arr 10s ease-in-out infinite}
 .ns .hm-c:has(.hm-life):hover .of-arr{animation:none}
 @media (prefers-reduced-motion:reduce){.ns .hm-life,.ns .hm-c:has(.hm-life) *{animation:none!important}}
-.lfb{position:fixed;z-index:90;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:4px;align-items:center;background:#242424;color:#F9F6EA;border-radius:999px;padding:5px 5px 5px 16px;font-family:var(--mono);font-size:11px;letter-spacing:.095em;text-transform:uppercase;white-space:nowrap}
-.lfb button{font:inherit;text-transform:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;border-radius:999px;padding:.7em 1.1em;cursor:pointer}
-.lfb button[aria-pressed="true"]{background:#EFFF00;color:#242424}
+
+/* KEEPING THE PAGE LIGHT
+   - The curved row (data-curve="1") is switched off: glass cards turned in 3D were the heaviest thing on the page to draw. Set data-curve back to 1 to restore it.
+   - Computers: the four product cards sit over the part of her photo that is already blurred (baked into glp-woman-melt.webp), so they no longer blur it a second time live.
+   - Endless animations only run while their section is on screen (.off is set by components/home/site-behaviour.tsx). */
+@media (min-width:981px){.ns .glp[data-glp="k"] .hm-c{-webkit-backdrop-filter:none;backdrop-filter:none}}
+.ns .hm-row.off .hm-life,.ns .hm-row.off .hm-c *{animation-play-state:paused!important}

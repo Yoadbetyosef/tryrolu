@@ -49,6 +49,14 @@ function films() {
   });
 }
 
+// Endless animations (the blinking note, the photo swap in the product row) rest while their section is off screen.
+function restOffscreen() {
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => e.target.classList.toggle("off", !e.isIntersecting));
+  });
+  document.querySelectorAll(".hero, .hm-row").forEach((el) => io.observe(el));
+}
+
 // Starts the page's behaviour once, in the browser.
 export function SiteBehaviour() {
   useEffect(() => {
@@ -57,6 +65,7 @@ export function SiteBehaviour() {
     const mode = new URLSearchParams(window.location.search).get("cards");
     if (mode === "tilt" || mode === "curve") document.body.dataset.cards = mode;
     smoothScroll();
+    restOffscreen();
     initHome();
     // the photos come first; films start once the page itself has loaded
     if (document.readyState === "complete") films();

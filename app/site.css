@@ -450,3 +450,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .frost i{background-image:url(/assets/img/hero-woman-frost.jpg);filter:none}
 @media (max-width:760px){.frost i{background-image:url(/assets/img/hero-woman-mobile-frost.jpg)}}
 
+
+/* endless animations rest while they cannot be seen */
+.hero.off .note i,.hero.off .mq div,.hero.off .mtk div,.hero.off .badge .tx{animation-play-state:paused}
+body:not(.nav-open) .nv-k{animation-play-state:paused}
