@@ -1,12 +1,25 @@
 /* The curved card row (components/home/curved-cards.tsx). Computers only; phones keep the swipe carousel.
    body[data-cards="curve"] shows it, body[data-cards="tilt"] brings the flat row with the tilt arrival back. */
-body{--cw:clamp(200px,18.3vw,330px);--bandh:calc(var(--cw) * 1.25 * 2.3)}
-.cv{display:none}
+body{--cw:clamp(200px,18.3vw,330px);--bandh:calc(var(--cw) * 1.25 + 64px + 10vh)}
+body[data-shape="cyl"]{--bandh:calc(var(--cw) * 1.25 * 2.3)}
+.cv,.lp{display:none}
 @media (min-width:761px){
   [data-cards="curve"] .cv{display:block;position:relative;height:var(--bandh);margin:-4vh calc(var(--gut) * -1) 0;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y}
   [data-cards="curve"] .cv.dragging{cursor:grabbing}
   [data-cards="curve"] .cv.dragging a{cursor:grabbing}
-  [data-cards="curve"] .rowc{display:none}
+  [data-cards="curve"] #rowc{display:none}
+
+  /* the running loop of real glass cards (components/home/card-loop.tsx) */
+  [data-cards="curve"] .lp{display:block;position:relative;overflow:hidden;margin:0 calc(var(--gut) * -1);padding:6vh 0 calc(64px + 4vh);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+  [data-cards="curve"] .lp.dragging,[data-cards="curve"] .lp.dragging a{cursor:grabbing}
+  .rowc.loop{overflow:visible;width:max-content;margin:0;padding:0;pointer-events:auto;scroll-snap-type:none;will-change:transform}
+  .rowc.loop a,.rowc.loop a:hover{transform:perspective(2400px) rotateY(var(--ry,0deg)) translateZ(var(--tz,0px));transform-origin:50% 50%;animation:none;transition:none;opacity:1;filter:none;scroll-snap-align:none;box-shadow:none;-webkit-user-drag:none}
+  .rowc.loop img,.rowc.loop video{-webkit-user-drag:none;pointer-events:none}
+
+  /* melt: the photo and its mirror image run on as one sharp picture, and a single sheet of frost fades in over both, starting inside the photo — so there is no line where they meet */
+  [data-cards="curve"][data-bg="melt"] .frost i{display:none}
+  [data-cards="curve"][data-bg="melt"] .ice::after{content:"";position:absolute;z-index:0;left:0;right:0;top:-34vh;bottom:0;pointer-events:none;-webkit-backdrop-filter:blur(60px) saturate(1.3);backdrop-filter:blur(60px) saturate(1.3);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 36vh);mask-image:linear-gradient(180deg,transparent 0,#000 36vh)}
+  [data-cards="curve"][data-bg="melt"] .note{z-index:4}
   .cvb{height:100%}
 
   /* what is behind the cards — body[data-bg] */
@@ -17,7 +30,7 @@ body{--cw:clamp(200px,18.3vw,330px);--bandh:calc(var(--cw) * 1.25 * 2.3)}
   [data-cards="curve"][data-bg="pin"] .frost i{-webkit-mask-image:none;mask-image:none}
   [data-cards="curve"][data-bg="pin"] .hl,[data-cards="curve"][data-bg="pin"] .note{opacity:var(--ho,1)}
   /* over: the cards ride up over the bottom of the photo, so the line where the ice starts is behind them */
-  [data-cards="curve"][data-bg="over"] .cv{margin-top:calc(var(--bandh) * -.46)}
+  [data-cards="curve"][data-bg="over"] .cv,[data-cards="curve"][data-bg="over"] .lp{margin-top:calc(var(--bandh) * -.46)}
   [data-cards="curve"][data-bg="over"] .note.bl{display:none}
 
   /* the ends of the row under frosted glass instead of a plain fade */

@@ -208,8 +208,7 @@ export function TiltedGridHero({
   const turn = (deg: number) =>
     `translateZ(${radius}) rotateY(${+deg.toFixed(4)}deg) translateZ(-${radius})`;
 
-  // Rolu: tiles that are links can be pointed at, and the row holds still
-  // while the pointer is over it so a card can be read and clicked.
+  // Rolu: tiles that are links can be pointed at. The row never stops.
   const interactive = images.some((image) => image.href);
   const band = `tgh-b-${id}`;
 
@@ -227,8 +226,7 @@ export function TiltedGridHero({
     // Pausing rather than removing the motion keeps the band whole: every
     // tile is already placed by its negative delay, so it freezes as a
     // finished still.
-    `@media(prefers-reduced-motion:reduce){.${tile}{animation-play-state:paused!important}}` +
-    (interactive ? `.${band}:hover .${tile}{animation-play-state:paused!important}` : "");
+    `@media(prefers-reduced-motion:reduce){.${tile}{animation-play-state:paused!important}}`;
 
   const share = aspectRatio / SLICES;
   const duration = columns * speed;

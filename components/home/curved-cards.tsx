@@ -53,6 +53,8 @@ const GAP = 7;
 const HEAD_START = CARDS.length * 10;
 
 export type CurveOptions = {
+  /** The running row: real cards in a straight loop, the same with a slight turn, or the bent cylinder of pictures. */
+  shape: "row" | "soft" | "cyl";
   /** Seconds for the row to move by one card. */
   speed: number;
   /** How hard the ends bend toward you, in degrees. */
@@ -63,20 +65,12 @@ export type CurveOptions = {
   yellow: "hover" | "centre";
 };
 
-export const CURVE_DEFAULTS: CurveOptions = { speed: 5, curve: 68, sides: "fade", yellow: "centre" };
+export const CURVE_DEFAULTS: CurveOptions = { shape: "row", speed: 5, curve: 68, sides: "fade", yellow: "centre" };
 
 type Tracked = Animation & { roluAhead?: boolean };
 
-export function CurvedCards() {
+export function CurvedCards({ opt }: { opt: CurveOptions }) {
   const ref = React.useRef<HTMLDivElement>(null);
-  const [opt, setOpt] = React.useState<CurveOptions>(CURVE_DEFAULTS);
-
-  // The options bar (while we are choosing) talks to the row through this event.
-  React.useEffect(() => {
-    const onOpt = (e: Event) => setOpt((o) => ({ ...o, ...(e as CustomEvent<Partial<CurveOptions>>).detail }));
-    window.addEventListener("rolu-opt", onOpt);
-    return () => window.removeEventListener("rolu-opt", onOpt);
-  }, []);
 
   React.useEffect(() => {
     const el = ref.current;

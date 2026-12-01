@@ -11,28 +11,25 @@ type Choice = { value: string; label: string };
 type Group = { key: string; label: string; choices: Choice[] };
 
 const GROUPS: Group[] = [
-  { key: "bg", label: "Behind", choices: [{ value: "pin", label: "Photo stays" }, { value: "over", label: "Overlap" }, { value: "ice", label: "Ice (before)" }] },
-  { key: "sides", label: "Sides", choices: [{ value: "fade", label: "Fade" }, { value: "ice", label: "Ice" }] },
+  { key: "shape", label: "Cards", choices: [{ value: "row", label: "Straight loop" }, { value: "soft", label: "Slight turn" }, { value: "cyl", label: "Cylinder (before)" }] },
+  { key: "bg", label: "Behind", choices: [{ value: "melt", label: "Melt" }, { value: "pin", label: "Photo stays" }, { value: "over", label: "Overlap" }, { value: "ice", label: "Ice (before)" }] },
   { key: "yellow", label: "Yellow", choices: [{ value: "centre", label: "Middle card" }, { value: "hover", label: "Pointer only" }] },
   { key: "speed", label: "Speed", choices: [{ value: "8", label: "Slow" }, { value: "5", label: "Medium" }, { value: "3", label: "Fast" }] },
-  { key: "curve", label: "Bend", choices: [{ value: "50", label: "Soft" }, { value: "68", label: "Medium" }, { value: "80", label: "Strong" }] },
 ];
 
 const START: Record<string, string> = {
-  bg: "pin",
-  sides: CURVE_DEFAULTS.sides,
+  shape: CURVE_DEFAULTS.shape,
+  bg: "melt",
   yellow: CURVE_DEFAULTS.yellow,
   speed: String(CURVE_DEFAULTS.speed),
-  curve: String(CURVE_DEFAULTS.curve),
 };
 
 function apply(state: Record<string, string>) {
   document.body.dataset.bg = state.bg;
   const detail: Partial<CurveOptions> = {
-    sides: state.sides as CurveOptions["sides"],
+    shape: state.shape as CurveOptions["shape"],
     yellow: state.yellow as CurveOptions["yellow"],
     speed: Number(state.speed),
-    curve: Number(state.curve),
   };
   window.dispatchEvent(new CustomEvent("rolu-opt", { detail }));
 }
@@ -43,7 +40,7 @@ export function OptionsBar() {
   React.useEffect(() => {
     let saved = START;
     try {
-      saved = { ...START, ...JSON.parse(localStorage.getItem("rolu-options") || "{}") };
+      saved = { ...START, ...JSON.parse(localStorage.getItem("rolu-options-2") || "{}") };
     } catch {}
     setState(saved);
     apply(saved);
@@ -54,7 +51,7 @@ export function OptionsBar() {
     setState(next);
     apply(next);
     try {
-      localStorage.setItem("rolu-options", JSON.stringify(next));
+      localStorage.setItem("rolu-options-2", JSON.stringify(next));
     } catch {}
   };
 
