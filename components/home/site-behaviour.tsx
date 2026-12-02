@@ -74,6 +74,7 @@ function coverflow() {
       c.style.setProperty("--vis", Math.abs(o) <= 2 ? "1" : "0");
       c.style.zIndex = String(10 - Math.abs(o));
       c.classList.toggle("cf-on", o === 0);
+      c.classList.toggle("on", o === 0); // the yellow sign follows the middle card
     });
   };
   let sx = 0, sy = 0, dx = 0, axis = 0;
