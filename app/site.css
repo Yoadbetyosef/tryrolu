@@ -473,3 +473,14 @@ body:not(.nav-open) .nv-k{animation-play-state:paused}
   body[data-mc="4"] .rowc .cap .ico{display:inline-grid}body[data-mc="4"] .rowc .cap{white-space:nowrap}body[data-mc="4"] .rowc .cap .lab{font-size:12px}
   body[data-mc] .rowc a.on .cap .lab{border-bottom:1px solid var(--yellow);padding-bottom:2px}
 }
+
+/* PHONES · option 6: the earlier rounded 4:5 cards (not capsules), at the size Hims uses on its phone page:
+   one whole card and about a third of the next one on screen. */
+@media (max-width:760px){
+  body[data-mc="6"] .rowc{gap:8px;padding-left:16px;padding-right:16px}
+  body[data-mc="6"] .rowc a{width:59vw;aspect-ratio:4/5;height:auto;border-radius:22px!important;padding:0}
+  body[data-mc="6"] .rowc a .im{border-radius:22px}
+  body[data-mc="6"] .rowc .cap{left:50%;right:auto;transform:translateX(-50%);white-space:nowrap;top:calc(100% + 12px)}
+  body[data-mc="6"] .rowc .cap .lab{font-size:11px;border:0!important;padding:0!important}
+  body[data-mc="6"] .rowc .cap .ico{display:inline-grid;font-size:11px}
+}

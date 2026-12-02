@@ -68,7 +68,7 @@ export function SiteBehaviour() {
     // ?mc=0 shows the earlier wide 4:5 cards, ?mc=2..5 the other layouts that were tried.
     const mc = new URLSearchParams(window.location.search).get("mc");
     if (mc === "0") delete document.body.dataset.mc;
-    else if (mc && /^[1-5]$/.test(mc)) document.body.dataset.mc = mc;
+    else if (mc && /^[1-6]$/.test(mc)) document.body.dataset.mc = mc;
     smoothScroll();
     restOffscreen();
     initHome();
