@@ -69,6 +69,9 @@ export function SiteBehaviour() {
     const mc = new URLSearchParams(window.location.search).get("mc");
     if (mc === "0") delete document.body.dataset.mc;
     else if (mc && /^[1-6]$/.test(mc)) document.body.dataset.mc = mc;
+    // preview only: ?hp=1..4 moves the phone cover photo
+    const hp = new URLSearchParams(window.location.search).get("hp");
+    if (hp && /^[1-4]$/.test(hp)) document.body.dataset.hp = hp;
     smoothScroll();
     restOffscreen();
     initHome();
