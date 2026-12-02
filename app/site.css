@@ -454,3 +454,22 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 /* endless animations rest while they cannot be seen */
 .hero.off .note i,.hero.off .mq div,.hero.off .mtk div,.hero.off .badge .tx{animation-play-state:paused}
 body:not(.nav-open) .nv-k{animation-play-state:paused}
+
+/* PHONES · treatment cards as capsules (round 8). body[data-mc]: unset = the 4:5 cards as before ·
+   1 two up · 2 three up · 3 two up, staggered · 4 one big and a half. Same pictures and the same card colours, only the shape changes. */
+@media (max-width:760px){
+  body[data-mc] .rowc{gap:10px;padding-left:16px;padding-right:16px}
+  body[data-mc] .rowc a{border-radius:999px!important;aspect-ratio:auto;padding:0}
+  body[data-mc] .rowc a .im{border-radius:999px}
+  body[data-mc="1"] .rowc a,body[data-mc="3"] .rowc a{width:43vw;height:94vw}
+  body[data-mc="2"] .rowc{gap:8px}body[data-mc="2"] .rowc a{width:29.6vw;height:70vw}
+  body[data-mc="4"] .rowc a{width:57vw;height:122vw}
+  body[data-mc="3"] .rowc a:nth-child(even){margin-top:11vw}
+  body[data-mc="3"] .rowc{padding-bottom:calc(84px + 11vw)}
+  body[data-mc] .rowc .cap{left:0;right:0;transform:none;justify-content:center;white-space:normal;text-align:center;gap:.5em;top:calc(100% + 10px)}
+  body[data-mc] .rowc .cap .lab{font-size:10.5px;letter-spacing:.095em;line-height:1.35}
+  body[data-mc="2"] .rowc .cap .lab{font-size:9px}
+  body[data-mc] .rowc .cap .ico{display:none}
+  body[data-mc="4"] .rowc .cap .ico{display:inline-grid}body[data-mc="4"] .rowc .cap{white-space:nowrap}body[data-mc="4"] .rowc .cap .lab{font-size:12px}
+  body[data-mc] .rowc a.on .cap .lab{border-bottom:1px solid var(--yellow);padding-bottom:2px}
+}

@@ -64,6 +64,9 @@ export function SiteBehaviour() {
     started = true;
     const mode = new URLSearchParams(window.location.search).get("cards");
     if (mode === "tilt" || mode === "curve") document.body.dataset.cards = mode;
+    // preview only: ?mc=1..4 shows the phone capsule options
+    const mc = new URLSearchParams(window.location.search).get("mc");
+    if (mc && /^[1-4]$/.test(mc)) document.body.dataset.mc = mc;
     smoothScroll();
     restOffscreen();
     initHome();
