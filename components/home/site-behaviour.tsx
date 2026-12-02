@@ -64,9 +64,11 @@ export function SiteBehaviour() {
     started = true;
     const mode = new URLSearchParams(window.location.search).get("cards");
     if (mode === "tilt" || mode === "curve") document.body.dataset.cards = mode;
-    // preview only: ?mc=1..4 shows the phone capsule options
+    // Phones: the treatment cards are capsules, two up (data-mc="1" in lib/body-attrs.json).
+    // ?mc=0 shows the earlier wide 4:5 cards, ?mc=2..5 the other layouts that were tried.
     const mc = new URLSearchParams(window.location.search).get("mc");
-    if (mc && /^[1-4]$/.test(mc)) document.body.dataset.mc = mc;
+    if (mc === "0") delete document.body.dataset.mc;
+    else if (mc && /^[1-5]$/.test(mc)) document.body.dataset.mc = mc;
     smoothScroll();
     restOffscreen();
     initHome();
