@@ -64,8 +64,8 @@ export function SiteBehaviour() {
     started = true;
     const mode = new URLSearchParams(window.location.search).get("cards");
     if (mode === "tilt" || mode === "curve") document.body.dataset.cards = mode;
-    // Phones: the treatment cards are capsules, two up (data-mc="1" in lib/body-attrs.json).
-    // ?mc=0 shows the earlier wide 4:5 cards, ?mc=2..5 the other layouts that were tried.
+    // Phones: the treatment cards are the rounded 4:5 cards at the Hims size (data-mc="6" in lib/body-attrs.json).
+    // ?mc=0 shows the earlier wide cards, ?mc=1..4 the capsule layouts that were tried.
     const mc = new URLSearchParams(window.location.search).get("mc");
     if (mc === "0") delete document.body.dataset.mc;
     else if (mc && /^[1-6]$/.test(mc)) document.body.dataset.mc = mc;
