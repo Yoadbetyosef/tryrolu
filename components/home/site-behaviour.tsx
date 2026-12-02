@@ -57,6 +57,62 @@ function restOffscreen() {
   document.querySelectorAll(".hero, .hm-row").forEach((el) => io.observe(el));
 }
 
+// Phones, option 5 (?mc=5): the treatment cards as a looping carousel. One card faces you, its neighbours are turned in
+// at the sides; it moves on by itself while on screen, and a swipe moves one card.
+function coverflow() {
+  if (document.body.dataset.mc !== "5" || !matchMedia("(max-width:760px)").matches) return;
+  const row = document.getElementById("rowc");
+  if (!row) return;
+  const cards = Array.from(row.children) as HTMLElement[];
+  const n = cards.length;
+  let idx = 0, seen = false, last = 0;
+  const place = () => {
+    cards.forEach((c, i) => {
+      let o = (((i - idx) % n) + n) % n;
+      if (o > n / 2) o -= n;
+      c.style.setProperty("--o", String(o));
+      c.style.setProperty("--vis", Math.abs(o) <= 2 ? "1" : "0");
+      c.style.zIndex = String(10 - Math.abs(o));
+      c.classList.toggle("cf-on", o === 0);
+    });
+  };
+  let sx = 0, sy = 0, dx = 0, axis = 0;
+  const stop = (e: Event) => e.stopPropagation(); // keep the older swipe code out of this layout
+  row.addEventListener("touchstart", (e) => {
+    stop(e);
+    const t = e.touches[0];
+    sx = t.clientX; sy = t.clientY; dx = 0; axis = 0;
+  }, { capture: true, passive: true });
+  row.addEventListener("touchmove", (e) => {
+    stop(e);
+    const t = e.touches[0], x = t.clientX - sx, y = t.clientY - sy;
+    if (!axis) { if (Math.abs(x) < 7 && Math.abs(y) < 7) return; axis = Math.abs(x) > Math.abs(y) ? 1 : 2; }
+    if (axis !== 1) return;
+    dx = x;
+    row.classList.add("cfdrag");
+    row.style.setProperty("--dr", (dx / (innerWidth * 0.61)).toFixed(3));
+  }, { capture: true, passive: true });
+  const end = (e: Event) => {
+    stop(e);
+    row.classList.remove("cfdrag");
+    row.style.setProperty("--dr", "0");
+    if (axis === 1 && Math.abs(dx) > 36) { idx = (idx + (dx < 0 ? 1 : -1) + n) % n; place(); }
+    last = Date.now();
+    axis = 0;
+  };
+  row.addEventListener("touchend", end, { capture: true, passive: true });
+  row.addEventListener("touchcancel", end, { capture: true, passive: true });
+  place();
+  new IntersectionObserver((es) => { seen = es[0].isIntersecting; }, { threshold: 0.4 }).observe(row);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    setInterval(() => {
+      if (!seen || document.hidden || axis || Date.now() - last < 3500) return;
+      idx = (idx + 1) % n;
+      place();
+    }, 2600);
+  }
+}
+
 // Starts the page's behaviour once, in the browser.
 export function SiteBehaviour() {
   useEffect(() => {
@@ -72,6 +128,7 @@ export function SiteBehaviour() {
     smoothScroll();
     restOffscreen();
     initHome();
+    coverflow();
     // the photos come first; films start once the page itself has loaded
     if (document.readyState === "complete") films();
     else window.addEventListener("load", films, { once: true });

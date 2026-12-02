@@ -473,3 +473,17 @@ body:not(.nav-open) .nv-k{animation-play-state:paused}
   body[data-mc="4"] .rowc .cap .ico{display:inline-grid}body[data-mc="4"] .rowc .cap{white-space:nowrap}body[data-mc="4"] .rowc .cap .lab{font-size:12px}
   body[data-mc] .rowc a.on .cap .lab{border-bottom:1px solid var(--yellow);padding-bottom:2px}
 }
+
+/* PHONES · option 5, "carousel" (after the Hims phone page he sent): one card in the middle, its neighbours turned in at the sides,
+   moving on by itself and looping; a swipe moves one card. Positions come from --o (set in components/home/site-behaviour.tsx). */
+@media (max-width:760px){
+  body[data-mc="5"] .rowc{display:block;position:relative;height:calc(78vw + 86px);padding:0;margin-left:calc(var(--gut) * -1);margin-right:calc(var(--gut) * -1);perspective:1000px;perspective-origin:50% 45%;overflow:hidden;gap:0}
+  body[data-mc="5"] .rowc a{position:absolute;left:50%;top:10px;width:60vw;height:78vw;margin:0 0 0 -30vw;border-radius:30px!important;padding:0;
+    transform:translateX(calc((var(--o,0) + var(--dr,0)) * 61vw)) rotateY(calc((var(--o,0) + var(--dr,0)) * 32deg))!important;
+    transition:transform .7s cubic-bezier(.22,.9,.24,1),opacity .3s!important;opacity:var(--vis,1)!important}
+  body[data-mc="5"] .rowc.cfdrag a{transition:none!important}
+  body[data-mc="5"] .rowc a .im{border-radius:30px}
+  body[data-mc="5"] .rowc .cap{left:0;right:0;transform:none;justify-content:center;top:calc(100% + 12px);opacity:0;transition:opacity .3s}
+  body[data-mc="5"] .rowc a.cf-on .cap{opacity:1}
+  body[data-mc="5"] .rowc .cap .ico{display:inline-grid}body[data-mc="5"] .rowc .cap{white-space:nowrap}body[data-mc="5"] .rowc .cap .lab{font-size:12px;border:0!important;padding:0!important}
+}
