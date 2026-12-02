@@ -484,3 +484,21 @@ body:not(.nav-open) .nv-k{animation-play-state:paused}
   body[data-mc="6"] .rowc .cap .lab{font-size:11px;border:0!important;padding:0!important}
   body[data-mc="6"] .rowc .cap .ico{display:inline-grid;font-size:11px}
 }
+
+/* PHONES · first screen as a magazine cover (body[data-mh2="cover"]; remove the attribute in lib/body-attrs.json to get the earlier first screen back).
+   Only what was already on the screen, rearranged: the logo becomes a giant masthead, the six treatments sit under it at the right,
+   the headline, sentence and Get started move to the bottom, and the doctors note goes to the top left. */
+.hero .mast{display:none}
+@media (max-width:760px){
+  body[data-mh2="cover"] .hero .mast{display:block;position:absolute;z-index:2;left:14px;top:54px;width:calc(100% - 28px);height:auto;fill:var(--white);pointer-events:none}
+  body[data-mh2="cover"]:not(.scrolled):not(.nav-open) .menu .lk{opacity:0;pointer-events:none}
+  body[data-mh2="cover"]:not(.scrolled):not(.nav-open) .menu .acts .pill{display:none}
+  body[data-mh2="cover"] .menu .lk,body[data-mh2="cover"] .menu .acts .pill{transition:opacity .3s}
+  body[data-mh2="cover"] .hero .note.bl.nb{top:24px!important;bottom:auto!important;left:18px!important;z-index:3}
+  body[data-mh2="cover"].scrolled .hero .note.bl.nb{opacity:0}
+  body[data-mh2="cover"] .hero .mix{top:calc(54px + (100vw - 28px) * .376 + 22px)!important;bottom:auto!important;left:auto!important;right:18px!important;text-align:right}
+  body[data-mh2="cover"] .hero .mix li a{justify-content:flex-end}
+  body[data-mh2="cover"] .hero .hl{top:auto!important;bottom:28px!important}
+  body[data-mh2="cover"] .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(180deg,rgba(15,35,60,0),rgba(15,35,60,.5));pointer-events:none;z-index:0}
+  body[data-mh2="cover"] .hero .hl,body[data-mh2="cover"] .hero .mix,body[data-mh2="cover"] .hero .note{z-index:2}
+}
