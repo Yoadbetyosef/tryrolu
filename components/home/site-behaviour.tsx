@@ -31,6 +31,28 @@ function smoothScroll() {
   });
 }
 
+// The film on the first screen (the wide one on a computer, the upright one on a phone) is fetched while the opening plays,
+// and starts from its very first frame the moment the opening is gone, without waiting for the rest of the page to finish loading.
+function startHomeFilm() {
+  const root = document.documentElement;
+  const film = document.querySelector<HTMLVideoElement>(innerWidth <= 760 ? ".ph-film-m" : ".ph-film");
+  if (!film) return;
+  film.muted = true;
+  film.preload = "auto";
+  try { film.load(); } catch { /* ignore */ }
+  const go = () => {
+    try { film.currentTime = 0; } catch { /* ignore */ }
+    film.play().catch(() => {});
+  };
+  if (!root.classList.contains("introing")) { go(); return; }
+  const mo = new MutationObserver(() => {
+    if (root.classList.contains("introing")) return;
+    mo.disconnect();
+    go();
+  });
+  mo.observe(root, { attributes: true, attributeFilter: ["class"] });
+}
+
 // Films only download and play while they are on screen, and pick up again when the tab comes back.
 function films() {
   const all = Array.from(document.querySelectorAll("video"));
@@ -204,6 +226,7 @@ export function SiteBehaviour() {
     smoothScroll();
     restOffscreen();
     headerOnScrollUp();
+    startHomeFilm();
     initHome();
     filmMeetsCards();
     if (/[?&]hb\b/.test(location.search)) hbBar(); // the other button designs stay one address away: add ?hb=1..4 (0 = the earlier size)
