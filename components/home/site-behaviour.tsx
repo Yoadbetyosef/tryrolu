@@ -57,6 +57,20 @@ function restOffscreen() {
   document.querySelectorAll(".hero, .hm-row").forEach((el) => io.observe(el));
 }
 
+// The top bar hides while scrolling down and returns on the first scroll up (and always near the top of the page).
+function headerOnScrollUp() {
+  let last = window.scrollY, anchor = last;
+  window.addEventListener("scroll", () => {
+    const y = window.scrollY;
+    if (y < 80) { document.body.classList.remove("hdr-hide"); last = anchor = y; return; }
+    // direction changed: measure from here, so a few stray pixels do not flip it
+    if ((y > last) !== (last > anchor) && y !== last) anchor = last;
+    if (y - anchor > 24) document.body.classList.add("hdr-hide");
+    else if (anchor - y > 12) document.body.classList.remove("hdr-hide");
+    last = y;
+  }, { passive: true });
+}
+
 // Starts the page's behaviour once, in the browser.
 export function SiteBehaviour() {
   useEffect(() => {
@@ -71,6 +85,7 @@ export function SiteBehaviour() {
     else if (mc && /^[1-6]$/.test(mc)) document.body.dataset.mc = mc;
     smoothScroll();
     restOffscreen();
+    headerOnScrollUp();
     initHome();
     // the photos come first; films start once the page itself has loaded
     if (document.readyState === "complete") films();

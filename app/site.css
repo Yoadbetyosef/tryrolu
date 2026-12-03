@@ -502,3 +502,8 @@ body:not(.nav-open) .nv-k{animation-play-state:paused}
   body[data-mh2="cover"] .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(180deg,rgba(15,35,60,0),rgba(15,35,60,.5));pointer-events:none;z-index:0}
   body[data-mh2="cover"] .hero .hl,body[data-mh2="cover"] .hero .mix,body[data-mh2="cover"] .hero .note{z-index:2}
 }
+
+/* the top bar slides away while scrolling down and comes back as soon as you scroll up (body.hdr-hide is set in components/home/site-behaviour.tsx) */
+.menu{transition:transform .38s cubic-bezier(.3,.7,.2,1),color .35s,background .35s,border-color .35s,box-shadow .35s}
+body.hdr-hide:not(.nav-open) .menu{transform:translateY(-105%)}
+@media (prefers-reduced-motion:reduce){.menu{transition:none}}
