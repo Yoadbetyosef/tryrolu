@@ -112,7 +112,7 @@ function headerOnScrollUp() {
 
 // Preview only (round 15): the openings. Each button plays that opening again over the page.
 function introBar() {
-  const opts: [string, string][] = [["a", "A Spin"], ["b", "B Through the ring"], ["c", "C Roll"], ["d", "D Night"]];
+  const opts: [string, string][] = [["a", "A Yellow"], ["e", "A Blue, white logo"], ["f", "A Blue, yellow logo"], ["b", "B Ring"], ["c", "C Roll"], ["d", "D Night"]];
   const bar = document.createElement("div");
   bar.className = "hvb";
   const root = document.documentElement;

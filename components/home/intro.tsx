@@ -3,7 +3,7 @@
 // The opening plays once per browser session. This runs before the first paint: on a later page of the same session
 // it switches the opening off (html.no-intro), otherwise it locks scrolling (html.introing) and notes the start time.
 // The lock is also released on a timer here, so the page is never left stuck if the main script fails to load.
-const INTRO_BOOT = `(function(){var r=document.documentElement;try{if(sessionStorage.getItem("rolu-intro")&&!/[?&]intro\\b/.test(location.search)){r.classList.add("no-intro");return}sessionStorage.setItem("rolu-intro","1")}catch(e){}var m=/[?&]intro=([a-d])/.exec(location.search);r.setAttribute("data-in",m?m[1]:"b");r.classList.add("introing");window.__introT=performance.now();setTimeout(function(){r.classList.remove("introing")},1700)})()`;
+const INTRO_BOOT = `(function(){var r=document.documentElement;try{if(sessionStorage.getItem("rolu-intro")&&!/[?&]intro\\b/.test(location.search)){r.classList.add("no-intro");return}sessionStorage.setItem("rolu-intro","1")}catch(e){}var m=/[?&]intro=([a-f])/.exec(location.search);r.setAttribute("data-in",m?m[1]:"b");r.classList.add("introing");window.__introT=performance.now();setTimeout(function(){r.classList.remove("introing")},1700)})()`;
 
 // The earlier yellow opening (ring, four corner lines) is kept on the branch keep/intro-yellow.
 export function Intro() {

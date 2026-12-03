@@ -896,3 +896,8 @@ html[data-in="d"] .in-tx{display:block;left:0;right:0;top:calc(50% + 22vmin);tex
 @media (max-width:760px){.in-lock .wm{width:52vw}.in-lock .mk{width:16.2vw}html[data-in="c"] .in-lock{gap:5.6vw}html[data-in="c"] .in-ln{bottom:-6vw;height:1vw}html[data-in="c"] .in-lock .mk{animation-name:inRollM}}
 @keyframes inRollM{from{transform:translateX(-92vw) rotate(-540deg)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.intro.sig,html[data-in] .intro.sig{animation:sigOut .15s linear .5s forwards}.intro.sig *{animation:none!important}html[data-in="b"] .intro.sig{background:var(--yellow)}html[data-in="b"] .in-hole{display:none}}
+
+/* a in the blue of the bottle in the film: e = white mark on the bottle blue · f = yellow mark on the bottle blue */
+html[data-in="e"] .intro.sig,html[data-in="f"] .intro.sig{background:#7486B8;animation:up .26s cubic-bezier(.7,0,.2,1) .54s forwards}
+html[data-in="e"] .in-mk,html[data-in="f"] .in-mk{display:block;width:64vmin;height:64vmin;margin:-33.9vmin 0 0 -28.2vmin;fill:var(--white);animation:inSpinA .56s cubic-bezier(.3,.1,.1,1) both}
+html[data-in="f"] .in-mk{fill:var(--yellow)}
