@@ -668,32 +668,37 @@ body.hdr-hide:not(.nav-open) .menu{transform:translateY(-105%)}
 }
 
 /* HOME, computers · round 11 (after the "motivated" first screen he sent): the film full screen, a large light title low at the left,
-   and frosted "ice" buttons along the bottom, each with one of our lozenges. body[data-ht="m3"] = three buttons · "m6" = all six treatments. */
+   and frosted "ice" buttons along the bottom, each with one of our lozenges. Every size is that screen's own proportion, in vw:
+   side margin 4.2 · button 29.6 wide, 7.15 high, 1.2 apart, 8 from the bottom · lozenge 3.8 · label 1.35 · title 3.5 · sentence 1.35.
+   body[data-ht="m3"] = three buttons, mono labels · "m3s" = the same with sentence-case labels · "m6" = all six treatments. */
 .hero .hbtn{display:none}
 @media (min-width:761px){
-  body[data-ht^="m"] .hero .hbtn{display:grid;position:absolute;z-index:3;left:var(--gut);right:var(--gut);bottom:5vh;gap:1.1vw;grid-template-columns:repeat(3,1fr)}
-  body[data-ht="m3"] .hero .hbtn a:not(.p3){display:none}
+  body[data-ht^="m"] .hero{--mg:4.2vw}
+  body[data-ht^="m"] .hero .hbtn{display:grid;position:absolute;z-index:3;left:var(--mg);right:var(--mg);bottom:8vw;gap:1.2vw;grid-template-columns:repeat(3,1fr)}
+  body[data-ht^="m3"] .hero .hbtn a:not(.p3){display:none}
   body[data-ht="m6"] .hero .hbtn{grid-template-columns:repeat(6,1fr);gap:.8vw}
-  .hero .hbtn a{display:flex;align-items:center;gap:.9vw;height:7.2vw;padding:0 1.5vw 0 2.2vw;border-radius:1.5vw;color:#fff;text-decoration:none;
-    background:linear-gradient(120deg,rgba(255,255,255,.2),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.3);
-    -webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25);transition:background .3s,border-color .3s}
-  .hero .hbtn a:hover{background:linear-gradient(120deg,rgba(255,255,255,.32),rgba(255,255,255,.16));border-color:rgba(255,255,255,.55)}
-  .hero .hbtn span{font-size:1.02vw;letter-spacing:.095em;white-space:nowrap}
-  .hero .hbtn svg{width:.95vw;height:.95vw;fill:none;stroke:currentColor;stroke-width:1.4;flex:none;transition:transform .3s}
+  .hero .hbtn a{display:flex;align-items:center;gap:1.1vw;height:7.15vw;padding:0 2.6vw 0 1.7vw;border-radius:1.3vw;color:#fff;text-decoration:none;
+    background:linear-gradient(120deg,rgba(255,255,255,.17),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.22);
+    -webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);transition:background .3s,border-color .3s}
+  .hero .hbtn a:hover{background:linear-gradient(120deg,rgba(255,255,255,.3),rgba(255,255,255,.14));border-color:rgba(255,255,255,.5)}
+  .hero .hbtn span{font-size:1.12vw;letter-spacing:.095em;white-space:nowrap}
+  body[data-ht="m3s"] .hero .hbtn span{font-family:var(--body);font-size:1.35vw;letter-spacing:-.02em;text-transform:none}
+  .hero .hbtn svg{width:1vw;height:1vw;fill:none;stroke:currentColor;stroke-width:1.3;flex:none;transition:transform .3s}
   .hero .hbtn a:hover svg{transform:translateX(.3vw)}
-  .hero .hbtn img{margin-left:auto;height:4.9vw;width:auto;filter:drop-shadow(0 .5vw .7vw rgba(10,20,35,.35));transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-  .hero .hbtn a:hover img{transform:translateY(-.3vw) rotate(-5deg)}
-  body[data-ht="m6"] .hero .hbtn a{height:5.6vw;padding:0 .9vw 0 1.2vw;gap:.5vw;border-radius:1.2vw}
+  .hero .hbtn img{margin-left:auto;height:3.8vw;width:auto;filter:drop-shadow(0 .35vw .5vw rgba(10,20,35,.3));transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+  .hero .hbtn a:hover img{transform:translateY(-.25vw) rotate(-5deg)}
+  body[data-ht="m6"] .hero .hbtn a{height:5.6vw;padding:0 .9vw 0 1.2vw;gap:.5vw;border-radius:1.1vw}
   body[data-ht="m6"] .hero .hbtn span{font-size:.74vw}
   body[data-ht="m6"] .hero .hbtn svg{width:.7vw;height:.7vw}
-  body[data-ht="m6"] .hero .hbtn img{height:3.3vw}
-  body[data-ht^="m"] .hero .hl{left:var(--gut);bottom:calc(5vh + 7.2vw + 6vh)}
-  body[data-ht="m6"] .hero .hl{bottom:calc(5vh + 5.6vw + 6vh)}
-  body[data-ht^="m"] .hero .hl .t-h3{font-size:4.5vw;line-height:1.08}
+  body[data-ht="m6"] .hero .hbtn img{height:3vw}
+  body[data-ht^="m"] .hero .hl{left:var(--mg);bottom:calc(8vw + 7.15vw + 6.8vw)}
+  body[data-ht="m6"] .hero .hl{bottom:calc(8vw + 5.6vw + 6.8vw)}
+  body[data-ht^="m"] .hero .hl .t-h3{font-size:3.5vw;line-height:1.07}
   body[data-ht^="m"] .hero .hl .t-h3 em{margin-top:.12em}
-  body[data-ht^="m"] .hero .hl .t-b1{font-size:1.4vw;line-height:1.35;margin:1.5em 0 0;opacity:.95}
+  body[data-ht^="m"] .hero .hl .t-b1{font-size:1.35vw;line-height:1.38;margin:2.3vw 0 0;opacity:.96}
   body[data-ht^="m"] .hero .hl .cta{display:none}
   body[data-ht^="m"] .hero .note.mr{display:none}
-  body[data-ht^="m"] .hero .note.bl.nb{bottom:auto;top:12vh;font-size:.78vw}
-  body[data-ht^="m"] .hero::after{background:linear-gradient(0deg,rgba(12,26,44,.55),rgba(12,26,44,0) 60%),linear-gradient(180deg,rgba(12,26,44,.28),rgba(12,26,44,0) 22%)}
+  body[data-ht^="m"] .hero .note.bl.nb{left:var(--mg);bottom:3vw;font-size:.78vw}
+  body[data-ht^="m"]:not(.scrolled) .menu{padding-left:var(--mg,4.2vw);padding-right:4.2vw}
+  body[data-ht^="m"] .hero::after{background:linear-gradient(0deg,rgba(12,26,44,.55),rgba(12,26,44,0) 62%),linear-gradient(180deg,rgba(12,26,44,.28),rgba(12,26,44,0) 22%)}
 }
