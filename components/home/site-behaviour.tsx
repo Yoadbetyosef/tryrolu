@@ -88,9 +88,9 @@ function headerOnScrollUp() {
   }, { passive: true });
 }
 
-// Preview only (round 10): a bar to switch the lettering over the home film. Not for the live site.
+// Preview only (round 11): a bar to switch the frosted-button first screen (rounds 9 and 10 stay reachable by #ht-a..g). Not for the live site.
 function wowBar() {
-  const opts: [string, string][] = [["", "Live"], ["a", "A Quiet"], ["b", "B Centre"], ["c", "C Frame"], ["d", "D Line"], ["e", "E Big"], ["f", "F Index"], ["g", "G Mono"]];
+  const opts: [string, string][] = [["", "Live"], ["m3", "3 buttons"], ["m6", "6 buttons"]];
   const bar = document.createElement("div");
   bar.className = "hvb";
   const set = (id: string) => {
@@ -105,8 +105,8 @@ function wowBar() {
     bar.appendChild(b);
   });
   document.body.appendChild(bar);
-  const m = /^#ht-([a-g])$/.exec(location.hash);
-  set(m ? m[1] : "a");
+  const m = /^#ht-(m3|m6|[a-g])$/.exec(location.hash);
+  set(m ? m[1] : "m3");
 }
 
 // Starts the page's behaviour once, in the browser.
