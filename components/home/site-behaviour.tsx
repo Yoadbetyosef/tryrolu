@@ -35,7 +35,24 @@ function smoothScroll() {
 function films() {
   const all = Array.from(document.querySelectorAll("video"));
   const seen = new Set<HTMLVideoElement>();
-  const play = (v: HTMLVideoElement) => { v.muted = true; v.play().catch(() => {}); };
+  // The home film waits for the yellow opening to finish and then starts from its first frame,
+  // so its opening moment is never played behind the opening screen.
+  const root = document.documentElement;
+  const homeFilm = document.querySelector<HTMLVideoElement>(".ph-film");
+  const play = (v: HTMLVideoElement) => {
+    if (v === homeFilm && root.classList.contains("introing")) return;
+    v.muted = true;
+    v.play().catch(() => {});
+  };
+  if (homeFilm && root.classList.contains("introing")) {
+    const mo = new MutationObserver(() => {
+      if (root.classList.contains("introing")) return;
+      mo.disconnect();
+      homeFilm.currentTime = 0;
+      if (seen.has(homeFilm)) play(homeFilm);
+    });
+    mo.observe(root, { attributes: true, attributeFilter: ["class"] });
+  }
   const io = new IntersectionObserver((es) => {
     es.forEach((e) => {
       const v = e.target as HTMLVideoElement;
@@ -71,6 +88,27 @@ function headerOnScrollUp() {
   }, { passive: true });
 }
 
+// Preview only (round 9): a bar to switch between the seven home first screens. Not for the live site.
+function wowBar() {
+  const names = ["Live", "1 Cover", "2 Letterbox", "3 Page", "4 Capsule", "5 Split", "6 Ticker", "7 Logo"];
+  const bar = document.createElement("div");
+  bar.className = "hvb";
+  const set = (i: number) => {
+    if (i) document.body.dataset.hv = String(i); else delete document.body.dataset.hv;
+    Array.from(bar.children).forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
+    try { history.replaceState(null, "", i ? "#hv" + i : location.pathname); } catch { /* ignore */ }
+  };
+  names.forEach((n, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = n;
+    b.addEventListener("click", () => set(i));
+    bar.appendChild(b);
+  });
+  document.body.appendChild(bar);
+  const m = /^#hv([1-7])$/.exec(location.hash);
+  set(m ? Number(m[1]) : 1);
+}
+
 // Starts the page's behaviour once, in the browser.
 export function SiteBehaviour() {
   useEffect(() => {
@@ -87,6 +125,7 @@ export function SiteBehaviour() {
     restOffscreen();
     headerOnScrollUp();
     initHome();
+    wowBar();
     // the photos come first; films start once the page itself has loaded
     if (document.readyState === "complete") films();
     else window.addEventListener("load", films, { once: true });

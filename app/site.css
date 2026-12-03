@@ -513,3 +513,82 @@ body.hdr-hide:not(.nav-open) .menu{transform:translateY(-105%)}
    To go back to the photo: remove the <video class="ph-film"> in components/home/hero.tsx and point the img back to hero-woman.jpg. */
 .hero .ph-film{display:none}
 @media (min-width:761px){.hero .ph-film{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}}
+
+/* HOME, computers · round 9: seven "music clip / fashion magazine" first screens on the home film (body[data-hv="1".."7"]; unset = as live).
+   Existing words only. 1 cover · 2 letterbox · 3 page · 4 capsule · 5 split · 6 ticker · 7 logo window */
+@media (min-width:761px){
+  body[data-hv] .hero .hl{top:auto;bottom:auto;transform:none;width:auto}
+  body[data-hv] .hero .hl .t-h3{display:block;margin:0}
+  /* 1 · COVER: the logo as a masthead across the film */
+  body[data-hv="1"] .hero .mast{display:block;position:absolute;z-index:2;left:50%;top:5.4vw;width:54vw;margin-left:-27vw;height:auto;fill:var(--white);pointer-events:none}
+  body[data-hv="1"]:not(.scrolled):not(.nav-open) .menu .lk,body[data-hv="7"]:not(.scrolled):not(.nav-open) .menu .lk{opacity:0;pointer-events:none}
+  body[data-hv="1"] .hero .hl{left:var(--gut);bottom:9vh}
+  body[data-hv="1"] .hero .hl .t-h3{font-size:3.5vw}
+  body[data-hv="1"] .hero .note.mr{top:auto;bottom:9vh;transform:none}
+  body[data-hv="1"] .hero .note.bl.nb{bottom:3.2vh}
+  body[data-hv="1"] .hero::after{background:linear-gradient(0deg,rgba(14,32,52,.62),rgba(14,32,52,0) 46%),linear-gradient(180deg,rgba(14,32,52,.3),rgba(14,32,52,0) 30%)}
+  /* 2 · LETTERBOX: the film as a wide cinema strip between two off-black bars */
+  body[data-hv="2"] .hero{background:#242424}
+  body[data-hv="2"] .hero .ph,body[data-hv="2"] .hero .ph-film{top:13vh;height:72vh;bottom:auto}
+  body[data-hv="2"] .hero::after{display:none}
+  body[data-hv="2"] .hero .hl{left:var(--gut);right:var(--gut);bottom:0;height:15vh;display:flex;align-items:center;gap:3vw}
+  body[data-hv="2"] .hero .hl .t-h3{font-size:2.5vw;white-space:nowrap;line-height:1}
+  body[data-hv="2"] .hero .hl .t-h3 em{margin:0 0 0 .3em}
+  body[data-hv="2"] .hero .hl .t-b1{margin:0;flex:1;font-size:1.02vw;max-width:30em}
+  body[data-hv="2"] .hero .hl .t-b1 br{display:none}
+  body[data-hv="2"] .hero .hl .cta{margin:0}
+  body[data-hv="2"] .hero .note.bl.nb{bottom:17.5vh}
+  /* 3 · PAGE: a magazine page, the film as a framed picture on off-white */
+  body[data-hv="3"] .hero{background:var(--white)}
+  body[data-hv="3"] .hero .ph,body[data-hv="3"] .hero .ph-film{top:11vh;left:var(--gut);right:var(--gut);width:calc(100% - 2*var(--gut));height:64vh;bottom:auto;border-radius:1.6vw}
+  body[data-hv="3"] .hero::after{display:none}
+  body[data-hv="3"]:not(.scrolled) .menu,body[data-hv="4"]:not(.scrolled) .menu{color:var(--ink)}
+  body[data-hv="3"] .hero .hl{left:var(--gut);right:var(--gut);bottom:5vh;color:var(--ink);display:grid;grid-template-columns:1fr auto auto;align-items:end;column-gap:3vw}
+  body[data-hv="3"] .hero .hl .t-h3{font-size:4.1vw;line-height:1.05}
+  body[data-hv="3"] .hero .hl .t-h3 em{margin:0 0 0 .2em}
+  body[data-hv="3"] .hero .hl .t-b1{margin:0;font-size:1.05vw;opacity:.8}
+  body[data-hv="3"] .hero .hl .cta{margin:0}
+  body[data-hv="3"] .hero .note.mr{top:13.5vh;transform:none;right:calc(var(--gut) + 1.6vw)}
+  body[data-hv="3"] .hero .note.bl.nb{bottom:27.5vh;left:calc(var(--gut) + 1.6vw)}
+  /* 4 · CAPSULE: the film inside our capsule, on neon yellow */
+  body[data-hv="4"] .hero{background:var(--yellow)}
+  body[data-hv="4"] .hero .ph,body[data-hv="4"] .hero .ph-film{top:11vh;height:80vh;width:42vh;left:50%;right:auto;margin-left:-21vh;bottom:auto;border-radius:999px;object-position:38% 40%}
+  body[data-hv="4"] .hero::after{display:none}
+  body[data-hv="4"] .hero .hl{left:var(--gut);top:50%;transform:translateY(-50%);color:var(--ink);max-width:30vw}
+  body[data-hv="4"] .hero .hl .t-h3{font-size:3.4vw}
+  body[data-hv="4"] .hero .hl .pill{background:var(--ink);color:var(--white)}
+  body[data-hv="4"] .hero .note{color:var(--ink)}
+  body[data-hv="4"]:not(.scrolled) .menu .pill{background:var(--ink);color:var(--white)}
+  /* 5 · SPLIT: words on off-white at the left, the film full height at the right */
+  body[data-hv="5"] .hero{background:var(--white)}
+  body[data-hv="5"] .hero .ph,body[data-hv="5"] .hero .ph-film{left:40vw;right:0;width:60vw}
+  body[data-hv="5"] .hero::after{display:none}
+  body[data-hv="5"]:not(.scrolled) .menu .lk{color:var(--ink)}
+  body[data-hv="5"] .hero .hl{left:var(--gut);top:50%;transform:translateY(-50%);color:var(--ink);max-width:34vw}
+  body[data-hv="5"] .hero .hl .t-h3{font-size:3.5vw}
+  body[data-hv="5"] .hero .note.bl.nb{color:var(--ink)}
+  /* 6 · TICKER: a music-channel lower third, the six treatments running on a yellow band */
+  body[data-hv="6"] .hero .mtk{display:block;position:absolute;z-index:3;left:0;right:0;bottom:0;height:6.4vh;background:var(--yellow);color:var(--ink);overflow:hidden;font-size:1vw}
+  body[data-hv="6"] .hero .mtk>div{display:flex;width:max-content;height:100%;align-items:center;animation:mtk 26s linear infinite}
+  body[data-hv="6"] .hero .mtk span{padding:0 2.4vw;white-space:nowrap}body[data-hv="6"] .hero .mtk b{font-weight:400;opacity:.55;margin-right:.9em}
+  body[data-hv="6"] .hero .note.mr{display:none}
+  body[data-hv="6"] .hero .hl{left:var(--gut);bottom:12vh}
+  body[data-hv="6"] .hero .hl .t-h3{font-size:5.2vw;line-height:1.08}
+  body[data-hv="6"] .hero .note.bl.nb{left:auto;right:var(--gut);bottom:9.5vh}
+  body[data-hv="6"] .hero::after{background:linear-gradient(0deg,rgba(14,32,52,.6),rgba(14,32,52,0) 52%)}
+  /* 7 · LOGO WINDOW: the film seen only through the giant letters, on off-black */
+  body[data-hv="7"] .hero{background:#242424}
+  body[data-hv="7"] .hero .ph,body[data-hv="7"] .hero .ph-film{-webkit-mask:url(/assets/img/rolu-wordmark.svg) 50% 36%/90vw auto no-repeat;mask:url(/assets/img/rolu-wordmark.svg) 50% 36%/90vw auto no-repeat}
+  body[data-hv="7"] .hero::after{display:none}
+  body[data-hv="7"] .hero .hl{left:var(--gut);right:var(--gut);bottom:6vh;display:grid;grid-template-columns:1fr auto auto;align-items:end;column-gap:3vw}
+  body[data-hv="7"] .hero .hl .t-h3{font-size:2.9vw;line-height:1.1}
+  body[data-hv="7"] .hero .hl .t-h3 em{margin:0 0 0 .25em}
+  body[data-hv="7"] .hero .hl .t-b1{margin:0;font-size:1.02vw}
+  body[data-hv="7"] .hero .hl .cta{margin:0}
+  body[data-hv="7"] .hero .note.mr{display:none}
+  body[data-hv="7"] .hero .note.bl.nb{bottom:auto;top:13vh}
+}
+.hvb{position:fixed;z-index:90;left:50%;top:16px;transform:translateX(-50%);display:flex;gap:2px;align-items:center;background:#242424;color:#F9F6EA;border-radius:999px;padding:5px;font-family:var(--mono);font-size:11px;letter-spacing:.095em;text-transform:uppercase;white-space:nowrap;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+.hvb button{font:inherit;text-transform:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;border-radius:999px;padding:.75em 1em;cursor:pointer}
+.hvb button[aria-pressed="true"]{background:#EFFF00;color:#242424}
+@media (max-width:760px){.hvb{display:none}}
