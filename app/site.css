@@ -507,3 +507,9 @@ body:not(.nav-open) .nv-k{animation-play-state:paused}
 .menu{transition:transform .38s cubic-bezier(.3,.7,.2,1),color .35s,background .35s,border-color .35s,box-shadow .35s}
 body.hdr-hide:not(.nav-open) .menu{transform:translateY(-105%)}
 @media (prefers-reduced-motion:reduce){.menu{transition:none}}
+
+/* HOME, computers: the first screen plays the home film (rolu-home-film.mp4) instead of the still photo. The picture underneath is the film's
+   first frame, so nothing flashes while it starts. Phones keep their portrait photo (the film is landscape).
+   To go back to the photo: remove the <video class="ph-film"> in components/home/hero.tsx and point the img back to hero-woman.jpg. */
+.hero .ph-film{display:none}
+@media (min-width:761px){.hero .ph-film{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}}
