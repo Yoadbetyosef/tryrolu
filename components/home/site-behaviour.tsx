@@ -88,6 +88,47 @@ function headerOnScrollUp() {
   }, { passive: true });
 }
 
+// Preview only (round 12): how the home film meets the cards. Not for the live site.
+function fxBar() {
+  const opts: [string, string][] = [["", "Live"], ["a", "A Living ice"], ["b", "B On the film"], ["c", "C On the film, dim"], ["d", "D Clean"], ["e", "E Sky"]];
+  const bar = document.createElement("div");
+  bar.className = "hvb";
+  const set = (id: string) => {
+    if (id) document.body.dataset.fx = id; else delete document.body.dataset.fx;
+    Array.from(bar.children).forEach((b, k) => b.setAttribute("aria-pressed", String(opts[k][0] === id)));
+    try { history.replaceState(null, "", id ? "#fx-" + id : location.pathname); } catch { /* ignore */ }
+    window.dispatchEvent(new Event("scroll"));
+  };
+  opts.forEach(([id, n]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = n;
+    b.addEventListener("click", () => set(id));
+    bar.appendChild(b);
+  });
+  document.body.appendChild(bar);
+  const m = /^#fx-([a-e])$/.exec(location.hash);
+  set(m ? m[1] : "a");
+}
+
+// The soft copy of the home film under the cards keeps time with the film above it; and for the "on the film" layouts
+// the first screen's words step aside once you scroll, and the film rests when the page has moved past the cards.
+function filmMeetsCards() {
+  const film = document.querySelector<HTMLVideoElement>(".ph-film");
+  const softs = Array.from(document.querySelectorAll<HTMLVideoElement>(".frost-film, .ph-soft"));
+  const ice = document.querySelector<HTMLElement>(".ice");
+  if (film && softs.length) {
+    const sync = () => softs.forEach((v) => { if (Math.abs(v.currentTime - film.currentTime) > 0.25) v.currentTime = film.currentTime; });
+    film.addEventListener("timeupdate", sync);
+    film.addEventListener("play", sync);
+    softs.forEach((v) => v.addEventListener("play", sync));
+  }
+  window.addEventListener("scroll", () => {
+    const y = window.scrollY;
+    document.body.classList.toggle("past", y > innerHeight * 0.18);
+    if (ice) document.body.classList.toggle("deep", y > ice.offsetTop + ice.offsetHeight);
+  }, { passive: true });
+}
+
 // Starts the page's behaviour once, in the browser.
 export function SiteBehaviour() {
   useEffect(() => {
@@ -104,6 +145,8 @@ export function SiteBehaviour() {
     restOffscreen();
     headerOnScrollUp();
     initHome();
+    filmMeetsCards();
+    fxBar();
     // the photos come first; films start once the page itself has loaded
     if (document.readyState === "complete") films();
     else window.addEventListener("load", films, { once: true });

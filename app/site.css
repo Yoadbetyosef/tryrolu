@@ -697,3 +697,37 @@ body.hdr-hide:not(.nav-open) .menu{transform:translateY(-105%)}
   body[data-ht^="m"]:not(.scrolled) .menu{padding-left:var(--mg,4.2vw);padding-right:4.2vw}
   body[data-ht^="m"] .hero::after{background:linear-gradient(0deg,rgba(12,26,44,.55),rgba(12,26,44,0) 62%),linear-gradient(180deg,rgba(12,26,44,.28),rgba(12,26,44,0) 22%)}
 }
+
+/* HOME, computers · round 12: how the film runs into the cards below (body[data-fx]; unset = as live, the cards on the old still ice).
+   a living ice: a soft, mirrored copy of the film itself plays under the cards · b on the film: the film stays put and the cards rise over it ·
+   c the same, the film dimming under the cards · d clean: the film fades into off-white · e sky: fades into the brand sky gradient */
+.frost-film,.hero .ph-soft{display:none}
+@media (min-width:761px){
+  body[data-fx="a"] .frost b,body[data-fx="a"] .frost i{display:none}
+  body[data-fx="a"] .frost-film{display:block;position:absolute;left:-3%;width:106%;top:0;height:100vh;height:100svh;min-height:520px;object-fit:cover;object-position:50% 40%;transform:scaleY(-1);filter:saturate(1.25)}
+  /* the film itself softens toward its lower edge, so it meets its soft mirror below with no line */
+  body[data-fx="a"] .hero .ph-soft{display:block;position:absolute;left:-3%;width:106%;top:0;height:100%;object-fit:cover;object-position:50% 40%;filter:saturate(1.25);pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent 74%,#000 97%);mask-image:linear-gradient(180deg,transparent 74%,#000 97%)}
+  body[data-fx="a"] .frost{background:#22364a}
+  body[data-fx="a"] .frost::after{background:linear-gradient(180deg,rgba(12,26,44,.5) 0,rgba(12,26,44,.16) 26vh,rgba(249,246,234,.3) 62vh,rgba(249,246,234,.5) 100%)}
+  body[data-fx="a"] .frost::before{display:none}
+
+  body[data-fx="b"] main.hero,body[data-fx="c"] main.hero{position:sticky;top:0;z-index:0}
+  body[data-fx="b"] .frost,body[data-fx="c"] .frost{display:none}
+  body[data-fx="b"] .hero .hl,body[data-fx="b"] .hero .hbtn,body[data-fx="c"] .hero .hl,body[data-fx="c"] .hero .hbtn{transition:opacity .45s}
+  body[data-fx="b"].past .hero .hl,body[data-fx="b"].past .hero .hbtn,body[data-fx="c"].past .hero .hl,body[data-fx="c"].past .hero .hbtn{opacity:0;pointer-events:none}
+  body[data-fx="b"].deep main.hero,body[data-fx="c"].deep main.hero{visibility:hidden}
+  body[data-fx="b"] .rowc a,body[data-fx="c"] .rowc a{-webkit-backdrop-filter:none;backdrop-filter:none}
+  body[data-fx="b"] .ice .fn,body[data-fx="c"] .ice .fn{color:#fff;opacity:.85}
+  body[data-fx="c"] .ice::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(16,22,32,0) 0,rgba(16,22,32,.62) 32vh,rgba(16,22,32,.62) 100%)}
+
+  body[data-fx="d"] .frost b,body[data-fx="d"] .frost i,body[data-fx="e"] .frost b,body[data-fx="e"] .frost i{display:none}
+  body[data-fx="d"] .frost::after,body[data-fx="d"] .frost::before,body[data-fx="e"] .frost::after,body[data-fx="e"] .frost::before{display:none}
+  body[data-fx="d"] .frost{background:var(--white)}
+  body[data-fx="e"] .frost{background:linear-gradient(180deg,#F9F6EA 0,#BCD8F3 100%)}
+  body[data-fx="d"] .hero::before,body[data-fx="e"] .hero::before{content:"";position:absolute;z-index:2;left:0;right:0;bottom:0;height:7vw;background:linear-gradient(0deg,#F9F6EA 0,rgba(249,246,234,.7) 30%,rgba(249,246,234,0) 100%);pointer-events:none}
+  body[data-fx="d"] .rowc .cap,body[data-fx="e"] .rowc .cap{color:var(--ink)}
+}
+.hvb{position:fixed;z-index:90;left:50%;top:16px;transform:translateX(-50%);display:flex;gap:2px;align-items:center;background:#242424;color:#F9F6EA;border-radius:999px;padding:5px;font-family:var(--mono);font-size:11px;letter-spacing:.095em;text-transform:uppercase;white-space:nowrap;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+.hvb button{font:inherit;text-transform:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;border-radius:999px;padding:.75em 1em;cursor:pointer}
+.hvb button[aria-pressed="true"]{background:#EFFF00;color:#242424}
+@media (max-width:760px){.hvb{display:none}}
