@@ -110,6 +110,35 @@ function headerOnScrollUp() {
   }, { passive: true });
 }
 
+// Preview only (round 15): the openings. Each button plays that opening again over the page.
+function introBar() {
+  const opts: [string, string][] = [["a", "A Spin"], ["b", "B Through the ring"], ["c", "C Roll"], ["d", "D Night"]];
+  const bar = document.createElement("div");
+  bar.className = "hvb";
+  const root = document.documentElement;
+  const playIt = (id: string) => {
+    Array.from(bar.children).forEach((b, k) => b.setAttribute("aria-pressed", String(opts[k][0] === id)));
+    const old = document.getElementById("intro");
+    if (!old) return;
+    const film = document.querySelector<HTMLVideoElement>(innerWidth <= 760 ? ".ph-film-m" : ".ph-film");
+    if (film) { film.pause(); try { film.currentTime = 0; } catch { /* ignore */ } }
+    window.scrollTo(0, 0);
+    root.dataset.in = id;
+    const el = old.cloneNode(true) as HTMLElement;
+    el.style.display = "";
+    old.replaceWith(el);
+    window.setTimeout(() => { el.style.display = "none"; film?.play().catch(() => {}); }, 820);
+  };
+  opts.forEach(([id, n]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = n;
+    b.addEventListener("click", () => playIt(id));
+    bar.appendChild(b);
+  });
+  document.body.appendChild(bar);
+  Array.from(bar.children).forEach((b, k) => b.setAttribute("aria-pressed", String(opts[k][0] === (root.dataset.in || "b"))));
+}
+
 // Preview only (round 14): the three ice buttons. ?hb=1..4 picks one (also on a phone; 0 = the earlier size); the bar switches on a computer.
 function hbBar() {
   const opts: [string, string][] = [["", "Same size"], ["1", "1 Refined"], ["2", "2 Pop-out"], ["3", "3 Pills"], ["4", "4 Tiles"]];
@@ -229,6 +258,7 @@ export function SiteBehaviour() {
     startHomeFilm();
     initHome();
     filmMeetsCards();
+    introBar();
     if (/[?&]hb\b/.test(location.search)) hbBar(); // the other button designs stay one address away: add ?hb=1..4 (0 = the earlier size)
     if (/[?&]mn\b/.test(location.search)) mnBar(); // the other minimal first screens stay one address away: add ?mn=1..5 (0 = the earlier first screen)
     if (/[?&]fx\b/.test(location.search)) fxBar(); // the other four ways stay one address away: add ?fx to the address
