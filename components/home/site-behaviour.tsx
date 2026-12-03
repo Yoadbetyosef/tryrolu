@@ -106,7 +106,7 @@ function hbBar() {
   });
   document.body.appendChild(bar);
   const m = /[?&]hb=([0-4])/.exec(location.search);
-  set(m ? (m[1] === "0" ? "" : m[1]) : "1");
+  set(m ? (m[1] === "0" ? "" : m[1]) : (document.body.dataset.hb || ""));
 }
 
 // Preview only (round 13): the minimal first screens. ?mn=1..5 picks one (also on a phone); the bar switches on a computer.
@@ -206,7 +206,7 @@ export function SiteBehaviour() {
     headerOnScrollUp();
     initHome();
     filmMeetsCards();
-    hbBar();
+    if (/[?&]hb\b/.test(location.search)) hbBar(); // the other button designs stay one address away: add ?hb=1..4 (0 = the earlier size)
     if (/[?&]mn\b/.test(location.search)) mnBar(); // the other minimal first screens stay one address away: add ?mn=1..5 (0 = the earlier first screen)
     if (/[?&]fx\b/.test(location.search)) fxBar(); // the other four ways stay one address away: add ?fx to the address
     // the photos come first; films start once the page itself has loaded
