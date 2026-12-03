@@ -71,7 +71,7 @@ function restOffscreen() {
   const io = new IntersectionObserver((es) => {
     es.forEach((e) => e.target.classList.toggle("off", !e.isIntersecting));
   });
-  document.querySelectorAll(".hero, .hm-row").forEach((el) => io.observe(el));
+  document.querySelectorAll(".hero, .hm-row, .strip").forEach((el) => io.observe(el));
 }
 
 // The top bar hides while scrolling down and returns on the first scroll up (and always near the top of the page).
