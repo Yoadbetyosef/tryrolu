@@ -739,3 +739,5 @@ body.hdr-hide:not(.nav-open) .menu{transform:translateY(-105%)}
 .strip.off div{animation-play-state:paused}
 .strip + .ns .glp,.strip + * .glp{margin-top:0}
 @media (prefers-reduced-motion:reduce){.strip div{animation:none}}
+.strip img{display:block;flex:none;height:auto;min-width:0;margin:0 4.3vw}
+@media (max-width:760px){.strip div{zoom:2.6}}
