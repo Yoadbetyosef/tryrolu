@@ -106,7 +106,7 @@ function mnBar() {
   });
   document.body.appendChild(bar);
   const m = /[?&]mn=([0-5])/.exec(location.search);
-  set(m ? (m[1] === "0" ? "" : m[1]) : "1");
+  set(m ? (m[1] === "0" ? "" : m[1]) : (document.body.dataset.mn || ""));
 }
 
 // Preview only (round 12): how the home film meets the cards. Not for the live site.
@@ -185,7 +185,7 @@ export function SiteBehaviour() {
     headerOnScrollUp();
     initHome();
     filmMeetsCards();
-    mnBar();
+    if (/[?&]mn\b/.test(location.search)) mnBar(); // the other minimal first screens stay one address away: add ?mn=1..5 (0 = the earlier first screen)
     if (/[?&]fx\b/.test(location.search)) fxBar(); // the other four ways stay one address away: add ?fx to the address
     // the photos come first; films start once the page itself has loaded
     if (document.readyState === "complete") films();
