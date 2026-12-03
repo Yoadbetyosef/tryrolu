@@ -114,13 +114,31 @@ function fxBar() {
 // the first screen's words step aside once you scroll, and the film rests when the page has moved past the cards.
 function filmMeetsCards() {
   const film = document.querySelector<HTMLVideoElement>(".ph-film");
-  const softs = Array.from(document.querySelectorAll<HTMLVideoElement>(".frost-film, .ph-soft"));
+  const softs = Array.from(document.querySelectorAll<HTMLVideoElement>(".frost-film"));
   const ice = document.querySelector<HTMLElement>(".ice");
   if (film && softs.length) {
     const sync = () => softs.forEach((v) => { if (Math.abs(v.currentTime - film.currentTime) > 0.25) v.currentTime = film.currentTime; });
     film.addEventListener("timeupdate", sync);
     film.addEventListener("play", sync);
     softs.forEach((v) => v.addEventListener("play", sync));
+  }
+  // The mirror right under the film is painted from the film's own frames, so the two always match at the join.
+  const cv = document.querySelector<HTMLCanvasElement>(".frost-mirror");
+  const hero = document.querySelector<HTMLElement>("main.hero");
+  if (film && cv && hero && innerWidth > 760) {
+    const ctx = cv.getContext("2d");
+    const paint = () => {
+      if (!ctx || document.body.dataset.fx !== "a" || !film.videoWidth) return;
+      if (cv.width !== 960) { cv.width = 960; cv.height = Math.round(960 * film.videoHeight / film.videoWidth); }
+      if (cv.offsetHeight !== hero.offsetHeight) cv.style.height = hero.offsetHeight + "px";
+      ctx.drawImage(film, 0, 0, cv.width, cv.height);
+    };
+    type V = HTMLVideoElement & { requestVideoFrameCallback?: (cb: () => void) => void };
+    const f = film as V;
+    const loop = () => { paint(); if (f.requestVideoFrameCallback) f.requestVideoFrameCallback(loop); else requestAnimationFrame(loop); };
+    loop();
+    film.addEventListener("seeked", paint);
+    film.addEventListener("loadeddata", paint);
   }
   window.addEventListener("scroll", () => {
     const y = window.scrollY;

@@ -701,14 +701,14 @@ body.hdr-hide:not(.nav-open) .menu{transform:translateY(-105%)}
 /* HOME, computers · round 12: how the film runs into the cards below (body[data-fx]; unset = as live, the cards on the old still ice).
    a living ice: a soft, mirrored copy of the film itself plays under the cards · b on the film: the film stays put and the cards rise over it ·
    c the same, the film dimming under the cards · d clean: the film fades into off-white · e sky: fades into the brand sky gradient */
-.frost-film,.hero .ph-soft{display:none}
+.frost-film,.frost-mirror{display:none}
 @media (min-width:761px){
   body[data-fx="a"] .frost b,body[data-fx="a"] .frost i{display:none}
   body[data-fx="a"] .frost-film{display:block;position:absolute;left:-3%;width:106%;top:0;height:100vh;height:100svh;min-height:520px;object-fit:cover;object-position:50% 40%;transform:scaleY(-1);filter:saturate(1.25)}
-  /* the film itself softens toward its lower edge, so it meets its soft mirror below with no line */
-  body[data-fx="a"] .hero .ph-soft{display:block;position:absolute;left:-3%;width:106%;top:0;height:100%;object-fit:cover;object-position:50% 40%;filter:saturate(1.25);pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent 74%,#000 97%);mask-image:linear-gradient(180deg,transparent 74%,#000 97%)}
+  /* the film stays sharp to its last line; right under it its own mirror image starts just as sharp (drawn from the same frames) and melts into the soft ice further down, so there is no line */
+  body[data-fx="a"] .frost-mirror{display:block;position:absolute;left:0;top:0;width:100%;height:100vh;object-fit:cover;object-position:50% 40%;transform:scaleY(-1);pointer-events:none;-webkit-mask-image:linear-gradient(0deg,#000 0,rgba(0,0,0,.55) 9vh,transparent 34vh);mask-image:linear-gradient(0deg,#000 0,rgba(0,0,0,.55) 9vh,transparent 34vh)}
   body[data-fx="a"] .frost{background:#22364a}
-  body[data-fx="a"] .frost::after{background:linear-gradient(180deg,rgba(12,26,44,.5) 0,rgba(12,26,44,.16) 26vh,rgba(249,246,234,.3) 62vh,rgba(249,246,234,.5) 100%)}
+  body[data-fx="a"] .frost::after{background:linear-gradient(180deg,rgba(12,26,44,.55) 0,rgba(12,26,44,.3) 22vh,rgba(12,26,44,.12) 44vh,rgba(249,246,234,.3) 62vh,rgba(249,246,234,.5) 100%)}
   body[data-fx="a"] .frost::before{display:none}
 
   body[data-fx="b"] main.hero,body[data-fx="c"] main.hero{position:sticky;top:0;z-index:0}
