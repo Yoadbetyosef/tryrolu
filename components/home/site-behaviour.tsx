@@ -90,7 +90,7 @@ function headerOnScrollUp() {
 
 // Preview only (round 11): a bar to switch the frosted-button first screen (rounds 9 and 10 stay reachable by #ht-a..g). Not for the live site.
 function wowBar() {
-  const opts: [string, string][] = [["", "Live"], ["m3", "Mono labels"], ["m3s", "Sentence labels"]];
+  const opts: [string, string][] = [["", "Live"], ["m3", "New"]];
   const bar = document.createElement("div");
   bar.className = "hvb";
   const set = (id: string) => {
