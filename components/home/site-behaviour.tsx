@@ -88,25 +88,25 @@ function headerOnScrollUp() {
   }, { passive: true });
 }
 
-// Preview only (round 9): a bar to switch between the seven home first screens. Not for the live site.
+// Preview only (round 10): a bar to switch the lettering over the home film. Not for the live site.
 function wowBar() {
-  const names = ["Live", "1 Cover", "2 Letterbox", "3 Page", "4 Capsule", "5 Split", "6 Ticker", "7 Logo"];
+  const opts: [string, string][] = [["", "Live"], ["a", "A Quiet"], ["b", "B Centre"], ["c", "C Frame"], ["d", "D Line"], ["e", "E Big"], ["f", "F Index"], ["g", "G Mono"]];
   const bar = document.createElement("div");
   bar.className = "hvb";
-  const set = (i: number) => {
-    if (i) document.body.dataset.hv = String(i); else delete document.body.dataset.hv;
-    Array.from(bar.children).forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
-    try { history.replaceState(null, "", i ? "#hv" + i : location.pathname); } catch { /* ignore */ }
+  const set = (id: string) => {
+    if (id) document.body.dataset.ht = id; else delete document.body.dataset.ht;
+    Array.from(bar.children).forEach((b, k) => b.setAttribute("aria-pressed", String(opts[k][0] === id)));
+    try { history.replaceState(null, "", id ? "#ht-" + id : location.pathname); } catch { /* ignore */ }
   };
-  names.forEach((n, i) => {
+  opts.forEach(([id, n]) => {
     const b = document.createElement("button");
     b.type = "button"; b.textContent = n;
-    b.addEventListener("click", () => set(i));
+    b.addEventListener("click", () => set(id));
     bar.appendChild(b);
   });
   document.body.appendChild(bar);
-  const m = /^#hv([1-7])$/.exec(location.hash);
-  set(m ? Number(m[1]) : 1);
+  const m = /^#ht-([a-g])$/.exec(location.hash);
+  set(m ? m[1] : "a");
 }
 
 // Starts the page's behaviour once, in the browser.

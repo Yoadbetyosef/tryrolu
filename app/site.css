@@ -592,3 +592,77 @@ body.hdr-hide:not(.nav-open) .menu{transform:translateY(-105%)}
 .hvb button{font:inherit;text-transform:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;border-radius:999px;padding:.75em 1em;cursor:pointer}
 .hvb button[aria-pressed="true"]{background:#EFFF00;color:#242424}
 @media (max-width:760px){.hvb{display:none}}
+
+/* HOME, computers · round 10: the film stays full screen; only the lettering over it changes (body[data-ht="a".."g"]; unset = as live).
+   Existing words only, light and mono-led. a quiet · b centre · c frame · d line · e big · f index · g mono headline (g sets the headline in mono, which is outside the type rules) */
+@media (min-width:761px){
+  body[data-ht] .hero .hl{top:auto;bottom:auto;left:auto;right:auto;transform:none;width:auto}
+  body[data-ht] .hero .hl .t-h3{display:block;margin:0}
+  body[data-ht] .hero::after{background:linear-gradient(0deg,rgba(12,26,44,.5),rgba(12,26,44,0) 42%),linear-gradient(180deg,rgba(12,26,44,.28),rgba(12,26,44,0) 22%)}
+  body[data-ht] .hero .hl .pill.pill{background:none;border:1.2px solid currentColor;color:inherit}
+  body[data-ht] .hero .hl .pill.pill:hover{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+  body[data-ht] .hero .mix a{color:inherit;text-decoration:none}
+  body[data-ht="b"] .hero .hl .cta,body[data-ht="g"] .hero .hl .cta{display:flex;justify-content:center}
+  body[data-ht="f"] .hero .hl .cta{display:flex;justify-content:flex-end}
+  /* a · QUIET: everything small, the film does the talking */
+  body[data-ht="a"] .hero .hl{left:var(--gut);bottom:6vh}
+  body[data-ht="a"] .hero .hl .t-h3{font-size:2.15vw;line-height:1.22}
+  body[data-ht="a"] .hero .hl .t-b1{font-size:.95vw;margin:1em 0 1.5em;opacity:.85}
+  body[data-ht="a"] .hero .note.mr{top:auto;bottom:6vh;transform:none;font-size:.78vw}
+  body[data-ht="a"] .hero .note.bl.nb{left:50%;transform:translateX(-50%);bottom:6vh;font-size:.78vw}
+  /* b · CENTRE: one large light title in the middle */
+  body[data-ht="b"] .hero .hl{left:0;right:0;top:50%;transform:translateY(-46%);text-align:center}
+  body[data-ht="b"] .hero .hl .t-h3{font-size:5.6vw;line-height:1.04}
+  body[data-ht="b"] .hero .hl .t-h3 em{font-size:.62em;margin-top:.35em}
+  body[data-ht="b"] .hero .hl .t-b1{font-size:1.02vw;margin:1.8em 0 1.8em;opacity:.9}
+  body[data-ht="b"] .hero .note.mr{top:auto;bottom:5vh;transform:none;font-size:.78vw}
+  body[data-ht="b"] .hero .note.bl.nb{bottom:5vh;font-size:.78vw}
+  body[data-ht="b"] .hero::after{background:rgba(12,26,44,.26)}
+  /* c · FRAME: a hairline frame, the six treatments as a row along its top */
+  body[data-ht="c"] .hero::before{content:"";position:absolute;z-index:1;left:var(--gut);right:var(--gut);top:11vh;bottom:4.5vh;border:1px solid rgba(255,255,255,.4);border-radius:1.3vw;pointer-events:none}
+  body[data-ht="c"] .hero .mix{display:flex;justify-content:space-between;position:absolute;z-index:2;left:calc(var(--gut) + 1.8vw);right:calc(var(--gut) + 1.8vw);top:calc(11vh + 2.6vh);color:#fff;font-size:.8vw;animation:none}
+  body[data-ht="c"] .hero .mix b{font-weight:400;opacity:.6;margin-right:.9em}
+  body[data-ht="c"] .hero .note.mr{display:none}
+  body[data-ht="c"] .hero .hl{left:calc(var(--gut) + 1.8vw);right:calc(var(--gut) + 1.8vw);bottom:calc(4.5vh + 3.4vh);display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:3vw}
+  body[data-ht="c"] .hero .hl .t-h3{font-size:3vw;line-height:1.14;grid-row:1/3}
+  body[data-ht="c"] .hero .hl .t-b1{font-size:.95vw;margin:0 0 1.3em;text-align:right;opacity:.9}
+  body[data-ht="c"] .hero .hl .cta{margin:0;justify-self:end}
+  body[data-ht="c"] .hero .note.bl.nb{left:50%;transform:translateX(-50%);bottom:calc(4.5vh - .75em);background:none;font-size:.74vw;padding:0 1em}
+  /* d · LINE: one hairline across the bottom; treatments above it, title and button on it */
+  body[data-ht="d"] .hero .hl{left:var(--gut);right:var(--gut);bottom:5vh;display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:3vw;border-top:1px solid rgba(255,255,255,.5);padding-top:3vh}
+  body[data-ht="d"] .hero .hl .t-h3{font-size:2.5vw;white-space:nowrap;line-height:1}
+  body[data-ht="d"] .hero .hl .t-h3 em{margin:0 0 0 .3em}
+  body[data-ht="d"] .hero .hl .t-b1{font-size:.95vw;margin:0;max-width:27em;opacity:.9}
+  body[data-ht="d"] .hero .hl .cta{margin:0}
+  body[data-ht="d"] .hero .mix{display:flex;justify-content:space-between;position:absolute;z-index:2;left:var(--gut);right:var(--gut);bottom:20vh;color:#fff;font-size:.8vw;animation:none}
+  body[data-ht="d"] .hero .mix b{font-weight:400;opacity:.6;margin-right:.9em}
+  body[data-ht="d"] .hero .note.mr{display:none}
+  body[data-ht="d"] .hero .note.bl.nb{bottom:auto;top:12vh;font-size:.78vw}
+  /* e · BIG: the title very large and light across the foot of the film */
+  body[data-ht="e"] .hero .hl{left:var(--gut);right:var(--gut);bottom:4.5vh;display:grid;grid-template-columns:1fr auto;align-items:end;row-gap:2.2vh}
+  body[data-ht="e"] .hero .hl .t-h3{grid-column:1/-1;grid-row:2;font-size:8.3vw;line-height:.98;white-space:nowrap;display:flex;align-items:center;justify-content:space-between}
+  body[data-ht="e"] .hero .hl .t-h3 em{font-size:.4em;margin:0}
+  body[data-ht="e"] .hero .hl .t-b1{grid-row:1;font-size:.98vw;margin:0;opacity:.9}
+  body[data-ht="e"] .hero .hl .cta{grid-row:1;margin:0}
+  body[data-ht="e"] .hero .note.mr{font-size:.78vw;top:40%}
+  body[data-ht="e"] .hero .note.bl.nb{bottom:auto;top:12vh;font-size:.78vw}
+  body[data-ht="e"] .hero::after{background:linear-gradient(0deg,rgba(12,26,44,.62),rgba(12,26,44,0) 50%),linear-gradient(180deg,rgba(12,26,44,.28),rgba(12,26,44,0) 22%)}
+  /* f · INDEX: the six treatments as a large mono index at the left, the title quiet at the right */
+  body[data-ht="f"] .hero .note.mr{left:var(--gut);right:auto;text-align:left;top:50%;transform:translateY(-50%);font-size:1.5vw;line-height:2.05;letter-spacing:.095em}
+  body[data-ht="f"] .hero .note.mr b{font-size:.5em;vertical-align:.9em;margin-right:1.4em}
+  body[data-ht="f"] .hero .hl{right:var(--gut);bottom:6vh;text-align:right}
+  body[data-ht="f"] .hero .hl .t-h3{font-size:2.5vw;line-height:1.2}
+  body[data-ht="f"] .hero .hl .t-b1{font-size:.95vw;margin:1em 0 1.5em;opacity:.9}
+  body[data-ht="f"] .hero .note.bl.nb{bottom:6vh;font-size:.78vw}
+  body[data-ht="f"] .hero::after{background:linear-gradient(90deg,rgba(12,26,44,.5),rgba(12,26,44,0) 46%),linear-gradient(0deg,rgba(12,26,44,.5),rgba(12,26,44,0) 40%)}
+  /* g · MONO HEADLINE: the title itself in light mono capitals (outside the type rules; shown because he asked for mono and light) */
+  body[data-ht="g"] .hero .hl{left:0;right:0;bottom:9vh;text-align:center}
+  body[data-ht="g"] .hero .hl .t-h3{font-size:2.5vw;line-height:1.5}
+  body[data-ht="g"] .hero .hl .t-h3 .ty-h1,body[data-ht="g"] .hero .hl .t-h3 em{font-family:var(--mono);font-weight:300;text-transform:uppercase;letter-spacing:.2em}
+  body[data-ht="g"] .hero .hl .t-h3 .ty-h1{display:block}
+  body[data-ht="g"] .hero .hl .t-h3 em{padding:.12em .7em .06em .9em;margin-top:.3em}
+  body[data-ht="g"] .hero .hl .t-b1{font-size:.95vw;margin:1.6em 0 1.6em;opacity:.9}
+  body[data-ht="g"] .hero .hl .t-b1 br{display:none}
+  body[data-ht="g"] .hero .note.mr{font-size:.78vw}
+  body[data-ht="g"] .hero .note.bl.nb{bottom:4.5vh;font-size:.78vw}
+}
