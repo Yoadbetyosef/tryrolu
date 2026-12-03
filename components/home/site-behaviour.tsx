@@ -107,7 +107,7 @@ function fxBar() {
   });
   document.body.appendChild(bar);
   const m = /^#fx-([a-e])$/.exec(location.hash);
-  set(m ? m[1] : "a");
+  set(m ? m[1] : (document.body.dataset.fx || ""));
 }
 
 // The soft copy of the home film under the cards keeps time with the film above it; and for the "on the film" layouts
@@ -164,7 +164,7 @@ export function SiteBehaviour() {
     headerOnScrollUp();
     initHome();
     filmMeetsCards();
-    fxBar();
+    if (/[?&]fx\b/.test(location.search)) fxBar(); // the other four ways stay one address away: add ?fx to the address
     // the photos come first; films start once the page itself has loaded
     if (document.readyState === "complete") films();
     else window.addEventListener("load", films, { once: true });
