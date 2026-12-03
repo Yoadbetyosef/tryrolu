@@ -762,7 +762,7 @@ body[data-mn="4"] .mn-t{font-family:var(--body);letter-spacing:-.03em}
 body[data-mn="4"] .mn-t em{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:.02em .5em .1em;margin-left:.12em}
 body[data-mn="2"] .hero .mn,body[data-mn="4"] .hero .mn,body[data-mn="5"] .hero .mn{left:0;right:0;text-align:center}
 @media (min-width:761px){
-  body[data-mn] .hero .mn{left:4.2vw;bottom:calc(8vw + 7.15vw + 2.6vw)}
+  body[data-mn] .hero .mn{left:4.2vw;bottom:calc(8vw + var(--bh,7.15vw) + 2.6vw)}
   body[data-mn] .mn-t{font-size:2vw}
   body[data-mn] .mn-s{font-size:1.05vw;margin-top:.9vw}
   body[data-mn="2"] .mn-t{font-size:1.05vw}
@@ -782,17 +782,78 @@ body[data-mn="2"] .hero .mn,body[data-mn="4"] .hero .mn,body[data-mn="5"] .hero 
   body[data-mn] .hero .hbtn span{font-family:var(--body);font-size:15px;letter-spacing:-.02em;white-space:nowrap}
   body[data-mn] .hero .hbtn svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.3;flex:none}
   body[data-mn] .hero .hbtn img{margin-left:auto;height:30px;width:auto;filter:drop-shadow(0 3px 5px rgba(10,20,35,.3))}
-  body[data-mn] .hero .mn{left:18px;right:18px;bottom:calc(18px + 54px*3 + 16px + 22px)}
+  body[data-mn] .hero .mn{left:18px;right:18px;bottom:calc(18px + var(--mbh,178px) + 22px)}
   body[data-mn] .mn-t{font-size:23px}
   body[data-mn] .mn-s{font-size:13px;margin-top:9px}
   body[data-mn="2"] .mn-t{font-size:12px}
   body[data-mn="2"] .mn-s{margin-top:11px}
   body[data-mn="3"] .hero .mn{top:0;bottom:0}
   body[data-mn="3"] .mn-t{position:absolute;left:0;top:88px;font-size:20px}
-  body[data-mn="3"] .mn-s{position:absolute;left:0;bottom:calc(18px + 54px*3 + 16px + 20px);margin:0}
+  body[data-mn="3"] .mn-s{position:absolute;left:0;bottom:calc(18px + var(--mbh,178px) + 20px);margin:0}
   body[data-mn="4"] .mn-t{font-size:26px}
   body[data-mn="5"] .hero .mn{bottom:auto;top:44%;transform:translateY(-50%)}
   body[data-mn="5"] .mn-t{font-size:18px}
   body[data-mn="5"] .mn-s{font-size:12px}
   body[data-mn][data-mh2="cover"]:not(.scrolled):not(.nav-open) .menu .lk{opacity:1;pointer-events:auto}
+}
+
+/* HOME · round 14: the three ice buttons (Lose weight · Balance your hormones · Age well), each with its own picture:
+   the upright black-capped bottle, a swipe of cream, the aqua lozenge. body[data-hb]; unset = the buttons at their earlier size.
+   1 refined: a little smaller, each picture at its own right size · 2 pop-out: the pictures rise out of the ice ·
+   3 pills: slim rounded pills, picture first · 4 tiles: three small ice tiles */
+.hero .hbtn a:nth-child(3) img{transform:rotate(-6deg)}
+@media (min-width:761px){
+  body[data-hb="1"] .hero,body[data-hb="2"] .hero{--bh:6.1vw}
+  body[data-hb="1"] .hero .hbtn,body[data-hb="2"] .hero .hbtn{left:9vw;right:9vw;gap:1vw}
+  body[data-hb="1"] .hero .hbtn a,body[data-hb="2"] .hero .hbtn a{height:6.1vw;border-radius:1.15vw;padding:0 1.9vw 0 1.6vw}
+  body[data-hb="1"] .hero .hbtn span,body[data-hb="2"] .hero .hbtn span{font-size:1.22vw}
+  body[data-hb="1"] .hero .hbtn a:nth-child(1) img{height:4.5vw}
+  body[data-hb="1"] .hero .hbtn a:nth-child(2) img{height:3.7vw}
+  body[data-hb="1"] .hero .hbtn a:nth-child(3) img{height:2.9vw}
+  body[data-hb="2"] .hero .hbtn a:nth-child(1) img{height:8vw;margin-top:-3.1vw;filter:drop-shadow(0 .7vw .8vw rgba(10,20,35,.38))}
+  body[data-hb="2"] .hero .hbtn a:nth-child(2) img{height:5.6vw;margin-top:-1.3vw;margin-right:-.4vw;filter:drop-shadow(0 .6vw .7vw rgba(10,20,35,.34))}
+  body[data-hb="2"] .hero .hbtn a:nth-child(3) img{height:3.9vw;margin-top:-1.5vw;transform:rotate(-12deg);filter:drop-shadow(0 .6vw .7vw rgba(10,20,35,.36))}
+  body[data-hb="3"] .hero{--bh:4.7vw}
+  body[data-hb="3"] .hero .hbtn{display:flex;justify-content:center;gap:.9vw}
+  body[data-hb="3"] .hero .hbtn a{height:4.7vw;border-radius:999px;padding:0 1.9vw 0 1.1vw;gap:.9vw}
+  body[data-hb="3"] .hero .hbtn span{font-size:1.15vw}
+  body[data-hb="3"] .hero .hbtn img{order:-1;margin:0}
+  body[data-hb="3"] .hero .hbtn a:nth-child(1) img{height:3.5vw}
+  body[data-hb="3"] .hero .hbtn a:nth-child(2) img{height:3vw}
+  body[data-hb="3"] .hero .hbtn a:nth-child(3) img{height:2.5vw}
+  body[data-hb="4"] .hero{--bh:10.4vw}
+  body[data-hb="4"] .hero .hbtn{display:flex;justify-content:center;gap:1vw}
+  body[data-hb="4"] .hero .hbtn a{position:relative;width:13.4vw;height:10.4vw;padding:1.15vw 1.2vw;border-radius:1.3vw;align-items:flex-end;gap:.6vw}
+  body[data-hb="4"] .hero .hbtn span{font-size:1.12vw;white-space:normal;line-height:1.15}
+  body[data-hb="4"] .hero .hbtn svg{margin-bottom:.22vw}
+  body[data-hb="4"] .hero .hbtn img{position:absolute;right:1.1vw;top:1vw;margin:0}
+  body[data-hb="4"] .hero .hbtn a:nth-child(1) img{height:5.8vw}
+  body[data-hb="4"] .hero .hbtn a:nth-child(2) img{height:4.6vw}
+  body[data-hb="4"] .hero .hbtn a:nth-child(3) img{height:3.5vw}
+}
+@media (max-width:760px){
+  body[data-hb="1"] .hero,body[data-hb="2"] .hero{--mbh:166px}
+  body[data-hb="1"] .hero .hbtn a,body[data-hb="2"] .hero .hbtn a{height:50px}
+  body[data-hb="1"] .hero .hbtn a:nth-child(1) img{height:38px}
+  body[data-hb="1"] .hero .hbtn a:nth-child(2) img{height:31px}
+  body[data-hb="1"] .hero .hbtn a:nth-child(3) img{height:24px}
+  body[data-hb="2"] .hero .hbtn a:nth-child(1) img{height:62px;margin-top:-18px}
+  body[data-hb="2"] .hero .hbtn a:nth-child(2) img{height:44px;margin-top:-6px}
+  body[data-hb="2"] .hero .hbtn a:nth-child(3) img{height:30px;margin-top:-6px;transform:rotate(-12deg)}
+  body[data-hb="3"] .hero{--mbh:154px}
+  body[data-hb="3"] .hero .hbtn{align-items:center}
+  body[data-hb="3"] .hero .hbtn a{height:46px;border-radius:999px;padding:0 20px 0 12px}
+  body[data-hb="3"] .hero .hbtn img{order:-1;margin:0}
+  body[data-hb="3"] .hero .hbtn a:nth-child(1) img{height:34px}
+  body[data-hb="3"] .hero .hbtn a:nth-child(2) img{height:28px}
+  body[data-hb="3"] .hero .hbtn a:nth-child(3) img{height:23px}
+  body[data-hb="4"] .hero{--mbh:108px}
+  body[data-hb="4"] .hero .hbtn{flex-direction:row}
+  body[data-hb="4"] .hero .hbtn a{position:relative;flex:1 1 0;min-width:0;height:108px;padding:10px 11px;align-items:flex-end}
+  body[data-hb="4"] .hero .hbtn span{font-size:13px;white-space:normal;line-height:1.15}
+  body[data-hb="4"] .hero .hbtn svg{display:none}
+  body[data-hb="4"] .hero .hbtn img{position:absolute;right:9px;top:9px;margin:0}
+  body[data-hb="4"] .hero .hbtn a:nth-child(1) img{height:52px}
+  body[data-hb="4"] .hero .hbtn a:nth-child(2) img{height:42px}
+  body[data-hb="4"] .hero .hbtn a:nth-child(3) img{height:32px}
 }

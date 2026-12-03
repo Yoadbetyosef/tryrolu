@@ -88,6 +88,27 @@ function headerOnScrollUp() {
   }, { passive: true });
 }
 
+// Preview only (round 14): the three ice buttons. ?hb=1..4 picks one (also on a phone; 0 = the earlier size); the bar switches on a computer.
+function hbBar() {
+  const opts: [string, string][] = [["", "Same size"], ["1", "1 Refined"], ["2", "2 Pop-out"], ["3", "3 Pills"], ["4", "4 Tiles"]];
+  const bar = document.createElement("div");
+  bar.className = "hvb";
+  const set = (id: string) => {
+    if (id) document.body.dataset.hb = id; else delete document.body.dataset.hb;
+    Array.from(bar.children).forEach((b, k) => b.setAttribute("aria-pressed", String(opts[k][0] === id)));
+    try { history.replaceState(null, "", "?hb=" + (id || "0")); } catch { /* ignore */ }
+  };
+  opts.forEach(([id, n]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = n;
+    b.addEventListener("click", () => set(id));
+    bar.appendChild(b);
+  });
+  document.body.appendChild(bar);
+  const m = /[?&]hb=([0-4])/.exec(location.search);
+  set(m ? (m[1] === "0" ? "" : m[1]) : "1");
+}
+
 // Preview only (round 13): the minimal first screens. ?mn=1..5 picks one (also on a phone); the bar switches on a computer.
 function mnBar() {
   const opts: [string, string][] = [["", "Live"], ["1", "1 Whisper"], ["2", "2 Mono"], ["3", "3 Split"], ["4", "4 Oval"], ["5", "5 Centre"]];
@@ -185,6 +206,7 @@ export function SiteBehaviour() {
     headerOnScrollUp();
     initHome();
     filmMeetsCards();
+    hbBar();
     if (/[?&]mn\b/.test(location.search)) mnBar(); // the other minimal first screens stay one address away: add ?mn=1..5 (0 = the earlier first screen)
     if (/[?&]fx\b/.test(location.search)) fxBar(); // the other four ways stay one address away: add ?fx to the address
     // the photos come first; films start once the page itself has loaded
