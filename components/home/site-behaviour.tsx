@@ -38,7 +38,7 @@ function films() {
   // The home film waits for the yellow opening to finish and then starts from its first frame,
   // so its opening moment is never played behind the opening screen.
   const root = document.documentElement;
-  const homeFilm = document.querySelector<HTMLVideoElement>(".ph-film");
+  const homeFilm = document.querySelector<HTMLVideoElement>(innerWidth <= 760 ? ".ph-film-m" : ".ph-film");
   const play = (v: HTMLVideoElement) => {
     if (v === homeFilm && root.classList.contains("introing")) return;
     v.muted = true;
