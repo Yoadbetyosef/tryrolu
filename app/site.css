@@ -588,10 +588,6 @@ body.hdr-hide:not(.nav-open) .menu{transform:translateY(-105%)}
   body[data-hv="7"] .hero .note.mr{display:none}
   body[data-hv="7"] .hero .note.bl.nb{bottom:auto;top:13vh}
 }
-.hvb{position:fixed;z-index:90;left:50%;top:16px;transform:translateX(-50%);display:flex;gap:2px;align-items:center;background:#242424;color:#F9F6EA;border-radius:999px;padding:5px;font-family:var(--mono);font-size:11px;letter-spacing:.095em;text-transform:uppercase;white-space:nowrap;box-shadow:0 6px 24px rgba(0,0,0,.3)}
-.hvb button{font:inherit;text-transform:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;border-radius:999px;padding:.75em 1em;cursor:pointer}
-.hvb button[aria-pressed="true"]{background:#EFFF00;color:#242424}
-@media (max-width:760px){.hvb{display:none}}
 
 /* HOME, computers · round 10: the film stays full screen; only the lettering over it changes (body[data-ht="a".."g"]; unset = as live).
    Existing words only, light and mono-led. a quiet · b centre · c frame · d line · e big · f index · g mono headline (g sets the headline in mono, which is outside the type rules) */
@@ -670,7 +666,7 @@ body.hdr-hide:not(.nav-open) .menu{transform:translateY(-105%)}
 /* HOME, computers · round 11 (after the "motivated" first screen he sent): the film full screen, a large light title low at the left,
    and frosted "ice" buttons along the bottom, each with one of our lozenges. Every size is that screen's own proportion, in vw:
    side margin 4.2 · button 29.6 wide, 7.15 high, 1.2 apart, 8 from the bottom · lozenge 3.8 · label 1.35 · title 3.5 · sentence 1.35.
-   body[data-ht="m3"] = three buttons, mono labels · "m3s" = the same with sentence-case labels · "m6" = all six treatments. */
+   body[data-ht="m3"] = three buttons (LIVE; set as data-ht in lib/body-attrs.json, remove it there to get the earlier first screen back) · "m6" = all six treatments. */
 .hero .hbtn{display:none}
 @media (min-width:761px){
   body[data-ht^="m"] .hero{--mg:4.2vw}
