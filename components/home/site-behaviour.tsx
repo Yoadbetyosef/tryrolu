@@ -88,6 +88,27 @@ function headerOnScrollUp() {
   }, { passive: true });
 }
 
+// Preview only (round 13): the minimal first screens. ?mn=1..5 picks one (also on a phone); the bar switches on a computer.
+function mnBar() {
+  const opts: [string, string][] = [["", "Live"], ["1", "1 Whisper"], ["2", "2 Mono"], ["3", "3 Split"], ["4", "4 Oval"], ["5", "5 Centre"]];
+  const bar = document.createElement("div");
+  bar.className = "hvb";
+  const set = (id: string) => {
+    if (id) document.body.dataset.mn = id; else delete document.body.dataset.mn;
+    Array.from(bar.children).forEach((b, k) => b.setAttribute("aria-pressed", String(opts[k][0] === id)));
+    try { history.replaceState(null, "", id ? "?mn=" + id : location.pathname); } catch { /* ignore */ }
+  };
+  opts.forEach(([id, n]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = n;
+    b.addEventListener("click", () => set(id));
+    bar.appendChild(b);
+  });
+  document.body.appendChild(bar);
+  const m = /[?&]mn=([0-5])/.exec(location.search);
+  set(m ? (m[1] === "0" ? "" : m[1]) : "1");
+}
+
 // Preview only (round 12): how the home film meets the cards. Not for the live site.
 function fxBar() {
   const opts: [string, string][] = [["", "Live"], ["a", "A Living ice"], ["b", "B On the film"], ["c", "C On the film, dim"], ["d", "D Clean"], ["e", "E Sky"]];
@@ -164,6 +185,7 @@ export function SiteBehaviour() {
     headerOnScrollUp();
     initHome();
     filmMeetsCards();
+    mnBar();
     if (/[?&]fx\b/.test(location.search)) fxBar(); // the other four ways stay one address away: add ?fx to the address
     // the photos come first; films start once the page itself has loaded
     if (document.readyState === "complete") films();

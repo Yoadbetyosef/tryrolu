@@ -746,3 +746,53 @@ body.hdr-hide:not(.nav-open) .menu{transform:translateY(-105%)}
    To go back to the photo: remove the <video class="ph-film-m"> in components/home/hero.tsx and point the phone <source> back to hero-woman-mobile.jpg. */
 .hero .ph-film-m{display:none}
 @media (max-width:760px){.hero .ph-film-m{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}}
+
+/* HOME · round 13, minimal first screen (body[data-mn="1".."5"], computers and phones; unset = as live). The film is the star:
+   a small "a better way to be you", one sentence under it, and the three ice buttons. Everything else on the first screen steps aside.
+   1 whisper: low at the left, H1 face small · 2 mono: H2 mono caps, centred · 3 split: title left, sentence right, one line ·
+   4 oval: H3 lower case with the outlined oval, centred · 5 centre stage: title in the middle of the film */
+.hero .mn{display:none}
+body[data-mn] .hero .mn{display:block;position:absolute;z-index:3;color:#fff;pointer-events:none}
+body[data-mn] .hero .hl,body[data-mn] .hero .mast,body[data-mn] .hero .mix,body[data-mn] .hero .note,body[data-mn] .hero .mtk,body[data-mn] .hero .mq{display:none!important}
+.mn-t{font-family:var(--breit);font-weight:400;letter-spacing:-.02em;line-height:1.1}
+.mn-t em{font-style:normal}
+.mn-s{font-family:var(--body);letter-spacing:-.03em;line-height:1.38;opacity:.92}
+body[data-mn="2"] .mn-t{font-family:var(--mono);font-weight:300;text-transform:uppercase;letter-spacing:.095em}
+body[data-mn="4"] .mn-t{font-family:var(--body);letter-spacing:-.03em}
+body[data-mn="4"] .mn-t em{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:.02em .5em .1em;margin-left:.12em}
+body[data-mn="2"] .hero .mn,body[data-mn="4"] .hero .mn,body[data-mn="5"] .hero .mn{left:0;right:0;text-align:center}
+@media (min-width:761px){
+  body[data-mn] .hero .mn{left:4.2vw;bottom:calc(8vw + 7.15vw + 2.6vw)}
+  body[data-mn] .mn-t{font-size:2vw}
+  body[data-mn] .mn-s{font-size:1.05vw;margin-top:.9vw}
+  body[data-mn="2"] .mn-t{font-size:1.05vw}
+  body[data-mn="2"] .mn-s{font-size:1vw;margin-top:1vw}
+  body[data-mn="3"] .hero .mn{right:4.2vw;display:flex;justify-content:space-between;align-items:flex-end}
+  body[data-mn="3"] .mn-t{font-size:1.7vw}
+  body[data-mn="3"] .mn-s{margin:0;text-align:right}
+  body[data-mn="4"] .mn-t{font-size:2.5vw}
+  body[data-mn="5"] .hero .mn{bottom:auto;top:50%;transform:translateY(-50%)}
+  body[data-mn="5"] .mn-t{font-size:1.6vw}
+  body[data-mn="5"] .mn-s{font-size:.95vw}
+}
+@media (max-width:760px){
+  body[data-mn] .hero .hbtn{display:flex;flex-direction:column;gap:8px;position:absolute;z-index:3;left:14px;right:14px;bottom:18px}
+  body[data-mn] .hero .hbtn a:not(.p3){display:none}
+  body[data-mn] .hero .hbtn a{display:flex;align-items:center;gap:10px;height:54px;padding:0 16px 0 16px;border-radius:14px;color:#fff;text-decoration:none;background:linear-gradient(120deg,rgba(255,255,255,.2),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.24);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2)}
+  body[data-mn] .hero .hbtn span{font-family:var(--body);font-size:15px;letter-spacing:-.02em;white-space:nowrap}
+  body[data-mn] .hero .hbtn svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.3;flex:none}
+  body[data-mn] .hero .hbtn img{margin-left:auto;height:30px;width:auto;filter:drop-shadow(0 3px 5px rgba(10,20,35,.3))}
+  body[data-mn] .hero .mn{left:18px;right:18px;bottom:calc(18px + 54px*3 + 16px + 22px)}
+  body[data-mn] .mn-t{font-size:23px}
+  body[data-mn] .mn-s{font-size:13px;margin-top:9px}
+  body[data-mn="2"] .mn-t{font-size:12px}
+  body[data-mn="2"] .mn-s{margin-top:11px}
+  body[data-mn="3"] .hero .mn{top:0;bottom:0}
+  body[data-mn="3"] .mn-t{position:absolute;left:0;top:88px;font-size:20px}
+  body[data-mn="3"] .mn-s{position:absolute;left:0;bottom:calc(18px + 54px*3 + 16px + 20px);margin:0}
+  body[data-mn="4"] .mn-t{font-size:26px}
+  body[data-mn="5"] .hero .mn{bottom:auto;top:44%;transform:translateY(-50%)}
+  body[data-mn="5"] .mn-t{font-size:18px}
+  body[data-mn="5"] .mn-s{font-size:12px}
+  body[data-mn][data-mh2="cover"]:not(.scrolled):not(.nav-open) .menu .lk{opacity:1;pointer-events:auto}
+}
