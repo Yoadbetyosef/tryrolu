@@ -258,7 +258,7 @@ export function SiteBehaviour() {
     startHomeFilm();
     initHome();
     filmMeetsCards();
-    introBar();
+    if (/[?&]intro=/.test(location.search)) introBar(); // the openings that were tried: add ?intro=a..f
     if (/[?&]hb\b/.test(location.search)) hbBar(); // the other button designs stay one address away: add ?hb=1..4 (0 = the earlier size)
     if (/[?&]mn\b/.test(location.search)) mnBar(); // the other minimal first screens stay one address away: add ?mn=1..5 (0 = the earlier first screen)
     if (/[?&]fx\b/.test(location.search)) fxBar(); // the other four ways stay one address away: add ?fx to the address
