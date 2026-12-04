@@ -945,3 +945,12 @@ body[data-mn="8"] .hero .mn,body[data-mn="9"] .hero .mn{text-align:left}
 /* The treatment-cards section (the ice with the five cards and its small print) is switched off: after the film the page goes straight
    to the white line of press logos. body[data-nc="1"] in lib/body-attrs.json; remove that attribute to bring the section back exactly as it was. */
 body[data-nc="1"] .ice{display:none}
+
+/* Phones: the title sits in the middle, a little larger, on two lines ("a better way to" / the oval "be you"), the sentence centred under it.
+   (Computers keep the title at the left on the logo's line.) */
+@media (max-width:760px){
+  body[data-mn="8"] .hero .mn{text-align:center;left:14px;right:14px}
+  body[data-mn="8"] .mn-t{font-size:30px;line-height:1.2}
+  body[data-mn="8"] .mn-t em{display:table;margin:.34em auto 0;padding:.3em .95em .38em}
+  body[data-mn="8"] .mn-s{font-size:14px;margin-top:16px}
+}
