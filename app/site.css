@@ -916,3 +916,9 @@ html[data-in="f"] .in-mk{fill:var(--yellow)}
 /* Option: the three button labels in the H2 mono (light, caps, tracked) instead of Supreme. body[data-bm="1"] */
 @media (min-width:761px){body[data-bm="1"] .hero .hbtn a:nth-child(n) span{font-family:var(--mono);font-weight:300;text-transform:uppercase;letter-spacing:.095em;font-size:.9vw}}
 @media (max-width:760px){body[data-bm="1"] .hero .hbtn a:nth-child(n) span{font-family:var(--mono);font-weight:300;text-transform:uppercase;letter-spacing:.095em;font-size:11.5px}}
+
+/* Title, round 16: the face of 5 (the H1 face) set the way 4 is: centred above the buttons at 4's size. 6 = with the oval round "be you" · 7 = without */
+body[data-mn="6"] .hero .mn,body[data-mn="7"] .hero .mn{left:0;right:0;text-align:center}
+body[data-mn="6"] .mn-t em{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:.12em .55em .16em;margin-left:.14em}
+@media (min-width:761px){body[data-mn="6"] .mn-t,body[data-mn="7"] .mn-t{font-size:2.2vw}}
+@media (max-width:760px){body[data-mn="6"] .mn-t,body[data-mn="7"] .mn-t{font-size:22px}}

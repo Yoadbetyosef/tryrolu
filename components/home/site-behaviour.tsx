@@ -162,7 +162,7 @@ function hbBar() {
 
 // Preview only (round 13): the minimal first screens. ?mn=1..5 picks one (also on a phone); the bar switches on a computer.
 function mnBar() {
-  const opts: [string, string][] = [["", "Live"], ["1", "1 Whisper"], ["2", "2 Mono"], ["3", "3 Split"], ["4", "4 Oval"], ["5", "5 Centre"]];
+  const opts: [string, string][] = [["", "Live"], ["1", "1 Whisper"], ["2", "2 Mono"], ["3", "3 Split"], ["4", "4 Oval"], ["5", "5 Centre"], ["6", "6 Like 4, font of 5"], ["7", "7 Same, no oval"]];
   const bar = document.createElement("div");
   bar.className = "hvb";
   const set = (id: string) => {
@@ -182,8 +182,8 @@ function mnBar() {
   const setBm = (on: boolean) => { if (on) document.body.dataset.bm = "1"; else delete document.body.dataset.bm; bm.setAttribute("aria-pressed", String(on)); };
   bm.addEventListener("click", () => setBm(document.body.dataset.bm !== "1"));
   bm.style.marginLeft = "10px";
-  setBm(/[?&]bm=1/.test(location.search));
-  const m = /[?&]mn=([0-5])/.exec(location.search);
+  setBm(document.body.dataset.bm === "1" || /[?&]bm=1/.test(location.search));
+  const m = /[?&]mn=([0-7])/.exec(location.search);
   set(m ? (m[1] === "0" ? "" : m[1]) : (document.body.dataset.mn || ""));
   bar.appendChild(bm);
   document.body.appendChild(bar);
