@@ -162,7 +162,7 @@ function hbBar() {
 
 // Preview only (round 13): the minimal first screens. ?mn=1..5 picks one (also on a phone); the bar switches on a computer.
 function mnBar() {
-  const opts: [string, string][] = [["", "Live"], ["1", "1 Whisper"], ["2", "2 Mono"], ["3", "3 Split"], ["4", "4 Oval"], ["5", "5 Centre"], ["6", "6 Like 4, font of 5"], ["7", "7 Same, no oval"], ["8", "8 Left, oval"], ["9", "9 Left, oval in Supreme"]];
+  const opts: [string, string][] = [["", "Live"], ["1", "1 Whisper"], ["2", "2 Mono"], ["3", "3 Split"], ["4", "4 Oval"], ["5", "5 Centre"], ["6", "6 Like 4, font of 5"], ["7", "7 Same, no oval"], ["8", "8 At the left"], ["9", "9 Left, true oval"]];
   const bar = document.createElement("div");
   bar.className = "hvb";
   const set = (id: string) => {
