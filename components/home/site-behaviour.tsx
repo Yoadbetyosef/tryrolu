@@ -270,7 +270,7 @@ export function SiteBehaviour() {
       document.querySelectorAll<HTMLAnchorElement>('a[href="#treat"]').forEach((a) => {
         if (!glpOff) { a.setAttribute("href", "#glp"); return; }
         const first = a.matches(".hbtn a:first-child");
-        a.setAttribute("href", first ? "#bmi" : "https://tryrolu.com/intake");
+        a.setAttribute("href", first && document.body.dataset.nt !== "1" ? "#bmi" : "https://tryrolu.com/intake");
       });
     }
     startHomeFilm();

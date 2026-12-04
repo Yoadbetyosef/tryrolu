@@ -533,3 +533,9 @@ body .nv .t-h1{font-family:var(--mono);text-transform:uppercase;letter-spacing:.
    To bring the film back, put this inside .tl-film in lib/next-section-html.ts:
    <video src="/assets/vid/rolu-bottle.mp4" poster="/assets/img/rolu-bottle-poster.jpg" loop muted playsinline preload="none"></video> */
 .ns .tl-film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+
+/* The BMI / "You could lose" block is switched off (its three cards and small print), but its colour stays as the end of the page.
+   body[data-nt="1"] in lib/body-attrs.json; remove that attribute to bring the cards back exactly as they were. */
+body[data-nt="1"] .tl .tl-grid,body[data-nt="1"] .tl .tl-fine{display:none}
+body[data-nt="1"] .tl{min-height:34vw}
+@media (max-width:760px){body[data-nt="1"] .tl{min-height:70vw}}
