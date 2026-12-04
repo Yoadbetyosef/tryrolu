@@ -120,17 +120,17 @@ function pairStudio() {
   const bx = document.querySelector<HTMLElement>(".bx");
   if (!bx) return;
   type S = Record<string, number>;
-  const base: S = { gap: 5, off: 6, hw: 26, hh: 32.5, ww: 26, wh: 32.5, hz: 1, hx: 50, hy: 50, wz: 1, wx: 45, wy: 40, hf: 1, wf: -1, sw: 0, fr: 0, nf: 0, fl: 0 };
+  const base: S = { gap: 4, off: 6, hw: 24, hh: 30, ww: 40, wh: 29.8, hz: 1, hx: 50, hy: 50, wz: 1, wx: 50, wy: 50, hf: 1, wf: 1, sw: 0, fr: 0, nf: 0, fl: 0 };
   const presets: [string, Partial<S>][] = [
     ["1 מדורג", {}],
-    ["2 קרובים", { gap: 1.2, off: 4, hw: 28, hh: 35, ww: 28, wh: 35 }],
-    ["3 תמונה אחת", { gap: 0, off: 0, hw: 30, hh: 36, ww: 30, wh: 36 }],
-    ["4 חופפים", { gap: -5, off: 11, hw: 22, hh: 27.5, ww: 40, wh: 32, wx: 40, fr: 0 }],
-    ["5 קלוז־אפ", { gap: 1.2, off: 3, hw: 24, hh: 32, ww: 24, wh: 32, hz: 1.7, hx: 42, hy: 24, wz: 1.9, wx: 44, wy: 24 }],
-    ["6 היא רחבה", { gap: 4, off: 7, hw: 24, hh: 30, ww: 40, wh: 30, wx: 40, wy: 40 }],
-    ["7 היא משמאל", { sw: 1, hf: -1, wf: 1, off: 6 }],
-    ["8 בלי מסגרות", { nf: 1, fl: 0.5, gap: -7, off: -4.8, hw: 30, hh: 37.5, ww: 44, wh: 32.7, wx: 50, wy: 50, fr: 1 }],
-    ["9 בלי מסגרות, קרוב", { nf: 1, fl: 0.5, gap: -9, off: 0, hw: 30, hh: 36, ww: 34, wh: 36, hz: 1.25, hx: 40, hy: 20, wz: 1.5, wx: 46, wy: 15, fr: 1 }],
+    ["2 קרובים", { gap: 1.2, off: 4, hw: 24, hh: 30, ww: 40.3, wh: 30 }],
+    ["3 תמונה אחת", { gap: 0, off: 0, hw: 25, hh: 31.2, ww: 42, wh: 31.2 }],
+    ["4 חופפים", { gap: -5, off: 11, hw: 22, hh: 27.5, ww: 40, wh: 29.8 }],
+    ["5 קלוז־אפ", { gap: 1.2, off: 3, hw: 24, hh: 32, ww: 24, wh: 32, hz: 1.7, hx: 42, hy: 24, wz: 1.9, wx: 56, wy: 24 }],
+    ["6 היא בראי", { wf: -1 }],
+    ["7 היא משמאל, הוא בראי", { sw: 1, hf: -1, off: -6 }],
+    ["8 בלי מסגרות", { nf: 1, fl: 0.5, gap: -7, off: -4.8, hw: 30, hh: 37.5, ww: 44, wh: 32.7, fr: 1 }],
+    ["9 בלי מסגרות, קרוב", { nf: 1, fl: 0.5, gap: -9, off: 0, hw: 30, hh: 36, ww: 34, wh: 36, hz: 1.25, hx: 40, hy: 20, wz: 1.5, wx: 54, wy: 15, fr: 1 }],
   ];
   let st: S = { ...base };
   const m = /#s=([^&]+)/.exec(location.hash);

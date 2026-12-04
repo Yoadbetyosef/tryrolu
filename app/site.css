@@ -1070,7 +1070,7 @@ body[data-pp="b"] .bx-c.her img.p2,body[data-pp="c"] .bx-c.her img.p2,body[data-
 
 /* Round 19 (preview): the pair — his own two photos only. Every size and crop is a number on .bx, so the
    studio panel can move and enlarge them. body[data-ps]; remove the attribute to go back to round 18. */
-body[data-ps] .bx{--u:1vw;--gap:5;--off:6;--hw:26;--hh:32.5;--ww:26;--wh:32.5;--hz:1;--hx:50;--hy:50;--wz:1;--wx:45;--wy:40;--hf:1;--wf:-1;gap:0!important;align-items:flex-start}
+body[data-ps] .bx{--u:1vw;--gap:4;--off:6;--hw:24;--hh:30;--ww:40;--wh:29.8;--hz:1;--hx:50;--hy:50;--wz:1;--wx:50;--wy:50;--hf:1;--wf:1;gap:0!important;align-items:flex-start}
 body[data-ps] .bx-c.him{width:calc(var(--hw)*var(--u))!important;margin-top:calc(max(var(--off),0)*var(--u))!important;order:0}
 body[data-ps] .bx-c.her{width:calc(var(--ww)*var(--u))!important;margin-top:calc(max(var(--off)*-1,0)*var(--u))!important;order:2;margin-left:calc(var(--gap)*var(--u))}
 body[data-ps] .bx[data-sw="1"] .bx-c.her{order:0;margin-left:0}
