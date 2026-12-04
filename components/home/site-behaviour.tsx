@@ -229,7 +229,7 @@ function filmMeetsCards() {
   if (film && cv && hero && innerWidth > 760) {
     const ctx = cv.getContext("2d");
     const paint = () => {
-      if (!ctx || document.body.dataset.fx !== "a" || !film.videoWidth) return;
+      if (!ctx || document.body.dataset.fx !== "a" || !film.videoWidth || !cv.offsetParent) return; // nothing to paint while the cards section is off
       if (cv.width !== 960) { cv.width = 960; cv.height = Math.round(960 * film.videoHeight / film.videoWidth); }
       if (cv.offsetHeight !== hero.offsetHeight) cv.style.height = hero.offsetHeight + "px";
       ctx.drawImage(film, 0, 0, cv.width, cv.height);
@@ -263,6 +263,8 @@ export function SiteBehaviour() {
     smoothScroll();
     restOffscreen();
     headerOnScrollUp();
+    // With the cards section off, everything that pointed at it (the three first-screen buttons, the menu) goes to the weight-loss block instead.
+    if (document.body.dataset.nc === "1") document.querySelectorAll('a[href="#treat"]').forEach((a) => a.setAttribute("href", "#glp"));
     startHomeFilm();
     initHome();
     filmMeetsCards();

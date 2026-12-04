@@ -941,3 +941,7 @@ body[data-mn="8"] .hero .mn,body[data-mn="9"] .hero .mn{text-align:left}
   body:is([data-mn="8"],[data-mn="9"]) .menu .lk .wm{width:74px!important;height:auto!important}
   body:is([data-mn="8"],[data-mn="9"]) .menu .lk .mk{width:23px!important;height:auto!important}
 }
+
+/* The treatment-cards section (the ice with the five cards and its small print) is switched off: after the film the page goes straight
+   to the white line of press logos. body[data-nc="1"] in lib/body-attrs.json; remove that attribute to bring the section back exactly as it was. */
+body[data-nc="1"] .ice{display:none}
