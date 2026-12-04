@@ -923,20 +923,21 @@ body[data-mn="6"] .mn-t em{display:inline-block;border:1px solid currentColor;bo
 @media (min-width:761px){body[data-mn="6"] .mn-t,body[data-mn="7"] .mn-t{font-size:2.2vw}}
 @media (max-width:760px){body[data-mn="6"] .mn-t,body[data-mn="7"] .mn-t{font-size:22px}}
 
-/* Title 8: the same title as 6 (same face, same size, oval) but set at the left, starting on the same line as the left edge of the first button */
-body[data-mn="8"] .mn-t em{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:.12em .55em .16em;margin-left:.14em}
-body[data-mn="8"] .hero .mn{text-align:left}
-@media (min-width:761px){body[data-mn="8"] .hero .mn{left:9vw;right:auto}body[data-mn="8"] .mn-t{font-size:2.2vw}}
-@media (max-width:760px){body[data-mn="8"] .hero .mn{left:14px;right:14px}body[data-mn="8"] .mn-t{font-size:22px}}
-
+/* Title 8 / 9: the same title as 6 (same size) set at the left, on the left edge of the first button. "be you" sits in the brand's oval:
+   a true ellipse with room round the words (the Heal'o H3 oval), not a pill. 8 = the title's own face inside · 9 = Supreme inside, as the book sets its oval lines */
+body[data-mn="8"] .mn-t em,body[data-mn="9"] .mn-t em{display:inline-block;border:1.5px solid currentColor;border-radius:50%;padding:.42em .95em .5em;margin:-.5em 0 -.5em .3em;vertical-align:middle;line-height:1}
+body[data-mn="9"] .mn-t em{font-family:var(--body);letter-spacing:-.03em;font-size:1.08em}
+body[data-mn="8"] .hero .mn,body[data-mn="9"] .hero .mn{text-align:left}
+@media (min-width:761px){body[data-mn="8"] .hero .mn,body[data-mn="9"] .hero .mn{left:9vw;right:auto}body[data-mn="8"] .mn-t,body[data-mn="9"] .mn-t{font-size:2.2vw}body[data-mn="8"] .mn-s,body[data-mn="9"] .mn-s{margin-top:1.5vw}}
+@media (max-width:760px){body[data-mn="8"] .hero .mn,body[data-mn="9"] .hero .mn{left:14px;right:14px}body[data-mn="8"] .mn-t,body[data-mn="9"] .mn-t{font-size:22px}body[data-mn="8"] .mn-s,body[data-mn="9"] .mn-s{margin-top:15px}}
 /* With title 8 the logo, the title, the sentence and the first button all start on one line (and the right side mirrors it); the logo is a little smaller */
 @media (min-width:761px){
-  body[data-mn="8"] .menu{padding-left:9vw!important;padding-right:9vw!important}
-  body[data-mn="8"] .menu .lk .wm{width:6.2vw!important;height:auto!important}
-  body[data-mn="8"] .menu .lk .mk{width:1.95vw!important;height:auto!important}
+  body:is([data-mn="8"],[data-mn="9"]) .menu{padding-left:9vw!important;padding-right:9vw!important}
+  body:is([data-mn="8"],[data-mn="9"]) .menu .lk .wm{width:6.2vw!important;height:auto!important}
+  body:is([data-mn="8"],[data-mn="9"]) .menu .lk .mk{width:1.95vw!important;height:auto!important}
 }
 @media (max-width:760px){
-  body[data-mn="8"] .menu{padding-left:14px!important;padding-right:14px!important}
-  body[data-mn="8"] .menu .lk .wm{width:74px!important;height:auto!important}
-  body[data-mn="8"] .menu .lk .mk{width:23px!important;height:auto!important}
+  body:is([data-mn="8"],[data-mn="9"]) .menu{padding-left:14px!important;padding-right:14px!important}
+  body:is([data-mn="8"],[data-mn="9"]) .menu .lk .wm{width:74px!important;height:auto!important}
+  body:is([data-mn="8"],[data-mn="9"]) .menu .lk .mk{width:23px!important;height:auto!important}
 }
