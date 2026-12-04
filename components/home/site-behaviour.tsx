@@ -264,7 +264,15 @@ export function SiteBehaviour() {
     restOffscreen();
     headerOnScrollUp();
     // With the cards section off, everything that pointed at it (the three first-screen buttons, the menu) goes to the weight-loss block instead.
-    if (document.body.dataset.nc === "1") document.querySelectorAll('a[href="#treat"]').forEach((a) => a.setAttribute("href", "#glp"));
+    if (document.body.dataset.nc === "1") {
+      // weight-loss block on: links go there. Off (data-ng): the Weight loss button goes to the weight-loss tools, every other orphan link to the intake.
+      const glpOff = document.body.dataset.ng === "1";
+      document.querySelectorAll<HTMLAnchorElement>('a[href="#treat"]').forEach((a) => {
+        if (!glpOff) { a.setAttribute("href", "#glp"); return; }
+        const first = a.matches(".hbtn a:first-child");
+        a.setAttribute("href", first ? "#bmi" : "https://tryrolu.com/intake");
+      });
+    }
     startHomeFilm();
     initHome();
     filmMeetsCards();
