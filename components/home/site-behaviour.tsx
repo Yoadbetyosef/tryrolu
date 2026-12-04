@@ -114,6 +114,99 @@ function headerOnScrollUp() {
   }, { passive: true });
 }
 
+// Preview only (round 19): the pair studio — layouts to pick from, and sliders / drag to move and enlarge each photo.
+// The numbers live in the address (#s=...), so the link he sends back carries his exact arrangement.
+function pairStudio() {
+  const bx = document.querySelector<HTMLElement>(".bx");
+  if (!bx) return;
+  type S = Record<string, number>;
+  const base: S = { gap: 5, off: 6, hw: 26, hh: 32.5, ww: 26, wh: 32.5, hz: 1, hx: 50, hy: 50, wz: 1, wx: 45, wy: 40, hf: 1, wf: -1, sw: 0, fr: 0, nf: 0, fl: 0 };
+  const presets: [string, Partial<S>][] = [
+    ["1 מדורג", {}],
+    ["2 קרובים", { gap: 1.2, off: 4, hw: 28, hh: 35, ww: 28, wh: 35 }],
+    ["3 תמונה אחת", { gap: 0, off: 0, hw: 30, hh: 36, ww: 30, wh: 36 }],
+    ["4 חופפים", { gap: -5, off: 11, hw: 22, hh: 27.5, ww: 40, wh: 32, wx: 40, fr: 0 }],
+    ["5 קלוז־אפ", { gap: 1.2, off: 3, hw: 24, hh: 32, ww: 24, wh: 32, hz: 1.7, hx: 42, hy: 24, wz: 1.9, wx: 44, wy: 24 }],
+    ["6 היא רחבה", { gap: 4, off: 7, hw: 24, hh: 30, ww: 40, wh: 30, wx: 40, wy: 40 }],
+    ["7 היא משמאל", { sw: 1, hf: -1, wf: 1, off: 6 }],
+    ["8 בלי מסגרות", { nf: 1, fl: 0.5, gap: -7, off: -4.8, hw: 30, hh: 37.5, ww: 44, wh: 32.7, wx: 50, wy: 50, fr: 1 }],
+    ["9 בלי מסגרות, קרוב", { nf: 1, fl: 0.5, gap: -9, off: 0, hw: 30, hh: 36, ww: 34, wh: 36, hz: 1.25, hx: 40, hy: 20, wz: 1.5, wx: 46, wy: 15, fr: 1 }],
+  ];
+  let st: S = { ...base };
+  const m = /#s=([^&]+)/.exec(location.hash);
+  if (m) m[1].split(",").forEach((kv) => { const [k, v] = kv.split(":"); if (k in base && !isNaN(+v)) st[k] = +v; });
+  const rows: Record<string, [HTMLInputElement, HTMLOutputElement]> = {};
+  const apply = () => {
+    ["gap", "off", "hw", "hh", "ww", "wh", "hz", "hx", "hy", "wz", "wx", "wy", "hf", "wf", "fl"].forEach((k) => bx.style.setProperty("--" + k, String(st[k])));
+    if (st.sw) bx.dataset.sw = "1"; else delete bx.dataset.sw;
+    if (st.nf) bx.dataset.nf = "1"; else delete bx.dataset.nf;
+    bx.dataset.front = st.fr ? "her" : "him";
+    if (st.gap < 0) bx.dataset.ov = "1"; else delete bx.dataset.ov;
+    if (st.gap === 0 && st.off === 0 && st.hh === st.wh) bx.dataset.join = "1"; else delete bx.dataset.join;
+    Object.keys(rows).forEach((k) => { rows[k][0].value = String(st[k]); rows[k][1].textContent = String(Math.round(st[k] * 100) / 100); });
+    tg.forEach(([b, f]) => b.setAttribute("aria-pressed", String(f())));
+    try { history.replaceState(null, "", location.pathname + location.search + "#s=" + Object.keys(base).map((k) => k + ":" + Math.round(st[k] * 100) / 100).join(",")); } catch { /* ignore */ }
+  };
+  const el = (t: string, c?: string, x?: string) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; };
+  const p = el("div", "pst");
+  const h = el("div", "pst-h"); h.append(el("span", "", "סידור התמונות"), el("span", "", "▾"));
+  h.addEventListener("click", () => p.classList.toggle("min"));
+  p.append(h);
+  const tg: [HTMLElement, () => boolean][] = [];
+  const group = (t: string) => { p.append(el("h6", "", t)); const d = el("div", "pst-b"); p.append(d); return d; };
+  const g0 = group("עיצובים");
+  presets.forEach(([n, v]) => { const b = el("button", "", n); b.addEventListener("click", () => { st = { ...base, ...v } as S; apply(); }); g0.append(b); });
+  const slider = (k: string, n: string, min: number, max: number, step: number) => {
+    const l = el("label"); const i = el("input") as HTMLInputElement; const o = el("output") as HTMLOutputElement;
+    i.type = "range"; i.min = String(min); i.max = String(max); i.step = String(step);
+    i.addEventListener("input", () => { st[k] = +i.value; apply(); });
+    l.append(el("span", "", n), i, o); p.append(l); rows[k] = [i, o];
+  };
+  const toggle = (d: HTMLElement, n: string, f: () => boolean, on: () => void) => { const b = el("button", "", n); b.addEventListener("click", () => { on(); apply(); }); d.append(b); tg.push([b, f]); };
+  const g1 = group("בין שניהם");
+  toggle(g1, "להחליף צדדים", () => !!st.sw, () => { st.sw = st.sw ? 0 : 1; });
+  toggle(g1, "היא מקדימה", () => !!st.fr, () => { st.fr = st.fr ? 0 : 1; });
+  toggle(g1, "בלי מסגרות", () => !!st.nf, () => { st.nf = st.nf ? 0 : 1; });
+  slider("fl", "פילטר בהיר", 0, 1, 0.05);
+  slider("gap", "מרווח", -14, 14, 0.2);
+  slider("off", "הפרש גובה", -16, 16, 0.2);
+  ([["h", "הוא", "hf"], ["w", "היא", "wf"]] as const).forEach(([c, n, f]) => {
+    const g = group(n);
+    toggle(g, "תמונת ראי", () => st[f] < 0, () => { st[f] = -st[f]; });
+    slider(c + "z", "הגדלה", 1, 3, 0.02);
+    slider(c + "x", "ימינה / שמאלה", 0, 100, 1);
+    slider(c + "y", "למעלה / למטה", 0, 100, 1);
+    slider(c + "w", "רוחב הריבוע", 14, 48, 0.5);
+    slider(c + "h", "גובה הריבוע", 14, 48, 0.5);
+  });
+  p.append(el("p", "", "אפשר גם לגרור את התמונה עצמה בתוך הריבוע. כשסיימת, תעתיק את הכתובת מלמעלה ותשלח לי."));
+  document.body.append(p);
+  document.body.classList.add("pst-on");
+  if (window.innerWidth <= 760) p.classList.add("min");
+  // drag a photo inside its tile
+  bx.querySelectorAll<HTMLElement>(".bx-c").forEach((c) => {
+    const k = c.classList.contains("him") ? "h" : "w";
+    const ph = c.querySelector<HTMLElement>(".bx-ph");
+    if (!ph) return;
+    let sx = 0, sy = 0, ox = 0, oy = 0, on = false, moved = false;
+    ph.addEventListener("pointerdown", (e) => { on = true; moved = false; sx = e.clientX; sy = e.clientY; ox = st[k + "x"]; oy = st[k + "y"]; ph.setPointerCapture(e.pointerId); });
+    ph.addEventListener("pointermove", (e) => {
+      if (!on) return;
+      const r = ph.getBoundingClientRect();
+      const dx = (e.clientX - sx) / r.width * 100, dy = (e.clientY - sy) / r.height * 100;
+      if (Math.abs(dx) + Math.abs(dy) > 1) moved = true;
+      st[k + "x"] = Math.max(0, Math.min(100, Math.round(ox - dx * st[k + "f"])));
+      st[k + "y"] = Math.max(0, Math.min(100, Math.round(oy - dy)));
+      apply();
+    });
+    const end = () => { on = false; };
+    ph.addEventListener("pointerup", end); ph.addEventListener("pointercancel", end);
+    c.addEventListener("click", (e) => { if (moved) { e.preventDefault(); moved = false; } });
+    ph.addEventListener("dragstart", (e) => e.preventDefault());
+  });
+  apply();
+}
+
 // Preview only (round 18): which pair of photos sits in the her / him tiles.
 function ppBar() {
   const opts: [string, string][] = [["a", "A Her photo, wide"], ["b", "B New her + him"], ["c", "C New her + him leaning back"]];
@@ -324,7 +417,7 @@ export function SiteBehaviour() {
     startHomeFilm();
     initHome();
     filmMeetsCards();
-    ppBar();
+    if (document.body.dataset.ps) pairStudio();
     if (/[?&]bx\b/.test(location.search)) bxBar(); // the other her / him layouts: add ?bx=1..4 (0 = none)
     if (/[?&]intro=/.test(location.search)) introBar(); // the openings that were tried: add ?intro=a..f
     if (/[?&]hb\b/.test(location.search)) hbBar(); // the other button designs stay one address away: add ?hb=1..4 (0 = the earlier size)
