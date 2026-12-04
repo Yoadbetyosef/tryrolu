@@ -954,3 +954,21 @@ body[data-nc="1"] .ice{display:none}
   body[data-mn="8"] .mn-t em{display:table;margin:.34em auto 0;padding:.3em .95em .38em}
   body[data-mn="8"] .mn-s{font-size:14px;margin-top:16px}
 }
+
+/* "Have better sex" block, straight after the press line: a soft grey panel with rounded top corners, a small yellow tag, the title in the H1 face,
+   one sentence, the site's own Get started pill, and room below for a film (to be chosen). */
+.bs{position:relative;z-index:3;background:#fff}
+.bs-in{background:#F5F5F3;border-radius:3.2vw 3.2vw 0 0;padding:8.6vw 6vw 0;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ink);overflow:hidden}
+.bs-tag{font-family:var(--body);font-size:clamp(12px,1.02vw,17px);letter-spacing:-.02em;line-height:1;padding:.62em 1.05em .7em;border-radius:999px;background:#F7FA9B}
+.bs-h{font-family:var(--breit);font-weight:400;font-size:3.5vw;line-height:1.14;letter-spacing:-.02em;margin:1.5vw 0 0}
+.bs-p{font-family:var(--body);font-size:clamp(14px,1.36vw,22px);letter-spacing:-.03em;line-height:1.35;margin:1.5vw 0 0;opacity:.72}
+.bs .pill{margin-top:2.6vw}
+.bs-film{width:min(78vw,1500px);height:27vw;margin-top:5.4vw;border-radius:2.2vw 2.2vw 0 0;background:linear-gradient(180deg,#ECECE8,#E3E3DE)}
+@media (max-width:760px){
+  .bs-in{border-radius:26px 26px 0 0;padding:64px 20px 0}
+  .bs-tag{font-size:13px}
+  .bs-h{font-size:25px;margin-top:16px}
+  .bs-p{font-size:15px;margin-top:14px;max-width:17em}
+  .bs .pill{margin-top:24px;flex:none;display:inline-block;padding:1em 2.2em}
+  .bs-film{width:100%;height:62vw;margin-top:44px;border-radius:20px 20px 0 0}
+}
