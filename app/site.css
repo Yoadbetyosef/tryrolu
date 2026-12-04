@@ -928,3 +928,15 @@ body[data-mn="8"] .mn-t em{display:inline-block;border:1px solid currentColor;bo
 body[data-mn="8"] .hero .mn{text-align:left}
 @media (min-width:761px){body[data-mn="8"] .hero .mn{left:9vw;right:auto}body[data-mn="8"] .mn-t{font-size:2.2vw}}
 @media (max-width:760px){body[data-mn="8"] .hero .mn{left:14px;right:14px}body[data-mn="8"] .mn-t{font-size:22px}}
+
+/* With title 8 the logo, the title, the sentence and the first button all start on one line (and the right side mirrors it); the logo is a little smaller */
+@media (min-width:761px){
+  body[data-mn="8"] .menu{padding-left:9vw!important;padding-right:9vw!important}
+  body[data-mn="8"] .menu .lk .wm{width:6.2vw!important;height:auto!important}
+  body[data-mn="8"] .menu .lk .mk{width:1.95vw!important;height:auto!important}
+}
+@media (max-width:760px){
+  body[data-mn="8"] .menu{padding-left:14px!important;padding-right:14px!important}
+  body[data-mn="8"] .menu .lk .wm{width:74px!important;height:auto!important}
+  body[data-mn="8"] .menu .lk .mk{width:23px!important;height:auto!important}
+}
