@@ -1029,3 +1029,5 @@ body[data-bx] .bs-in{padding-bottom:8vw!important}
   body[data-bx="4"] .bx-c.him>span:not(.bx-ph),body[data-bx="4"] .bx-c.him>strong{margin-left:16px}
 }
 body[data-bx="4"] .bx-c.her>.bx-t,body[data-bx="4"] .bx-c.her>.bx-p{max-width:78%}
+/* the "her photo" / "his photo" words only show while choosing a layout (the ?bx bar); on the site the empty tiles are plain until the photos go in */
+body:not(.bx-pick) .bx-ph i{display:none}

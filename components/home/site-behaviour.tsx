@@ -131,9 +131,10 @@ function bxBar() {
     bar.appendChild(b);
   });
   bar.style.top = "auto"; bar.style.bottom = "16px";
+  document.body.classList.add("bx-pick");
   document.body.appendChild(bar);
   const m = /[?&]bx=([0-4])/.exec(location.search);
-  set(m ? (m[1] === "0" ? "" : m[1]) : "1");
+  set(m ? (m[1] === "0" ? "" : m[1]) : (document.body.dataset.bx || ""));
 }
 
 // Preview only (round 15): the openings. Each button plays that opening again over the page.
@@ -302,7 +303,7 @@ export function SiteBehaviour() {
     startHomeFilm();
     initHome();
     filmMeetsCards();
-    bxBar();
+    if (/[?&]bx\b/.test(location.search)) bxBar(); // the other her / him layouts: add ?bx=1..4 (0 = none)
     if (/[?&]intro=/.test(location.search)) introBar(); // the openings that were tried: add ?intro=a..f
     if (/[?&]hb\b/.test(location.search)) hbBar(); // the other button designs stay one address away: add ?hb=1..4 (0 = the earlier size)
     if (/[?&]mn\b/.test(location.search)) mnBar(); // the other minimal first screens stay one address away: add ?mn=1..5 (0 = the earlier first screen)
