@@ -980,3 +980,52 @@ body[data-ng="1"] section.glp{display:none}
 body:not([data-bsf="1"]) .bs-film{display:none}
 body:not([data-bsf="1"]) .bs-in{padding-bottom:8.6vw}
 @media (max-width:760px){body:not([data-bsf="1"]) .bs-in{padding-bottom:64px}}
+
+/* "have better sex": one side for her (left), one for him (right) — two photo tiles at slightly different heights, as if looking at each other,
+   each with its own lines underneath. body[data-bx="1".."4"]; unset = no tiles.
+   1 staggered pair · 2 big and close · 3 either side of the title · 4 overlapping. The tiles are empty until the photos are chosen. */
+.bx{display:none}
+body[data-bx] .bx{display:flex;justify-content:center;align-items:flex-start;gap:2vw;margin-top:5vw;width:100%}
+body[data-bx] .bs-in{padding-bottom:8vw!important}
+.bx-c{display:flex;flex-direction:column;align-items:flex-start;text-align:left;color:var(--ink);text-decoration:none;width:24vw}
+.bx-ph{display:grid;place-items:center;width:100%;aspect-ratio:4/5;border-radius:1.6vw;background:linear-gradient(160deg,#EBEBE6,#DEDED8);overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.bx-c:hover .bx-ph{transform:translateY(-.5vw)}
+.bx-ph i{font-style:normal;font-family:var(--mono);font-weight:300;font-size:.78vw;letter-spacing:.14em;text-transform:uppercase;opacity:.4}
+.bx-k{margin-top:1.5vw;font-family:var(--body);font-size:.95vw;letter-spacing:-.02em;line-height:1;padding:.55em .95em .62em;border-radius:999px;background:var(--yellow)}
+.bx-t{margin-top:1vw;font-family:var(--breit);font-weight:400;font-size:1.55vw;line-height:1.16;letter-spacing:-.02em}
+.bx-p{margin-top:.6vw;font-family:var(--body);font-size:1.05vw;letter-spacing:-.03em;line-height:1.35;opacity:.7}
+.bx-go{margin-top:1.1vw;font-family:var(--mono);font-weight:300;font-size:.78vw;letter-spacing:.095em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:.25em}
+.bx-go::after{content:" \2192"}
+@media (min-width:761px){
+  body[data-bx="1"] .bx-c.her{margin-top:5.5vw}
+  body[data-bx="2"] .bx{gap:1vw}
+  body[data-bx="2"] .bx-c{width:31vw}
+  body[data-bx="2"] .bx-ph{aspect-ratio:3/4}
+  body[data-bx="2"] .bx-c.him{margin-top:7vw}
+  body[data-bx="3"] .bs-in{position:relative;min-height:50vw}
+  body[data-bx="3"] .bx{position:absolute;inset:0;margin:0;display:block;pointer-events:none}
+  body[data-bx="3"] .bx-c{position:absolute;width:21vw;pointer-events:auto}
+  body[data-bx="3"] .bx-c.her{left:7vw;top:11vw}
+  body[data-bx="3"] .bx-c.him{right:7vw;top:5vw}
+  body[data-bx="4"] .bx{gap:0}
+  body[data-bx="4"] .bx-c.her{width:30vw}
+  body[data-bx="4"] .bx-c.him{width:25vw;margin:9vw 0 0 -5vw;position:relative;z-index:2}
+  body[data-bx="4"] .bx-c.him .bx-ph{box-shadow:0 0 0 .6vw #F5F5F3;background:linear-gradient(160deg,#E2E2DC,#D5D5CE)}
+  body[data-bx="4"] .bx-c.him>span:not(.bx-ph),body[data-bx="4"] .bx-c.him>strong{margin-left:5.8vw}
+}
+@media (max-width:760px){
+  body[data-bx] .bx{gap:10px;margin-top:40px}
+  body[data-bx] .bs-in{padding-bottom:64px!important}
+  .bx-c{width:calc(50% - 5px)}
+  .bx-ph{border-radius:16px}.bx-ph i{font-size:9px}
+  .bx-k{margin-top:14px;font-size:11.5px}.bx-t{margin-top:10px;font-size:15px}.bx-p{margin-top:6px;font-size:12.5px}.bx-go{margin-top:12px;font-size:10px}
+  body[data-bx="1"] .bx-c.her,body[data-bx="3"] .bx-c.her{margin-top:34px}
+  body[data-bx="2"] .bx-ph{aspect-ratio:3/4}
+  body[data-bx="2"] .bx-c.him{margin-top:44px}
+  body[data-bx="4"] .bx{gap:0}
+  body[data-bx="4"] .bx-c.her{width:56%}
+  body[data-bx="4"] .bx-c.him{width:50%;margin:56px 0 0 -6%;position:relative;z-index:2}
+  body[data-bx="4"] .bx-c.him .bx-ph{box-shadow:0 0 0 5px #F5F5F3;background:linear-gradient(160deg,#E2E2DC,#D5D5CE)}
+  body[data-bx="4"] .bx-c.him>span:not(.bx-ph),body[data-bx="4"] .bx-c.him>strong{margin-left:16px}
+}
+body[data-bx="4"] .bx-c.her>.bx-t,body[data-bx="4"] .bx-c.her>.bx-p{max-width:78%}

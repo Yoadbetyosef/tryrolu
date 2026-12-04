@@ -110,6 +110,28 @@ function headerOnScrollUp() {
   }, { passive: true });
 }
 
+// Preview only (round 17): her / him photo tiles in the "have better sex" block. ?bx=1..4 picks one (also on a phone; 0 = none).
+function bxBar() {
+  const opts: [string, string][] = [["", "No photos"], ["1", "1 Staggered"], ["2", "2 Big and close"], ["3", "3 Either side"], ["4", "4 Overlapping"]];
+  const bar = document.createElement("div");
+  bar.className = "hvb";
+  const set = (id: string) => {
+    if (id) document.body.dataset.bx = id; else delete document.body.dataset.bx;
+    Array.from(bar.children).forEach((b, k) => { if (opts[k]) b.setAttribute("aria-pressed", String(opts[k][0] === id)); });
+    try { history.replaceState(null, "", "?bx=" + (id || "0")); } catch { /* ignore */ }
+  };
+  opts.forEach(([id, n]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = n;
+    b.addEventListener("click", () => set(id));
+    bar.appendChild(b);
+  });
+  bar.style.top = "auto"; bar.style.bottom = "16px";
+  document.body.appendChild(bar);
+  const m = /[?&]bx=([0-4])/.exec(location.search);
+  set(m ? (m[1] === "0" ? "" : m[1]) : "1");
+}
+
 // Preview only (round 15): the openings. Each button plays that opening again over the page.
 function introBar() {
   const opts: [string, string][] = [["a", "A Yellow"], ["e", "A Blue, white logo"], ["f", "A Blue, yellow logo"], ["b", "B Ring"], ["c", "C Roll"], ["d", "D Night"]];
@@ -276,6 +298,7 @@ export function SiteBehaviour() {
     startHomeFilm();
     initHome();
     filmMeetsCards();
+    bxBar();
     if (/[?&]intro=/.test(location.search)) introBar(); // the openings that were tried: add ?intro=a..f
     if (/[?&]hb\b/.test(location.search)) hbBar(); // the other button designs stay one address away: add ?hb=1..4 (0 = the earlier size)
     if (/[?&]mn\b/.test(location.search)) mnBar(); // the other minimal first screens stay one address away: add ?mn=1..5 (0 = the earlier first screen)
