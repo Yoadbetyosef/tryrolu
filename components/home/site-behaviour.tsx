@@ -114,6 +114,27 @@ function headerOnScrollUp() {
   }, { passive: true });
 }
 
+// Preview only (round 18): which pair of photos sits in the her / him tiles.
+function ppBar() {
+  const opts: [string, string][] = [["a", "A Her photo, wide"], ["b", "B New her + him"], ["c", "C New her + him leaning back"]];
+  const bar = document.createElement("div");
+  bar.className = "hvb";
+  const set = (id: string) => {
+    document.body.dataset.pp = id;
+    Array.from(bar.children).forEach((b, k) => { if (opts[k]) b.setAttribute("aria-pressed", String(opts[k][0] === id)); });
+  };
+  opts.forEach(([id, n]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = n;
+    b.addEventListener("click", () => set(id));
+    bar.appendChild(b);
+  });
+  bar.style.top = "auto"; bar.style.bottom = "16px";
+  document.body.appendChild(bar);
+  const m = /[?&]pp=([abc])/.exec(location.search);
+  set(m ? m[1] : "b");
+}
+
 // Preview only (round 17): her / him photo tiles in the "have better sex" block. ?bx=1..4 picks one (also on a phone; 0 = none).
 function bxBar() {
   const opts: [string, string][] = [["", "No photos"], ["1", "1 Staggered"], ["2", "2 Big and close"], ["3", "3 Either side"], ["4", "4 Overlapping"]];
@@ -303,6 +324,7 @@ export function SiteBehaviour() {
     startHomeFilm();
     initHome();
     filmMeetsCards();
+    ppBar();
     if (/[?&]bx\b/.test(location.search)) bxBar(); // the other her / him layouts: add ?bx=1..4 (0 = none)
     if (/[?&]intro=/.test(location.search)) introBar(); // the openings that were tried: add ?intro=a..f
     if (/[?&]hb\b/.test(location.search)) hbBar(); // the other button designs stay one address away: add ?hb=1..4 (0 = the earlier size)
