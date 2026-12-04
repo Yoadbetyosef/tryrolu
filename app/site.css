@@ -901,3 +901,13 @@ html[data-in="d"] .in-tx{display:block;left:0;right:0;top:calc(50% + 22vmin);tex
 html[data-in="e"] .intro.sig,html[data-in="f"] .intro.sig{background:#7486B8;animation:up .26s cubic-bezier(.7,0,.2,1) .54s forwards}
 html[data-in="e"] .in-mk,html[data-in="f"] .in-mk{display:block;width:64vmin;height:64vmin;margin:-33.9vmin 0 0 -28.2vmin;fill:var(--white);animation:inSpinA .56s cubic-bezier(.3,.1,.1,1) both}
 html[data-in="f"] .in-mk{fill:var(--yellow)}
+
+/* First-screen buttons: three lozenges of one size (yellow · blue · aqua), each with a soft shadow, rising a little out of the ice;
+   on a computer the lozenge lifts when the pointer is on its button. (The bottle / cream pictures of round 14 are kept in the files.) */
+@media (min-width:761px){
+  body[data-hb="2"] .hero .hbtn a:nth-child(n) img{height:4.7vw;width:auto;margin-top:-1.5vw;margin-right:0;transform:rotate(-8deg);filter:drop-shadow(0 .55vw .6vw rgba(10,20,35,.34));transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .45s}
+  body[data-hb="2"] .hero .hbtn a:nth-child(n):hover img{transform:translateY(-.75vw) rotate(-3deg) scale(1.05);filter:drop-shadow(0 1.1vw 1vw rgba(10,20,35,.3))}
+}
+@media (max-width:760px){
+  body[data-hb="2"] .hero .hbtn a:nth-child(n) img{height:36px;width:auto;margin-top:-9px;transform:rotate(-8deg);filter:drop-shadow(0 5px 6px rgba(10,20,35,.34))}
+}
