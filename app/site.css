@@ -1031,3 +1031,11 @@ body[data-bx] .bs-in{padding-bottom:8vw!important}
 body[data-bx="4"] .bx-c.her>.bx-t,body[data-bx="4"] .bx-c.her>.bx-p{max-width:78%}
 /* the "her photo" / "his photo" words only show while choosing a layout (the ?bx bar); on the site the empty tiles are plain until the photos go in */
 body:not(.bx-pick) .bx-ph i{display:none}
+
+/* Her photo is in. She looks to the left, so in layout 1 she takes the right, higher tile and looks across at his tile on the left (lower). */
+.bx-ph{position:relative}
+.bx-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.bx-ph img+i{display:none}
+body[data-bx="1"] .bx-c.her{order:2;margin-top:0}
+@media (min-width:761px){body[data-bx="1"] .bx-c.him{margin-top:5.5vw}}
+@media (max-width:760px){body[data-bx="1"] .bx-c.him{margin-top:34px}}
