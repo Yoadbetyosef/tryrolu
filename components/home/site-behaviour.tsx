@@ -98,14 +98,18 @@ function restOffscreen() {
 
 // The top bar hides while scrolling down and returns on the first scroll up (and always near the top of the page).
 function headerOnScrollUp() {
+  // At the very top the bar is clear over the film. Scrolling down it stays clear and slides away (no frost on the way down).
+  // Scrolling back up it returns frosted (body.scrolled), and turns clear again on reaching the top.
+  const b = document.body;
   let last = window.scrollY, anchor = last;
+  if (last > 8) b.classList.add("hdr-hide"); // opened part-way down the page: stay out of the way until the first scroll up
   window.addEventListener("scroll", () => {
     const y = window.scrollY;
-    if (y < 80) { document.body.classList.remove("hdr-hide"); last = anchor = y; return; }
+    if (y <= 8) { b.classList.remove("hdr-hide", "scrolled"); last = anchor = y; return; }
     // direction changed: measure from here, so a few stray pixels do not flip it
     if ((y > last) !== (last > anchor) && y !== last) anchor = last;
-    if (y - anchor > 24) document.body.classList.add("hdr-hide");
-    else if (anchor - y > 12) document.body.classList.remove("hdr-hide");
+    if (y - anchor > 24) b.classList.add("hdr-hide");
+    else if (anchor - y > 12) { b.classList.remove("hdr-hide"); b.classList.add("scrolled"); }
     last = y;
   }, { passive: true });
 }
