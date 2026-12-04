@@ -1039,3 +1039,17 @@ body:not(.bx-pick) .bx-ph i{display:none}
 body[data-bx="1"] .bx-c.her{order:2;margin-top:0}
 @media (min-width:761px){body[data-bx="1"] .bx-c.him{margin-top:5.5vw}}
 @media (max-width:760px){body[data-bx="1"] .bx-c.him{margin-top:34px}}
+
+/* Her tile is wider (more of her photo, same height as his) and the two tiles stand further apart. */
+body[data-bx="1"] .bx-c.her .bx-ph img{object-position:42% 50%}
+@media (min-width:761px){
+  body[data-bx="1"] .bx{gap:5.5vw}
+  body[data-bx="1"] .bx-c.her{width:36vw}
+  body[data-bx="1"] .bx-c.her .bx-ph{aspect-ratio:36/30}
+}
+@media (max-width:760px){
+  body[data-bx="1"] .bx{gap:18px}
+  body[data-bx="1"] .bx-c.her{width:calc(58% - 9px)}
+  body[data-bx="1"] .bx-c.him{width:calc(42% - 9px)}
+  body[data-bx="1"] .bx-c.her .bx-ph{aspect-ratio:auto;height:0;padding-bottom:calc((42% - 9px) / (58% - 9px) * 125%)}
+}
