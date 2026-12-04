@@ -912,3 +912,7 @@ html[data-in="f"] .in-mk{fill:var(--yellow)}
 @media (max-width:760px){
   body[data-hb="2"] .hero .hbtn a:nth-child(n) img{height:28px;width:auto;margin-top:0;transform:none;filter:drop-shadow(0 3px 5px rgba(10,20,35,.3))}
 }
+
+/* Option: the three button labels in the H2 mono (light, caps, tracked) instead of Supreme. body[data-bm="1"] */
+@media (min-width:761px){body[data-bm="1"] .hero .hbtn a:nth-child(n) span{font-family:var(--mono);font-weight:300;text-transform:uppercase;letter-spacing:.095em;font-size:.9vw}}
+@media (max-width:760px){body[data-bm="1"] .hero .hbtn a:nth-child(n) span{font-family:var(--mono);font-weight:300;text-transform:uppercase;letter-spacing:.095em;font-size:11.5px}}

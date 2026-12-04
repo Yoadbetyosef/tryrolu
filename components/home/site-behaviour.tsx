@@ -167,7 +167,7 @@ function mnBar() {
   bar.className = "hvb";
   const set = (id: string) => {
     if (id) document.body.dataset.mn = id; else delete document.body.dataset.mn;
-    Array.from(bar.children).forEach((b, k) => b.setAttribute("aria-pressed", String(opts[k][0] === id)));
+    Array.from(bar.children).forEach((b, k) => { if (opts[k]) b.setAttribute("aria-pressed", String(opts[k][0] === id)); });
     try { history.replaceState(null, "", id ? "?mn=" + id : location.pathname); } catch { /* ignore */ }
   };
   opts.forEach(([id, n]) => {
@@ -176,9 +176,17 @@ function mnBar() {
     b.addEventListener("click", () => set(id));
     bar.appendChild(b);
   });
-  document.body.appendChild(bar);
+  // one more switch on the same bar: the three button labels in mono
+  const bm = document.createElement("button");
+  bm.type = "button"; bm.textContent = "Buttons: mono";
+  const setBm = (on: boolean) => { if (on) document.body.dataset.bm = "1"; else delete document.body.dataset.bm; bm.setAttribute("aria-pressed", String(on)); };
+  bm.addEventListener("click", () => setBm(document.body.dataset.bm !== "1"));
+  bm.style.marginLeft = "10px";
+  setBm(/[?&]bm=1/.test(location.search));
   const m = /[?&]mn=([0-5])/.exec(location.search);
   set(m ? (m[1] === "0" ? "" : m[1]) : (document.body.dataset.mn || ""));
+  bar.appendChild(bm);
+  document.body.appendChild(bar);
 }
 
 // Preview only (round 12): how the home film meets the cards. Not for the live site.
