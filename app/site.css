@@ -1941,3 +1941,9 @@ html[data-wl="16"] .wl-f picture.p3{border-radius:2.6vw}
 @media (max-width:760px){html:is([data-wl="13"],[data-wl="14"],[data-wl="15"],[data-wl="16"]) .wl-f picture.p3{border-radius:22px}}
 html[data-wl="15"] .wl-fh{left:55vw;top:2.8vw}
 @media (max-width:760px){html[data-wl="16"] .wl-g{margin-top:-14px}}
+
+/* Weight-loss photo studio (preview): size, left-right, up-down and frame height are set by sliders; defaults show the photo whole. */
+html:is([data-wl="13"],[data-wl="14"],[data-wl="15"],[data-wl="16"]) .wl-f picture.p3{aspect-ratio:100/var(--wh,56.25)}
+html:is([data-wl="13"],[data-wl="14"],[data-wl="15"],[data-wl="16"]) .wl-f picture.p3 img{object-position:calc(var(--wx,50)*1%) calc(var(--wy,50)*1%);transform:scale(var(--wz,1));transform-origin:calc(var(--wx,50)*1%) calc(var(--wy,50)*1%)}
+.pst.wls{top:auto;bottom:14px}
+.pst.wls label{grid-template-columns:92px 1fr 40px}
