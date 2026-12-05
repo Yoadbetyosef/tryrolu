@@ -1705,3 +1705,74 @@ html[data-wl="4"] .wl-ph{right:13vw}
   html[data-wl="4"] .wl-o{width:112vw;height:74vw;top:44%}
 }
 @media (min-width:761px){html[data-wl="2"] .wl-h{font-size:3.9vw}html[data-wl="2"] .wl-h span:last-child{right:5vw}html[data-wl="2"] .wl-c{right:5vw;width:26.6vw}}
+
+/* Round 2 of the weight-loss block (5 Dec, preview): her HUGE in the middle of the page. html[data-wl="5|6|7"]. */
+html:is([data-wl="5"],[data-wl="6"],[data-wl="7"]) .wl-in{height:auto;position:relative}
+html:is([data-wl="5"],[data-wl="6"],[data-wl="7"]) .wl-ph{position:relative;right:auto;left:auto;bottom:auto;height:auto;width:34vw;margin:0 auto;transform:none;z-index:2}
+html:is([data-wl="5"],[data-wl="6"],[data-wl="7"]) .wl-ph img{width:100%;height:auto}
+/* 5 — the words centred on top, then her, enormous */
+html[data-wl="5"] .wl-in{padding-top:6.7vw}
+html[data-wl="5"] .wl-t{position:static;transform:none;width:auto;align-items:center;text-align:center}
+html[data-wl="5"] .wl-h{font-size:3.6vw;margin-top:1.3vw}
+html[data-wl="5"] .wl-h span{display:inline}
+html[data-wl="5"] .wl-c{flex-direction:row;gap:2.2vw;margin-top:1.8vw!important}
+html[data-wl="5"] .wl-b{margin-top:2vw}
+html[data-wl="5"] .wl-ph{margin-top:3vw}
+/* 6 — her in front of the line itself, set enormous across the whole page */
+html[data-wl="6"] .wl-in{padding-top:5vw}
+html[data-wl="6"] .wl-t{position:static;transform:none;width:auto;display:block}
+html[data-wl="6"] .wl-t .bs-tag{position:absolute;left:50%;top:3.6vw;transform:translateX(-50%);z-index:3}
+html[data-wl="6"] .wl-h{margin:0;position:absolute;left:0;right:0;top:11vw;text-align:center;z-index:1;font-size:13.2vw;line-height:.98;letter-spacing:-.035em}
+html[data-wl="6"] .wl-h span{white-space:nowrap}
+html[data-wl="6"] .wl-h span:last-child{font-size:.62em;margin-top:.18em}
+html[data-wl="6"] .wl-h em{border-width:2px}
+html[data-wl="6"] .wl-ph{margin-top:2vw}
+html[data-wl="6"] .wl-b{position:absolute;left:7vw;bottom:6vw;margin:0;z-index:3}
+html[data-wl="6"] .wl-c{position:absolute;right:7vw;bottom:5.4vw;margin:0!important;z-index:3}
+/* 7 — her enormous in the middle, the line on her left, the points and the button on her right */
+html[data-wl="7"] .wl-in{padding-top:3vw}
+html[data-wl="7"] .wl-t{position:static;transform:none;width:auto;display:block}
+html[data-wl="7"] .wl-t .bs-tag{position:absolute;left:7vw;top:25vw}
+html[data-wl="7"] .wl-h{position:absolute;left:7vw;top:27.6vw;margin:0;font-size:3.1vw;width:25vw}
+html[data-wl="7"] .wl-c{position:absolute;right:7vw;top:26.4vw;margin:0!important;width:22vw}
+html[data-wl="7"] .wl-b{position:absolute;right:7vw;top:34vw;margin:0;width:22vw;z-index:3}
+@media (max-width:760px){
+  html:is([data-wl="5"],[data-wl="6"],[data-wl="7"]) .wl-in{padding-top:52px;display:block}
+  html:is([data-wl="5"],[data-wl="6"],[data-wl="7"]) .wl-ph{width:104vw;margin:26px 0 0 -2vw;order:0}
+  html:is([data-wl="5"],[data-wl="7"]) .wl-t{display:flex;position:static;padding:0 22px;align-items:center;text-align:center}
+  html[data-wl="5"] .wl-h{font-size:31px;margin-top:16px}
+  html[data-wl="5"] .wl-h span{display:block}
+  html[data-wl="5"] .wl-c{flex-direction:column;gap:10px;margin-top:22px!important}
+  html[data-wl="5"] .wl-b{margin-top:24px}
+  html[data-wl="6"] .wl-t .bs-tag{top:30px}
+  html[data-wl="6"] .wl-h{top:74px;font-size:19.5vw;line-height:1}
+  html[data-wl="6"] .wl-h span{white-space:normal}
+  html[data-wl="6"] .wl-h span:last-child{font-size:.5em}
+  html[data-wl="6"] .wl-ph{margin-top:118px}
+  html[data-wl="6"] .wl-b,html[data-wl="6"] .wl-c{position:static;margin:0!important}
+  html[data-wl="6"] .wl-t{display:flex;flex-direction:column;align-items:center;padding:0 22px}
+  html[data-wl="6"] .wl-in{display:flex;flex-direction:column}
+  html[data-wl="6"] .wl-ph{order:1}
+  html[data-wl="6"] .wl-t{order:2;margin-top:26px;padding-bottom:56px}
+  html[data-wl="6"] .wl-c{margin-top:0!important}html[data-wl="6"] .wl-b{margin-top:24px!important}
+  html[data-wl="7"] .wl-in{display:flex;flex-direction:column;padding-top:20px}
+  html[data-wl="7"] .wl-ph{order:1;margin-top:0}
+  html[data-wl="7"] .wl-t{order:2;margin-top:24px;padding-bottom:56px}
+  html[data-wl="7"] .wl-t .bs-tag,html[data-wl="7"] .wl-h,html[data-wl="7"] .wl-c,html[data-wl="7"] .wl-b{position:static;width:auto}
+  html[data-wl="7"] .wl-h{font-size:31px;margin-top:16px}
+  html[data-wl="7"] .wl-c{margin-top:22px!important}html[data-wl="7"] .wl-b{margin-top:24px}
+}
+/* 6, corrected: only "Lose weight" is the giant line behind her; the rest of the line reads beside her, never hidden */
+html[data-wl="6"] .wl-h{position:static;font-size:inherit;line-height:1.1;letter-spacing:-.02em}
+html[data-wl="6"] .wl-h span:first-child{position:absolute;left:0;right:0;top:11vw;text-align:center;z-index:1;font-size:13.2vw;line-height:.98;letter-spacing:-.035em}
+html[data-wl="6"] .wl-h span:last-child{position:absolute;left:7vw;top:33vw;margin:0;z-index:3;font-size:3vw;font-family:var(--breit)}
+html[data-wl="6"] .wl-h em{border-width:1.5px}
+html[data-wl="6"] .wl-b{left:7vw;bottom:auto;top:38.6vw}
+html[data-wl="6"] .wl-c{right:7vw;bottom:auto;top:33.4vw;width:22vw}
+@media (max-width:760px){
+  html[data-wl="6"] .wl-t{z-index:auto}
+  html[data-wl="6"] .wl-h{font-size:28px;margin:0 0 20px}
+  html[data-wl="6"] .wl-h span:first-child{top:74px;font-size:19.5vw;line-height:1;white-space:normal}
+  html[data-wl="6"] .wl-h span:last-child{position:static;font-size:28px;white-space:normal}
+  html[data-wl="6"] .wl-c{width:auto}
+}
