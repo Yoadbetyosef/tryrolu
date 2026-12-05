@@ -1989,3 +1989,26 @@ html[data-wl="20"] .wl-x::before{inset:0;background-size:calc(var(--wh,56.25)*1.
   html[data-wl="20"] .wl-x::before{inset:0;background-size:calc(var(--wh,56.25)*1.7778vw) 4000vw;transform:scale(1.06);filter:blur(6px)}
   html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g{left:14px;right:0;bottom:14px;gap:10px;overflow-x:auto;padding-right:14px;scrollbar-width:none;touch-action:pan-x;scroll-snap-type:x mandatory}
 }
+
+/* The four weight-loss products with their own pictures (capsule containers and vials), cards built like the sex cards. */
+.wl-g .pk-ph{display:none}
+html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g .pk-ph{display:grid;background:rgba(255,255,255,.22);border-radius:1.1vw;aspect-ratio:1/.5;overflow:hidden}
+html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g .pk-ph img{position:static;width:auto;height:8.4vw;max-width:none;object-fit:contain;transform:none}
+html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g .pk-ph.cap img{height:8.8vw}
+html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g .pk-tags{margin-top:.9vw}
+html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g .pk-n{margin-top:.9vw}
+html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g .pk-c .pill{margin-top:1.1vw!important}
+html:is([data-wl="18"],[data-wl="20"]) .wl-x{height:22.4vw}
+html[data-wl="19"] .wl-x{height:11vw}
+@media (max-width:760px){
+  html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g .pk-ph{border-radius:12px}
+  html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g .pk-ph img{height:92px}
+  html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g .pk-tags{margin-top:12px}
+  html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g .pk-n{margin-top:10px;font-size:17px}
+  html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-x,html:is([data-wl="18"],[data-wl="20"]) .wl-x{height:292px}
+  html[data-wl="19"] .wl-x{height:170px}
+}
+@media (max-width:760px){
+  html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g .pk-ph.cap img{height:96px}
+  html[data-wl="19"] .wl-x{height:236px}
+}
