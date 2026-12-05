@@ -1070,7 +1070,7 @@ body[data-pp="b"] .bx-c.her img.p2,body[data-pp="c"] .bx-c.her img.p2,body[data-
 
 /* Round 19 (preview): the pair — his own two photos only. Every size and crop is a number on .bx, so the
    studio panel can move and enlarge them. body[data-ps]; remove the attribute to go back to round 18. */
-body[data-ps] .bx{--u:1vw;--gap:4;--off:6;--hw:24;--hh:30;--ww:40;--wh:29.8;--hz:1;--hx:50;--hy:50;--wz:1;--wx:50;--wy:50;--hf:1;--wf:1;gap:0!important;align-items:flex-start}
+body[data-ps] .bx{--u:1vw;--gap:12.8;--off:5.4;--hw:28;--hh:34;--ww:40.5;--wh:32.5;--hz:1.12;--hx:0;--hy:21;--wz:1;--wx:45;--wy:40;--hf:-1;--wf:-1;gap:0!important;align-items:flex-start}
 body[data-ps] .bx-c.him{width:calc(var(--hw)*var(--u))!important;margin-top:calc(max(var(--off),0)*var(--u))!important;order:0}
 body[data-ps] .bx-c.her{width:calc(var(--ww)*var(--u))!important;margin-top:calc(max(var(--off)*-1,0)*var(--u))!important;order:2;margin-left:calc(var(--gap)*var(--u))}
 body[data-ps] .bx[data-sw="1"] .bx-c.her{order:0;margin-left:0}
@@ -1085,7 +1085,7 @@ body[data-ps] .bx[data-front="him"] .bx-c.him,body[data-ps] .bx[data-front="her"
 body[data-ps] .bx[data-ov="1"][data-front="him"] .bx-c.him .bx-ph,body[data-ps] .bx[data-ov="1"][data-front="her"] .bx-c.her .bx-ph{box-shadow:0 0 0 calc(.6*var(--u)) #F5F5F3}
 body[data-ps] .bx[data-join="1"]:not([data-sw]) .him .bx-ph,body[data-ps] .bx[data-join="1"][data-sw] .her .bx-ph{border-top-right-radius:0;border-bottom-right-radius:0}
 body[data-ps] .bx[data-join="1"]:not([data-sw]) .her .bx-ph,body[data-ps] .bx[data-join="1"][data-sw] .him .bx-ph{border-top-left-radius:0;border-bottom-left-radius:0}
-@media (max-width:760px){body[data-ps] .bx{--u:1.28vw}}
+@media (max-width:760px){body[data-ps] .bx{--gap:4;--off:8;--hw:34;--hh:41;--ww:50;--wh:40}}
 /* the studio panel (preview only) */
 .pst{position:fixed;right:14px;top:14px;z-index:9999;width:270px;max-height:calc(100vh - 28px);overflow:auto;background:rgba(20,20,20,.92);color:#fff;border-radius:16px;padding:12px 14px 14px;font:12px/1.3 system-ui,sans-serif;direction:rtl;box-shadow:0 10px 40px rgba(0,0,0,.3)}
 .pst.min>*:not(.pst-h){display:none}
@@ -1109,3 +1109,11 @@ body[data-ps] .bx-ph img{filter:saturate(calc(1 - .45*var(--fl))) brightness(cal
 body[data-ps] .bx[data-nf="1"] .bx-ph{background:none!important;border-radius:0!important;box-shadow:none!important;-webkit-mask-image:linear-gradient(#000 78%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(#000 78%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
 body[data-ps] .bx[data-nf="1"] .bx-ph img.p1{display:none}
 body[data-ps] .bx[data-nf="1"] .bx-ph img.cut{display:block}
+/* one under the other (data-stk): gap = the space between them, off = how far the lower one sits in from the left */
+body[data-ps] .bx[data-stk="1"]{flex-direction:column;align-items:flex-start}
+body[data-ps] .bx[data-stk="1"] .bx-c{margin-top:0!important;margin-left:0!important}
+body[data-ps] .bx[data-stk="1"]:not([data-sw]) .bx-c.her,body[data-ps] .bx[data-stk="1"][data-sw] .bx-c.him{margin-top:calc(var(--gap)*var(--u))!important;margin-left:calc(max(var(--off),0)*var(--u))!important}
+/* /phone: the phone frame */
+.phs{position:fixed;inset:0;z-index:9000;background:#E4E4DF;display:grid;place-items:center;padding-right:290px}
+.phs-f{width:390px;height:min(844px,calc(100vh - 28px));border-radius:44px;overflow:hidden;box-shadow:0 0 0 10px #111,0 30px 80px rgba(0,0,0,.3);background:#fff}
+.phs-f iframe{width:100%;height:100%;border:0;display:block}

@@ -114,48 +114,75 @@ function headerOnScrollUp() {
   }, { passive: true });
 }
 
-// Preview only (round 19): the pair studio — layouts to pick from, and sliders / drag to move and enlarge each photo.
-// The numbers live in the address (#s=...), so the link he sends back carries his exact arrangement.
-function pairStudio() {
+// The pair in the "have better sex" block: his own two photos, placed by numbers (one set for a computer, one for a phone).
+// PAIR_D is what he approved on 4 Dec 2026. Add ?ps=1 to the address for the studio panel (layouts, sliders, drag);
+// /phone shows the phone layout in a phone frame with the same panel beside it.
+type PairS = Record<string, number>;
+const PAIR_D: PairS = { gap: 12.8, off: 5.4, hw: 28, hh: 34, ww: 40.5, wh: 32.5, hz: 1.12, hx: 0, hy: 21, wz: 1, wx: 45, wy: 40, hf: -1, wf: -1, sw: 1, fr: 0, nf: 0, fl: 0, stk: 0 };
+const PAIR_M: PairS = { ...PAIR_D, gap: 4, off: 8, hw: 34, hh: 41, ww: 50, wh: 40 };
+function pairInit() {
   const bx = document.querySelector<HTMLElement>(".bx");
-  if (!bx) return;
-  type S = Record<string, number>;
-  const base: S = { gap: 4, off: 6, hw: 24, hh: 30, ww: 40, wh: 29.8, hz: 1, hx: 50, hy: 50, wz: 1, wx: 50, wy: 50, hf: 1, wf: 1, sw: 0, fr: 0, nf: 0, fl: 0 };
-  const presets: [string, Partial<S>][] = [
-    ["1 מדורג", {}],
-    ["2 קרובים", { gap: 1.2, off: 4, hw: 24, hh: 30, ww: 40.3, wh: 30 }],
-    ["3 תמונה אחת", { gap: 0, off: 0, hw: 25, hh: 31.2, ww: 42, wh: 31.2 }],
-    ["4 חופפים", { gap: -5, off: 11, hw: 22, hh: 27.5, ww: 40, wh: 29.8 }],
-    ["5 קלוז־אפ", { gap: 1.2, off: 3, hw: 24, hh: 32, ww: 24, wh: 32, hz: 1.7, hx: 42, hy: 24, wz: 1.9, wx: 56, wy: 24 }],
-    ["6 היא בראי", { wf: -1 }],
-    ["7 היא משמאל, הוא בראי", { sw: 1, hf: -1, off: -6 }],
-    ["8 בלי מסגרות", { nf: 1, fl: 0.5, gap: -7, off: -4.8, hw: 30, hh: 37.5, ww: 44, wh: 32.7, fr: 1 }],
-    ["9 בלי מסגרות, קרוב", { nf: 1, fl: 0.5, gap: -9, off: 0, hw: 30, hh: 36, ww: 34, wh: 36, hz: 1.25, hx: 40, hy: 20, wz: 1.5, wx: 54, wy: 15, fr: 1 }],
-  ];
-  let st: S = { ...base };
-  const m = /#s=([^&]+)/.exec(location.hash);
-  if (m) m[1].split(",").forEach((kv) => { const [k, v] = kv.split(":"); if (k in base && !isNaN(+v)) st[k] = +v; });
+  if (!bx || !document.body.dataset.ps) return;
+  const mq = window.matchMedia("(max-width:760px)");
+  const framed = /[?&]psf=/.test(location.search) && window.parent !== window;
+  const studio = framed || /[?&]ps=/.test(location.search);
+  let mob = mq.matches;
+  let st: PairS = { ...(mob ? PAIR_M : PAIR_D) };
   const rows: Record<string, [HTMLInputElement, HTMLOutputElement]> = {};
-  const apply = () => {
+  const tg: [HTMLElement, () => boolean][] = [];
+  const hostWin: Window = framed ? window.parent : window;
+  const paint = () => {
     ["gap", "off", "hw", "hh", "ww", "wh", "hz", "hx", "hy", "wz", "wx", "wy", "hf", "wf", "fl"].forEach((k) => bx.style.setProperty("--" + k, String(st[k])));
-    if (st.sw) bx.dataset.sw = "1"; else delete bx.dataset.sw;
-    if (st.nf) bx.dataset.nf = "1"; else delete bx.dataset.nf;
+    const flag = (k: string, on: boolean, v = "1") => { if (on) bx.dataset[k] = v; else delete bx.dataset[k]; };
+    flag("sw", !!st.sw); flag("nf", !!st.nf); flag("stk", !!st.stk);
     bx.dataset.front = st.fr ? "her" : "him";
-    if (st.gap < 0) bx.dataset.ov = "1"; else delete bx.dataset.ov;
-    if (st.gap === 0 && st.off === 0 && st.hh === st.wh) bx.dataset.join = "1"; else delete bx.dataset.join;
+    flag("ov", st.gap < 0 && !st.stk);
+    flag("join", st.gap === 0 && st.off === 0 && st.hh === st.wh && !st.stk);
+  };
+  const apply = () => {
+    paint();
+    if (!studio) return;
     Object.keys(rows).forEach((k) => { rows[k][0].value = String(st[k]); rows[k][1].textContent = String(Math.round(st[k] * 100) / 100); });
     tg.forEach(([b, f]) => b.setAttribute("aria-pressed", String(f())));
-    try { history.replaceState(null, "", location.pathname + location.search + "#s=" + Object.keys(base).map((k) => k + ":" + Math.round(st[k] * 100) / 100).join(",")); } catch { /* ignore */ }
+    try { hostWin.history.replaceState(null, "", hostWin.location.pathname + hostWin.location.search + "#" + (mob ? "m" : "d") + "=" + Object.keys(PAIR_D).map((k) => k + ":" + Math.round(st[k] * 100) / 100).join(",")); } catch { /* ignore */ }
   };
-  const el = (t: string, c?: string, x?: string) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; };
+  if (!studio) {
+    paint();
+    mq.addEventListener("change", () => { mob = mq.matches; st = { ...(mob ? PAIR_M : PAIR_D) }; paint(); });
+    return;
+  }
+  const m = new RegExp("#" + (mob ? "m" : "d") + "=([^&]+)").exec(hostWin.location.hash);
+  if (m) m[1].split(",").forEach((kv) => { const [k, v] = kv.split(":"); if (k in PAIR_D && !isNaN(+v)) st[k] = +v; });
+  const D0: PairS = { gap: 4, off: 6, hw: 24, hh: 30, ww: 40, wh: 29.8, hz: 1, hx: 50, hy: 50, wz: 1, wx: 50, wy: 50, hf: 1, wf: 1, sw: 0, fr: 0, nf: 0, fl: 0, stk: 0 };
+  const presets: [string, PairS][] = mob ? [
+    ["1 זה לצד זה", { ...PAIR_M }],
+    ["2 חופפים", { ...PAIR_M, gap: -12, off: 18, ww: 62, wh: 50, hw: 38, hh: 47 }],
+    ["3 תמונה אחת", { ...PAIR_M, gap: 0, off: 0, ww: 50, wh: 48, hw: 39, hh: 48 }],
+    ["4 אחד מתחת לשני", { ...PAIR_M, stk: 1, gap: 8, off: 25, ww: 89, wh: 71, hw: 64, hh: 78 }],
+    ["5 טור גדול", { ...PAIR_M, stk: 1, gap: 8, off: 0, ww: 89, wh: 71, hw: 89, hh: 108 }],
+    ["6 קלוז־אפ", { ...PAIR_M, gap: 2, off: 6, ww: 43, wh: 56, hw: 43, hh: 56, hz: 1.7, hx: 42, hy: 24, wz: 1.9, wx: 56, wy: 24 }],
+    ["7 בלי מסגרות", { ...PAIR_M, nf: 1, fl: 0.5, gap: -14, off: -6, hw: 44, hh: 55, ww: 58, wh: 43, fr: 1 }],
+  ] : [
+    ["מה שבחרת", { ...PAIR_D }],
+    ["1 מדורג", { ...D0 }],
+    ["2 קרובים", { ...D0, gap: 1.2, off: 4, hw: 24, hh: 30, ww: 40.3, wh: 30 }],
+    ["3 תמונה אחת", { ...D0, gap: 0, off: 0, hw: 25, hh: 31.2, ww: 42, wh: 31.2 }],
+    ["4 חופפים", { ...D0, gap: -5, off: 11, hw: 22, hh: 27.5, ww: 40, wh: 29.8 }],
+    ["5 קלוז־אפ", { ...D0, gap: 1.2, off: 3, hw: 24, hh: 32, ww: 24, wh: 32, hz: 1.7, hx: 42, hy: 24, wz: 1.9, wx: 56, wy: 24 }],
+    ["6 היא בראי", { ...D0, wf: -1 }],
+    ["7 היא משמאל, הוא בראי", { ...D0, sw: 1, hf: -1, off: -6 }],
+    ["8 בלי מסגרות", { ...D0, nf: 1, fl: 0.5, gap: -7, off: -4.8, hw: 30, hh: 37.5, ww: 44, wh: 32.7, fr: 1 }],
+    ["9 בלי מסגרות, קרוב", { ...D0, nf: 1, fl: 0.5, gap: -9, off: 0, hw: 30, hh: 36, ww: 34, wh: 36, hz: 1.25, hx: 40, hy: 20, wz: 1.5, wx: 54, wy: 15, fr: 1 }],
+  ];
+  const hd = hostWin.document;
+  const el = (t: string, c?: string, x?: string) => { const e = hd.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; };
   const p = el("div", "pst");
-  const h = el("div", "pst-h"); h.append(el("span", "", "סידור התמונות"), el("span", "", "▾"));
+  const h = el("div", "pst-h"); h.append(el("span", "", mob ? "סידור התמונות · טלפון" : "סידור התמונות · מחשב"), el("span", "", "▾"));
   h.addEventListener("click", () => p.classList.toggle("min"));
   p.append(h);
-  const tg: [HTMLElement, () => boolean][] = [];
   const group = (t: string) => { p.append(el("h6", "", t)); const d = el("div", "pst-b"); p.append(d); return d; };
   const g0 = group("עיצובים");
-  presets.forEach(([n, v]) => { const b = el("button", "", n); b.addEventListener("click", () => { st = { ...base, ...v } as S; apply(); }); g0.append(b); });
+  presets.forEach(([n, v]) => { const b = el("button", "", n); b.addEventListener("click", () => { st = { ...v }; apply(); }); g0.append(b); });
   const slider = (k: string, n: string, min: number, max: number, step: number) => {
     const l = el("label"); const i = el("input") as HTMLInputElement; const o = el("output") as HTMLOutputElement;
     i.type = "range"; i.min = String(min); i.max = String(max); i.step = String(step);
@@ -167,23 +194,24 @@ function pairStudio() {
   toggle(g1, "להחליף צדדים", () => !!st.sw, () => { st.sw = st.sw ? 0 : 1; });
   toggle(g1, "היא מקדימה", () => !!st.fr, () => { st.fr = st.fr ? 0 : 1; });
   toggle(g1, "בלי מסגרות", () => !!st.nf, () => { st.nf = st.nf ? 0 : 1; });
+  toggle(g1, "אחד מתחת לשני", () => !!st.stk, () => { st.stk = st.stk ? 0 : 1; });
   slider("fl", "פילטר בהיר", 0, 1, 0.05);
-  slider("gap", "מרווח", -14, 14, 0.2);
-  slider("off", "הפרש גובה", -16, 16, 0.2);
+  slider("gap", "מרווח", mob ? -30 : -14, mob ? 30 : 14, 0.2);
+  slider("off", "הפרש גובה", mob ? -30 : -16, mob ? 50 : 16, 0.2);
   ([["h", "הוא", "hf"], ["w", "היא", "wf"]] as const).forEach(([c, n, f]) => {
     const g = group(n);
     toggle(g, "תמונת ראי", () => st[f] < 0, () => { st[f] = -st[f]; });
     slider(c + "z", "הגדלה", 1, 3, 0.02);
     slider(c + "x", "ימינה / שמאלה", 0, 100, 1);
     slider(c + "y", "למעלה / למטה", 0, 100, 1);
-    slider(c + "w", "רוחב הריבוע", 14, 48, 0.5);
-    slider(c + "h", "גובה הריבוע", 14, 48, 0.5);
+    slider(c + "w", "רוחב הריבוע", mob ? 20 : 14, mob ? 90 : 48, 0.5);
+    slider(c + "h", "גובה הריבוע", mob ? 20 : 14, mob ? 110 : 48, 0.5);
   });
   p.append(el("p", "", "אפשר גם לגרור את התמונה עצמה בתוך הריבוע. כשסיימת, תעתיק את הכתובת מלמעלה ותשלח לי."));
-  document.body.append(p);
+  hd.body.append(p);
   document.body.classList.add("pst-on");
-  if (window.innerWidth <= 760) p.classList.add("min");
-  // drag a photo inside its tile
+  if (!framed && window.innerWidth <= 760) p.classList.add("min");
+  if (framed) window.setTimeout(() => { const t = document.querySelector<HTMLElement>(".bs-h"); if (t) window.scrollTo(0, t.getBoundingClientRect().top + window.scrollY - 60); }, 700);
   bx.querySelectorAll<HTMLElement>(".bx-c").forEach((c) => {
     const k = c.classList.contains("him") ? "h" : "w";
     const ph = c.querySelector<HTMLElement>(".bx-ph");
@@ -417,7 +445,7 @@ export function SiteBehaviour() {
     startHomeFilm();
     initHome();
     filmMeetsCards();
-    if (document.body.dataset.ps) pairStudio();
+    pairInit();
     if (/[?&]bx\b/.test(location.search)) bxBar(); // the other her / him layouts: add ?bx=1..4 (0 = none)
     if (/[?&]intro=/.test(location.search)) introBar(); // the openings that were tried: add ?intro=a..f
     if (/[?&]hb\b/.test(location.search)) hbBar(); // the other button designs stay one address away: add ?hb=1..4 (0 = the earlier size)
