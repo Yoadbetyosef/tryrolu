@@ -2088,3 +2088,7 @@ html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g .pk-p
      the photo's last 0.9vw only, so the photo itself stays as sent */
   html[data-wl2="a"] .wl-x::before{height:27.03vw;background-image:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3DSL63TGngiexHNYyHPnuPUiRZB/112ff0e2-e811-4c87-9af6-f15d6af9199d.jpg);background-size:139.11vw 27.03vw;-webkit-mask-image:linear-gradient(to bottom,transparent 3.45vw,#000 4.347vw);mask-image:linear-gradient(to bottom,transparent 3.45vw,#000 4.347vw)}
 }
+@media (min-width:761px){
+  /* 5 Dec: the thin lit sliver of wall at the photo's right edge is covered by a 42px patch of the same wall (her photo file is untouched) */
+  html[data-wl2] .wl-f picture.p3::after{content:"";position:absolute;right:0;top:0;width:1.5215vw;height:42.02vw;background:url(/assets/img/wl-her-seat-edge-1.webp) no-repeat;background-size:100% 100%;pointer-events:none}
+}
