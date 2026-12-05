@@ -5,12 +5,12 @@ import { useRef, useState } from "react";
 type Group = { key: string; title: string; opts: [string, string][] };
 const SL: [string, string, number, number, number, number][] = [["wz", "גודל (זום)", 1, 2.5, 0.01, 1], ["wx", "שמאלה / ימינה", 0, 100, 1, 50], ["wy", "למעלה / למטה", 0, 100, 1, 50], ["wh", "גובה המסגרת", 90, 200, 0.5, 177.78], ["wb", "כרטיסים: גובה", -40, 90, 0.2, 3.6]];
 const GROUPS: Group[] = [
-  { key: "wl3", title: "מה כתוב על התמונה", opts: [["1", "1 Less hunger. More you."], ["2", "2 A plan for every body."], ["3", "3 Your pace. Your plan."], ["4", "4 Lighter, on your terms."], ["", "בלי כיתוב"]] },
+  { key: "wl4", title: "צבע הכיתוב על התמונה", opts: [["", "שחור"], ["w", "לבן"]] },
 ];
 
 export function PhoneStudio() {
   const fr = useRef<HTMLIFrameElement>(null);
-  const [st, setSt] = useState<Record<string, string>>({ wl3: "1" });
+  const [st, setSt] = useState<Record<string, string>>({ wl4: "" });
   const [sv, setSv] = useState<Record<string, number>>(Object.fromEntries(SL.map((r) => [r[0], r[5]])));
   const slide = (k: string, v: number) => { setSv((o) => ({ ...o, [k]: v })); fr.current?.contentDocument?.querySelector<HTMLElement>(".wl-f")?.style.setProperty("--" + k, String(v)); };
   const pick = (key: string, id: string) => {

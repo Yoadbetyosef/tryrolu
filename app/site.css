@@ -2124,3 +2124,8 @@ html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g .pk-p
   html[data-wl2="a"] .wl-x::before{background-image:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3DSL63TGngiexHNYyHPnuPUiRZB/ebb08fea-7d7e-4d43-a13f-abb134130341.jpg)}
   html[data-wl2="a"] .wl-f picture.p3::before{content:"";position:absolute;z-index:1;left:4.965vw;top:68.686vw;width:11.303vw;height:9.564vw;background:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3DSL63TGngiexHNYyHPnuPUiRZB/8eb3f9ce-80f7-4315-8b8b-40c61f64b81e.png) no-repeat;background-size:100% 100%;pointer-events:none}
 }
+/* 5 Dec: words 1 chosen; further right on computers; ink or white — html[data-wl4="w"] = white */
+@media (min-width:761px){html[data-wl2][data-wl3] .wt{left:63vw!important}}
+html[data-wl4="w"] .wt{color:#fff!important}
+html[data-wl4="w"] .wt .wl-fc li{border-color:rgba(255,255,255,.7)!important}
+html[data-wl4="w"] .wt .wl-fc li::before{filter:invert(1)}

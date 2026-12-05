@@ -243,14 +243,13 @@ function txBar() {
 
 // Preview only: the weight-loss block. ?wl=1..4 (0 = not shown)
 function wlBar() {
-  const opts: [string, string][] = [["1", "1 Less hunger. More you."], ["2", "2 A plan for every body."], ["3", "3 Your pace. Your plan."], ["4", "4 Lighter, on your terms."], ["", "No words"]];
+  const opts: [string, string][] = [["", "Words in black"], ["w", "Words in white"]];
   const bar = document.createElement("div");
   bar.className = "hvb";
-  const set = (id: string) => { if (id) document.documentElement.dataset.wl3 = id; else delete document.documentElement.dataset.wl3; Array.from(bar.children).forEach((b, k) => b.setAttribute("aria-pressed", String(opts[k][0] === id))); };
+  const set = (id: string) => { document.documentElement.dataset.wl3 = "1"; if (id) document.documentElement.dataset.wl4 = id; else delete document.documentElement.dataset.wl4; Array.from(bar.children).forEach((b, k) => b.setAttribute("aria-pressed", String(opts[k][0] === id))); };
   opts.forEach(([id, n]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.addEventListener("click", () => set(id)); bar.appendChild(b); });
   document.body.appendChild(bar);
-  const m = /[?&]wl=([1234])/.exec(location.search);
-  set(m ? m[1] : "1");
+  set(/[?&]wl=w/.test(location.search) ? "w" : "");
   if (location.search.indexOf("wlsize") < 0) return; // photo and cards are set on computers (5 Dec): the sliders stay in the code, not shown
   // the photo studio: sliders for size, position and frame height (numbers shown, so they can be read back and fixed)
   const f = document.querySelector<HTMLElement>(".wl-f");
