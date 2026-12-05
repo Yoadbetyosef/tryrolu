@@ -2092,3 +2092,35 @@ html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g .pk-p
   /* 5 Dec: the thin lit sliver of wall at the photo's right edge is covered by a 42px patch of the same wall (her photo file is untouched) */
   html[data-wl2] .wl-f picture.p3::after{content:"";position:absolute;right:0;top:0;width:1.5215vw;height:42.02vw;background:url(/assets/img/wl-her-seat-edge-1.webp) no-repeat;background-size:100% 100%;pointer-events:none}
 }
+
+/* 5 Dec (preview): words on the weight-loss photo, four to choose from — html[data-wl3="1..4"]; none without it. */
+.wt,.wl-f picture.p4{display:none}
+.wt .wl-fb{display:block}
+@media (min-width:761px){
+  html[data-wl2][data-wl3="1"] .wt.v1,html[data-wl2][data-wl3="2"] .wt.v2,html[data-wl2][data-wl3="3"] .wt.v3,html[data-wl2][data-wl3="4"] .wt.v4{display:flex;flex-direction:column;align-items:flex-start;position:absolute;z-index:2;left:53vw;top:6vw;width:24vw;color:var(--ink);text-align:left}
+  html[data-wl2] .wt .wl-fb{font-size:2.6vw}
+}
+@media (max-width:760px){
+  /* phones: his upright photo, whole by default; size, place, frame and card height are sliders in the phone studio */
+  html[data-wl2][data-wl] .wl-f{--wz:1;--wx:50;--wy:50;--wh:177.78;--wb:3.6;border-radius:26px;overflow:hidden}
+  html[data-wl2][data-wl] .wl-f picture.p3{display:none}
+  html[data-wl2][data-wl] .wl-f picture.p4{display:block;position:relative;aspect-ratio:100/var(--wh)}
+  html[data-wl2][data-wl] .wl-f picture.p4 img{object-position:calc(var(--wx)*1%) calc(var(--wy)*1%);transform:scale(var(--wz));transform-origin:calc(var(--wx)*1%) calc(var(--wy)*1%)}
+  html[data-wl2][data-wl] .wl-x{display:none}
+  html[data-wl2][data-wl] .wl-g{position:absolute;left:14px;right:0;bottom:calc(var(--wb)*1vw);gap:10px;overflow-x:auto;padding-right:14px}
+  html[data-wl2][data-wl] .wl-g .pk-c{color:#fff;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4)}
+  html[data-wl2][data-wl] .wl-g .pk-tags i{border-color:rgba(255,255,255,.6)}
+  html[data-wl2][data-wl] .wl-g .pk-c .pill{background:#fff;border-color:#fff;color:var(--ink)}
+  html[data-wl2][data-wl3="1"] .wt.v1,html[data-wl2][data-wl3="2"] .wt.v2,html[data-wl2][data-wl3="3"] .wt.v3,html[data-wl2][data-wl3="4"] .wt.v4{display:flex;flex-direction:column;align-items:flex-start;position:absolute;z-index:2;left:6vw;right:6vw;top:9vw;color:var(--ink);text-align:left}
+  html[data-wl2] .wt .wl-fb{font-size:27px}
+  html[data-wl2] .wt .wl-fc{display:block;width:62vw;margin-top:12px!important}
+  html[data-wl2] .wt .wl-fc li{border-top:1px solid rgba(36,36,36,.35)!important;padding:8px 0;font-size:13px}
+  html[data-wl2] .wt .wl-fc li:last-child{border-bottom:1px solid rgba(36,36,36,.35)!important}
+}
+@media (max-width:760px){html[data-wl2] .wt .wl-fc{display:none}}
+@media (min-width:761px){
+  /* 5 Dec (preview): the chair's base is brass all the way at the left (the white panel there is covered by a small patch over the photo's
+     corner and corrected in the added strip); her photo file is untouched */
+  html[data-wl2="a"] .wl-x::before{background-image:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3DSL63TGngiexHNYyHPnuPUiRZB/ebb08fea-7d7e-4d43-a13f-abb134130341.jpg)}
+  html[data-wl2="a"] .wl-f picture.p3::before{content:"";position:absolute;z-index:1;left:4.965vw;top:68.686vw;width:11.303vw;height:9.564vw;background:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3DSL63TGngiexHNYyHPnuPUiRZB/8eb3f9ce-80f7-4315-8b8b-40c61f64b81e.png) no-repeat;background-size:100% 100%;pointer-events:none}
+}

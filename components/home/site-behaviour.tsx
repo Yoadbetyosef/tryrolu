@@ -243,15 +243,15 @@ function txBar() {
 
 // Preview only: the weight-loss block. ?wl=1..4 (0 = not shown)
 function wlBar() {
-  const opts: [string, string][] = [["a", "1 Photo carries on (AI)"], ["b", "2 Ice into grey"], ["c", "3 Ice into sky"], ["d", "4 Cards onto the grey"]];
+  const opts: [string, string][] = [["1", "1 Less hunger. More you."], ["2", "2 A plan for every body."], ["3", "3 Your pace. Your plan."], ["4", "4 Lighter, on your terms."], ["", "No words"]];
   const bar = document.createElement("div");
   bar.className = "hvb";
-  const set = (id: string) => { document.documentElement.dataset.wl = "17"; document.documentElement.dataset.wl2 = id; Array.from(bar.children).forEach((b, k) => b.setAttribute("aria-pressed", String(opts[k][0] === id))); };
+  const set = (id: string) => { if (id) document.documentElement.dataset.wl3 = id; else delete document.documentElement.dataset.wl3; Array.from(bar.children).forEach((b, k) => b.setAttribute("aria-pressed", String(opts[k][0] === id))); };
   opts.forEach(([id, n]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.addEventListener("click", () => set(id)); bar.appendChild(b); });
   document.body.appendChild(bar);
-  const m = /[?&]wl=([abcd])/.exec(location.search);
-  set(m ? m[1] : "a");
-  if (location.search.indexOf("wlsize") < 0) return; // photo and cards are set (5 Dec): the sliders stay in the code, not shown
+  const m = /[?&]wl=([1234])/.exec(location.search);
+  set(m ? m[1] : "1");
+  if (location.search.indexOf("wlsize") < 0) return; // photo and cards are set on computers (5 Dec): the sliders stay in the code, not shown
   // the photo studio: sliders for size, position and frame height (numbers shown, so they can be read back and fixed)
   const f = document.querySelector<HTMLElement>(".wl-f");
   if (!f || window.self !== window.top) return;
@@ -771,7 +771,7 @@ export function SiteBehaviour() {
     document.documentElement.dataset.sx = "1"; // the small lime "sex" tag beside every product name (his choice, 5 Dec 2026)
     document.documentElement.dataset.sw = "4"; // the "for him / for her" next button by the photo (his choice, 5 Dec 2026)
     document.documentElement.dataset.tx = "1"; // the photo changes through a soft veil of light, slowly (his choice, 5 Dec 2026)
-    if (!/[?&]wl=/.test(location.search)) { document.documentElement.dataset.wl = "17"; document.documentElement.dataset.wl2 = "a"; } // weight loss: her seated photo, cards on it, the floor carried on below (his choice, 5 Dec 2026)
+    document.documentElement.dataset.wl = "17"; document.documentElement.dataset.wl2 = "a"; // weight loss: her seated photo, cards on it, the floor carried on below (his choice, 5 Dec 2026)
     cardRows();
     if (/[?&]pk=/.test(location.search)) pkBar();
     if (/[?&]ch=/.test(location.search)) chBar();
