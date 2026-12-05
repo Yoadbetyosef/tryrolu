@@ -229,6 +229,18 @@ function swBar() {
   set(m ? m[1] : "");
 }
 
+// Preview only: how the photo changes between her and him. ?tx=1..5 (0 = as live)
+function txBar() {
+  const opts: [string, string][] = [["1", "1 Brightens"], ["2", "2 Focus"], ["3", "3 Settles"], ["4", "4 Curtain"], ["5", "5 Circle"], ["", "As live"]];
+  const bar = document.createElement("div");
+  bar.className = "hvb";
+  const set = (id: string) => { if (id) document.documentElement.dataset.tx = id; else delete document.documentElement.dataset.tx; Array.from(bar.children).forEach((b, k) => b.setAttribute("aria-pressed", String(opts[k][0] === id))); };
+  opts.forEach(([id, n]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.addEventListener("click", () => set(id)); bar.appendChild(b); });
+  document.body.appendChild(bar);
+  const m = /[?&]tx=([1-5])/.exec(location.search);
+  set(m ? m[1] : "");
+}
+
 // The her / him choice in the "have better sex" block: the photo changes only when one is chosen.
 function chooser() {
   const bs = document.querySelector<HTMLElement>(".bs");
@@ -238,6 +250,15 @@ function chooser() {
   const row = document.querySelector<HTMLElement>(".fs-s.him .gl-r");
   const measure = () => { if (row && row.offsetHeight) document.documentElement.style.setProperty("--glh", row.offsetHeight + "px"); };
   measure(); window.addEventListener("resize", measure);
+  // where the last press was, as a share of the photo (the circle opening starts there; elsewhere it starts mid-photo)
+  document.addEventListener("pointerdown", (e) => {
+    const f = document.querySelector<HTMLElement>(".fs");
+    if (!f) return;
+    const r = f.getBoundingClientRect();
+    const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+    f.style.setProperty("--cx", inside ? ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%" : "50%");
+    f.style.setProperty("--cy", inside ? ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%" : "0%");
+  }, true);
   // the second switch by the photo simply presses the first one
   document.querySelectorAll<HTMLElement>(".sw button,.sw2").forEach((b) => b.addEventListener("click", () => {
     btns.find((x) => x.dataset.who === b.dataset.who)?.click();
@@ -245,6 +266,8 @@ function chooser() {
   btns.forEach((b) => b.addEventListener("click", () => {
     bs.dataset.who = b.dataset.who || "her";
     document.documentElement.dataset.who = b.dataset.who || "her";
+    const fsEl = document.querySelector<HTMLElement>(".fs");
+    if (fsEl) { fsEl.classList.remove("flash"); void fsEl.offsetWidth; fsEl.classList.add("flash"); }
     measure();
     btns.forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", String(x === b)); });
   }));
@@ -711,6 +734,7 @@ export function SiteBehaviour() {
     pairInit();
     stories();
     chooser();
+    if (/[?&]tx=/.test(location.search)) txBar();
     if (/[?&]sw=/.test(location.search)) swBar();
     if (/[?&]sx=/.test(location.search)) sxBar();
     if (/[?&]mm=/.test(location.search)) mmBar();

@@ -1604,3 +1604,30 @@ body[data-fs="d"] .bs{margin-bottom:0;padding-bottom:0}
 @media (max-width:760px){html[data-pk="2"] body[data-fs="d"] .fs-w{padding-top:28px}html[data-pk="2"] .pk-fn{margin-top:0}}
 /* his new wide photo (5 Dec) is 16:9 in a 4:3 frame: keep him to the left so the words on the right sit on the wall */
 @media (min-width:761px){body[data-fs="d"] .fs-s.him picture img{object-position:88% 50%}}
+
+/* Preview (5 Dec): how the photo changes between her and him. html[data-tx="1..5"]; none = the quick fade that is live. */
+html[data-tx] body[data-fs="d"] .fs-s{transition:none}
+/* 1 — it brightens: a slow fade through a soft veil of light */
+html[data-tx="1"] body[data-fs="d"] .fs-s.him{transition:opacity 1.7s cubic-bezier(.4,0,.2,1)}
+html[data-tx="1"] body[data-fs="d"] .fs::after{content:"";position:absolute;inset:0;z-index:4;background:#F5F5F3;opacity:0;pointer-events:none}
+@keyframes txveil{0%{opacity:0}42%{opacity:.62}100%{opacity:0}}
+html[data-tx="1"] body[data-fs="d"] .fs.flash::after{animation:txveil 1.7s cubic-bezier(.4,0,.2,1)}
+/* 2 — out of focus, into focus */
+html[data-tx="2"] body[data-fs="d"] .fs-s.him{transition:opacity 1.5s ease}
+html[data-tx="2"] body[data-fs="d"] .fs-s picture img{transition:filter 1.5s ease}
+html[data-tx="2"] body[data-fs="d"] .fs-s.him picture img{filter:blur(22px)}
+html[data-tx="2"] body[data-fs="d"] .bs[data-who="him"] .fs-s.him picture img{filter:blur(0)}
+html[data-tx="2"] body[data-fs="d"] .bs[data-who="him"] .fs-s:not(.him) picture img{filter:blur(22px)}
+/* 3 — a slow fade while the new photo settles from slightly closer */
+html[data-tx="3"] body[data-fs="d"] .fs-s.him{transition:opacity 1.6s ease}
+html[data-tx="3"] body[data-fs="d"] .fs-s picture img{transition:scale 2.4s cubic-bezier(.2,.7,.2,1)}
+html[data-tx="3"] body[data-fs="d"] .fs-s.him picture img{scale:1.1}
+html[data-tx="3"] body[data-fs="d"] .bs[data-who="him"] .fs-s.him picture img{scale:1}
+html[data-tx="3"] body[data-fs="d"] .bs[data-who="him"] .fs-s:not(.him) picture img{scale:1.1}
+/* 4 — a soft curtain drawn across */
+html[data-tx="4"] body[data-fs="d"] .fs-s.him{opacity:1;-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 40%,#000 60%,#000 100%);mask-image:linear-gradient(90deg,transparent 0,transparent 40%,#000 60%,#000 100%);-webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-position:0% 0;mask-position:0% 0;transition:-webkit-mask-position 1.6s cubic-bezier(.5,0,.2,1),mask-position 1.6s cubic-bezier(.5,0,.2,1)}
+html[data-tx="4"] body[data-fs="d"] .bs[data-who="him"] .fs-s.him{-webkit-mask-position:100% 0;mask-position:100% 0}
+/* 5 — it opens in a circle from where you pressed */
+html[data-tx="5"] body[data-fs="d"] .fs-s.him{opacity:1;clip-path:circle(0% at var(--cx,50%) var(--cy,50%));transition:clip-path 1.5s cubic-bezier(.5,0,.2,1)}
+html[data-tx="5"] body[data-fs="d"] .bs[data-who="him"] .fs-s.him{clip-path:circle(150% at var(--cx,50%) var(--cy,50%))}
+@media (prefers-reduced-motion:reduce){html[data-tx] body[data-fs="d"] .fs-s,html[data-tx] body[data-fs="d"] .fs-s picture img{transition:none!important}html[data-tx] body[data-fs="d"] .fs.flash::after{animation:none!important}}
