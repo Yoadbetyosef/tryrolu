@@ -1537,3 +1537,46 @@ html[data-sx="4"] .sx{font-family:var(--body);font-size:.72vw;letter-spacing:-.0
   html[data-sx="3"] .sx{font-size:9px}
   .mh-r .sx{margin-left:-1px;margin-top:-4px}
 }
+
+/* Preview (5 Dec): a second her / him switch by the photo, for whoever missed the one above. html[data-sw="1..4"]; none = not shown. */
+.sw{display:none}
+html[data-sw] .bs-in{position:relative}
+html[data-sw] .sw{display:flex;align-items:center;z-index:5}
+.sw button{appearance:none;border:0;background:none;padding:0;margin:0;cursor:pointer;color:inherit;font:inherit;display:flex;align-items:center}
+.sw i{display:block;width:8px;height:8px;border-radius:99px;background:currentColor;opacity:.5;transition:width .45s cubic-bezier(.2,.8,.2,1),opacity .3s,height .3s}
+.sw span{font-family:var(--body);letter-spacing:-.02em;line-height:1;white-space:nowrap}
+html:not([data-who="him"]) .sw button[data-who="her"] i,html[data-who="him"] .sw button[data-who="him"] i{width:44px;height:3px;opacity:1}
+/* 1 — under the photo, on the grey: dot and line, no words */
+html[data-sw="1"] .sw{justify-content:center;gap:9px;padding:1.5vw 0 1.7vw;color:var(--ink);align-self:stretch}
+html[data-sw="1"] .sw span{display:none}
+html[data-sw="1"] .sw button{padding:10px 2px}
+/* 2 — on the photo, bottom centre: dot and line in white */
+html[data-sw="2"] .sw{position:absolute;left:50%;transform:translateX(-50%);bottom:2.6vw;gap:9px;color:#fff}
+html[data-sw="2"] .sw span{display:none}
+html[data-sw="2"] .sw button{padding:10px 2px}
+/* 3 — on the photo: a small see-through switch with both names, the dot under the chosen one */
+html[data-sw="3"] .sw{position:absolute;right:3.4vw;bottom:3.4vw;gap:0;color:#fff;padding:.35vw;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html[data-sw="3"] .sw button{flex-direction:column-reverse;gap:.35vw;padding:.6vw 1.3vw .5vw;border-radius:999px;transition:background .3s}
+html[data-sw="3"] .sw span{font-size:.95vw}
+html[data-sw="3"] .sw i{width:5px!important;height:5px!important;opacity:0}
+html[data-sw="3"]:not([data-who="him"]) .sw button[data-who="her"],html[data-sw="3"][data-who="him"] .sw button[data-who="him"]{background:rgba(255,255,255,.22)}
+html[data-sw="3"]:not([data-who="him"]) .sw button[data-who="her"] i,html[data-sw="3"][data-who="him"] .sw button[data-who="him"] i{opacity:1}
+/* 4 — on the photo, right edge: one see-through button that says where the next tap goes */
+html[data-sw="4"] .sw{position:absolute;right:3.4vw;bottom:3.4vw;color:#fff}
+html[data-sw="4"] .sw i{display:none}
+html[data-sw="4"] .sw button{gap:.7vw;padding:.95vw 1.5vw 1vw;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:background .3s}
+html[data-sw="4"] .sw button:hover{background:rgba(255,255,255,.3)}
+html[data-sw="4"] .sw span{font-size:1.05vw}
+html[data-sw="4"] .sw button::after{content:"";width:.5vw;height:.5vw;border-top:1.5px solid #fff;border-right:1.5px solid #fff;transform:rotate(45deg)}
+html[data-sw="4"]:not([data-who="him"]) .sw button[data-who="her"],html[data-sw="4"][data-who="him"] .sw button[data-who="him"]{display:none}
+@media (max-width:760px){
+  html[data-sw="1"] .sw{padding:10px 0 14px}
+  html[data-sw="2"] .sw,html[data-sw="3"] .sw,html[data-sw="4"] .sw{left:50%;right:auto;transform:translateX(-50%);bottom:250px}
+  html[data-sw="2"][data-who="him"] .sw,html[data-sw="3"][data-who="him"] .sw,html[data-sw="4"][data-who="him"] .sw{bottom:415px}
+  html[data-sw="3"] .sw{padding:4px}
+  html[data-sw="3"] .sw button{gap:4px;padding:7px 15px 6px}
+  html[data-sw="3"] .sw span{font-size:13px}
+  html[data-sw="4"] .sw button{gap:8px;padding:10px 16px 11px}
+  html[data-sw="4"] .sw span{font-size:14px}
+  html[data-sw="4"] .sw button::after{width:6px;height:6px}
+}

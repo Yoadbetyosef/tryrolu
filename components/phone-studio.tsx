@@ -5,12 +5,12 @@ import { useRef, useState } from "react";
 type Group = { key: string; title: string; opts: [string, string][] };
 const GROUPS: Group[] = [
   { key: "who", title: "מי בתמונה", opts: [["her", "היא"], ["him", "הוא"]] },
-  { key: "sx", title: "התגית sex ליד שם המוצר", opts: [["", "בלי (כמו עכשיו)"], ["1", "1 גלולה בליים"], ["2", "2 גלולה שקופה"], ["3", "3 מונו עם נקודה"], ["4", "4 עיגול קטן"]] },
+  { key: "sw", title: "מעבר בין היא להוא, ליד התמונה", opts: [["", "בלי (כמו עכשיו)"], ["1", "1 נקודה וקו מתחת לתמונה"], ["2", "2 נקודה וקו על התמונה"], ["3", "3 מתג עם השמות"], ["4", "4 כפתור הבא"]] },
 ];
 
 export function PhoneStudio() {
   const fr = useRef<HTMLIFrameElement>(null);
-  const [st, setSt] = useState<Record<string, string>>({ who: "her", sx: "" });
+  const [st, setSt] = useState<Record<string, string>>({ who: "her", sw: "" });
   const pick = (key: string, id: string) => {
     const next = { ...st, [key]: id };
     setSt(next);
@@ -21,9 +21,9 @@ export function PhoneStudio() {
     else if (id) d.documentElement.dataset[key] = id;
     else delete d.documentElement.dataset[key];
     // bring the part that changed into view
-    const onGrey = (key === "mm" && id === "2") || (key === "hs" && id === "4");
-    const t = d.querySelector<HTMLElement>(onGrey ? ".bs-h" : ".fs");
-    if (t) w.scrollTo({ top: t.getBoundingClientRect().top + w.scrollY - (onGrey ? 90 : 60), behavior: "smooth" });
+    const onGrey = false;
+    const t = d.querySelector<HTMLElement>(key === "sw" ? ".gl" : ".fs");
+    if (t) w.scrollTo({ top: t.getBoundingClientRect().top + w.scrollY - (key === "sw" ? 420 : onGrey ? 90 : 60), behavior: "smooth" });
   };
   const ready = () => {
     const d = fr.current?.contentDocument;
