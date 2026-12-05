@@ -2161,3 +2161,30 @@ html[data-wl4="w"] .wt .wl-fc li::before{filter:invert(1)}
   /* 5 Dec, his numbers from the phone studio: zoom 1.23, 12 to the left, frame 230, card 5.8 above the bottom */
   html[data-sm] body[data-fs="d"] .fs{--sz:1.23;--sx:-12;--sy:0;--sh:230;--gb:5.8}
 }
+
+/* 5 Dec (preview): a more clinical look for the weight-loss cards, photo untouched — html[data-wl5]:
+   1 class + regimen lines under the name · 2 label rows (class / taken / form) instead of the tags · 3 a numbered steps strip above the cards · 4 = 1 + 3 */
+.wl-g .pk-i,.wl-g .pk-d,.wsp,.wst{display:none}
+html:is([data-wl5="1"],[data-wl5="4"]) .wl-g .pk-i{display:block;margin:.45vw 0 0;opacity:.8;font-size:.82vw}
+html:is([data-wl5="1"],[data-wl5="4"]) .wl-g .pk-d{display:block;margin:.55vw 0 0;min-height:0;font-size:.92vw}
+html[data-wl5="2"] .wl-g .pk-tags{display:none}
+html[data-wl5="2"] .wsp{display:block;margin:.9vw 0 0!important;padding:0;list-style:none}
+.wsp li{display:flex;justify-content:space-between;align-items:baseline;padding:.42vw 0;border-top:1px solid rgba(255,255,255,.4)}
+.wsp li:last-child{border-bottom:1px solid rgba(255,255,255,.4)}
+.wsp span{font-family:var(--mono);font-weight:300;font-size:.62vw;letter-spacing:.095em;text-transform:uppercase;opacity:.85}
+.wsp b{font-weight:400;font-family:var(--body);font-size:.86vw;letter-spacing:-.02em}
+.wst{margin:0;padding:.7vw 1.2vw;list-style:none;gap:2vw;align-items:center;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);border-radius:99px;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);font-family:var(--mono);font-weight:300;font-size:.66vw;letter-spacing:.095em;text-transform:uppercase;white-space:nowrap}
+.wst i{font-style:normal;opacity:.6;margin-right:.7em}
+@media (min-width:761px){
+  html:is([data-wl5="3"],[data-wl5="4"]) .wst{display:flex;position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:calc(1.5vw + var(--wgh,21vw) + .8vw)}
+}
+@media (max-width:760px){
+  html:is([data-wl5="1"],[data-wl5="4"]) .wl-g .pk-i{font-size:12.5px;margin-top:5px}
+  html:is([data-wl5="1"],[data-wl5="4"]) .wl-g .pk-d{font-size:13.5px;margin-top:6px}
+  html[data-wl5="2"] .wsp{margin-top:12px!important}
+  .wsp li{padding:6px 0}.wsp span{font-size:9px}.wsp b{font-size:13px}
+  html:is([data-wl5="3"],[data-wl5="4"]) .wst{display:flex;position:absolute;z-index:3;left:14px;right:14px;justify-content:space-between;gap:6px;padding:9px 12px;font-size:8.5px;letter-spacing:.06em;bottom:calc((var(--wb) + 44)*1vw + var(--wgh,285px) + 10px)}
+  .wst i{margin-right:.45em}
+}
+html[data-wl5="2"] .wsp{width:100%;align-self:stretch;box-sizing:border-box}
+.wsp li{width:100%;box-sizing:border-box}
