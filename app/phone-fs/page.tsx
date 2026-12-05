@@ -7,7 +7,7 @@ export default function PhonePreview() {
   return (
     <div className={"phs"}>
       <div className={"phs-f"}>
-        <iframe src={"/?fs=b"} title={"Rolu on a phone"} />
+        <iframe src={"/?ch=1"} title={"Rolu on a phone"} />
       </div>
     </div>
   );

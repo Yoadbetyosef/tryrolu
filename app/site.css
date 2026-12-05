@@ -1164,7 +1164,7 @@ body[data-fs="b"] .fs{position:relative}
 .fs-t::-webkit-scrollbar{display:none}
 .fs-s{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;position:relative}
 body[data-fs="b"] .fs-s.him{display:block}
-body:not([data-fs="b"]) .fs-s.him{display:none}
+body:not([data-fs="b"]):not([data-fs="d"]) .fs-s.him{display:none}
 @media (min-width:761px){
   body[data-fs="b"] .fs-s{aspect-ratio:3312/2480}
   body[data-fs="b"] .fs-s img{position:absolute;inset:0;height:100%;object-fit:cover}
@@ -1202,4 +1202,82 @@ body[data-si="4"] .fs-n button.on i{animation:none;width:56px;transition:width .
 @media (max-width:760px){
   body[data-fs="b"] .fs-w{height:90vw}
   body[data-si="1"] .fs-n{bottom:20px}body[data-si="2"] .fs-n{left:14px;right:14px;top:14px}body[data-si="3"] .fs-n{bottom:22px}body[data-si="4"] .fs-n{left:18px;bottom:20px}
+}
+
+/* Round 22 (preview): words on the grey, a her / him choice, and the photo right under it — it changes only when he or she is chosen.
+   body[data-fs="d"] + body[data-ch="1..4"] (the look of the choice). */
+.ch{display:none}
+body[data-fs="d"] .ch{display:flex}
+body[data-fs="d"] .bs-in{padding-bottom:0!important}
+body[data-fs="d"] .fs{align-self:stretch;margin:5vw -6vw 0;border-radius:3.2vw;position:relative}
+body[data-fs="d"] .fs-t{display:block;overflow:hidden;position:relative;height:100%}
+body[data-fs="d"] .fs-s{position:absolute;inset:0;transition:opacity .7s ease}
+body[data-fs="d"] .fs-s.him{opacity:0}
+body[data-fs="d"] .bs[data-who="him"] .fs-s.him{opacity:1}
+body[data-fs="d"] .fs-w{display:block;height:46vw;background:#fff}
+@media (min-width:761px){
+  body[data-fs="d"] .fs{aspect-ratio:3312/2480}
+  body[data-fs="d"] .fs-s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  body[data-fs="d"] .fs-s.him img{object-position:50% 18%}
+}
+@media (max-width:760px){
+  body[data-fs="d"] .fs{--mh:178;--mz:1.22;--my:40;height:calc(var(--mh)*1vw);margin:36px -20px 0;border-radius:26px}
+  body[data-fs="d"] .fs-s img{width:100%;height:100%;object-fit:cover;object-position:50% calc(var(--my)*1%);transform:scale(var(--mz));transform-origin:50% calc(var(--my)*1%)}
+  body[data-fs="d"] .fs-s.him img{object-position:35% calc(var(--my)*.4%)}
+  body[data-fs="d"] .fs-w{height:90vw}
+}
+.ch{position:relative;margin-top:2.6vw;color:var(--ink)}
+.ch-b{appearance:none;border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:0;text-align:center}
+.ch-k{font-family:var(--body);letter-spacing:-.02em;line-height:1}
+.ch-t{display:block;font-family:var(--breit);font-weight:400;letter-spacing:-.02em;line-height:1.16}
+.ch-p{display:block;font-family:var(--body);letter-spacing:-.03em;line-height:1.35;opacity:.7}
+body[data-fs="d"] .bs .pill{margin-top:2vw}
+/* 1, 2, 4: only the two names show as the control; the chosen one's line sits under it */
+body:is([data-ch="1"],[data-ch="2"],[data-ch="4"]) .ch{padding-bottom:6.4vw;justify-content:center}
+body:is([data-ch="1"],[data-ch="2"],[data-ch="4"]) .ch-t,body:is([data-ch="1"],[data-ch="2"],[data-ch="4"]) .ch-p{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .4s}
+body:is([data-ch="1"],[data-ch="2"],[data-ch="4"]) .ch-t{bottom:2.6vw;font-size:1.7vw}
+body:is([data-ch="1"],[data-ch="2"],[data-ch="4"]) .ch-p{bottom:.6vw;font-size:1.1vw}
+body:is([data-ch="1"],[data-ch="2"],[data-ch="4"]) .ch-b.on .ch-t{opacity:1;visibility:visible}
+body:is([data-ch="1"],[data-ch="2"],[data-ch="4"]) .ch-b.on .ch-p{opacity:.7;visibility:visible}
+/* 1 — a switch: one pill, the chosen half in our yellow */
+body[data-ch="1"] .ch{background:#fff;border-radius:999px;padding:.35vw;margin-bottom:6.4vw;padding-bottom:.35vw}
+body[data-ch="1"] .ch-t{bottom:-4.2vw}body[data-ch="1"] .ch-p{bottom:-6.2vw}
+body[data-ch="1"] .ch-k{display:block;font-family:var(--mono);font-weight:300;font-size:.95vw;letter-spacing:.095em;text-transform:uppercase;padding:1.05em 2.6em;border-radius:999px;transition:background .3s}
+body[data-ch="1"] .ch-b.on .ch-k{background:var(--yellow)}
+/* 2 — the brand oval: two words, the oval rings the chosen one */
+body[data-ch="2"] .ch{gap:1.2vw}
+body[data-ch="2"] .ch-k{display:block;font-size:2.3vw;padding:.42em .95em .5em;border:1.5px solid transparent;border-radius:50%;opacity:.4;transition:opacity .3s,border-color .3s}
+body[data-ch="2"] .ch-b.on .ch-k{opacity:1;border-color:currentColor}
+/* 3 — two cards: the chosen one turns ink */
+body[data-ch="3"] .ch{gap:1.2vw;align-items:stretch}
+body[data-ch="3"] .ch-b{width:27vw;text-align:left;background:#fff;border-radius:1.6vw;padding:1.6vw 1.8vw 1.8vw;display:flex;flex-direction:column;align-items:flex-start;transition:background .35s,color .35s,transform .5s cubic-bezier(.2,.8,.2,1)}
+body[data-ch="3"] .ch-b:hover{transform:translateY(-.3vw)}
+body[data-ch="3"] .ch-b.on{background:var(--ink);color:#fff}
+body[data-ch="3"] .ch-k{font-size:.95vw;padding:.55em .95em .62em;border-radius:999px;background:var(--yellow);color:var(--ink)}
+body[data-ch="3"] .ch-t{margin-top:1.1vw;font-size:1.5vw}
+body[data-ch="3"] .ch-p{margin-top:.5vw;font-size:1.02vw}
+/* 4 — the line and the dot: mono names on one thin line, the dot sits under the chosen one */
+body[data-ch="4"] .ch{gap:0;border-bottom:1px solid rgba(36,36,36,.25);padding-bottom:0;margin-bottom:6.4vw}
+body[data-ch="4"] .ch-b{position:static;padding:0 2.6vw 1.1vw}
+body[data-ch="4"] .ch-k{font-family:var(--mono);font-weight:300;font-size:1vw;letter-spacing:.095em;text-transform:uppercase;opacity:.5;transition:opacity .3s}
+body[data-ch="4"] .ch-b.on .ch-k{opacity:1}
+body[data-ch="4"] .ch::after{content:"";position:absolute;bottom:-6px;left:25%;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:var(--ink);transition:left .55s cubic-bezier(.2,.8,.2,1)}
+body[data-ch="4"] .bs[data-who="him"] .ch::after{left:75%}
+body[data-ch="4"] .ch-t{bottom:-4.6vw}body[data-ch="4"] .ch-p{bottom:-6.6vw}
+@media (max-width:760px){
+  .ch{margin-top:24px}
+  body[data-fs="d"] .bs .pill{margin-top:20px}
+  body:is([data-ch="1"],[data-ch="2"],[data-ch="4"]) .ch{padding-bottom:64px}
+  body:is([data-ch="1"],[data-ch="2"],[data-ch="4"]) .ch-t{font-size:16px;bottom:26px}
+  body:is([data-ch="1"],[data-ch="2"],[data-ch="4"]) .ch-p{font-size:12.5px;bottom:4px}
+  body[data-ch="1"] .ch{padding:4px;margin-bottom:64px}
+  body[data-ch="1"] .ch-t{bottom:-40px}body[data-ch="1"] .ch-p{bottom:-62px}
+  body[data-ch="1"] .ch-k{font-size:11px;padding:1.1em 2.2em}
+  body[data-ch="2"] .ch{gap:8px}body[data-ch="2"] .ch-k{font-size:22px}
+  body[data-ch="3"] .ch{gap:8px;align-self:stretch}
+  body[data-ch="3"] .ch-b{width:50%;border-radius:16px;padding:14px 14px 16px}
+  body[data-ch="3"] .ch-k{font-size:11.5px}body[data-ch="3"] .ch-t{margin-top:12px;font-size:14.5px}body[data-ch="3"] .ch-p{margin-top:6px;font-size:12px}
+  body[data-ch="4"] .ch{margin-bottom:64px;padding-bottom:0}
+  body[data-ch="4"] .ch-b{padding:0 30px 14px}body[data-ch="4"] .ch-k{font-size:11px}
+  body[data-ch="4"] .ch-t{bottom:-44px}body[data-ch="4"] .ch-p{bottom:-66px}
 }

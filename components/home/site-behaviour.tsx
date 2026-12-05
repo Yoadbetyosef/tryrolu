@@ -114,6 +114,30 @@ function headerOnScrollUp() {
   }, { passive: true });
 }
 
+// The her / him choice in the "have better sex" block: the photo changes only when one is chosen.
+function chooser() {
+  const bs = document.querySelector<HTMLElement>(".bs");
+  const btns = Array.from(document.querySelectorAll<HTMLElement>(".ch-b"));
+  if (!bs || !btns.length) return;
+  btns.forEach((b) => b.addEventListener("click", () => {
+    bs.dataset.who = b.dataset.who || "her";
+    btns.forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", String(x === b)); });
+  }));
+}
+// Preview only (round 22): the look of the choice. ?ch=1..4
+function chBar() {
+  const opts: [string, string][] = [["1", "1 Switch"], ["2", "2 Oval"], ["3", "3 Cards"], ["4", "4 Line + dot"]];
+  const bar = document.createElement("div");
+  bar.className = "hvb";
+  const set = (id: string) => { document.body.dataset.ch = id; Array.from(bar.children).forEach((b, k) => b.setAttribute("aria-pressed", String(opts[k][0] === id))); };
+  opts.forEach(([id, n]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.addEventListener("click", () => set(id)); bar.appendChild(b); });
+  if (window.innerWidth <= 760) bar.style.fontSize = "9px";
+  document.body.appendChild(bar);
+  const m = /[?&]ch=([1-4])/.exec(location.search);
+  set(m ? m[1] : (document.body.dataset.ch || "1"));
+  if (window.parent !== window) window.setTimeout(() => { const t = document.querySelector<HTMLElement>(".bs"); if (t) window.scrollTo(0, t.getBoundingClientRect().top + window.scrollY - 70); }, 700);
+}
+
 // Her photo, then his: a story-like strip (native sideways scroll + snap, so a finger swipe just works).
 // The marker on show fills in 5.5s and then moves on; it waits while the strip is off screen or being held.
 function stories() {
@@ -561,6 +585,8 @@ export function SiteBehaviour() {
     filmMeetsCards();
     pairInit();
     stories();
+    chooser();
+    if (/[?&]ch=/.test(location.search)) chBar();
     if (/[?&]fs=/.test(location.search)) fsBar();
     if (/[?&]bx\b/.test(location.search)) bxBar(); // the other her / him layouts: add ?bx=1..4 (0 = none)
     if (/[?&]intro=/.test(location.search)) introBar(); // the openings that were tried: add ?intro=a..f
