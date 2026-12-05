@@ -1517,3 +1517,23 @@ html[data-hs="1"] .mm-c li.hs1{display:flex!important}
 .gl-r.drag,.pk.him.drag{cursor:grabbing;user-select:none}
 .gl-r.drag a,.pk.him.drag a{pointer-events:none}
 @media (max-width:760px){.gl-r{scroll-snap-type:x mandatory;scroll-padding-left:0}.gl-r .pk-c{scroll-snap-stop:normal}}
+
+/* Preview (5 Dec): a small "sex" tag beside the product name, four looks. html[data-sx="1..4"]; none = not shown. */
+.sx{display:none}
+html[data-sx] .sx{display:inline-block;font-style:normal;vertical-align:top;white-space:nowrap;line-height:1}
+.pk-n .sx,.pf-n .sx{margin-left:.45em;position:relative;top:-.15em}
+.mh-r .sx{margin-left:-.1vw;margin-top:-.35vw}
+/* 1 — lime pill, raised beside the name */
+html[data-sx="1"] .sx{font-family:var(--body);font-size:.72vw;letter-spacing:-.02em;padding:.42em .85em .5em;border-radius:999px;background:#DAE9AD;color:var(--ink)}
+/* 2 — see-through pill with a thin outline */
+html[data-sx="2"] .sx{font-family:var(--body);font-size:.72vw;letter-spacing:-.02em;padding:.38em .85em .46em;border-radius:999px;border:1px solid currentColor;background:rgba(255,255,255,.14)}
+/* 3 — plain mono caps after a small dot */
+html[data-sx="3"] .sx{font-family:var(--mono);font-weight:300;font-size:.62vw;letter-spacing:.095em;text-transform:uppercase;padding-top:.5em}
+html[data-sx="3"] .sx::before{content:"";display:inline-block;width:.38em;height:.38em;border-radius:50%;background:#DAE9AD;margin-right:.55em;vertical-align:.12em}
+/* 4 — a tiny brand oval */
+html[data-sx="4"] .sx{font-family:var(--body);font-size:.72vw;letter-spacing:-.02em;padding:.34em .95em .44em;border:1px solid currentColor;border-radius:50%}
+@media (max-width:760px){
+  html[data-sx="1"] .sx,html[data-sx="2"] .sx,html[data-sx="4"] .sx{font-size:10.5px}
+  html[data-sx="3"] .sx{font-size:9px}
+  .mh-r .sx{margin-left:-1px;margin-top:-4px}
+}

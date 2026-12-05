@@ -205,6 +205,18 @@ function cardRows() {
   });
 }
 
+// Preview only: the small "sex" tag beside the product name. ?sx=1..4 (0 = none)
+function sxBar() {
+  const opts: [string, string][] = [["1", "1 Lime pill"], ["2", "2 See-through pill"], ["3", "3 Mono + dot"], ["4", "4 Tiny oval"], ["", "None"]];
+  const bar = document.createElement("div");
+  bar.className = "hvb";
+  const set = (id: string) => { if (id) document.documentElement.dataset.sx = id; else delete document.documentElement.dataset.sx; Array.from(bar.children).forEach((b, k) => b.setAttribute("aria-pressed", String(opts[k][0] === id))); };
+  opts.forEach(([id, n]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.addEventListener("click", () => set(id)); bar.appendChild(b); });
+  document.body.appendChild(bar);
+  const m = /[?&]sx=([1-4])/.exec(location.search);
+  set(m ? m[1] : "");
+}
+
 // The her / him choice in the "have better sex" block: the photo changes only when one is chosen.
 function chooser() {
   const bs = document.querySelector<HTMLElement>(".bs");
@@ -678,6 +690,7 @@ export function SiteBehaviour() {
     pairInit();
     stories();
     chooser();
+    if (/[?&]sx=/.test(location.search)) sxBar();
     if (/[?&]mm=/.test(location.search)) mmBar();
     if (/[?&]hs=/.test(location.search)) hsBar();
     if (/[?&]md=/.test(location.search)) mdBar();

@@ -5,13 +5,12 @@ import { useRef, useState } from "react";
 type Group = { key: string; title: string; opts: [string, string][] };
 const GROUPS: Group[] = [
   { key: "who", title: "מי בתמונה", opts: [["her", "היא"], ["him", "הוא"]] },
-  { key: "mm", title: "הכתב על התמונה בטלפון", opts: [["", "כמו עכשיו באתר"], ["1", "1 קומפקטי"], ["2", "2 הכתב יורד מהתמונה"], ["3", "3 בלי זום"]] },
-  { key: "hs", title: "HSA/FSA eligible", opts: [["", "בלי"], ["1", "1 וי רביעי"], ["2", "2 תגית ליים למעלה"], ["3", "3 בכל כרטיס"], ["4", "4 מתחת ל־Get started"]] },
+  { key: "sx", title: "התגית sex ליד שם המוצר", opts: [["", "בלי (כמו עכשיו)"], ["1", "1 גלולה בליים"], ["2", "2 גלולה שקופה"], ["3", "3 מונו עם נקודה"], ["4", "4 עיגול קטן"]] },
 ];
 
 export function PhoneStudio() {
   const fr = useRef<HTMLIFrameElement>(null);
-  const [st, setSt] = useState<Record<string, string>>({ who: "her", mm: "", hs: "" });
+  const [st, setSt] = useState<Record<string, string>>({ who: "her", sx: "" });
   const pick = (key: string, id: string) => {
     const next = { ...st, [key]: id };
     setSt(next);
