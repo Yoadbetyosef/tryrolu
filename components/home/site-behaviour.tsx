@@ -134,7 +134,39 @@ function fsBar() {
   document.body.appendChild(bar);
   const m = /[?&]fs=([abc0])/.exec(location.search);
   set(m ? (m[1] === "0" ? "" : m[1]) : (document.body.dataset.fs || ""));
-  if (window.parent !== window) window.setTimeout(() => { const t = document.querySelector<HTMLElement>(".bs"); if (t) window.scrollTo(0, t.getBoundingClientRect().top + window.scrollY - 20); }, 700);
+  const fs = document.querySelector<HTMLElement>(".fs");
+  if (window.parent !== window && fs && window.innerWidth <= 760) {
+    // phone frame: a small panel beside the phone for the zoom of the upright photo
+    const pw = window.parent, hd = pw.document;
+    const st: Record<string, number> = { mz: 1, my: 40, mh: 177.8 };
+    const mm = /#f=([^&]+)/.exec(pw.location.hash);
+    if (mm) mm[1].split(",").forEach((kv) => { const [k, v] = kv.split(":"); if (k in st && !isNaN(+v)) st[k] = +v; });
+    const rows: Record<string, [HTMLInputElement, HTMLElement]> = {};
+    const apply = () => {
+      Object.keys(st).forEach((k) => { fs.style.setProperty("--" + k, String(st[k])); if (rows[k]) { rows[k][0].value = String(st[k]); rows[k][1].textContent = String(Math.round(st[k] * 100) / 100); } });
+      try { pw.history.replaceState(null, "", pw.location.pathname + "#f=" + Object.keys(st).map((k) => k + ":" + Math.round(st[k] * 100) / 100).join(",")); } catch { /* ignore */ }
+    };
+    const el = (t: string, c?: string, x?: string) => { const e = hd.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; };
+    const p = el("div", "pst");
+    const h = el("div", "pst-h"); h.append(el("span", "", "התמונה שלה · טלפון")); p.append(h);
+    p.append(el("h6", "", "אפשרויות"));
+    const g = el("div", "pst-b"); p.append(g);
+    ([["1 כל התמונה", { mz: 1, my: 40, mh: 177.8 }], ["2 זום קל", { mz: 1.2, my: 45, mh: 177.8 }], ["3 זום", { mz: 1.45, my: 45, mh: 177.8 }], ["4 קלוז־אפ", { mz: 1.9, my: 42, mh: 177.8 }], ["5 מסך אחד, זום קל", { mz: 1.15, my: 48, mh: 150 }], ["6 ריבוע גבוה, זום", { mz: 1.5, my: 45, mh: 125 }]] as [string, Record<string, number>][]).forEach(([n, v]) => {
+      const b = el("button", "", n); b.addEventListener("click", () => { Object.assign(st, v); apply(); }); g.append(b);
+    });
+    p.append(el("h6", "", "לשחק"));
+    ([["mz", "זום", 1, 2.6, 0.01], ["my", "למעלה / למטה", 0, 100, 1], ["mh", "גובה התמונה", 100, 178, 1]] as [string, string, number, number, number][]).forEach(([k, n, a, z, sp]) => {
+      const l = el("label"); const i = el("input") as HTMLInputElement; const o = el("output");
+      i.type = "range"; i.min = String(a); i.max = String(z); i.step = String(sp);
+      i.addEventListener("input", () => { st[k] = +i.value; apply(); });
+      l.append(el("span", "", n), i, o); p.append(l); rows[k] = [i, o];
+    });
+    p.append(el("p", "", "כשסיימת, תעתיק את הכתובת מלמעלה ותשלח לי."));
+    hd.body.append(p);
+    bar.style.display = "none";
+    apply();
+  }
+  if (window.parent !== window) window.setTimeout(() => { const t = document.querySelector<HTMLElement>(".bs"); if (t) window.scrollTo(0, t.getBoundingClientRect().top + window.scrollY - 70); }, 700);
 }
 
 // The pair in the "have better sex" block: his own two photos, placed by numbers (one set for a computer, one for a phone).
