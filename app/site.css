@@ -1597,3 +1597,8 @@ html[data-sw="4"]:not([data-who="him"]) .sw button[data-who="her"],html[data-sw=
 .gl-r .pk-c .pk-d,.pk.him .pk-c .pk-d{margin-bottom:1.1vw}
 @media (max-width:760px){.gl-r .pk-c .pk-d,.pk.him .pk-c .pk-d{margin-bottom:16px}}
 .gl-r .pk-c .pill,.pk.him .pk-c .pill{margin-top:auto!important}
+/* the grey carries on straight under the photo: no white band (the small print's top margin used to push the grey block down) */
+html[data-pk="2"] body[data-fs="d"] .fs-w{padding-top:3.4vw;margin-top:0}
+html[data-pk="2"] .pk-fn{margin-top:0}
+body[data-fs="d"] .bs{margin-bottom:0;padding-bottom:0}
+@media (max-width:760px){html[data-pk="2"] body[data-fs="d"] .fs-w{padding-top:28px}html[data-pk="2"] .pk-fn{margin-top:0}}
