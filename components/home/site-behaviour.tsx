@@ -114,6 +114,29 @@ function headerOnScrollUp() {
   }, { passive: true });
 }
 
+// Preview only (round 20): her photo across the whole screen. ?fs=a|b|c|0 shows the switch (0 = the two tiles).
+function fsBar() {
+  const opts: [string, string][] = [["a", "A Under the title"], ["b", "B Photo behind the words"], ["c", "C In a frame"], ["", "The two tiles"]];
+  const bar = document.createElement("div");
+  bar.className = "hvb";
+  const set = (id: string) => {
+    if (id) document.body.dataset.fs = id; else delete document.body.dataset.fs;
+    Array.from(bar.children).forEach((b, k) => { if (opts[k]) b.setAttribute("aria-pressed", String(opts[k][0] === id)); });
+  };
+  opts.forEach(([id, n]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = n;
+    b.addEventListener("click", () => set(id));
+    bar.appendChild(b);
+  });
+  bar.style.top = "auto"; bar.style.bottom = "16px";
+  if (window.innerWidth <= 760) { bar.style.fontSize = "8.5px"; }
+  document.body.appendChild(bar);
+  const m = /[?&]fs=([abc0])/.exec(location.search);
+  set(m ? (m[1] === "0" ? "" : m[1]) : (document.body.dataset.fs || ""));
+  if (window.parent !== window) window.setTimeout(() => { const t = document.querySelector<HTMLElement>(".bs"); if (t) window.scrollTo(0, t.getBoundingClientRect().top + window.scrollY - 20); }, 700);
+}
+
 // The pair in the "have better sex" block: his own two photos, placed by numbers (one set for a computer, one for a phone).
 // PAIR_D is what he approved on 4 Dec 2026. Add ?ps=1 to the address for the studio panel (layouts, sliders, drag);
 // /phone shows the phone layout in a phone frame with the same panel beside it.
@@ -448,6 +471,7 @@ export function SiteBehaviour() {
     initHome();
     filmMeetsCards();
     pairInit();
+    if (/[?&]fs=/.test(location.search)) fsBar();
     if (/[?&]bx\b/.test(location.search)) bxBar(); // the other her / him layouts: add ?bx=1..4 (0 = none)
     if (/[?&]intro=/.test(location.search)) introBar(); // the openings that were tried: add ?intro=a..f
     if (/[?&]hb\b/.test(location.search)) hbBar(); // the other button designs stay one address away: add ?hb=1..4 (0 = the earlier size)
