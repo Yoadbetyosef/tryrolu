@@ -617,6 +617,7 @@ export function SiteBehaviour() {
     chooser();
     if (/[?&]md=/.test(location.search)) mdBar();
     document.documentElement.dataset.pk = "2"; // live since 5 Dec 2026: see-through product cards on the photo
+    document.documentElement.dataset.md = "c"; // live since 5 Dec 2026: the clinical heading (line, small oval, ticks)
     if (/[?&]pk=/.test(location.search)) pkBar();
     if (/[?&]ch=/.test(location.search)) chBar();
     if (/[?&]fs=/.test(location.search)) fsBar();
