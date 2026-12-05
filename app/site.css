@@ -1296,3 +1296,19 @@ body[data-ch="4"] .ch-t{bottom:-4.6vw}body[data-ch="4"] .ch-p{bottom:-6.6vw}
   body:is([data-ch="1"],[data-ch="2"],[data-ch="4"]) .ch-t{font-size:clamp(17px,1.4vw,24px);bottom:clamp(30px,2.5vw,43px)}
   body:is([data-ch="1"],[data-ch="2"],[data-ch="4"]) .ch-p{font-size:clamp(13px,1.05vw,18px);bottom:clamp(6px,.6vw,11px)}
 }
+/* Corrected 5 Dec: his screen is a 2x one, so the reference sizes are fractions of the screen width — title 2.2%, line .86%, tag .66%,
+   button 9.6% x 2.56%. Same fractions here on computers (these lines replace the block just above). */
+@media (min-width:761px){
+  body[data-fs="d"] .bs-in{padding-top:6.7vw}
+  .bs-h{font-size:2.2vw;margin-top:1.15vw}
+  .bs-p{font-size:.86vw;margin-top:1vw}
+  .bs-tag{font-size:.66vw}
+  .bs .pill,body[data-fs="d"] .bs .pill{font-size:.7vw;padding:0;width:9.6vw;height:2.56vw;display:grid;place-items:center;margin-top:1.7vw}
+  .ch{margin-top:1.9vw}
+  body[data-ch="2"] .ch{gap:.8vw}
+  body[data-ch="2"] .ch-k{font-size:1.45vw}
+  body:is([data-ch="1"],[data-ch="2"],[data-ch="4"]) .ch{padding-bottom:3.7vw}
+  body:is([data-ch="1"],[data-ch="2"],[data-ch="4"]) .ch-t{font-size:1.05vw;bottom:1.55vw}
+  body:is([data-ch="1"],[data-ch="2"],[data-ch="4"]) .ch-p{font-size:.78vw;bottom:.3vw}
+  body[data-fs="d"] .fs{margin-top:3.4vw}
+}
