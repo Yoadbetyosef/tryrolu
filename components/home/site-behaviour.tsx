@@ -142,6 +142,33 @@ function mdBar() {
   if (window.parent !== window) window.setTimeout(() => { const t = document.querySelector<HTMLElement>(".fs"); if (t) window.scrollTo(0, t.getBoundingClientRect().top + window.scrollY - 70); }, 700);
 }
 
+// Preview only: where "HSA/FSA eligible" sits. ?hs=1..4 (0 = not shown)
+function hsBar() {
+  const opts: [string, string][] = [["1", "1 Fourth tick"], ["2", "2 Lime tag on top"], ["3", "3 On every card"], ["4", "4 Under Get started"], ["", "None"]];
+  const bar = document.createElement("div");
+  bar.className = "hvb";
+  const set = (id: string) => { if (id) document.documentElement.dataset.hs = id; else delete document.documentElement.dataset.hs; Array.from(bar.children).forEach((b, k) => b.setAttribute("aria-pressed", String(opts[k][0] === id))); };
+  opts.forEach(([id, n]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.addEventListener("click", () => set(id)); bar.appendChild(b); });
+  if (window.innerWidth <= 760) bar.style.fontSize = "7px";
+  document.body.appendChild(bar);
+  const m = /[?&]hs=([1-4])/.exec(location.search);
+  set(m ? m[1] : "");
+  if (window.parent !== window) window.setTimeout(() => { const t = document.querySelector<HTMLElement>(".bs-h"); if (t) window.scrollTo(0, t.getBoundingClientRect().top + window.scrollY - 90); }, 700);
+}
+
+// Preview only: heading C on phones. ?mm=1..3 (0 = as live)
+function mmBar() {
+  const opts: [string, string][] = [["1", "1 Compact"], ["2", "2 Words off the photo"], ["3", "3 No zoom"], ["", "As live"]];
+  const bar = document.createElement("div");
+  bar.className = "hvb";
+  const set = (id: string) => { if (id) document.documentElement.dataset.mm = id; else delete document.documentElement.dataset.mm; Array.from(bar.children).forEach((b, k) => b.setAttribute("aria-pressed", String(opts[k][0] === id))); };
+  opts.forEach(([id, n]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.addEventListener("click", () => set(id)); bar.appendChild(b); });
+  bar.style.top = "auto"; bar.style.bottom = "14px"; bar.style.fontSize = "8px";
+  document.body.appendChild(bar);
+  const m = /[?&]mm=([1-3])/.exec(location.search);
+  set(m ? m[1] : "");
+}
+
 // The her / him choice in the "have better sex" block: the photo changes only when one is chosen.
 function chooser() {
   const bs = document.querySelector<HTMLElement>(".bs");
@@ -615,6 +642,8 @@ export function SiteBehaviour() {
     pairInit();
     stories();
     chooser();
+    if (/[?&]mm=/.test(location.search)) mmBar();
+    if (/[?&]hs=/.test(location.search)) hsBar();
     if (/[?&]md=/.test(location.search)) mdBar();
     document.documentElement.dataset.pk = "2"; // live since 5 Dec 2026: see-through product cards on the photo
     document.documentElement.dataset.md = "c"; // live since 5 Dec 2026: the clinical heading (line, small oval, ticks)
