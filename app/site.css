@@ -1312,3 +1312,5 @@ body[data-ch="4"] .ch-t{bottom:-4.6vw}body[data-ch="4"] .ch-p{bottom:-6.6vw}
   body:is([data-ch="1"],[data-ch="2"],[data-ch="4"]) .ch-p{font-size:.78vw;bottom:.3vw}
   body[data-fs="d"] .fs{margin-top:3.4vw}
 }
+/* 5 Dec: the yellow Get started in the top bar is off (remove data-ngs from the body to bring it back) */
+body[data-ngs="1"] header.menu .acts .pill{display:none}
