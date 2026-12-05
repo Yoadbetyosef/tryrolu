@@ -1314,3 +1314,59 @@ body[data-ch="4"] .ch-t{bottom:-4.6vw}body[data-ch="4"] .ch-p{bottom:-6.6vw}
 }
 /* 5 Dec: the yellow Get started in the top bar is off (remove data-ngs from the body to bring it back) */
 body[data-ngs="1"] header.menu .acts .pill{display:none}
+
+/* Round 23 (preview): words on her photo or right under it. html[data-hw="a|b|c|d"]; none = the photo alone, as live. */
+.hw,.hw-c,.hw-d{display:none}
+.hw{position:absolute;inset:0;z-index:2;color:#fff;pointer-events:none}
+html[data-hw="a"] .hw,html[data-hw="b"] .hw{display:block}
+.hw-a,.hw-b{display:none;position:absolute;margin:0;left:5vw;top:7vw}
+/* a — the line written on the wall beside her; the words rise one by one and the brand oval draws itself round the last ones */
+html[data-hw="a"] .hw-a{display:block;font-family:var(--breit);font-weight:400;font-size:3.5vw;line-height:1.32;letter-spacing:-.02em;text-align:left}
+.hw-a span{display:inline-block;overflow:hidden;vertical-align:bottom}
+.hw-a span b{display:inline-block;font-weight:400;transform:translateY(110%);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.hw-a>span:nth-of-type(2) b{transition-delay:.12s}
+.hw-a em{font-style:normal;position:relative;display:inline-block;padding:.12em .7em .2em;margin:.18em 0 0 -.7em}
+.hw-a em b{transition-delay:.26s}
+.hw-a svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hw-a ellipse{fill:none;stroke:#fff;stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.3s cubic-bezier(.6,.1,.2,1) .7s}
+.fs.in .hw-a span b{transform:none}
+.fs.in .hw-a ellipse{stroke-dashoffset:0}
+/* b — three short notes on a thin line with dots, arriving one after another */
+html[data-hw="b"] .hw-b{display:block;list-style:none;padding:0 0 0 1.6vw;top:8vw}
+.hw-b::before{content:"";position:absolute;left:0;top:.9vw;bottom:.9vw;width:1px;background:rgba(255,255,255,.8);transform:scaleY(0);transform-origin:top;transition:transform 1.2s cubic-bezier(.6,.1,.2,1)}
+.hw-b li{position:relative;font-family:var(--mono);font-weight:300;font-size:.82vw;letter-spacing:.095em;text-transform:uppercase;line-height:1;padding:.85em 1.3em .9em;margin:0 0 1.2vw;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:rgba(255,255,255,.16);width:max-content;opacity:0;transform:translateX(-1vw);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.hw-b li::before{content:"";position:absolute;left:-1.6vw;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#fff;transform:scale(0);transition:transform .5s}
+.hw-b li:nth-child(1),.hw-b li:nth-child(1)::before{transition-delay:.25s}
+.hw-b li:nth-child(2),.hw-b li:nth-child(2)::before{transition-delay:.6s}
+.hw-b li:nth-child(3),.hw-b li:nth-child(3)::before{transition-delay:.95s}
+.fs.in .hw-b::before{transform:none}
+.fs.in .hw-b li{opacity:1;transform:none}
+.fs.in .hw-b li::before{transform:none}
+/* c — under her, on the white: the line running slowly in outlined letters */
+html[data-hw="c"] .fs-w,html[data-hw="d"] .fs-w{height:auto!important;padding:5vw 0 7vw}
+html[data-hw="c"] .hw-c{display:block;overflow:hidden;white-space:nowrap}
+@keyframes hwrun{to{transform:translateX(-50%)}}
+.hw-c div{display:inline-block;font-family:var(--breit);font-weight:400;font-size:6.4vw;letter-spacing:-.02em;line-height:1.2;color:transparent;-webkit-text-stroke:1px var(--ink);animation:hwrun 60s linear infinite;padding-right:0}
+/* d — under her, on the white: three numbered steps, each under a line that draws itself */
+html[data-hw="d"] .hw-d{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;list-style:none;margin:0;padding:0 6vw;color:var(--ink)}
+.hw-d li{position:relative;padding-top:1.4vw;font-family:var(--body);font-size:1.5vw;letter-spacing:-.03em;line-height:1.25;opacity:0;transform:translateY(1vw);transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.hw-d li::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.6,.1,.2,1)}
+.hw-d i{display:block;font-style:normal;font-family:var(--mono);font-weight:300;font-size:.78vw;letter-spacing:.095em;margin-bottom:1.6vw;opacity:.6}
+.hw-d li:nth-child(2),.hw-d li:nth-child(2)::before{transition-delay:.18s}
+.hw-d li:nth-child(3),.hw-d li:nth-child(3)::before{transition-delay:.36s}
+.fs-w.in .hw-d li{opacity:1;transform:none}
+.fs-w.in .hw-d li::before{transform:none}
+@media (max-width:760px){
+  .hw-a,.hw-b{left:22px;top:26px}
+  html[data-hw="a"] .hw-a{font-size:27px}
+  html[data-hw="b"] .hw-b{padding-left:18px;top:28px}
+  .hw-b::before{top:12px;bottom:12px}
+  .hw-b li{font-size:10px;margin-bottom:10px;transform:translateX(-10px)}
+  .hw-b li::before{left:-18px;width:7px;height:7px;margin:-3.5px 0 0 -3.5px}
+  html[data-hw="c"] .fs-w,html[data-hw="d"] .fs-w{padding:44px 0 64px}
+  .hw-c div{font-size:44px}
+  html[data-hw="d"] .hw-d{grid-template-columns:1fr;gap:26px;padding:0 22px}
+  .hw-d li{font-size:19px;padding-top:14px}
+  .hw-d i{font-size:10px;margin-bottom:12px}
+}
+@media (prefers-reduced-motion:reduce){.hw-c div{animation:none}.hw-a span b,.hw-a ellipse,.hw-b li,.hw-b::before,.hw-d li,.hw-d li::before{transition:none}}

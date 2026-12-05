@@ -114,6 +114,29 @@ function headerOnScrollUp() {
   }, { passive: true });
 }
 
+// Round 23: the words on her photo / under it come in when they reach the screen. Preview switch: ?hw=a..d (0 = none).
+function herWords() {
+  const els = Array.from(document.querySelectorAll<HTMLElement>(".fs,.fs-w"));
+  if (!els.length) return;
+  const io = new IntersectionObserver((en) => en.forEach((e) => { if (e.isIntersecting) e.target.classList.add("in"); }), { threshold: 0.3 });
+  els.forEach((e) => io.observe(e));
+  const m = /[?&]hw=([a-d0])/.exec(location.search);
+  if (!m) return;
+  const opts: [string, string][] = [["a", "A On the wall"], ["b", "B Three notes"], ["c", "C Running line"], ["d", "D Three steps"], ["", "None"]];
+  const bar = document.createElement("div");
+  bar.className = "hvb";
+  const set = (id: string) => {
+    if (id) document.documentElement.dataset.hw = id; else delete document.documentElement.dataset.hw;
+    Array.from(bar.children).forEach((b, k) => b.setAttribute("aria-pressed", String(opts[k][0] === id)));
+    els.forEach((e) => { e.classList.remove("in"); io.unobserve(e); void e.offsetWidth; io.observe(e); }); // play it again
+  };
+  opts.forEach(([id, n]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.addEventListener("click", () => set(id)); bar.appendChild(b); });
+  if (window.innerWidth <= 760) bar.style.fontSize = "8px";
+  document.body.appendChild(bar);
+  set(m[1] === "0" ? "" : m[1]);
+  if (window.parent !== window) window.setTimeout(() => { const t = document.querySelector<HTMLElement>(".fs"); if (t) window.scrollTo(0, t.getBoundingClientRect().top + window.scrollY - 70); }, 700);
+}
+
 // The her / him choice in the "have better sex" block: the photo changes only when one is chosen.
 function chooser() {
   const bs = document.querySelector<HTMLElement>(".bs");
@@ -586,6 +609,7 @@ export function SiteBehaviour() {
     pairInit();
     stories();
     chooser();
+    herWords();
     if (/[?&]ch=/.test(location.search)) chBar();
     if (/[?&]fs=/.test(location.search)) fsBar();
     if (/[?&]bx\b/.test(location.search)) bxBar(); // the other her / him layouts: add ?bx=1..4 (0 = none)
