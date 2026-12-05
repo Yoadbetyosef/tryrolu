@@ -4,13 +4,12 @@ import { useRef, useState } from "react";
 // Preview tool: the home page in a phone frame, with the choices beside it in plain view (nothing to find inside the phone).
 type Group = { key: string; title: string; opts: [string, string][] };
 const GROUPS: Group[] = [
-  { key: "tx", title: "איך התמונה מתחלפת", opts: [["", "כמו עכשיו באתר"], ["1", "1 מתבהר"], ["2", "2 פוקוס"], ["3", "3 מתיישב"], ["4", "4 וילון"], ["5", "5 עיגול"]] },
-  { key: "who", title: "ואז ללחוץ כדי לראות", opts: [["her", "היא"], ["him", "הוא"]] },
+  { key: "wl", title: "הסקשן של Weight loss", opts: [["1", "1 כתב ואז היא"], ["2", "2 כותרת גדולה"], ["3", "3 עם רשימת הטיפולים"], ["4", "4 עיגול ליים"]] },
 ];
 
 export function PhoneStudio() {
   const fr = useRef<HTMLIFrameElement>(null);
-  const [st, setSt] = useState<Record<string, string>>({ who: "her", tx: "" });
+  const [st, setSt] = useState<Record<string, string>>({ wl: "1" });
   const pick = (key: string, id: string) => {
     const next = { ...st, [key]: id };
     setSt(next);
@@ -22,7 +21,7 @@ export function PhoneStudio() {
     else delete d.documentElement.dataset[key];
     // bring the part that changed into view
     const onGrey = false;
-    const t = key === "who" ? null : d.querySelector<HTMLElement>(".fs");
+    const t = d.querySelector<HTMLElement>(".wl");
     if (t) w.scrollTo({ top: t.getBoundingClientRect().top + w.scrollY - (key === "sw" ? 420 : onGrey ? 90 : 60), behavior: "smooth" });
   };
   const ready = () => {
@@ -30,7 +29,8 @@ export function PhoneStudio() {
     const w = fr.current?.contentWindow;
     if (!d || !w) return;
     d.querySelectorAll<HTMLImageElement>(".fs img,.gl img").forEach((i) => { i.loading = "eager"; });
-    window.setTimeout(() => { const t = d.querySelector<HTMLElement>(".fs"); if (t) w.scrollTo(0, t.getBoundingClientRect().top + w.scrollY - 60); }, 900);
+    d.documentElement.dataset.wl = "1"; d.querySelectorAll<HTMLImageElement>(".wl img").forEach((i) => { i.loading = "eager"; });
+    window.setTimeout(() => { const t = d.querySelector<HTMLElement>(".wl"); if (t) w.scrollTo(0, t.getBoundingClientRect().top + w.scrollY - 60); }, 900);
   };
   return (
     <div className={"phs"}>

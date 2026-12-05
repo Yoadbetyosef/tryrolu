@@ -1631,3 +1631,77 @@ html[data-tx="4"] body[data-fs="d"] .bs[data-who="him"] .fs-s.him{-webkit-mask-p
 html[data-tx="5"] body[data-fs="d"] .fs-s.him{opacity:1;clip-path:circle(0% at var(--cx,50%) var(--cy,50%));transition:clip-path 1.5s cubic-bezier(.5,0,.2,1)}
 html[data-tx="5"] body[data-fs="d"] .bs[data-who="him"] .fs-s.him{clip-path:circle(150% at var(--cx,50%) var(--cy,50%))}
 @media (prefers-reduced-motion:reduce){html[data-tx] body[data-fs="d"] .fs-s,html[data-tx] body[data-fs="d"] .fs-s picture img{transition:none!important}html[data-tx] body[data-fs="d"] .fs.flash::after{animation:none!important}}
+
+/* Round (5 Dec, preview): the weight-loss block on our grey, her standing large. html[data-wl="1..4"]; none = not shown. */
+.wl{display:none;background:#F5F5F3;color:var(--ink);overflow:hidden}
+html[data-wl] .wl{display:block}
+.wl-in{position:relative;height:52vw}
+.wl ul{list-style:none;margin:0;padding:0}
+.wl-t{position:absolute;left:9vw;top:50%;transform:translateY(-50%);width:34vw;display:flex;flex-direction:column;align-items:flex-start;text-align:left;z-index:3}
+.wl-h{margin:1.4vw 0 0;font-family:var(--breit);font-weight:400;font-size:3.3vw;line-height:1.1;letter-spacing:-.02em}
+.wl-h span{display:block}
+.wl-h em{font-style:normal;display:inline-block;padding:.02em .42em .1em;margin:0 -.12em;border:1.5px solid currentColor;border-radius:50%}
+.wl-c{margin-top:2vw!important;display:flex;flex-direction:column;gap:.75vw}
+.wl-c li{display:flex;align-items:center;gap:.5vw;font-family:var(--body);font-size:1vw;letter-spacing:-.02em;line-height:1.2}
+.wl-c li::before{content:"";width:1.3vw;height:1.3vw;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23242424' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.2'/%3E%3Cpath d='M7.8 12.4l2.9 2.9 5.6-6.2'/%3E%3C/svg%3E") center/contain no-repeat}
+.wl-b{display:flex;align-items:center;gap:1.6vw;margin-top:2.2vw}
+.wl .pill{background:var(--ink);border-color:var(--ink);color:var(--white);font-size:.72vw;padding:0;width:9.6vw;height:2.56vw;display:grid;place-items:center}
+.wl-l{font-family:var(--body);font-size:.95vw;letter-spacing:-.02em;color:inherit;text-decoration:underline;text-underline-offset:.25em}
+.wl-ph{position:absolute;right:11vw;bottom:0;height:49vw;aspect-ratio:902/2000;z-index:2}
+.wl-ph img{position:relative;display:block;height:100%;width:auto}
+.wl-o{display:none;position:absolute}
+.wl-p{display:none}
+/* 1 — words on the left, her standing on the right */
+/* 2 — her in the middle, the line split on both sides of her, large */
+html[data-wl="2"] .wl-ph{right:auto;left:50%;transform:translateX(-50%)}
+html[data-wl="2"] .wl-t{position:static;transform:none;width:auto;display:block}
+html[data-wl="2"] .wl-t .bs-tag{position:absolute;left:9vw;top:13.4vw}
+html[data-wl="2"] .wl-h{margin:0;font-size:4.5vw}
+html[data-wl="2"] .wl-h span{position:absolute;top:16vw;white-space:nowrap;z-index:1}
+html[data-wl="2"] .wl-h span:first-child{left:9vw}
+html[data-wl="2"] .wl-h span:last-child{right:6vw}
+html[data-wl="2"] .wl-b{position:absolute;left:9vw;top:24vw;margin:0;z-index:3}
+html[data-wl="2"] .wl-c{position:absolute;right:6vw;top:24.4vw;margin:0!important;width:27.5vw;z-index:3}
+/* 3 — her on the left, the treatments listed on the right */
+html[data-wl="3"] .wl-ph{right:auto;left:9vw}
+html[data-wl="3"] .wl-t{left:auto;right:9vw;width:38vw}
+html[data-wl="3"] .wl-h{font-size:2.7vw}
+html[data-wl="3"] .wl-c{display:none}
+html[data-wl="3"] .wl-p{display:block;position:absolute;right:9vw;width:38vw;top:50%;z-index:3}
+html[data-wl="3"] .wl-t{top:26%}
+html[data-wl="3"] .wl-p{transform:translateY(-34%)}
+html[data-wl="3"] .wl-p li{display:flex;justify-content:space-between;align-items:baseline;padding:1vw 0 1.1vw;border-top:1px solid rgba(36,36,36,.28)}
+html[data-wl="3"] .wl-p li:last-child{border-bottom:1px solid rgba(36,36,36,.28)}
+html[data-wl="3"] .wl-p b{font-weight:400;font-family:var(--body);font-size:1.35vw;letter-spacing:-.03em}
+html[data-wl="3"] .wl-p span{font-family:var(--mono);font-weight:300;font-size:.72vw;letter-spacing:.095em;text-transform:uppercase;opacity:.6}
+html[data-wl="3"] .wl-b{position:absolute;top:calc(100% + 24.5vw);margin:0}
+/* 4 — the brand oval, filled in lime, behind her: she steps out of it */
+html[data-wl="4"] .wl-o{display:block;left:50%;top:47%;width:44vw;height:27vw;transform:translate(-50%,-50%);border-radius:50%;background:#DAE9AD}
+html[data-wl="4"] .wl-ph{right:13vw}
+@media (max-width:760px){
+  .wl-in{height:auto;padding:56px 0 0;display:flex;flex-direction:column}
+  .wl-t,html[data-wl="3"] .wl-t{position:static;transform:none;width:auto;padding:0 22px;align-items:center;text-align:center}
+  .wl-h{margin-top:16px;font-size:31px}
+  .wl-c{margin-top:22px!important;gap:10px;align-items:flex-start}
+  .wl-c li{font-size:14.5px;gap:8px}.wl-c li::before{width:18px;height:18px}
+  .wl-b{margin-top:24px;gap:18px;flex-direction:column}
+  .wl .pill{font-size:12px;width:190px;height:52px}
+  .wl-l{font-size:14px}
+  .wl-ph,html[data-wl="2"] .wl-ph,html[data-wl="3"] .wl-ph,html[data-wl="4"] .wl-ph{position:relative;right:auto;left:auto;transform:none;height:auto;width:78vw;margin:30px auto 0}
+  .wl-ph img{width:100%;height:auto}
+  html[data-wl="2"] .wl-t{display:flex}
+  html[data-wl="2"] .wl-t .bs-tag,html[data-wl="2"] .wl-h span,html[data-wl="2"] .wl-b,html[data-wl="2"] .wl-c{position:static;width:auto}
+  html[data-wl="2"] .wl-h{font-size:38px;margin-top:16px}
+  html[data-wl="2"] .wl-h span{white-space:normal}
+  html[data-wl="2"] .wl-c{margin-top:22px!important;order:3}
+  html[data-wl="2"] .wl-b{margin-top:24px;order:4}
+  html[data-wl="3"] .wl-in{padding-bottom:0}
+  html[data-wl="3"] .wl-h{font-size:29px}
+  html[data-wl="3"] .wl-p{position:static;transform:none;width:auto;margin:26px 22px 0;order:2}
+  html[data-wl="3"] .wl-p li{padding:13px 0 14px}
+  html[data-wl="3"] .wl-p b{font-size:18px}html[data-wl="3"] .wl-p span{font-size:10px}
+  html[data-wl="3"] .wl-t{order:1}html[data-wl="3"] .wl-ph{order:3}
+  html[data-wl="3"] .wl-b{position:static;margin-top:22px}
+  html[data-wl="4"] .wl-o{width:112vw;height:74vw;top:44%}
+}
+@media (min-width:761px){html[data-wl="2"] .wl-h{font-size:3.9vw}html[data-wl="2"] .wl-h span:last-child{right:5vw}html[data-wl="2"] .wl-c{right:5vw;width:26.6vw}}

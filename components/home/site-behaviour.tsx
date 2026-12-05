@@ -241,6 +241,18 @@ function txBar() {
   set(m ? m[1] : "");
 }
 
+// Preview only: the weight-loss block. ?wl=1..4 (0 = not shown)
+function wlBar() {
+  const opts: [string, string][] = [["1", "1 Words left, her right"], ["2", "2 Her in the middle"], ["3", "3 Her + treatments"], ["4", "4 Lime oval"], ["", "None"]];
+  const bar = document.createElement("div");
+  bar.className = "hvb";
+  const set = (id: string) => { if (id) document.documentElement.dataset.wl = id; else delete document.documentElement.dataset.wl; Array.from(bar.children).forEach((b, k) => b.setAttribute("aria-pressed", String(opts[k][0] === id))); };
+  opts.forEach(([id, n]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.addEventListener("click", () => set(id)); bar.appendChild(b); });
+  document.body.appendChild(bar);
+  const m = /[?&]wl=([1-4])/.exec(location.search);
+  set(m ? m[1] : "1");
+}
+
 // The her / him choice in the "have better sex" block: the photo changes only when one is chosen.
 function chooser() {
   const bs = document.querySelector<HTMLElement>(".bs");
@@ -734,6 +746,7 @@ export function SiteBehaviour() {
     pairInit();
     stories();
     chooser();
+    if (/[?&]wl=/.test(location.search)) wlBar();
     if (/[?&]tx=/.test(location.search)) txBar();
     if (/[?&]sw=/.test(location.search)) swBar();
     if (/[?&]sx=/.test(location.search)) sxBar();
