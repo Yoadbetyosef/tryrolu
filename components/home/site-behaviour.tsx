@@ -601,6 +601,7 @@ export function SiteBehaviour() {
     pairInit();
     stories();
     chooser();
+    document.documentElement.dataset.pk = "2"; // live since 5 Dec 2026: see-through product cards on the photo
     if (/[?&]pk=/.test(location.search)) pkBar();
     if (/[?&]ch=/.test(location.search)) chBar();
     if (/[?&]fs=/.test(location.search)) fsBar();
