@@ -2146,3 +2146,14 @@ html[data-wl4="w"] .wt .wl-fc li::before{filter:invert(1)}
   /* 5 Dec: on phones the injection vial comes first (Semaglutide Injection, then Semaglutide Tablets) */
   html[data-wl2][data-wl] .wl-g .pk-c:nth-child(2){order:-1}
 }
+/* 5 Dec (preview): "have better sex" on phones — her photo can be sized and moved, and carried on below so her card has room.
+   html[data-sm="1"] = her photo plus an AI-made continuation under it; "2" = her photo alone. Sliders (phone studio) set --sz --sx --sy --sh --gb on .fs. */
+@media (max-width:760px){
+  html[data-sm] body[data-fs="d"] .fs{--sz:1;--sx:0;--sy:0;--sh:216.9;--gb:3.6}
+  html[data-sm="2"] body[data-fs="d"] .fs{--sh:177.75}
+  html[data-sm]:not([data-who="him"]) body[data-fs="d"] .fs{height:calc(var(--sh)*1vw)}
+  html[data-sm] body[data-fs="d"] .fs .fs-s:not(.him) picture{display:block;position:absolute;left:0;top:0;width:100vw;height:216.9vw;transform-origin:0 0;transform:translate(calc(var(--sx)*1vw),calc(var(--sy)*1vw)) scale(var(--sz))}
+  html[data-sm] body[data-fs="d"] .fs .fs-s:not(.him) picture img{position:absolute!important;inset:auto!important;left:0!important;top:0!important;width:100vw!important;height:177.75vw!important;object-fit:fill!important;transform:none!important}
+  html[data-sm="1"] body[data-fs="d"] .fs .fs-s:not(.him) picture::after{content:"";position:absolute;left:0;top:173.1vw;width:100vw;height:43.8vw;background:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3DSL63TGngiexHNYyHPnuPUiRZB/7e18b685-2e26-4169-8613-e1748435adf3.jpg) no-repeat;background-size:100% 100%;-webkit-mask-image:linear-gradient(to bottom,transparent 3.3vw,#000 4.651vw);mask-image:linear-gradient(to bottom,transparent 3.3vw,#000 4.651vw)}
+  html[data-sm]:not([data-who="him"]) body[data-fs="d"] .fs .fs-s:not(.him) .gl{bottom:calc(var(--gb)*1vw)}
+}
