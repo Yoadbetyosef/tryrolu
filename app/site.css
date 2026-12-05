@@ -1141,3 +1141,9 @@ body[data-fs="b"] .bs .pill{background:var(--yellow);border-color:var(--yellow);
 }
 /* B on a computer: the whole photo, top to bottom, nothing cut — the section is as tall as the photo, so it scrolls with her */
 @media (min-width:761px){body[data-fs="b"] .bs-in{min-height:0;height:calc(100vw*1797/2400)}}
+/* B, as he asked on 4 Dec: the photo exactly as sent — whole, no shade over it, no words on it (the words come back by removing these lines) */
+body[data-fs="b"] .bs-in{height:auto!important;min-height:0!important;padding:0!important;border-radius:0!important;display:block}
+body[data-fs="b"] .bs-in>:not(.fs){display:none!important}
+body[data-fs="b"] .fs{position:static}
+body[data-fs="b"] .fs::after{display:none}
+body[data-fs="b"] .fs img{height:auto;object-fit:fill}
