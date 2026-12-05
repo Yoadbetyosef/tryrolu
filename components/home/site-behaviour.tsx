@@ -172,7 +172,7 @@ function mmBar() {
 // The rows of product cards move sideways, easily: a finger swipes them left and right (never the page up and down),
 // a mouse wheel over them turns sideways until the row ends, and a mouse can simply drag them.
 function cardRows() {
-  document.querySelectorAll<HTMLElement>(".gl-r,.pk.him").forEach((row) => {
+  document.querySelectorAll<HTMLElement>(".gl-r,.pk.him,.wl-g").forEach((row) => {
     row.setAttribute("data-lenis-prevent", "");
     let wt = 0;
     row.addEventListener("wheel", (e) => {
@@ -243,14 +243,14 @@ function txBar() {
 
 // Preview only: the weight-loss block. ?wl=1..4 (0 = not shown)
 function wlBar() {
-  const opts: [string, string][] = [["5", "A Words on top"], ["6", "B Giant line behind her"], ["7", "C Words either side"], ["", "None"]];
+  const opts: [string, string][] = [["8", "1 Like the block above"], ["9", "2 The photo straight away"], ["10", "3 Clean photo, list under"], ["", "None"]];
   const bar = document.createElement("div");
   bar.className = "hvb";
   const set = (id: string) => { if (id) document.documentElement.dataset.wl = id; else delete document.documentElement.dataset.wl; Array.from(bar.children).forEach((b, k) => b.setAttribute("aria-pressed", String(opts[k][0] === id))); };
   opts.forEach(([id, n]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.addEventListener("click", () => set(id)); bar.appendChild(b); });
   document.body.appendChild(bar);
-  const m = /[?&]wl=([5-7])/.exec(location.search);
-  set(m ? m[1] : "5");
+  const m = /[?&]wl=(8|9|10)/.exec(location.search);
+  set(m ? m[1] : "8");
 }
 
 // The her / him choice in the "have better sex" block: the photo changes only when one is chosen.
