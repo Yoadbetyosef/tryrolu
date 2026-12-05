@@ -239,7 +239,7 @@ function chooser() {
   const measure = () => { if (row && row.offsetHeight) document.documentElement.style.setProperty("--glh", row.offsetHeight + "px"); };
   measure(); window.addEventListener("resize", measure);
   // the second switch by the photo simply presses the first one
-  document.querySelectorAll<HTMLElement>(".sw button").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll<HTMLElement>(".sw button,.sw2").forEach((b) => b.addEventListener("click", () => {
     btns.find((x) => x.dataset.who === b.dataset.who)?.click();
   }));
   btns.forEach((b) => b.addEventListener("click", () => {

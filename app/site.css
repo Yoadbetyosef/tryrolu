@@ -1582,3 +1582,11 @@ html[data-sw="4"]:not([data-who="him"]) .sw button[data-who="her"],html[data-sw=
 }
 /* 4, for him on a computer: the button sits just above the row of cards, not on it */
 @media (min-width:761px){html[data-sw="4"][data-who="him"] .sw,html[data-sw="3"][data-who="him"] .sw{bottom:calc(3.4vw + var(--glh,27vw) + 1.2vw)}}
+/* 4 on phones: the next button sits in the heading, at the right end of the name's row — on the wall, off the people */
+.sw2{display:none}
+@media (max-width:760px){
+  html[data-sw="4"] .sw{display:none}
+  html[data-sw="4"] .mh-r{align-self:stretch;align-items:center}
+  html[data-sw="4"] .sw2{display:inline-flex;align-items:center;gap:7px;margin-left:auto;pointer-events:auto;appearance:none;cursor:pointer;color:#fff;font-family:var(--body);font-size:13px;letter-spacing:-.02em;line-height:1;padding:8px 12px 9px 14px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.5);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+  html[data-sw="4"] .sw2::after{content:"";width:5px;height:5px;border-top:1.5px solid #fff;border-right:1.5px solid #fff;transform:rotate(45deg)}
+}
