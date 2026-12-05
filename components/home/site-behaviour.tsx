@@ -254,7 +254,7 @@ function wlBar() {
   // the photo studio: sliders for size, position and frame height (numbers shown, so they can be read back and fixed)
   const f = document.querySelector<HTMLElement>(".wl-f");
   if (!f || window.self !== window.top) return;
-  const rows: [string, string, number, number, number, number][] = [["wz", "גודל (זום)", 1, 2.5, 0.01, 1], ["wx", "שמאלה / ימינה", 0, 100, 1, 15], ["wy", "למעלה / למטה", 0, 100, 1, 0], ["wh", "גובה המסגרת", 40, 130, 0.25, 63.25], ["wb", "כרטיסים: גובה", -4, 30, 0.1, 1.3]];
+  const rows: [string, string, number, number, number, number][] = [["wz", "גודל (זום)", 1, 2.5, 0.01, 1], ["wx", "שמאלה / ימינה", 0, 100, 1, 15], ["wy", "למעלה / למטה", 0, 100, 1, 0], ["wh", "גובה המסגרת", 40, 130, 0.25, 78.25], ["wb", "כרטיסים: גובה", -12, 30, 0.1, -4]];
   const pn = document.createElement("div");
   pn.className = "pst wls";
   pn.innerHTML = '<div class="pst-h"><span>התמונה שלה</span></div>' + rows.map((r) => '<label>' + r[1] + '<input type="range" data-k="' + r[0] + '" min="' + r[2] + '" max="' + r[3] + '" step="' + r[4] + '" value="' + r[5] + '"><output>' + r[5] + '</output></label>').join("") + '<div class="pst-b" style="margin-top:8px"><button type="button">חזרה למה שקבעת</button></div><p>הכרטיסים נשארים באותו גודל ובאותו מקום לרוחב. המחוון האחרון רק מעלה או מוריד אותם.</p>';
