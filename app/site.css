@@ -2050,3 +2050,29 @@ html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g .pk-p
 .pst.wls{top:74px;bottom:auto}
 /* 5 Dec, his numbers from the studio: frame 78.25, cards -4 */
 @media (min-width:761px){html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-f{--wh:78.25;--wb:-4}}
+
+/* Round 7 (5 Dec, preview): photo and cards as he set them (frame 78.25, cards 11.1 below the photo's edge); what the lower half of the
+   cards sits on is the choice. html[data-wl="17"][data-wl2]: a = the photo carried on by AI (floor continues) · b = ice wash into our grey ·
+   c = ice wash into Sky · d = nothing, the cards hang onto the grey. */
+@media (min-width:761px){
+  html[data-wl2] .wl-f{--wh:78.25;--wb:-11.1}
+  html[data-wl2] .wl-x{display:block;position:relative;height:12.6vw;overflow:visible}
+  html[data-wl2] .wl-g{bottom:1.5vw}
+  html[data-wl2="a"] .wl-x::before{content:"";position:absolute;left:0;right:0;top:-4.347vw;height:26.74vw;background:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3DSL63TGngiexHNYyHPnuPUiRZB/3ec9442e-4ac6-4ace-a5b6-e6607be89bbb.jpg) no-repeat;background-size:139.11vw 26.74vw;background-position:15% 0;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 4.2vw);mask-image:linear-gradient(to bottom,transparent 0,#000 4.2vw);transform:none;filter:none}
+  html:is([data-wl2="b"],[data-wl2="c"]) .wl-x{overflow:hidden}
+  html:is([data-wl2="b"],[data-wl2="c"]) .wl-x::before{content:"";position:absolute;inset:-4vw -6vw;background:url(/assets/img/wl-her-seat-1.webp) no-repeat;background-size:139.11vw 6000vw;background-position:15% 100%;filter:blur(3vw);transform:none}
+  html:is([data-wl2="b"],[data-wl2="c"]) .wl-x::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(245,245,243,0) 0,rgba(245,245,243,.55) 55%,rgba(245,245,243,.9) 100%)}
+  html[data-wl2="c"] .wl-x::after{background:linear-gradient(to bottom,rgba(188,216,243,0) 0,rgba(188,216,243,.6) 50%,rgba(188,216,243,.95) 100%)}
+  html[data-wl2="d"] .wl-f{overflow:visible;border-radius:0}
+  html[data-wl2="d"] .wl-f picture.p3{border-radius:3.2vw;overflow:hidden}
+  html[data-wl2="d"] .wl-x::before{display:none}
+  html:is([data-wl2="b"],[data-wl2="c"],[data-wl2="d"]) .wl-g .pk-c{color:var(--ink);border-color:rgba(255,255,255,.7);background:rgba(255,255,255,.22)}
+  html:is([data-wl2="b"],[data-wl2="c"],[data-wl2="d"]) .wl-g .pk-tags i{border-color:rgba(36,36,36,.4)}
+  html[data-wl2="d"] .wl-g .pk-c .pill{background:var(--ink);border-color:var(--ink);color:#fff}
+}
+@media (max-width:760px){
+  /* phones: no mirror under the photo any more, a soft ice wash of its last line instead */
+  html[data-wl2] .wl-x::before{inset:-30px -30px;background:url(/assets/img/wl-her-seat-1.webp) no-repeat;background-size:100vw 6000vw;background-position:50% 100%;filter:blur(26px);transform:none}
+  html[data-wl2] .wl-x::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(245,245,243,0) 0,rgba(245,245,243,.6) 60%,rgba(245,245,243,.92) 100%)}
+  html[data-wl2] .wl-g .pk-c .pill{background:var(--ink);border-color:var(--ink);color:#fff}
+}

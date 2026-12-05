@@ -243,14 +243,15 @@ function txBar() {
 
 // Preview only: the weight-loss block. ?wl=1..4 (0 = not shown)
 function wlBar() {
-  const opts: [string, string][] = [["17", "1 Cards on the photo"], ["18", "2 Photo carries on, cards below"], ["19", "3 Cards across the seam"], ["20", "4 Last line drawn down"], ["", "None"]];
+  const opts: [string, string][] = [["a", "1 Photo carries on (AI)"], ["b", "2 Ice into grey"], ["c", "3 Ice into sky"], ["d", "4 Cards onto the grey"]];
   const bar = document.createElement("div");
   bar.className = "hvb";
-  const set = (id: string) => { if (id) document.documentElement.dataset.wl = id; else delete document.documentElement.dataset.wl; Array.from(bar.children).forEach((b, k) => b.setAttribute("aria-pressed", String(opts[k][0] === id))); };
+  const set = (id: string) => { document.documentElement.dataset.wl = "17"; document.documentElement.dataset.wl2 = id; Array.from(bar.children).forEach((b, k) => b.setAttribute("aria-pressed", String(opts[k][0] === id))); };
   opts.forEach(([id, n]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.addEventListener("click", () => set(id)); bar.appendChild(b); });
   document.body.appendChild(bar);
-  const m = /[?&]wl=(17|18|19|20)/.exec(location.search);
-  set(m ? m[1] : "17");
+  const m = /[?&]wl=([abcd])/.exec(location.search);
+  set(m ? m[1] : "a");
+  if (location.search.indexOf("wlsize") < 0) return; // photo and cards are set (5 Dec): the sliders stay in the code, not shown
   // the photo studio: sliders for size, position and frame height (numbers shown, so they can be read back and fixed)
   const f = document.querySelector<HTMLElement>(".wl-f");
   if (!f || window.self !== window.top) return;
