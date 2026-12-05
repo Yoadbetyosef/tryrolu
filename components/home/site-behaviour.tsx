@@ -169,6 +169,42 @@ function mmBar() {
   set(m ? m[1] : "");
 }
 
+// The rows of product cards move sideways, easily: a finger swipes them left and right (never the page up and down),
+// a mouse wheel over them turns sideways until the row ends, and a mouse can simply drag them.
+function cardRows() {
+  document.querySelectorAll<HTMLElement>(".gl-r,.pk.him").forEach((row) => {
+    row.setAttribute("data-lenis-prevent", "");
+    let wt = 0;
+    row.addEventListener("wheel", (e) => {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // already a sideways gesture
+      const max = row.scrollWidth - row.clientWidth;
+      const to = row.scrollLeft + e.deltaY;
+      if ((e.deltaY > 0 && row.scrollLeft >= max - 1) || (e.deltaY < 0 && row.scrollLeft <= 0)) return; // at the end: let the page go on
+      e.preventDefault();
+      e.stopPropagation();
+      row.style.scrollSnapType = "none"; // no catching while the wheel is turning
+      row.scrollLeft = Math.max(0, Math.min(max, to));
+      window.clearTimeout(wt);
+      wt = window.setTimeout(() => { row.style.scrollSnapType = ""; }, 260);
+    }, { passive: false });
+    let down = false, moved = false, sx = 0, sl = 0, v = 0, lx = 0, raf = 0;
+    row.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") return; down = true; moved = false; sx = lx = e.clientX; sl = row.scrollLeft; v = 0; cancelAnimationFrame(raf); row.style.scrollSnapType = "none"; });
+    window.addEventListener("pointermove", (e) => {
+      if (!down) return;
+      if (Math.abs(e.clientX - sx) > 5) { moved = true; row.classList.add("drag"); }
+      v = e.clientX - lx; lx = e.clientX;
+      row.scrollLeft = sl - (e.clientX - sx);
+    });
+    window.addEventListener("pointerup", () => {
+      if (!down) return; down = false; row.classList.remove("drag");
+      const glide = () => { v *= 0.93; row.scrollLeft -= v; if (Math.abs(v) > 0.4) raf = requestAnimationFrame(glide); else row.style.scrollSnapType = ""; };
+      glide();
+    });
+    row.addEventListener("click", (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    row.addEventListener("dragstart", (e) => e.preventDefault());
+  });
+}
+
 // The her / him choice in the "have better sex" block: the photo changes only when one is chosen.
 function chooser() {
   const bs = document.querySelector<HTMLElement>(".bs");
@@ -647,6 +683,9 @@ export function SiteBehaviour() {
     if (/[?&]md=/.test(location.search)) mdBar();
     document.documentElement.dataset.pk = "2"; // live since 5 Dec 2026: see-through product cards on the photo
     document.documentElement.dataset.md = "c"; // live since 5 Dec 2026: the clinical heading (line, small oval, ticks)
+    document.documentElement.dataset.mm = "3"; // phones: compact heading, photo not zoomed (his choice, 5 Dec 2026)
+    document.documentElement.dataset.hs = "1"; // HSA/FSA eligible as the fourth tick (his choice, 5 Dec 2026)
+    cardRows();
     if (/[?&]pk=/.test(location.search)) pkBar();
     if (/[?&]ch=/.test(location.search)) chBar();
     if (/[?&]fs=/.test(location.search)) fsBar();

@@ -1511,3 +1511,9 @@ html[data-hs="4"] .hs4::before{content:"";width:1.2vw;height:1.2vw;flex:none;bac
 .phs-p button{font-size:13px;padding:8px 13px}
 @media (max-width:760px){.phs{padding-right:0}.phs-p{left:8px;right:8px;top:auto;bottom:8px;transform:none;width:auto}}
 html[data-hs="1"] .mm-c li.hs1{display:flex!important}
+/* the card rows: sideways only, with a soft catch on each card */
+.gl-r,.pk.him{touch-action:pan-x;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;cursor:grab}
+.gl-r .pk-c,.pk.him .pk-c{scroll-snap-align:start}
+.gl-r.drag,.pk.him.drag{cursor:grabbing;user-select:none}
+.gl-r.drag a,.pk.him.drag a{pointer-events:none}
+@media (max-width:760px){.gl-r{scroll-snap-type:x mandatory;scroll-padding-left:0}.gl-r .pk-c{scroll-snap-stop:normal}}
