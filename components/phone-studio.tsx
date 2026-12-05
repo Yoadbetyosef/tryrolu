@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 // Preview tool: the home page in a phone frame, with the choices beside it in plain view (nothing to find inside the phone).
 // This round (5 Dec): her photo in the "have better sex" block on phones — size, place, frame, and room for her card.
 type Group = { key: string; title: string; opts: [string, string][] };
-const SL: [string, string, number, number, number, number][] = [["sz", "גודל (זום)", 1, 2.5, 0.01, 1], ["sx", "שמאלה / ימינה", -150, 0, 0.5, 0], ["sy", "למעלה / למטה", -300, 0, 0.5, 0], ["sh", "גובה המסגרת", 110, 300, 0.5, 216.9], ["gb", "הכרטיס: גובה", -20, 140, 0.2, 3.6]];
+const SL: [string, string, number, number, number, number][] = [["sz", "גודל (זום)", 1, 2.5, 0.01, 1.23], ["sx", "שמאלה / ימינה", -150, 0, 0.5, -12], ["sy", "למעלה / למטה", -300, 0, 0.5, 0], ["sh", "גובה המסגרת", 110, 300, 0.5, 230], ["gb", "הכרטיס: גובה", -20, 140, 0.2, 5.8]];
 const GROUPS: Group[] = [
   { key: "sm", title: "התמונה שלה בסקשן הסקס", opts: [["1", "1 עם המשך למטה (AI)"], ["2", "2 בלי המשך"]] },
 ];
@@ -19,7 +19,7 @@ export function PhoneStudio() {
     const d = fr.current?.contentDocument;
     if (!d) return;
     if (id) d.documentElement.dataset[key] = id; else delete d.documentElement.dataset[key];
-    if (key === "sm") slide("sh", id === "2" ? 177.75 : 216.9);
+    if (key === "sm") slide("sh", id === "2" ? 177.75 : 230);
   };
   const ready = () => {
     const d = fr.current?.contentDocument;

@@ -2157,3 +2157,7 @@ html[data-wl4="w"] .wt .wl-fc li::before{filter:invert(1)}
   html[data-sm="1"] body[data-fs="d"] .fs .fs-s:not(.him) picture::after{content:"";position:absolute;left:0;top:173.1vw;width:100vw;height:43.8vw;background:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3DSL63TGngiexHNYyHPnuPUiRZB/7e18b685-2e26-4169-8613-e1748435adf3.jpg) no-repeat;background-size:100% 100%;-webkit-mask-image:linear-gradient(to bottom,transparent 3.3vw,#000 4.651vw);mask-image:linear-gradient(to bottom,transparent 3.3vw,#000 4.651vw)}
   html[data-sm]:not([data-who="him"]) body[data-fs="d"] .fs .fs-s:not(.him) .gl{bottom:calc(var(--gb)*1vw)}
 }
+@media (max-width:760px){
+  /* 5 Dec, his numbers from the phone studio: zoom 1.23, 12 to the left, frame 230, card 5.8 above the bottom */
+  html[data-sm] body[data-fs="d"] .fs{--sz:1.23;--sx:-12;--sy:0;--sh:230;--gb:5.8}
+}
