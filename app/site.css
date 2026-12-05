@@ -2045,3 +2045,6 @@ html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g .pk-p
   html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g .pk-ph.cap img{height:90px}
   html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g .pk-ph:not(.cap) img{height:69px}
 }
+/* studio again (5 Dec): the cards' height above the bottom of the photo is a slider too; their size and sideways place are fixed */
+@media (min-width:761px){html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g{bottom:calc(var(--wb,1.3)*1vw)}}
+.pst.wls{top:74px;bottom:auto}
