@@ -119,7 +119,8 @@ function headerOnScrollUp() {
 // /phone shows the phone layout in a phone frame with the same panel beside it.
 type PairS = Record<string, number>;
 const PAIR_D: PairS = { gap: 12.8, off: 5.4, hw: 28, hh: 34, ww: 40.5, wh: 32.5, hz: 1.12, hx: 0, hy: 21, wz: 1, wx: 45, wy: 40, hf: -1, wf: -1, sw: 1, fr: 0, nf: 0, fl: 0, stk: 0 };
-const PAIR_M: PairS = { ...PAIR_D, gap: 4, off: 8, hw: 34, hh: 41, ww: 50, wh: 40 };
+const PAIR_M0: PairS = { ...PAIR_D, gap: 4, off: 8, hw: 34, hh: 41, ww: 50, wh: 40 }; // the first phone layout, kept as option 1
+const PAIR_M: PairS = { ...PAIR_D, gap: -1.6, off: 9.6, hz: 1.18, hx: 0, hy: 9, hw: 47.5, hh: 53.5, wz: 1, wx: 45, wy: 40, ww: 64, wh: 57.5 }; // what he set for phones on 4 Dec 2026
 function pairInit() {
   const bx = document.querySelector<HTMLElement>(".bx");
   if (!bx || !document.body.dataset.ps) return;
@@ -155,13 +156,14 @@ function pairInit() {
   if (m) m[1].split(",").forEach((kv) => { const [k, v] = kv.split(":"); if (k in PAIR_D && !isNaN(+v)) st[k] = +v; });
   const D0: PairS = { gap: 4, off: 6, hw: 24, hh: 30, ww: 40, wh: 29.8, hz: 1, hx: 50, hy: 50, wz: 1, wx: 50, wy: 50, hf: 1, wf: 1, sw: 0, fr: 0, nf: 0, fl: 0, stk: 0 };
   const presets: [string, PairS][] = mob ? [
-    ["1 זה לצד זה", { ...PAIR_M }],
-    ["2 חופפים", { ...PAIR_M, gap: -12, off: 18, ww: 62, wh: 50, hw: 38, hh: 47 }],
-    ["3 תמונה אחת", { ...PAIR_M, gap: 0, off: 0, ww: 50, wh: 48, hw: 39, hh: 48 }],
-    ["4 אחד מתחת לשני", { ...PAIR_M, stk: 1, gap: 8, off: 25, ww: 89, wh: 71, hw: 64, hh: 78 }],
-    ["5 טור גדול", { ...PAIR_M, stk: 1, gap: 8, off: 0, ww: 89, wh: 71, hw: 89, hh: 108 }],
-    ["6 קלוז־אפ", { ...PAIR_M, gap: 2, off: 6, ww: 43, wh: 56, hw: 43, hh: 56, hz: 1.7, hx: 42, hy: 24, wz: 1.9, wx: 56, wy: 24 }],
-    ["7 בלי מסגרות", { ...PAIR_M, nf: 1, fl: 0.5, gap: -14, off: -6, hw: 44, hh: 55, ww: 58, wh: 43, fr: 1 }],
+    ["מה שבחרת", { ...PAIR_M }],
+    ["1 זה לצד זה", { ...PAIR_M0 }],
+    ["2 חופפים", { ...PAIR_M0, gap: -12, off: 18, ww: 62, wh: 50, hw: 38, hh: 47 }],
+    ["3 תמונה אחת", { ...PAIR_M0, gap: 0, off: 0, ww: 50, wh: 48, hw: 39, hh: 48 }],
+    ["4 אחד מתחת לשני", { ...PAIR_M0, stk: 1, gap: 8, off: 25, ww: 89, wh: 71, hw: 64, hh: 78 }],
+    ["5 טור גדול", { ...PAIR_M0, stk: 1, gap: 8, off: 0, ww: 89, wh: 71, hw: 89, hh: 108 }],
+    ["6 קלוז־אפ", { ...PAIR_M0, gap: 2, off: 6, ww: 43, wh: 56, hw: 43, hh: 56, hz: 1.7, hx: 42, hy: 24, wz: 1.9, wx: 56, wy: 24 }],
+    ["7 בלי מסגרות", { ...PAIR_M0, nf: 1, fl: 0.5, gap: -14, off: -6, hw: 44, hh: 55, ww: 58, wh: 43, fr: 1 }],
   ] : [
     ["מה שבחרת", { ...PAIR_D }],
     ["1 מדורג", { ...D0 }],
