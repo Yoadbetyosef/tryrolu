@@ -243,14 +243,15 @@ function txBar() {
 
 // Preview only: the weight-loss block. ?wl=1..4 (0 = not shown)
 function wlBar() {
-  const opts: [string, string][] = [["13", "1 Cards on the photo"], ["14", "2 Clean photo, cards under"], ["15", "3 Heading on the wall"], ["16", "4 Inset photo"], ["", "None"]];
+  const opts: [string, string][] = [["17", "1 Cards on the photo"], ["18", "2 Photo carries on, cards below"], ["19", "3 Cards across the seam"], ["20", "4 Last line drawn down"], ["", "None"]];
   const bar = document.createElement("div");
   bar.className = "hvb";
   const set = (id: string) => { if (id) document.documentElement.dataset.wl = id; else delete document.documentElement.dataset.wl; Array.from(bar.children).forEach((b, k) => b.setAttribute("aria-pressed", String(opts[k][0] === id))); };
   opts.forEach(([id, n]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.addEventListener("click", () => set(id)); bar.appendChild(b); });
   document.body.appendChild(bar);
-  const m = /[?&]wl=(13|14|15|16)/.exec(location.search);
-  set(m ? m[1] : "13");
+  const m = /[?&]wl=(17|18|19|20)/.exec(location.search);
+  set(m ? m[1] : "17");
+  if (location.search.indexOf("wlsize") < 0) return; // the photo is set (5 Dec): the sliders stay in the code but are not shown
   // the photo studio: sliders for size, position and frame height (numbers shown, so they can be read back and fixed)
   const f = document.querySelector<HTMLElement>(".wl-f");
   if (!f || window.self !== window.top) return;

@@ -1947,3 +1947,45 @@ html:is([data-wl="13"],[data-wl="14"],[data-wl="15"],[data-wl="16"]) .wl-f pictu
 html:is([data-wl="13"],[data-wl="14"],[data-wl="15"],[data-wl="16"]) .wl-f picture.p3 img{object-position:calc(var(--wx,50)*1%) calc(var(--wy,50)*1%);transform:scale(var(--wz,1));transform-origin:calc(var(--wx,50)*1%) calc(var(--wy,50)*1%)}
 .pst.wls{top:auto;bottom:14px}
 .pst.wls label{grid-template-columns:92px 1fr 40px}
+
+/* Round 6 of the weight-loss block (5 Dec, preview): the photo as he set it on the computer (size 1, 15 across, top, frame 63.25),
+   cards in the "have better sex" glass style with a white button. 17 cards on the photo · 18 the photo carries on below (mirrored, soft) and the
+   cards sit there · 19 a shorter carry-on, cards across the seam · 20 the photo's last line drawn down, cards on it. */
+.wl-x{display:none}
+html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl{background:#F5F5F3}
+html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-in{height:auto;display:flex;flex-direction:column;align-items:center;padding:6.7vw 0 0}
+html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-ph{display:none}
+html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-t{position:static;transform:none;width:auto;align-items:center;text-align:center}
+html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-h{font-size:2.2vw;margin-top:1.15vw}
+html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-h span{display:inline}
+html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-sub{display:block;margin:1vw 0 0;font-family:var(--body);font-size:.86vw;letter-spacing:-.03em;opacity:.7}
+html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-c,html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-l{display:none}
+html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-b{margin-top:1.7vw}
+html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-f{display:block;position:relative;align-self:stretch;margin-top:3.4vw;border-radius:3.2vw;overflow:hidden;aspect-ratio:auto}
+html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-f picture.p1,html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-f picture.p2{display:none}
+html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-f picture.p3{display:block;position:relative;aspect-ratio:100/var(--wh,56.25)}
+html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-f picture.p3 img{object-position:calc(var(--wx,50)*1%) calc(var(--wy,50)*1%);transform:scale(var(--wz,1));transform-origin:calc(var(--wx,50)*1%) calc(var(--wy,50)*1%)}
+html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g{display:flex;gap:1vw;position:absolute;z-index:3;left:3.4vw;right:3.4vw;bottom:2.4vw;margin:0}
+html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g .pk-c{color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4)}
+html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g .pk-tags i{border-color:rgba(255,255,255,.6)}
+html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g .pk-c .pill{background:#fff;border-color:#fff;color:var(--ink)}
+html:is([data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-x{display:block;position:relative;height:13vw;overflow:hidden}
+html:is([data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-x::before{content:"";position:absolute;inset:-3vw 0;background:url(/assets/img/wl-her-seat-1.webp) no-repeat;background-size:auto calc(var(--wh,56.25)*1vw);background-position:calc(var(--wx,50)*1%) 100%;transform:scale(1.1,-1.1);filter:blur(1.5vw)}
+html[data-wl="19"] .wl-x{height:6.4vw}
+html[data-wl="20"] .wl-x::before{inset:0;background-size:calc(var(--wh,56.25)*1.7778vw) 4000vw;transform:scale(1.04);filter:blur(.5vw)}
+@media (min-width:761px){html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-f{--wz:1;--wx:15;--wy:0;--wh:63.25}}
+@media (max-width:760px){
+  html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-in{padding:64px 0 0}
+  html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-t{padding:0 22px;display:flex}
+  html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-h{font-size:22px;margin-top:14px}
+  html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-h span{display:block}
+  html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-sub{font-size:14px;margin-top:10px}
+  html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-b{margin-top:20px}
+  html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-f{margin-top:36px;border-radius:26px}
+  html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-fh{display:none!important}
+  html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-x{display:block;position:relative;height:178px;overflow:hidden}
+  html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-x::before{content:"";position:absolute;inset:-30px 0;background:url(/assets/img/wl-her-seat-1.webp) no-repeat;background-size:auto calc(var(--wh,56.25)*1vw);background-position:calc(var(--wx,50)*1%) 100%;transform:scale(1.14,-1.14);filter:blur(18px)}
+  html[data-wl="19"] .wl-x{height:112px}
+  html[data-wl="20"] .wl-x::before{inset:0;background-size:calc(var(--wh,56.25)*1.7778vw) 4000vw;transform:scale(1.06);filter:blur(6px)}
+  html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g{left:14px;right:0;bottom:14px;gap:10px;overflow-x:auto;padding-right:14px;scrollbar-width:none;touch-action:pan-x;scroll-snap-type:x mandatory}
+}

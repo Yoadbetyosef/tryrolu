@@ -5,12 +5,12 @@ import { useRef, useState } from "react";
 type Group = { key: string; title: string; opts: [string, string][] };
 const SL: [string, string, number, number, number, number][] = [["wz", "גודל", 1, 2.5, 0.01, 1], ["wx", "שמאלה / ימינה", 0, 100, 1, 50], ["wy", "למעלה / למטה", 0, 100, 1, 50], ["wh", "גובה המסגרת", 40, 180, 0.25, 56.25]];
 const GROUPS: Group[] = [
-  { key: "wl", title: "Weight loss, התמונה שלמה", opts: [["14", "1 תמונה שלמה + כרטיסים מתחת"], ["16", "2 תמונה עם שוליים, כרטיסים על הקצה"]] },
+  { key: "wl", title: "Weight loss, כרטיסים שקופים", opts: [["18", "1 התמונה ממשיכה, כרטיסים עליה"], ["19", "2 כרטיסים על התפר"], ["20", "3 הקו האחרון נמשך למטה"]] },
 ];
 
 export function PhoneStudio() {
   const fr = useRef<HTMLIFrameElement>(null);
-  const [st, setSt] = useState<Record<string, string>>({ wl: "14" });
+  const [st, setSt] = useState<Record<string, string>>({ wl: "18" });
   const [sv, setSv] = useState<Record<string, number>>(Object.fromEntries(SL.map((r) => [r[0], r[5]])));
   const slide = (k: string, v: number) => { setSv((o) => ({ ...o, [k]: v })); fr.current?.contentDocument?.querySelector<HTMLElement>(".wl-f")?.style.setProperty("--" + k, String(v)); };
   const pick = (key: string, id: string) => {
@@ -32,7 +32,7 @@ export function PhoneStudio() {
     const w = fr.current?.contentWindow;
     if (!d || !w) return;
     d.querySelectorAll<HTMLImageElement>(".fs img,.gl img").forEach((i) => { i.loading = "eager"; });
-    d.documentElement.dataset.wl = "14"; d.querySelectorAll<HTMLImageElement>(".wl img").forEach((i) => { i.loading = "eager"; });
+    d.documentElement.dataset.wl = "18"; d.querySelectorAll<HTMLImageElement>(".wl img").forEach((i) => { i.loading = "eager"; });
     window.setTimeout(() => { const t = d.querySelector<HTMLElement>(".wl"); if (t) w.scrollTo(0, t.getBoundingClientRect().top + w.scrollY - 60); }, 900);
   };
   return (
