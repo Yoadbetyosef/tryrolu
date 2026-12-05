@@ -1147,3 +1147,6 @@ body[data-fs="b"] .bs-in>:not(.fs){display:none!important}
 body[data-fs="b"] .fs{position:static}
 body[data-fs="b"] .fs::after{display:none}
 body[data-fs="b"] .fs img{height:auto;object-fit:fill}
+body[data-fs="b"] .bs-in{background:none!important;overflow:visible}
+body[data-fs="b"] .fs{border-radius:3.2vw}
+@media (max-width:760px){body[data-fs="b"] .fs{border-radius:26px}}
