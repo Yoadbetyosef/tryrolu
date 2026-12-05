@@ -114,6 +114,25 @@ function headerOnScrollUp() {
   }, { passive: true });
 }
 
+// Preview only (round 24): the photo as a card + the product card under it, and a few working names to try. ?pk=1
+function pkBar() {
+  document.documentElement.dataset.pk = "1";
+  const names: [string, string, string][] = [["1", "Rolu Desire", "Rolu Ready"], ["2", "Rolu Spark", "Rolu Rise"], ["3", "Rolu Bloom", "Rolu Steady"]];
+  const bar = document.createElement("div");
+  bar.className = "hvb";
+  const set = (id: string) => {
+    const n = names.find((x) => x[0] === id) || names[0];
+    document.querySelectorAll<HTMLElement>("[data-nm='her']").forEach((e) => { e.textContent = n[1]; });
+    document.querySelectorAll<HTMLElement>("[data-nm='him']").forEach((e) => { e.textContent = n[2]; });
+    Array.from(bar.children).forEach((b, k) => b.setAttribute("aria-pressed", String(names[k][0] === id)));
+  };
+  names.forEach(([id, a, b2]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = a.replace("Rolu ", "") + " / " + b2.replace("Rolu ", ""); b.addEventListener("click", () => set(id)); bar.appendChild(b); });
+  if (window.innerWidth <= 760) bar.style.fontSize = "9px";
+  document.body.appendChild(bar);
+  set("1");
+  if (window.parent !== window) window.setTimeout(() => { const t = document.querySelector<HTMLElement>(".fs"); if (t) window.scrollTo(0, t.getBoundingClientRect().top + window.scrollY - 70); }, 700);
+}
+
 // The her / him choice in the "have better sex" block: the photo changes only when one is chosen.
 function chooser() {
   const bs = document.querySelector<HTMLElement>(".bs");
@@ -121,6 +140,7 @@ function chooser() {
   if (!bs || !btns.length) return;
   btns.forEach((b) => b.addEventListener("click", () => {
     bs.dataset.who = b.dataset.who || "her";
+    document.documentElement.dataset.who = b.dataset.who || "her";
     btns.forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", String(x === b)); });
   }));
 }
@@ -586,6 +606,7 @@ export function SiteBehaviour() {
     pairInit();
     stories();
     chooser();
+    if (/[?&]pk=/.test(location.search)) pkBar();
     if (/[?&]ch=/.test(location.search)) chBar();
     if (/[?&]fs=/.test(location.search)) fsBar();
     if (/[?&]bx\b/.test(location.search)) bxBar(); // the other her / him layouts: add ?bx=1..4 (0 = none)
