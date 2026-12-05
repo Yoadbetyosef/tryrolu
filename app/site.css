@@ -1505,3 +1505,9 @@ html[data-hs="4"] .hs4::before{content:"";width:1.2vw;height:1.2vw;flex:none;bac
   html[data-mm="2"] .mm-c li{display:flex;align-items:center;gap:6px;font-family:var(--body);font-size:12.5px;letter-spacing:-.02em;line-height:1}
   html[data-mm="2"] .mm-c li::before{content:"";width:16px;height:16px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23242424' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.2'/%3E%3Cpath d='M7.8 12.4l2.9 2.9 5.6-6.2'/%3E%3C/svg%3E") center/contain no-repeat}
 }
+.phs-p{width:300px;top:50%;transform:translateY(-50%);right:max(20px,calc(50% - 560px))}
+.phs-p .pst-h{cursor:default;font-size:15px}
+.phs-p h6{font-size:12px;margin-top:16px}
+.phs-p button{font-size:13px;padding:8px 13px}
+@media (max-width:760px){.phs{padding-right:0}.phs-p{left:8px;right:8px;top:auto;bottom:8px;transform:none;width:auto}}
+html[data-hs="1"] .mm-c li.hs1{display:flex!important}
