@@ -1281,3 +1281,6 @@ body[data-ch="4"] .ch-t{bottom:-4.6vw}body[data-ch="4"] .ch-p{bottom:-6.6vw}
   body[data-ch="4"] .ch-b{padding:0 30px 14px}body[data-ch="4"] .ch-k{font-size:11px}
   body[data-ch="4"] .ch-t{bottom:-44px}body[data-ch="4"] .ch-p{bottom:-66px}
 }
+/* his own wide and upright photos (5 Dec): same framing rules as hers */
+@media (min-width:761px){body[data-fs="d"] .fs-s.him img{object-position:50% 50%}}
+@media (max-width:760px){body[data-fs="d"] .fs-s.him img{object-position:50% calc(var(--my)*1%)}}
