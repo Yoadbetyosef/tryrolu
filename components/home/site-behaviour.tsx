@@ -114,6 +114,48 @@ function headerOnScrollUp() {
   }, { passive: true });
 }
 
+// Her photo, then his: a story-like strip (native sideways scroll + snap, so a finger swipe just works).
+// The marker on show fills in 5.5s and then moves on; it waits while the strip is off screen or being held.
+function stories() {
+  const fs = document.querySelector<HTMLElement>(".fs");
+  const tr = fs?.querySelector<HTMLElement>(".fs-t");
+  const nav = fs?.querySelector<HTMLElement>(".fs-n");
+  if (!fs || !tr || !nav) return;
+  const btns = Array.from(nav.querySelectorAll<HTMLButtonElement>("button"));
+  const n = btns.length;
+  let cur = -1;
+  const mark = (i: number) => {
+    if (i === cur) return;
+    cur = i;
+    nav.style.setProperty("--i", String(n > 1 ? i / (n - 1) : 0));
+    btns.forEach((b, k) => { b.classList.remove("on"); b.classList.toggle("done", k < i); });
+    void nav.offsetWidth; // restart the fill
+    btns[i].classList.add("on");
+  };
+  const go = (i: number) => tr.scrollTo({ left: ((i + n) % n) * tr.clientWidth, behavior: "smooth" });
+  tr.addEventListener("scroll", () => mark(Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth))), { passive: true });
+  btns.forEach((b, k) => {
+    b.addEventListener("click", () => go(k));
+    b.querySelector("i")?.addEventListener("animationend", () => go(k + 1));
+  });
+  // a mouse: drag sideways, or click the right / left half
+  let sx = 0, sl = 0, down = false, moved = false;
+  tr.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") return; down = true; moved = false; sx = e.clientX; sl = tr.scrollLeft; tr.style.scrollSnapType = "none"; fs.classList.add("hold"); });
+  window.addEventListener("pointermove", (e) => { if (!down) return; if (Math.abs(e.clientX - sx) > 6) moved = true; tr.scrollLeft = sl - (e.clientX - sx); });
+  window.addEventListener("pointerup", (e) => {
+    if (!down) return; down = false; tr.style.scrollSnapType = ""; fs.classList.remove("hold");
+    const dx = e.clientX - sx;
+    if (moved) go(Math.abs(dx) > 60 ? cur + (dx < 0 ? 1 : -1) : cur);
+    else { const r = tr.getBoundingClientRect(); go(cur + (e.clientX > r.left + r.width / 2 ? 1 : -1)); }
+  });
+  tr.addEventListener("dragstart", (e) => e.preventDefault());
+  tr.addEventListener("touchstart", () => fs.classList.add("hold"), { passive: true });
+  tr.addEventListener("touchend", () => fs.classList.remove("hold"), { passive: true });
+  fs.classList.add("hold");
+  new IntersectionObserver((en) => fs.classList.toggle("hold", !en[0].isIntersecting), { threshold: 0.35 }).observe(fs);
+  mark(0);
+}
+
 // Preview only (round 20): her photo across the whole screen. ?fs=a|b|c|0 shows the switch (0 = the two tiles).
 function fsBar() {
   const opts: [string, string][] = [["a", "A Under the title"], ["b", "B Photo behind the words"], ["c", "C In a frame"], ["", "The two tiles"]];
@@ -129,7 +171,13 @@ function fsBar() {
     b.addEventListener("click", () => set(id));
     bar.appendChild(b);
   });
-  bar.style.top = "auto"; bar.style.bottom = "16px";
+  const si: [string, string][] = [["1", "1 Dot + line"], ["2", "2 Story bars"], ["3", "3 Line + dot"], ["4", "4 Numbers"]];
+  const sep = document.createElement("span"); sep.textContent = "|"; sep.style.opacity = ".4"; sep.style.padding = "0 6px"; bar.appendChild(sep);
+  const sb: HTMLElement[] = [];
+  const setSi = (id: string) => { document.body.dataset.si = id; sb.forEach((b, k) => b.setAttribute("aria-pressed", String(si[k][0] === id))); };
+  si.forEach(([id, n]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.addEventListener("click", () => setSi(id)); bar.appendChild(b); sb.push(b); });
+  setSi(document.body.dataset.si || "1");
+  bar.style.top = "16px";
   if (window.innerWidth <= 760) { bar.style.fontSize = "8.5px"; }
   document.body.appendChild(bar);
   const m = /[?&]fs=([abc0])/.exec(location.search);
@@ -160,6 +208,15 @@ function fsBar() {
       i.type = "range"; i.min = String(a); i.max = String(z); i.step = String(sp);
       i.addEventListener("input", () => { st[k] = +i.value; apply(); });
       l.append(el("span", "", n), i, o); p.append(l); rows[k] = [i, o];
+    });
+    p.append(el("h6", "", "הסימן שמראה באיזו תמונה אנחנו"));
+    const g2 = el("div", "pst-b"); p.append(g2);
+    const pb: HTMLElement[] = [];
+    ([["1", "1 נקודה וקו"], ["2", "2 פסים למעלה"], ["3", "3 קו ונקודה נוסעת"], ["4", "4 מספרים"]] as [string, string][]).forEach(([id, n], k, all) => {
+      const b = el("button", "", n); pb.push(b);
+      b.addEventListener("click", () => { document.body.dataset.si = id; pb.forEach((x, j) => x.setAttribute("aria-pressed", String(all[j][0] === id))); });
+      b.setAttribute("aria-pressed", String((document.body.dataset.si || "1") === id));
+      g2.append(b);
     });
     p.append(el("p", "", "כשסיימת, תעתיק את הכתובת מלמעלה ותשלח לי."));
     hd.body.append(p);
@@ -503,6 +560,7 @@ export function SiteBehaviour() {
     initHome();
     filmMeetsCards();
     pairInit();
+    stories();
     if (/[?&]fs=/.test(location.search)) fsBar();
     if (/[?&]bx\b/.test(location.search)) bxBar(); // the other her / him layouts: add ?bx=1..4 (0 = none)
     if (/[?&]intro=/.test(location.search)) introBar(); // the openings that were tried: add ?intro=a..f

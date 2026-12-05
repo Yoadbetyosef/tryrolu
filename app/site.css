@@ -1155,3 +1155,51 @@ body[data-fs="b"] .fs{border-radius:3.2vw}
   body[data-fs="b"] .fs{--mh:177.8;--mz:1;--my:40;height:calc(var(--mh)*1vw)}
   body[data-fs="b"] .fs img{height:100%;object-fit:cover;object-position:50% calc(var(--my)*1%);transform:scale(var(--mz));transform-origin:50% calc(var(--my)*1%)}
 }
+
+/* Round 21 (preview): her photo, then his — swiped like a story. body[data-si="1..4"] = the marker (dot + line and its cousins). */
+.fs-n,.fs-w{display:none}
+body[data-fs="b"] .fs-w{display:block;height:46vw;background:#fff}
+body[data-fs="b"] .fs{position:relative}
+.fs-t{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.fs-t::-webkit-scrollbar{display:none}
+.fs-s{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;position:relative}
+body[data-fs="b"] .fs-s.him{display:block}
+body:not([data-fs="b"]) .fs-s.him{display:none}
+@media (min-width:761px){
+  body[data-fs="b"] .fs-s{aspect-ratio:3312/2480}
+  body[data-fs="b"] .fs-s img{position:absolute;inset:0;height:100%;object-fit:cover}
+  body[data-fs="b"] .fs-s.him img{object-position:50% 18%}
+}
+@media (max-width:760px){body[data-fs="b"] .fs-s{height:100%}body[data-fs="b"] .fs-s.him img{object-position:35% calc(var(--my)*.4%)}}
+@keyframes fsfill{from{width:0}to{width:100%}}
+body[data-fs="b"] .fs-n{display:flex;position:absolute;z-index:2;align-items:center}
+.fs-n button{appearance:none;border:0;padding:0;cursor:pointer;position:relative;overflow:hidden;transition:width .35s cubic-bezier(.2,.8,.2,1),background .3s}
+.fs-n i{position:absolute;left:0;top:0;height:100%;width:0;background:#fff;display:block}
+.fs-n button.on i{animation:fsfill 5.5s linear forwards}
+.fs.hold .fs-n button.on i{animation-play-state:paused}
+/* 1 — dot and line: the dots are still, the one on show stretches into a line that fills */
+body[data-si="1"] .fs-n{left:50%;bottom:2.4vw;transform:translateX(-50%);gap:8px}
+body[data-si="1"] .fs-n button{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.6)}
+body[data-si="1"] .fs-n button.on{width:56px;height:4px;background:rgba(255,255,255,.35)}
+/* 2 — story bars across the top */
+body[data-si="2"] .fs-n{left:2vw;right:2vw;top:1.6vw;gap:6px}
+body[data-si="2"] .fs-n button{flex:1;height:3px;border-radius:99px;background:rgba(255,255,255,.35)}
+body[data-si="2"] .fs-n button.done{background:#fff}
+/* 3 — one thin line with a white dot that travels along it */
+body[data-si="3"] .fs-n{left:50%;bottom:2.6vw;transform:translateX(-50%);width:140px;height:12px}
+body[data-si="3"] .fs-n::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(255,255,255,.7)}
+body[data-si="3"] .fs-n::after{content:"";position:absolute;top:50%;left:calc(var(--i,0)*100%);width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:#fff;transition:left .6s cubic-bezier(.2,.8,.2,1)}
+body[data-si="3"] .fs-n button{flex:1;height:100%;background:none}
+body[data-si="3"] .fs-n i{height:0}
+/* 4 — numbers in the mono face, a line growing after the one on show */
+body[data-si="4"] .fs-n{left:3vw;bottom:2.4vw;gap:12px;counter-reset:fsn}
+body[data-si="4"] .fs-n button{counter-increment:fsn;background:none;overflow:visible;color:rgba(255,255,255,.6);font-family:var(--mono);font-weight:300;font-size:12px;letter-spacing:.095em;display:flex;align-items:center;gap:10px}
+body[data-si="4"] .fs-n button::before{content:"0" counter(fsn)}
+body[data-si="4"] .fs-n button.on{color:#fff}
+body[data-si="4"] .fs-n i{position:relative;height:1px;width:0;background:#fff}
+body[data-si="4"] .fs-n button.on::after{content:"";order:3;width:0}
+body[data-si="4"] .fs-n button.on i{animation:none;width:56px;transition:width .5s}
+@media (max-width:760px){
+  body[data-fs="b"] .fs-w{height:90vw}
+  body[data-si="1"] .fs-n{bottom:20px}body[data-si="2"] .fs-n{left:14px;right:14px;top:14px}body[data-si="3"] .fs-n{bottom:22px}body[data-si="4"] .fs-n{left:18px;bottom:20px}
+}
