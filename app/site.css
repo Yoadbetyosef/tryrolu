@@ -1139,3 +1139,5 @@ body[data-fs="b"] .bs .pill{background:var(--yellow);border-color:var(--yellow);
   body[data-fs="b"] .bs-in{min-height:100svh;padding:0 24px 56px!important;justify-content:flex-end}
   body[data-fs="b"] .fs::after{background:linear-gradient(0deg,rgba(0,0,0,.62),rgba(0,0,0,0) 58%)}
 }
+/* B on a computer: the whole photo, top to bottom, nothing cut — the section is as tall as the photo, so it scrolls with her */
+@media (min-width:761px){body[data-fs="b"] .bs-in{min-height:0;height:calc(100vw*1797/2400)}}
