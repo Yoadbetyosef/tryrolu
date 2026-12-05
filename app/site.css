@@ -1858,3 +1858,37 @@ html[data-wl="10"] .wl-p span{font-family:var(--mono);font-weight:300;font-size:
   html[data-wl="9"] .wl-h{font-size:27px}
   html[data-wl="9"] .wl-f{margin-top:36px}
 }
+
+/* Round 4 of the weight-loss block (5 Dec, preview): built like the "have better sex" block — our grey, the words, then her
+   seated photo in the same rounded frame with a heading and see-through cards. html[data-wl="11|12"]. */
+.wl-f picture.p2,.wl-sub{display:none}
+html:is([data-wl="11"],[data-wl="12"]) .wl{background:#F5F5F3}
+html:is([data-wl="11"],[data-wl="12"]) .wl-in{height:auto;display:flex;flex-direction:column;align-items:center;padding:6.7vw 0 0}
+html:is([data-wl="11"],[data-wl="12"]) .wl-ph{display:none}
+html:is([data-wl="11"],[data-wl="12"]) .wl-t{position:static;transform:none;width:auto;align-items:center;text-align:center}
+html:is([data-wl="11"],[data-wl="12"]) .wl-h{font-size:2.2vw;margin-top:1.15vw}
+html:is([data-wl="11"],[data-wl="12"]) .wl-h span{display:inline}
+html:is([data-wl="11"],[data-wl="12"]) .wl-sub{display:block;margin:1vw 0 0;font-family:var(--body);font-size:.86vw;letter-spacing:-.03em;opacity:.7}
+html:is([data-wl="11"],[data-wl="12"]) .wl-c,html:is([data-wl="11"],[data-wl="12"]) .wl-l{display:none}
+html:is([data-wl="11"],[data-wl="12"]) .wl-b{margin-top:1.7vw}
+html:is([data-wl="11"],[data-wl="12"]) .wl-f{display:block;position:relative;align-self:stretch;margin-top:3.4vw;aspect-ratio:3312/2480;border-radius:3.2vw;overflow:hidden}
+html:is([data-wl="11"],[data-wl="12"]) .wl-f picture.p1{display:none}
+html:is([data-wl="11"],[data-wl="12"]) .wl-f picture.p2{display:block}
+html:is([data-wl="11"],[data-wl="12"]) .wl-f picture.p2 img{object-position:52% 50%}
+html:is([data-wl="11"],[data-wl="12"]) .wl-g{display:flex;position:absolute;z-index:3;left:3.4vw;right:3.4vw;bottom:3.4vw;gap:1vw}
+html:is([data-wl="11"],[data-wl="12"]) .wl-g .pk-c{background:rgba(255,255,255,.3);border-color:rgba(255,255,255,.8)}
+/* 11 — with the heading on the photo, on the bare wall to her right */
+html[data-wl="11"] .wl-fh{display:flex;flex-direction:column;align-items:flex-start;position:absolute;left:53vw;top:5.6vw;width:24vw;color:var(--ink);text-align:left;z-index:2}
+/* 12 — the photo clean, only the cards on it */
+@media (max-width:760px){
+  html:is([data-wl="11"],[data-wl="12"]) .wl-in{padding:64px 0 0}
+  html:is([data-wl="11"],[data-wl="12"]) .wl-t{padding:0 22px;display:flex}
+  html:is([data-wl="11"],[data-wl="12"]) .wl-h{font-size:22px;margin-top:14px}
+  html:is([data-wl="11"],[data-wl="12"]) .wl-h span{display:block}
+  html:is([data-wl="11"],[data-wl="12"]) .wl-sub{font-size:14px;margin-top:10px}
+  html:is([data-wl="11"],[data-wl="12"]) .wl-b{margin-top:20px}
+  html:is([data-wl="11"],[data-wl="12"]) .wl-f{margin-top:36px;aspect-ratio:auto;height:178vw;border-radius:26px}
+  html:is([data-wl="11"],[data-wl="12"]) .wl-f picture.p2 img{object-position:50% 50%}
+  html[data-wl="11"] .wl-fh{display:none}
+  html:is([data-wl="11"],[data-wl="12"]) .wl-g{left:14px;right:0;bottom:14px;gap:10px;overflow-x:auto;padding-right:14px;scrollbar-width:none;touch-action:pan-x;scroll-snap-type:x mandatory}
+}

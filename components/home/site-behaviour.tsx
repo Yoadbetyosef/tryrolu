@@ -243,14 +243,14 @@ function txBar() {
 
 // Preview only: the weight-loss block. ?wl=1..4 (0 = not shown)
 function wlBar() {
-  const opts: [string, string][] = [["8", "1 Like the block above"], ["9", "2 The photo straight away"], ["10", "3 Clean photo, list under"], ["", "None"]];
+  const opts: [string, string][] = [["11", "1 Heading on the photo"], ["12", "2 Clean photo + cards"], ["", "None"]];
   const bar = document.createElement("div");
   bar.className = "hvb";
   const set = (id: string) => { if (id) document.documentElement.dataset.wl = id; else delete document.documentElement.dataset.wl; Array.from(bar.children).forEach((b, k) => b.setAttribute("aria-pressed", String(opts[k][0] === id))); };
   opts.forEach(([id, n]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.addEventListener("click", () => set(id)); bar.appendChild(b); });
   document.body.appendChild(bar);
-  const m = /[?&]wl=(8|9|10)/.exec(location.search);
-  set(m ? m[1] : "8");
+  const m = /[?&]wl=(11|12)/.exec(location.search);
+  set(m ? m[1] : "11");
 }
 
 // The her / him choice in the "have better sex" block: the photo changes only when one is chosen.

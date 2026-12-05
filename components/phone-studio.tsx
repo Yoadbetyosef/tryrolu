@@ -4,12 +4,12 @@ import { useRef, useState } from "react";
 // Preview tool: the home page in a phone frame, with the choices beside it in plain view (nothing to find inside the phone).
 type Group = { key: string; title: string; opts: [string, string][] };
 const GROUPS: Group[] = [
-  { key: "wl", title: "Weight loss בצהוב, באותה מסגרת", opts: [["8", "1 כמו הסקשן שמעליו"], ["9", "2 התמונה מיד"], ["10", "3 תמונה נקייה, רשימה מתחת"]] },
+  { key: "wl", title: "Weight loss, כמו הסקשן של הסקס", opts: [["11", "1 עם כותרת על התמונה (במחשב)"], ["12", "2 תמונה נקייה + כרטיסים"]] },
 ];
 
 export function PhoneStudio() {
   const fr = useRef<HTMLIFrameElement>(null);
-  const [st, setSt] = useState<Record<string, string>>({ wl: "8" });
+  const [st, setSt] = useState<Record<string, string>>({ wl: "11" });
   const pick = (key: string, id: string) => {
     const next = { ...st, [key]: id };
     setSt(next);
@@ -29,7 +29,7 @@ export function PhoneStudio() {
     const w = fr.current?.contentWindow;
     if (!d || !w) return;
     d.querySelectorAll<HTMLImageElement>(".fs img,.gl img").forEach((i) => { i.loading = "eager"; });
-    d.documentElement.dataset.wl = "8"; d.querySelectorAll<HTMLImageElement>(".wl img").forEach((i) => { i.loading = "eager"; });
+    d.documentElement.dataset.wl = "11"; d.querySelectorAll<HTMLImageElement>(".wl img").forEach((i) => { i.loading = "eager"; });
     window.setTimeout(() => { const t = d.querySelector<HTMLElement>(".wl"); if (t) w.scrollTo(0, t.getBoundingClientRect().top + w.scrollY - 60); }, 900);
   };
   return (
