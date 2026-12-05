@@ -1602,3 +1602,5 @@ html[data-pk="2"] body[data-fs="d"] .fs-w{padding-top:3.4vw;margin-top:0}
 html[data-pk="2"] .pk-fn{margin-top:0}
 body[data-fs="d"] .bs{margin-bottom:0;padding-bottom:0}
 @media (max-width:760px){html[data-pk="2"] body[data-fs="d"] .fs-w{padding-top:28px}html[data-pk="2"] .pk-fn{margin-top:0}}
+/* his new wide photo (5 Dec) is 16:9 in a 4:3 frame: keep him to the left so the words on the right sit on the wall */
+@media (min-width:761px){body[data-fs="d"] .fs-s.him picture img{object-position:88% 50%}}
