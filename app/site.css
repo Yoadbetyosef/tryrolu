@@ -2161,3 +2161,10 @@ html[data-wl4="w"] .wt .wl-fc li::before{filter:invert(1)}
   /* 5 Dec, his numbers from the phone studio: zoom 1.23, 12 to the left, frame 230, card 5.8 above the bottom */
   html[data-sm] body[data-fs="d"] .fs{--sz:1.23;--sx:-12;--sy:0;--sh:230;--gb:5.8}
 }
+
+/* 5 Dec (preview): a lime "GLP-1" tag on the weight-loss cards, the way the sex cards carry "sex" — html[data-wl6]:
+   1 = the GLP-1 tag in the tag row filled lime · 2 = a lime GLP-1 tag beside the product name, the tag row keeps only Daily / Weekly */
+.sx.wg{display:none!important}
+html[data-wl6="1"] .wl-g .pk-tags i:first-child{background:#DAE9AD!important;border-color:#DAE9AD!important;color:var(--ink)!important}
+html[data-wl6="2"] .sx.wg{display:inline-block!important}
+html[data-wl6="2"] .wl-g .pk-tags i:first-child{display:none}
