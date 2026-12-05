@@ -234,6 +234,10 @@ function chooser() {
   const bs = document.querySelector<HTMLElement>(".bs");
   const btns = Array.from(document.querySelectorAll<HTMLElement>(".ch-b"));
   if (!bs || !btns.length) return;
+  // how tall his row of cards is, so the switch can sit just above it
+  const row = document.querySelector<HTMLElement>(".fs-s.him .gl-r");
+  const measure = () => { if (row && row.offsetHeight) document.documentElement.style.setProperty("--glh", row.offsetHeight + "px"); };
+  measure(); window.addEventListener("resize", measure);
   // the second switch by the photo simply presses the first one
   document.querySelectorAll<HTMLElement>(".sw button").forEach((b) => b.addEventListener("click", () => {
     btns.find((x) => x.dataset.who === b.dataset.who)?.click();
@@ -241,6 +245,7 @@ function chooser() {
   btns.forEach((b) => b.addEventListener("click", () => {
     bs.dataset.who = b.dataset.who || "her";
     document.documentElement.dataset.who = b.dataset.who || "her";
+    measure();
     btns.forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", String(x === b)); });
   }));
 }

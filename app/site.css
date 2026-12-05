@@ -1580,3 +1580,5 @@ html[data-sw="4"]:not([data-who="him"]) .sw button[data-who="her"],html[data-sw=
   html[data-sw="4"] .sw span{font-size:14px}
   html[data-sw="4"] .sw button::after{width:6px;height:6px}
 }
+/* 4, for him on a computer: the button sits just above the row of cards, not on it */
+@media (min-width:761px){html[data-sw="4"][data-who="him"] .sw,html[data-sw="3"][data-who="him"] .sw{bottom:calc(3.4vw + var(--glh,27vw) + 1.2vw)}}
