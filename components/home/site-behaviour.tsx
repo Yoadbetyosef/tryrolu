@@ -721,6 +721,7 @@ export function SiteBehaviour() {
     document.documentElement.dataset.mm = "3"; // phones: compact heading, photo not zoomed (his choice, 5 Dec 2026)
     document.documentElement.dataset.hs = "1"; // HSA/FSA eligible as the fourth tick (his choice, 5 Dec 2026)
     document.documentElement.dataset.sx = "1"; // the small lime "sex" tag beside every product name (his choice, 5 Dec 2026)
+    document.documentElement.dataset.sw = "4"; // the "for him / for her" next button by the photo (his choice, 5 Dec 2026)
     cardRows();
     if (/[?&]pk=/.test(location.search)) pkBar();
     if (/[?&]ch=/.test(location.search)) chBar();
