@@ -1,6 +1,6 @@
 /* Rolu site styles, moved over from the static home page. */
 
-:root{--yellow:#EFFF00;--white:#F9F6EA;--ink:#242424;--blue:#BCD8F3;--mono:"PP Supply Mono","Supply Mono",ui-monospace,Menlo,monospace;--breit:"Sohne Breit",system-ui,sans-serif;--gut:1.9vw;--body:"SupremeLLWeb-Regular","Supreme LL",system-ui,sans-serif}
+:root{--yellow:#DAE9AD;/* 5 Dec 2026: the brand yellow #EFFF00 is retired from the site for now; this lime stands in everywhere */--white:#F9F6EA;--ink:#242424;--blue:#BCD8F3;--mono:"PP Supply Mono","Supply Mono",ui-monospace,Menlo,monospace;--breit:"Sohne Breit",system-ui,sans-serif;--gut:1.9vw;--body:"SupremeLLWeb-Regular","Supreme LL",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0}
 html.introing,html.introing body{overflow:hidden}
 body{background:#fff;color:var(--ink);-webkit-font-smoothing:antialiased}
@@ -152,7 +152,7 @@ a:hover>.arrow,a:hover .ft .arrow{transform:translateX(5px)}
 .rowc a:nth-child(3){--c:#3A3A3A;--c2:#242424}
 .rowc a:nth-child(4){--c:#F3C5CD;--c2:#F0B6C0}
 .rowc a:nth-child(5){--c:#BDE7DF;--c2:#A9DFD5}
-.rowc a:nth-child(6){--c:#EFFF00;--c2:#EFFF00}
+.rowc a:nth-child(6){--c:#DAE9AD;--c2:#DAE9AD}
 /* colour treatment: S solid tiles / G tinted glass that lets the photo through (temporary choice) */
 [data-t=s] .rowc a.glass{background:linear-gradient(180deg,#F8F1E8 0,#F8F1E8 14%,var(--c) 64%,var(--c2) 100%);-webkit-backdrop-filter:none;backdrop-filter:none;border-color:transparent}
 [data-t=s] .rowc a:nth-child(3){background:linear-gradient(180deg,#4A4A4A 0,#3A3A3A 40%,#242424 100%);color:var(--white)}
@@ -240,19 +240,19 @@ a:hover>.arrow,a:hover .ft .arrow{transform:translateX(5px)}
 body[data-mb]:not([data-mb="0"]) .k-man .im:not(.cut){display:none}
 body[data-mb]:not([data-mb="0"]) .k-man .im.cut{display:block}
 body[data-mb]:not([data-mb="0"]) .rowc a.k-man{background:linear-gradient(180deg,rgba(248,241,232,.5) 0,color-mix(in srgb,var(--mc) 62%,transparent) 62%,color-mix(in srgb,var(--mc2,var(--mc)) 74%,transparent) 100%);-webkit-backdrop-filter:blur(26px) saturate(1.3);backdrop-filter:blur(26px) saturate(1.3);border:1px solid rgba(255,255,255,.6)}
-[data-mb="1"]{--mc:#CEC4F1;--mc2:#C2B5EE}[data-mb="2"]{--mc:#BCD8F3;--mc2:#B2D4F9}[data-mb="3"]{--mc:#EFFF00}[data-mb="4"]{--mc:#F7C6B4}[data-mb="5"]{--mc:#242424}
+[data-mb="1"]{--mc:#CEC4F1;--mc2:#C2B5EE}[data-mb="2"]{--mc:#BCD8F3;--mc2:#B2D4F9}[data-mb="3"]{--mc:#DAE9AD}[data-mb="4"]{--mc:#F7C6B4}[data-mb="5"]{--mc:#242424}
 [data-mb="5"] .rowc a.k-man{background:linear-gradient(180deg,rgba(58,58,58,.5),rgba(36,36,36,.82))!important;border-color:rgba(255,255,255,.25)!important}
 [data-mb="6"] .rowc a.k-man{background:rgba(255,255,255,.3)!important}
 /* the small film in the semaglutide card */
 .rowc .im video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.14);transform-origin:48% 62%}
 .rowc a.k-tg{background:linear-gradient(180deg,rgba(248,241,232,.5) 0,color-mix(in srgb,var(--tc) 62%,transparent) 62%,color-mix(in srgb,var(--tc) 74%,transparent) 100%)!important;border-color:rgba(255,255,255,.6)!important}
 [data-tb="1"] .rowc a.k-tg{background:linear-gradient(180deg,rgba(58,58,58,.5),rgba(36,36,36,.82))!important;border-color:rgba(255,255,255,.25)!important}
-[data-tb="2"]{--tc:#BCD8F3}[data-tb="3"]{--tc:#CEC4F1}[data-tb="4"]{--tc:#EFFF00}[data-tb="5"]{--tc:#F7C6B4}[data-tb="6"]{--tc:#BDE7DF}
+[data-tb="2"]{--tc:#BCD8F3}[data-tb="3"]{--tc:#CEC4F1}[data-tb="4"]{--tc:#DAE9AD}[data-tb="5"]{--tc:#F7C6B4}[data-tb="6"]{--tc:#BDE7DF}
 [data-tb="7"] .rowc a.k-tg{background:rgba(255,255,255,.3)!important}[data-tb="8"]{--tc:#F3C5CD}
 .k-wh .im.cut img{height:auto;width:100%;left:0;bottom:0;transform:none}
 .k-tg .im.cut img{height:108%;bottom:-12%}
 .rowc a.k-wh{background:linear-gradient(180deg,rgba(248,241,232,.5) 0,color-mix(in srgb,var(--wc) 62%,transparent) 62%,color-mix(in srgb,var(--wc) 74%,transparent) 100%)!important}
-[data-wb="1"]{--wc:#F3C5CD}[data-wb="2"]{--wc:#BCD8F3}[data-wb="3"]{--wc:#F7C6B4}[data-wb="4"]{--wc:#CEC4F1}[data-wb="5"]{--wc:#EFFF00}
+[data-wb="1"]{--wc:#F3C5CD}[data-wb="2"]{--wc:#BCD8F3}[data-wb="3"]{--wc:#F7C6B4}[data-wb="4"]{--wc:#CEC4F1}[data-wb="5"]{--wc:#DAE9AD}
 [data-wb="6"] .rowc a.k-wh{background:rgba(255,255,255,.3)!important}
 /* Weight loss card: the film on its own sky (0), or on frosted glass as a still (1) or as the film with no background (2) (temporary choice) */
 .k-sema .im.cut{display:none}
@@ -263,7 +263,7 @@ body[data-mb]:not([data-mb="0"]) .rowc a.k-man{background:linear-gradient(180deg
 [data-sv="1"] .rowc a.k-sema,[data-sv="2"] .rowc a.k-sema{background:linear-gradient(180deg,rgba(248,241,232,.5) 0,color-mix(in srgb,#BCD8F3 62%,transparent) 62%,color-mix(in srgb,#B2D4F9 74%,transparent) 100%);-webkit-backdrop-filter:blur(26px) saturate(1.3);backdrop-filter:blur(26px) saturate(1.3);border:1px solid rgba(255,255,255,.6)}
 .k-nad .im.cut img{left:0;bottom:auto;top:0;width:100%;height:100%;object-fit:cover;transform:scale(1.3);transform-origin:50% 64%}
 .rowc a.k-nad{background:linear-gradient(180deg,rgba(248,241,232,.5) 0,color-mix(in srgb,var(--nc) 62%,transparent) 62%,color-mix(in srgb,var(--nc) 74%,transparent) 100%)!important}
-[data-nb="1"]{--nc:#EFFF00}[data-nb="2"]{--nc:#BDE7DF}[data-nb="3"]{--nc:#BCD8F3}[data-nb="4"]{--nc:#F3C5CD}[data-nb="5"]{--nc:#F7C6B4}[data-nb="6"]{--nc:#CEC4F1}
+[data-nb="1"]{--nc:#DAE9AD}[data-nb="2"]{--nc:#BDE7DF}[data-nb="3"]{--nc:#BCD8F3}[data-nb="4"]{--nc:#F3C5CD}[data-nb="5"]{--nc:#F7C6B4}[data-nb="6"]{--nc:#CEC4F1}
 [data-nb="7"] .rowc a.k-nad{background:linear-gradient(180deg,rgba(58,58,58,.5),rgba(36,36,36,.82))!important;border-color:rgba(255,255,255,.25)!important}
 [data-nb="8"] .rowc a.k-nad{background:rgba(255,255,255,.3)!important}
 /* the vial card on the first screen: peeks up to the yellow cap, straight (locked) */
@@ -729,7 +729,7 @@ body.hdr-hide:not(.nav-open) .menu{transform:translateY(-105%)}
 }
 .hvb{position:fixed;z-index:90;left:50%;top:16px;transform:translateX(-50%);display:flex;gap:2px;align-items:center;background:#242424;color:#F9F6EA;border-radius:999px;padding:5px;font-family:var(--mono);font-size:11px;letter-spacing:.095em;text-transform:uppercase;white-space:nowrap;box-shadow:0 6px 24px rgba(0,0,0,.3)}
 .hvb button{font:inherit;text-transform:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;border-radius:999px;padding:.75em 1em;cursor:pointer}
-.hvb button[aria-pressed="true"]{background:#EFFF00;color:#242424}
+.hvb button[aria-pressed="true"]{background:#DAE9AD;color:#242424}
 @media (max-width:760px){.hvb{display:none}}
 
 /* A slow running line between the treatment cards and the weight-loss block: the press names, quiet grey, H2 type. Rests when off screen. */
