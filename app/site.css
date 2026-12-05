@@ -1314,3 +1314,5 @@ body[data-ch="4"] .ch-t{bottom:-4.6vw}body[data-ch="4"] .ch-p{bottom:-6.6vw}
 }
 /* 5 Dec: the yellow Get started in the top bar is off (remove data-ngs from the body to bring it back) */
 body[data-ngs="1"] header.menu .acts .pill{display:none}
+/* Preview (5 Dec): #DAE9AD in place of the brand yellow everywhere it is set by code. html[data-yl="0"] = the yellow back. */
+html:not([data-yl="0"]){--yellow:#DAE9AD}

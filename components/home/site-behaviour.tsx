@@ -114,6 +114,18 @@ function headerOnScrollUp() {
   }, { passive: true });
 }
 
+// Preview only: the yellow against #DAE9AD, switched from a small bar.
+function ylBar() {
+  const opts: [string, string][] = [["1", "#DAE9AD"], ["0", "Our yellow"]];
+  const bar = document.createElement("div");
+  bar.className = "hvb";
+  const set = (id: string) => { document.documentElement.dataset.yl = id; Array.from(bar.children).forEach((b, k) => b.setAttribute("aria-pressed", String(opts[k][0] === id))); };
+  opts.forEach(([id, n]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.addEventListener("click", () => set(id)); bar.appendChild(b); });
+  bar.style.top = "auto"; bar.style.bottom = "16px";
+  document.body.appendChild(bar);
+  set("1");
+}
+
 // The her / him choice in the "have better sex" block: the photo changes only when one is chosen.
 function chooser() {
   const bs = document.querySelector<HTMLElement>(".bs");
@@ -586,6 +598,7 @@ export function SiteBehaviour() {
     pairInit();
     stories();
     chooser();
+    ylBar();
     if (/[?&]ch=/.test(location.search)) chBar();
     if (/[?&]fs=/.test(location.search)) fsBar();
     if (/[?&]bx\b/.test(location.search)) bxBar(); // the other her / him layouts: add ?bx=1..4 (0 = none)
