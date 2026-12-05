@@ -249,7 +249,7 @@ function wlBar() {
   const set = (id: string) => { document.documentElement.dataset.wl3 = "1"; if (id) document.documentElement.dataset.wl4 = id; else delete document.documentElement.dataset.wl4; Array.from(bar.children).forEach((b, k) => b.setAttribute("aria-pressed", String(opts[k][0] === id))); };
   opts.forEach(([id, n]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.addEventListener("click", () => set(id)); bar.appendChild(b); });
   document.body.appendChild(bar);
-  set(/[?&]wl=w/.test(location.search) ? "w" : "");
+  set(/[?&]wl=k/.test(location.search) ? "" : "w");
   if (location.search.indexOf("wlsize") < 0) return; // photo and cards are set on computers (5 Dec): the sliders stay in the code, not shown
   // the photo studio: sliders for size, position and frame height (numbers shown, so they can be read back and fixed)
   const f = document.querySelector<HTMLElement>(".wl-f");
@@ -770,7 +770,7 @@ export function SiteBehaviour() {
     document.documentElement.dataset.sx = "1"; // the small lime "sex" tag beside every product name (his choice, 5 Dec 2026)
     document.documentElement.dataset.sw = "4"; // the "for him / for her" next button by the photo (his choice, 5 Dec 2026)
     document.documentElement.dataset.tx = "1"; // the photo changes through a soft veil of light, slowly (his choice, 5 Dec 2026)
-    document.documentElement.dataset.wl = "17"; document.documentElement.dataset.wl2 = "a"; // weight loss: her seated photo, cards on it, the floor carried on below (his choice, 5 Dec 2026)
+    document.documentElement.dataset.wl = "17"; document.documentElement.dataset.wl2 = "a"; document.documentElement.dataset.wl3 = "1"; if (!/[?&]wl=k/.test(location.search)) document.documentElement.dataset.wl4 = "w"; // weight loss: her seated photo, cards on it, the floor carried on below (his choice, 5 Dec 2026)
     cardRows();
     if (/[?&]pk=/.test(location.search)) pkBar();
     if (/[?&]ch=/.test(location.search)) chBar();
