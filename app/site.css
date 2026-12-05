@@ -1517,3 +1517,42 @@ html[data-hs="1"] .mm-c li.hs1{display:flex!important}
 .gl-r.drag,.pk.him.drag{cursor:grabbing;user-select:none}
 .gl-r.drag a,.pk.him.drag a{pointer-events:none}
 @media (max-width:760px){.gl-r{scroll-snap-type:x mandatory;scroll-padding-left:0}.gl-r .pk-c{scroll-snap-stop:normal}}
+
+/* Preview (5 Dec): more trust under the photo. html[data-tr="1|2|3"]; none = as live.
+   Anything in [square brackets] is a stand-in until the real name / seal exists. */
+.trs{display:none;color:var(--ink);padding:0 6vw;text-align:left}
+html[data-tr] .trs{display:block;margin-top:4.2vw}
+.trs ul,.trs ol{list-style:none;margin:0;padding:0}
+.trs-s{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw}
+.trs-s li{border-top:1px solid rgba(36,36,36,.3);padding-top:1.2vw;display:flex;flex-direction:column}
+.trs-s i{font-style:normal;font-family:var(--mono);font-weight:300;font-size:.7vw;letter-spacing:.095em;opacity:.55}
+.trs-s b{font-weight:400;font-family:var(--breit);font-size:1.3vw;letter-spacing:-.02em;line-height:1.2;margin-top:1.3vw}
+.trs-s span{font-family:var(--body);font-size:.92vw;letter-spacing:-.03em;line-height:1.35;opacity:.65;margin-top:.5vw}
+.trs-b{display:none;flex-wrap:wrap;gap:.8vw 2.6vw;margin-bottom:3vw}
+.trs-b li{display:flex;align-items:center;gap:.5vw;font-family:var(--body);font-size:1vw;letter-spacing:-.02em;line-height:1}
+.trs-b li::before{content:"";width:1.35vw;height:1.35vw;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23242424' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.2'/%3E%3Cpath d='M7.8 12.4l2.9 2.9 5.6-6.2'/%3E%3C/svg%3E") center/contain no-repeat}
+.trs-x{display:none;align-items:center;justify-content:space-between;gap:2vw;margin-top:3vw;padding-top:2vw;border-top:1px solid rgba(36,36,36,.3)}
+.trs-d{display:flex;align-items:center;gap:1.1vw}
+.trs-av{width:4.2vw;height:4.2vw;border-radius:50%;background:#fff;display:grid;place-items:center;font-family:var(--mono);font-weight:300;font-size:.8vw;letter-spacing:.095em}
+.trs-d b{display:block;font-weight:400;font-family:var(--body);font-size:1.15vw;letter-spacing:-.03em}
+.trs-d div span{display:block;font-family:var(--body);font-size:.86vw;letter-spacing:-.02em;opacity:.6;margin-top:.3vw}
+.trs-l{font-family:var(--mono);font-weight:300;font-size:.7vw;letter-spacing:.095em;text-transform:uppercase;padding:1.3em 1.6em;border:1px dashed rgba(36,36,36,.45);border-radius:.8vw;opacity:.7}
+html[data-tr="2"] .trs-x{display:flex}
+html[data-tr="3"] .trs-b{display:flex}
+/* phones: his words off the photo, onto the grey above it (her photo keeps hers). html[data-hm="1"] */
+@media (max-width:760px){
+  html[data-tr] .trs{margin-top:34px;padding:0 20px}
+  .trs-s{grid-template-columns:1fr;gap:20px}
+  .trs-s li{padding-top:12px}.trs-s i{font-size:10px}.trs-s b{font-size:18px;margin-top:10px}.trs-s span{font-size:13.5px;margin-top:5px}
+  .trs-b{gap:10px 18px;margin-bottom:28px}.trs-b li{font-size:13.5px;gap:6px}.trs-b li::before{width:17px;height:17px}
+  .trs-x{flex-direction:column;align-items:flex-start;gap:18px;margin-top:26px;padding-top:20px}
+  .trs-d{gap:12px}.trs-av{width:52px;height:52px;font-size:11px}.trs-d b{font-size:16px}.trs-d div span{font-size:12.5px;margin-top:3px}
+  .trs-l{font-size:10px;border-radius:10px}
+  html[data-hm="1"][data-who="him"] .mh{display:none!important}
+  html[data-hm="1"][data-who="him"] .mm-c{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;list-style:none;margin:18px 0 0;padding:0;color:var(--ink)}
+  html[data-hm="1"][data-who="him"] .mm-c li{display:flex;align-items:center;gap:6px;font-family:var(--body);font-size:12.5px;letter-spacing:-.02em;line-height:1}
+  html[data-hm="1"][data-who="him"] .mm-c li::before{content:"";width:16px;height:16px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23242424' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.2'/%3E%3Cpath d='M7.8 12.4l2.9 2.9 5.6-6.2'/%3E%3C/svg%3E") center/contain no-repeat}
+}
+html[data-tr] .trs{margin-top:0;padding-top:4.2vw}
+.trs .trs-b{margin-bottom:3vw}
+@media (max-width:760px){html[data-tr] .trs{margin-top:0;padding-top:34px}.trs .trs-b{margin-bottom:28px}}

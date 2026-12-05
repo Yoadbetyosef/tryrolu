@@ -5,13 +5,13 @@ import { useRef, useState } from "react";
 type Group = { key: string; title: string; opts: [string, string][] };
 const GROUPS: Group[] = [
   { key: "who", title: "מי בתמונה", opts: [["her", "היא"], ["him", "הוא"]] },
-  { key: "mm", title: "הכתב על התמונה בטלפון", opts: [["", "כמו עכשיו באתר"], ["1", "1 קומפקטי"], ["2", "2 הכתב יורד מהתמונה"], ["3", "3 בלי זום"]] },
-  { key: "hs", title: "HSA/FSA eligible", opts: [["", "בלי"], ["1", "1 וי רביעי"], ["2", "2 תגית ליים למעלה"], ["3", "3 בכל כרטיס"], ["4", "4 מתחת ל־Get started"]] },
+  { key: "tr", title: "ביטחון מתחת לתמונה", opts: [["", "כמו עכשיו באתר"], ["1", "1 שלושה שלבים"], ["2", "2 שלבים + רופא + תו"], ["3", "3 ארבע נקודות + שלבים"]] },
+  { key: "hm", title: "הכתב אצל הגבר", opts: [["", "על התמונה (כמו עכשיו)"], ["1", "מעל התמונה, על האפור"]] },
 ];
 
 export function PhoneStudio() {
   const fr = useRef<HTMLIFrameElement>(null);
-  const [st, setSt] = useState<Record<string, string>>({ who: "her", mm: "", hs: "" });
+  const [st, setSt] = useState<Record<string, string>>({ who: "her", tr: "", hm: "" });
   const pick = (key: string, id: string) => {
     const next = { ...st, [key]: id };
     setSt(next);
@@ -22,8 +22,10 @@ export function PhoneStudio() {
     else if (id) d.documentElement.dataset[key] = id;
     else delete d.documentElement.dataset[key];
     // bring the part that changed into view
-    const onGrey = (key === "mm" && id === "2") || (key === "hs" && id === "4");
-    const t = d.querySelector<HTMLElement>(onGrey ? ".bs-h" : ".fs");
+    const sel = key === "tr" ? ".fs-w" : key === "hm" && id ? ".bs-h" : ".fs";
+    if (key === "hm" && next.who !== "him") { d.querySelector<HTMLElement>(".ch-b.him")?.click(); next.who = "him"; setSt({ ...next }); }
+    const onGrey = sel !== ".fs";
+    const t = d.querySelector<HTMLElement>(sel);
     if (t) w.scrollTo({ top: t.getBoundingClientRect().top + w.scrollY - (onGrey ? 90 : 60), behavior: "smooth" });
   };
   const ready = () => {

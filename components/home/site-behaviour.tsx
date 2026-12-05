@@ -205,6 +205,18 @@ function cardRows() {
   });
 }
 
+// Preview only: more trust under the photo. ?tr=1..3 (0 = as live)
+function trBar() {
+  const opts: [string, string][] = [["1", "1 Three steps"], ["2", "2 Steps + doctor + seal"], ["3", "3 Four points + steps"], ["", "As live"]];
+  const bar = document.createElement("div");
+  bar.className = "hvb";
+  const set = (id: string) => { if (id) document.documentElement.dataset.tr = id; else delete document.documentElement.dataset.tr; Array.from(bar.children).forEach((b, k) => b.setAttribute("aria-pressed", String(opts[k][0] === id))); };
+  opts.forEach(([id, n]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.addEventListener("click", () => set(id)); bar.appendChild(b); });
+  document.body.appendChild(bar);
+  const m = /[?&]tr=([1-3])/.exec(location.search);
+  set(m ? m[1] : "");
+}
+
 // The her / him choice in the "have better sex" block: the photo changes only when one is chosen.
 function chooser() {
   const bs = document.querySelector<HTMLElement>(".bs");
@@ -678,6 +690,7 @@ export function SiteBehaviour() {
     pairInit();
     stories();
     chooser();
+    if (/[?&]tr=/.test(location.search)) trBar();
     if (/[?&]mm=/.test(location.search)) mmBar();
     if (/[?&]hs=/.test(location.search)) hsBar();
     if (/[?&]md=/.test(location.search)) mdBar();
