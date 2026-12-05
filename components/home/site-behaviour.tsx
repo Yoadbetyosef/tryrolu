@@ -128,6 +128,20 @@ function pkBar() {
   if (window.parent !== window) window.setTimeout(() => { const t = document.querySelector<HTMLElement>(".fs"); if (t) window.scrollTo(0, t.getBoundingClientRect().top + window.scrollY - 70); }, 700);
 }
 
+// Preview only (round 26): the clinical heading on the photo. ?md=a|b|c (0 = as live)
+function mdBar() {
+  const opts: [string, string][] = [["a", "A Oval + ticks"], ["b", "B See-through label"], ["c", "C Line, small oval, ticks"], ["", "As live"]];
+  const bar = document.createElement("div");
+  bar.className = "hvb";
+  const set = (id: string) => { if (id) document.documentElement.dataset.md = id; else delete document.documentElement.dataset.md; Array.from(bar.children).forEach((b, k) => b.setAttribute("aria-pressed", String(opts[k][0] === id))); };
+  opts.forEach(([id, n]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.addEventListener("click", () => set(id)); bar.appendChild(b); });
+  if (window.innerWidth <= 760) bar.style.fontSize = "7.5px";
+  document.body.appendChild(bar);
+  const m = /[?&]md=([abc0])/.exec(location.search);
+  set(m && m[1] !== "0" ? m[1] : "");
+  if (window.parent !== window) window.setTimeout(() => { const t = document.querySelector<HTMLElement>(".fs"); if (t) window.scrollTo(0, t.getBoundingClientRect().top + window.scrollY - 70); }, 700);
+}
+
 // The her / him choice in the "have better sex" block: the photo changes only when one is chosen.
 function chooser() {
   const bs = document.querySelector<HTMLElement>(".bs");
@@ -601,6 +615,7 @@ export function SiteBehaviour() {
     pairInit();
     stories();
     chooser();
+    if (/[?&]md=/.test(location.search)) mdBar();
     document.documentElement.dataset.pk = "2"; // live since 5 Dec 2026: see-through product cards on the photo
     if (/[?&]pk=/.test(location.search)) pkBar();
     if (/[?&]ch=/.test(location.search)) chBar();
