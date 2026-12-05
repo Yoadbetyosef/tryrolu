@@ -1152,7 +1152,7 @@ body[data-fs="b"] .fs{border-radius:3.2vw}
 @media (max-width:760px){body[data-fs="b"] .fs{border-radius:26px}}
 /* B on a phone: his upright photo. --mh = frame height (vw), --mz = zoom, --my = which part stays in view (0 top .. 100 bottom) */
 @media (max-width:760px){
-  body[data-fs="b"] .fs{--mh:177.8;--mz:1;--my:40;height:calc(var(--mh)*1vw)}
+  body[data-fs="b"] .fs{--mh:178;--mz:1.22;--my:40;height:calc(var(--mh)*1vw)}
   body[data-fs="b"] .fs img{height:100%;object-fit:cover;object-position:50% calc(var(--my)*1%);transform:scale(var(--mz));transform-origin:50% calc(var(--my)*1%)}
 }
 
