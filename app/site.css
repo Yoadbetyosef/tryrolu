@@ -1284,3 +1284,15 @@ body[data-ch="4"] .ch-t{bottom:-4.6vw}body[data-ch="4"] .ch-p{bottom:-6.6vw}
 /* his own wide and upright photos (5 Dec): same framing rules as hers */
 @media (min-width:761px){body[data-fs="d"] .fs-s.him img{object-position:50% 50%}}
 @media (max-width:760px){body[data-fs="d"] .fs-s.him img{object-position:50% calc(var(--my)*1%)}}
+/* Type proportions in the "have better sex" block, measured from his reference (5 Dec): title 57 / line 22 / tag 17 / button 66 high,
+   the same ratios on every computer screen (they no longer keep growing on a very wide one). Phones keep their own sizes. */
+@media (min-width:761px){
+  .bs-h{font-size:clamp(40px,3.3vw,57px)}
+  .bs-p{font-size:clamp(16px,1.28vw,22px)}
+  .bs-tag{font-size:clamp(13px,.98vw,17px)}
+  .bs .pill{font-size:clamp(12px,.92vw,18px);padding:1.4em 3.2em}
+  body[data-ch="2"] .ch-k{font-size:clamp(22px,1.9vw,33px)}
+  body:is([data-ch="1"],[data-ch="2"],[data-ch="4"]) .ch{padding-bottom:clamp(64px,5.6vw,96px)}
+  body:is([data-ch="1"],[data-ch="2"],[data-ch="4"]) .ch-t{font-size:clamp(17px,1.4vw,24px);bottom:clamp(30px,2.5vw,43px)}
+  body:is([data-ch="1"],[data-ch="2"],[data-ch="4"]) .ch-p{font-size:clamp(13px,1.05vw,18px);bottom:clamp(6px,.6vw,11px)}
+}
