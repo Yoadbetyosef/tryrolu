@@ -2083,3 +2083,8 @@ html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g .pk-p
   html:is([data-wl2="b"],[data-wl2="c"]) .wl-x::after{inset:-9vw 0 0 0;background:linear-gradient(to bottom,rgba(245,245,243,0) 0,rgba(245,245,243,.25) 42%,rgba(245,245,243,.6) 75%,rgba(245,245,243,.88) 100%)}
   html[data-wl2="c"] .wl-x::after{background:linear-gradient(to bottom,rgba(188,216,243,0) 0,rgba(188,216,243,.3) 42%,rgba(188,216,243,.7) 75%,rgba(188,216,243,.95) 100%)}
 }
+@media (min-width:761px){
+  /* 5 Dec: the added strip re-aligned to the photo (it was a touch too large, which showed as a step at the join); it now fades in over
+     the photo's last 0.9vw only, so the photo itself stays as sent */
+  html[data-wl2="a"] .wl-x::before{height:27.03vw;background-image:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3DSL63TGngiexHNYyHPnuPUiRZB/112ff0e2-e811-4c87-9af6-f15d6af9199d.jpg);background-size:139.11vw 27.03vw;-webkit-mask-image:linear-gradient(to bottom,transparent 3.45vw,#000 4.347vw);mask-image:linear-gradient(to bottom,transparent 3.45vw,#000 4.347vw)}
+}
