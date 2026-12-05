@@ -114,6 +114,20 @@ function headerOnScrollUp() {
   }, { passive: true });
 }
 
+// Preview only (round 25): products under the photo, or as see-through cards on it. ?pk=1|2
+function pkBar() {
+  const opts: [string, string][] = [["1", "1 Cards under the photo"], ["2", "2 See-through cards on the photo"]];
+  const bar = document.createElement("div");
+  bar.className = "hvb";
+  const set = (id: string) => { document.documentElement.dataset.pk = id; Array.from(bar.children).forEach((b, k) => b.setAttribute("aria-pressed", String(opts[k][0] === id))); };
+  opts.forEach(([id, n]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.addEventListener("click", () => set(id)); bar.appendChild(b); });
+  if (window.innerWidth <= 760) bar.style.fontSize = "8px";
+  document.body.appendChild(bar);
+  const m = /[?&]pk=([12])/.exec(location.search);
+  set(m ? m[1] : "1");
+  if (window.parent !== window) window.setTimeout(() => { const t = document.querySelector<HTMLElement>(".fs"); if (t) window.scrollTo(0, t.getBoundingClientRect().top + window.scrollY - 70); }, 700);
+}
+
 // The her / him choice in the "have better sex" block: the photo changes only when one is chosen.
 function chooser() {
   const bs = document.querySelector<HTMLElement>(".bs");
@@ -121,6 +135,7 @@ function chooser() {
   if (!bs || !btns.length) return;
   btns.forEach((b) => b.addEventListener("click", () => {
     bs.dataset.who = b.dataset.who || "her";
+    document.documentElement.dataset.who = b.dataset.who || "her";
     btns.forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", String(x === b)); });
   }));
 }
@@ -586,6 +601,7 @@ export function SiteBehaviour() {
     pairInit();
     stories();
     chooser();
+    if (/[?&]pk=/.test(location.search)) pkBar();
     if (/[?&]ch=/.test(location.search)) chBar();
     if (/[?&]fs=/.test(location.search)) fsBar();
     if (/[?&]bx\b/.test(location.search)) bxBar(); // the other her / him layouts: add ?bx=1..4 (0 = none)
