@@ -2012,3 +2012,21 @@ html[data-wl="19"] .wl-x{height:11vw}
   html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g .pk-ph.cap img{height:96px}
   html[data-wl="19"] .wl-x{height:236px}
 }
+/* Weight-loss cards at the size of the sex cards (19vw; 66vw on phones), in a row that can be pulled sideways; vials upright. */
+html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g{right:0;padding-right:10vw;overflow-x:auto;scrollbar-width:none}
+html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g .pk-c{flex:0 0 19vw;padding:1vw 1vw 1.1vw}
+html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g .pk-ph{aspect-ratio:1/.6}
+html:is([data-wl="18"],[data-wl="20"]) .wl-x{height:23.4vw}
+html[data-wl="19"] .wl-x{height:11.6vw}
+@media (max-width:760px){
+  html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g{padding-right:14px}
+  html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g .pk-c{flex:0 0 66vw;padding:12px}
+  html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g .pk-ph img,html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g .pk-ph.cap img{height:112px}
+  html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-x,html:is([data-wl="18"],[data-wl="20"]) .wl-x{height:336px}
+  html[data-wl="19"] .wl-x{height:270px}
+}
+@media (max-width:760px){
+  /* on phones the cards sit on the pale carry-on under the photo, where white words cannot be read: words in ink there */
+  html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g .pk-c{color:var(--ink)}
+  html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g .pk-tags i{border-color:rgba(36,36,36,.45)}
+}
