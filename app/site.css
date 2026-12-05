@@ -2030,3 +2030,9 @@ html[data-wl="19"] .wl-x{height:11.6vw}
   html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g .pk-c{color:var(--ink)}
   html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g .pk-tags i{border-color:rgba(36,36,36,.45)}
 }
+/* 5 Dec, his notes on 1: the row a little lower and centred; the vial smaller than the capsule container. */
+html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g .pk-ph:not(.cap) img{height:6.5vw}
+@media (min-width:761px){
+  html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g{left:0;right:0;padding:0 3.4vw;justify-content:safe center;bottom:1.3vw}
+}
+@media (max-width:760px){html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g .pk-ph:not(.cap) img{height:86px}}
