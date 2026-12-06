@@ -2538,3 +2538,30 @@ html[data-gg="c"]{--gapc:#F9F6EA}
 }
 /* 6 Dec: the round arrow on the sex photos is removed on computers as well (it was already hidden on phones); delete this line to bring it back */
 .pc-go{display:none!important}
+/* 6 Dec, phones: the same blend as on computers. Each block's header sits on a gradient that runs into its photo (cream at the
+   top, the photo's own top colours where they meet), the photo frame has no top edge and rounded bottom corners, the second line
+   of words on the photo is dropped, and the gaps between blocks are the gap colour (white). Photos, sizes, places and cards unchanged. */
+@media (max-width:760px){
+  html[data-gb] #sex{background:var(--gapc)}
+  html[data-gb] #sex .bs-in{--st:linear-gradient(to right,#e5e6c9 0%,#e3e4c4 10%,#e3e4c4 20%,#e2e3c0 30%,#dfe0bd 40%,#dcddb6 50%,#d6d8b0 60%,#ced1a7 70%,#c8cb9e 80%,#bcc396 90%,#bac193 100%);background:linear-gradient(to bottom,#F9F6EA 0,rgba(249,246,234,0) var(--gbs,400px)) 0 0/100% calc(var(--gbs,400px) + 20px) no-repeat,var(--st) 0 0/100% calc(var(--gbs,400px) + 20px) no-repeat,var(--gapc)}
+  html[data-gb][data-who="him"] #sex .bs-in{--st:linear-gradient(to right,#d2d5a7 0%,#d2d4a7 10%,#d1d4a7 20%,#cdd2a2 30%,#c9cea0 40%,#c7cb9d 50%,#c2c69d 60%,#c1c6a0 70%,#babf9a 80%,#b6ba95 90%,#b3b693 100%)}
+  html[data-gb] #sex .fs{border-radius:0 0 26px 26px!important}
+  html[data-gb] #sex .bs-in>.bs-tag{background:#fff}
+  html[data-gb="2"] :is(#sex .fs-s .mh,#wl .wt,.hd .hd-w){display:none!important}
+  html[data-gb] body .fs-w.fs-w{background:var(--gapc)!important}
+  html[data-gb] #wl{position:relative;background:linear-gradient(to bottom,var(--gapc) 0,var(--gapc) 60px,#F9F6EA 60px,#F9F6EA calc(100% - 60px),var(--gapc) calc(100% - 60px))}
+  html[data-gb] #wl::before{content:"";position:absolute;left:0;right:0;top:0;height:var(--gbw,400px);border-radius:26px 26px 0 0;background:linear-gradient(to bottom,#F9F6EA 0,rgba(249,246,234,0) 100%),linear-gradient(to right,#f7f2ee 0%,#f7f2ee 10%,#f8f1ea 20%,#f8f2ea 30%,#faf2e9 40%,#f9f2e9 50%,#f9f0e7 60%,#f9f1e8 70%,#f8f1e7 80%,#f9efe5 90%,#faefe4 100%)}
+  html[data-gb] #wl>*{position:relative;z-index:1}
+  html[data-gb] #wl .wl-f{border-radius:0 0 26px 26px!important}
+  html[data-gb][data-hd="1"] .hd{--hg:12px;background:var(--gapc);padding-top:calc(72px + var(--hg));--hdbg:linear-gradient(to bottom,#F9F6EA 0,rgba(249,246,234,0) 100%),linear-gradient(to right,#f5ede4 0%,#f2ebe1 10%,#f5ece1 20%,#f6eee4 30%,#f6ece1 40%,#f5ebe0 50%,#f4ebe1 60%,#f4eae1 70%,#f3e8dd 80%,#f1e8dd 90%,#f5eae0 100%)}
+  html[data-gb][data-hd="1"] .hd[data-who="him"]{--hdbg:linear-gradient(to bottom,#F9F6EA 0,rgba(249,246,234,0) 100%),linear-gradient(to right,#f3f1ee 0%,#f1efeb 10%,#f2eee9 20%,#f3f0e9 30%,#f1ede7 40%,#f1eee7 50%,#f3ebe2 60%,#f4ebdf 70%,#f4eae0 80%,#f2e9df 90%,#f3e9de 100%)}
+  html[data-gb][data-hd="1"] .hd::before{content:"";position:absolute;left:0;right:0;top:var(--hg);height:calc(var(--gbh,400px) - var(--hg));border-radius:26px 26px 0 0;background:var(--hdbg)}
+  html[data-gb][data-hd="1"] .hd>.hd-t,html[data-gb][data-hd="1"] .hd>.hd-f{position:relative;z-index:1}
+  html[data-gb] .hd .hd-f{border-radius:0 0 26px 26px}
+  html[data-gb][data-hd="1"] .hd-g.lo .pk-ph{background:#F5F5F3}
+}
+@media (max-width:760px){
+  /* phones: even space above and below the small note between the sex block and weight loss */
+  html[data-gb] body .fs-w.fs-w{padding:28px 0!important}
+  html[data-gb][data-pk] .fs-w .pk-fn{margin-top:0!important;margin-bottom:0!important}
+}
