@@ -48,7 +48,7 @@ export function HairDuo() {
       <div className={"hd-f"}>
         <div className={"hd-pi"}>
           <img className={"w"} src={"/assets/img/hair-duo-3.webp"} alt={"Two women on a soft sky-blue background, one with long curls blown by a red hair dryer, the other laughing in sunglasses"} loading={"lazy"} decoding={"async"} />
-          <img className={"m"} src={"/assets/img/hair-him-sky-2.webp"} alt={"A man with curly hair laughing, a yellow Rolu tablet between his teeth"} loading={"lazy"} decoding={"async"} />
+          <img className={"m"} src={"/assets/img/hair-him-sky-3.webp"} alt={"A man with curly hair laughing, a yellow Rolu tablet between his teeth"} loading={"lazy"} decoding={"async"} />
           <span className={"hd-mx"} aria-hidden={"true"}></span>
         </div>
         <div className={"hd-w"}>
@@ -59,7 +59,7 @@ export function HairDuo() {
       </div>
       <div className={"hd-c"}>
         <a className={"hd-cd w"} href={"https://tryrolu.com/intake"}><img src={"/assets/img/hair-duo-3.webp"} alt={""} loading={"lazy"} decoding={"async"} /><span className={"hd-cl"}><i className={"hd-k"}>{"Hair regrowth"}</i><b className={"hd-cn"}>{"For her"}</b></span><span className={"hd-go"} aria-hidden={"true"}></span></a>
-        <a className={"hd-cd m"} href={"https://tryrolu.com/intake"}><img src={"/assets/img/hair-him-sky-2.webp"} alt={""} loading={"lazy"} decoding={"async"} /><span className={"hd-cl"}><i className={"hd-k"}>{"Hair regrowth"}</i><b className={"hd-cn"}>{"For him"}</b></span><span className={"hd-go"} aria-hidden={"true"}></span></a>
+        <a className={"hd-cd m"} href={"https://tryrolu.com/intake"}><img src={"/assets/img/hair-him-sky-3.webp"} alt={""} loading={"lazy"} decoding={"async"} /><span className={"hd-cl"}><i className={"hd-k"}>{"Hair regrowth"}</i><b className={"hd-cn"}>{"For him"}</b></span><span className={"hd-go"} aria-hidden={"true"}></span></a>
       </div>
       <Cards cls={"hd-g lo"} />
     </section>

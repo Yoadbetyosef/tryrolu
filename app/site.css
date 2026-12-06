@@ -2510,3 +2510,7 @@ html[data-gg="c"]{--gapc:#F9F6EA}
   html[data-gb] #sex .bs-in::after{content:"";position:absolute;z-index:2;left:36.473vw;top:calc(var(--gbt,31.74vw) - 1.721vw);width:16.818vw;height:4.438vw;background:url(/assets/img/sex-her-hairtop-1.png) 0 0/100% 100% no-repeat;pointer-events:none;transition:opacity .35s}
   html[data-gb][data-who="him"] #sex .bs-in::after{opacity:0}
 }
+@media (min-width:761px){
+  /* 6 Dec: his corrected hair photo (hair-him-sky-3) — header colours follow its top row */
+  html[data-gb] .hd[data-who="him"]{background:linear-gradient(to bottom,#F9F6EA 0,rgba(249,246,234,0) var(--gbh,32.54vw)),linear-gradient(to right,#eff2f4 0%,#f3f4f1 10%,#f4f2ec 20%,#f9f3eb 30%,#f4f3ec 50%,#f3eee7 60%,#f2eae3 70%,#f6efe6 80%,#f8eee6 90%,#f3ede4 100%)}
+}
