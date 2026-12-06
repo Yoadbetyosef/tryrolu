@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 
 // Preview tool: the home page in a phone frame, with the controls beside it in plain view (nothing to find inside the phone).
 // This round (5 Dec): the hair block with the photo of the two women in pink. Sliders for the photo and the words.
-const ROWS: [string, string, number, number, number, number][] = [["z", "שתיים: גודל (זום)", 0.5, 4, 0.01, 1.15], ["x", "שתיים: שמאלה / ימינה", 0, 100, 1, 45], ["y", "שתיים: למעלה / למטה", 0, 100, 1, 10], ["fh", "שתיים: גובה", 80, 220, 1, 150], ["mz", "הוא: גודל (זום)", 0.5, 4, 0.01, 1], ["mx", "הוא: שמאלה / ימינה", 0, 100, 1, 68], ["my", "הוא: למעלה / למטה", 0, 100, 1, 30], ["cz", "הכרטיס שלה: זום", 1, 6, 0.01, 2.2], ["cx", "הכרטיס שלה: שמאלה / ימינה", 0, 100, 1, 25], ["cy", "הכרטיס שלה: למעלה / למטה", 0, 100, 1, 22]];
+const ROWS: [string, string, number, number, number, number][] = [["z", "שתיים: גודל (זום)", 0.5, 4, 0.01, 1], ["x", "שתיים: שמאלה / ימינה", 0, 100, 1, 42], ["y", "שתיים: למעלה / למטה", 0, 100, 1, 0], ["fh", "שתיים: גובה", 80, 220, 1, 150], ["mz", "הוא: גודל (זום)", 0.5, 4, 0.01, 1], ["mx", "הוא: שמאלה / ימינה", 0, 100, 1, 68], ["my", "הוא: למעלה / למטה", 0, 100, 1, 30], ["cz", "הכרטיס שלה: זום", 1, 6, 0.01, 1.4], ["cx", "הכרטיס שלה: שמאלה / ימינה", 0, 100, 1, 30], ["cy", "הכרטיס שלה: למעלה / למטה", 0, 100, 1, 35]];
 const OPTS: [string, string][] = [["1", "1 כמו סקשן הסקס"], ["2", "2 כמו הדוגמה ששלחת"]];
 
 export function PhoneStudio() {

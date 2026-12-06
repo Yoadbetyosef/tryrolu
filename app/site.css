@@ -2365,3 +2365,15 @@ html[data-hd="2"] .hd-g{padding-top:0}
   .hd-g .pk-c{flex:0 0 257px;scroll-snap-align:start}
   html[data-hd="2"] .hd-g{padding-top:0}
 }
+/* 6 Dec: his new photo of the two women in the pink room (hair-duo-2) replaces the pink-chair one (kept in the repo: hair-duo-1). */
+.hd{--z:1.35;--x:50;--y:30;--cz:1.5;--cx:30;--cy:35}
+.hd-f{background:#F0C3CF}
+.hd-w{color:#fff}
+html[data-hd="2"] .hd{background:#F5F5F3}
+html[data-hd="2"] .hd-f{border-radius:0 0 0 3.2vw;background:#F0C3CF}
+html[data-hd="2"] .hd-cd{background:#F0C3CF}
+@media (max-width:760px){
+  .hd{--z:1;--x:42;--y:0;--cz:1.4;--cx:30;--cy:35}
+  html[data-hd="2"] .hd-f{border-radius:26px}
+}
+.hd-cd.w .hd-cl{color:#fff}
