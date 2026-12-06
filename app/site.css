@@ -2249,3 +2249,27 @@ html[data-cl="c"][data-clp] .gl .pf{display:flex!important}
 html[data-cl="c"][data-clp] :is(.wl-g,.gl) .pk-ph{display:flex!important;align-items:center!important;justify-content:center}
 html[data-cl="c"][data-clp] :is(.wl-g,.gl) .pk-ph img,html[data-cl="c"][data-clp] .gl .pf .pk-ph img,html[data-cl="c"][data-clp] .wl-g .pk-ph.cap img{height:70%!important;width:auto!important;max-width:none!important;margin:0!important;position:static!important;transform:none!important;animation:none!important}
 html[data-cl="c"] :is(.wl-g,.gl) .pill{align-self:center!important;margin-top:0!important;margin-bottom:0!important}
+/* 6 Dec (preview): with the repeated line gone, the her / him choice no longer keeps room for it */
+html[data-cl] body .ch{padding-bottom:0!important;margin-bottom:0!important}
+html[data-cl] .bs-in>.pill{margin-top:1.9vw!important}
+@media (max-width:760px){html[data-cl] .bs-in>.pill{margin-top:26px!important}}
+/* 6 Dec (preview): phone polish — html[data-mf]. Even gaps in both blocks, one button size, less empty space between the blocks,
+   shorter product frames so the cards cover less of the photos. Photos untouched. */
+@media (max-width:760px){
+  html[data-mf] .bs-h,html[data-mf] .wl-h{margin-top:14px!important}
+  html[data-mf] .bs-p,html[data-mf] .wl-sub{margin-top:12px!important}
+  html[data-mf] .ch{margin-top:22px!important}
+  html[data-mf] .bs-in>.pill,html[data-mf] .wl-b .pill{width:190px!important;height:50px!important;padding:0!important;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+  html[data-mf] .bs-in>.pill{margin-top:24px!important}
+  html[data-mf] .wl-b{margin-top:24px!important}
+  html[data-mf] body[data-fs="d"] .fs,html[data-mf] .wl-f{margin-top:44px!important}
+  html[data-mf] body[data-fs="d"] .fs-w{padding:22px 0 0!important}
+  html[data-mf] .bs-in,html[data-mf] .wl-in{padding-top:72px!important}
+  html[data-mf] .wt{left:20px!important;right:20px!important}
+  html[data-mf] .wl-g .pk-ph,html[data-mf] .gl-r .pk-ph{aspect-ratio:1/.44!important}
+  html[data-mf] .wl-g .pk-ph{padding-bottom:10px!important}
+  html[data-mf] .wl-g .pk-ph.cap img{height:78px!important}
+  html[data-mf] .wl-g .pk-ph:not(.cap) img{height:60px!important}
+  html[data-mf] .gl .pf .pk-tags{flex-wrap:nowrap;gap:5px}
+  html[data-mf] .gl .pf .pk-tags i{padding-left:8px;padding-right:8px;white-space:nowrap}
+}
