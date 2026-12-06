@@ -2291,3 +2291,56 @@ html[data-cl] .bs-in>.pill{margin-top:1.9vw!important}
   html[data-sm][data-who="him"] body[data-fs="d"] .fs{height:calc(var(--sh)*1vw)}
   html[data-sm] body[data-fs="d"] .fs .fs-s.him .gl{bottom:calc(var(--gb)*1vw)}
 }
+/* Hair block with his photo (preview, 5 Dec): shown only with html[data-hh]. Built like the weight-loss block.
+   --z zoom · --x --y which part of the photo shows · --fh frame height (vw; phones use --fhm). html[data-hhm] = mirror image. */
+.hh{display:none;background:#F5F5F3;color:var(--ink);padding-top:9.5vw;--z:1;--x:60;--y:30;--fh:52;--blue:#143444}
+html[data-hh] .hh{display:block}
+.hh-t,.hh-o{display:flex;flex-direction:column;align-items:center;text-align:center}
+.hh-h{margin:1.15vw 0 0;font-family:var(--breit);font-weight:400;font-size:2.3vw;line-height:1.1;letter-spacing:-.02em}
+.hh-h em{font-style:normal;display:inline-block;padding:.02em .42em .1em;border:1px solid currentColor;border-radius:50%}
+.hh-p{margin:1vw 0 0;font-family:var(--body);font-size:.92vw;letter-spacing:-.03em;opacity:.7}
+.hh .pill{margin-top:1.7vw;background:var(--ink);border-color:var(--ink);color:#fff}
+.hh-f{position:relative;margin-top:5.2vw;height:calc(var(--fh)*1vw);border-radius:3.2vw;overflow:hidden;background:var(--blue)}
+.hh-i{position:absolute;inset:0}
+.hh-i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:calc(var(--x)*1%) calc(var(--y)*1%);transform:scale(var(--z));transform-origin:calc(var(--x)*1%) calc(var(--y)*1%);display:block}
+html[data-hhm] .hh-i{transform:scaleX(-1)}
+.hh-w{position:absolute;left:9vw;top:6vw;color:#fff;z-index:2}
+html[data-hhm] .hh-w{left:63vw}
+.hh-k{margin:0;font-family:var(--mono);font-weight:300;font-size:.8vw;letter-spacing:.095em;text-transform:uppercase}
+.hh-b{display:block;margin-top:1.1vw;font-family:var(--breit);font-weight:400;font-size:2.3vw;line-height:1.14;letter-spacing:-.02em}
+.hh-o{display:none}
+/* 2 · the section itself in the photo's deep blue */
+html[data-hh="2"] .hh{background:var(--blue);color:#fff}
+html[data-hh="2"] .hh .pill{background:#fff;border-color:#fff;color:var(--ink)}
+html[data-hh="2"] .hh-f{border-radius:3.2vw 3.2vw 0 0}
+/* 3 · the photo is the whole section; the header sits on its blue */
+html[data-hh="3"] .hh{padding-top:0;background:var(--blue)}
+html[data-hh="3"] .hh-t,html[data-hh="3"] .hh-w{display:none}
+html[data-hh="3"] .hh-f{margin-top:0;border-radius:0}
+html[data-hh="3"] .hh-o{display:flex;position:absolute;left:7vw;top:50%;transform:translateY(-50%);width:34vw;align-items:flex-start;text-align:left;color:#fff;z-index:2}
+html[data-hh="3"][data-hhm] .hh-o{left:auto;right:7vw}
+html[data-hh="3"] .hh-o .pill{background:#fff;border-color:#fff;color:var(--ink)}
+/* type roles */
+html[data-ty] body :is(.hh-h,.hh-b){font-size:calc(var(--ty1)*var(--k1,1))!important}
+html[data-ty] body .hh-p{font-size:calc(var(--ty3)*var(--k3,1))!important}
+html[data-ty] body .hh-k{font-size:calc(var(--ty5)*var(--k5,1))!important}
+@media (max-width:760px){
+  .hh{padding-top:72px;--fhm:130}
+  .hh-t{padding:0 22px}
+  .hh-h{margin-top:14px;font-size:24px}
+  .hh-p{margin-top:12px;font-size:15px}
+  .hh .pill{margin-top:24px;width:190px;height:50px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+  .hh-f{margin-top:44px;height:calc(var(--fhm)*1vw);border-radius:26px}
+  .hh-w,html[data-hhm] .hh-w{left:20px;top:35px}
+  .hh-k{font-size:11px}.hh-b{margin-top:8px;font-size:24px}
+  html[data-hh="2"] .hh-f{border-radius:26px 26px 0 0}
+  html[data-hh="3"] .hh-o,html[data-hh="3"][data-hhm] .hh-o{left:22px;right:22px;top:44px;transform:none;width:auto;align-items:center;text-align:center}
+}
+@media (max-width:760px){
+  .hh{--x:38}
+  html[data-hhm] .hh-w{left:auto;right:20px;text-align:right}
+  html[data-hh="3"] .hh{display:flex;flex-direction:column;padding-top:0;color:#fff}
+  html[data-hh="3"] .hh-o{display:none!important}
+  html[data-hh="3"] .hh-t{display:flex;order:2;padding:40px 22px 56px}
+  html[data-hh="3"] .hh-t .pill{background:#fff;border-color:#fff;color:var(--ink)}
+}
