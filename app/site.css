@@ -2168,3 +2168,17 @@ html[data-wl4="w"] .wt .wl-fc li::before{filter:invert(1)}
 html[data-wl6="1"] .wl-g .pk-tags i:first-child{background:#DAE9AD!important;border-color:#DAE9AD!important;color:var(--ink)!important}
 html[data-wl6="2"] .sx.wg{display:inline-block!important}
 html[data-wl6="2"] .wl-g .pk-tags i:first-child{display:none}
+/* 5 Dec (preview): one size per type role, site-wide — html[data-ty]. Each role has one base size (computers in vw, phones in px) and a
+   multiplier --k1..--k7 (1 = base). Roles: 1 headline (Breit) · 2 sub-headline / names · 3 text (Supreme) · 4 tags · 5 mono lines ·
+   6 buttons (CTA) · 7 small print. Without data-ty every size stays as it was. */
+html[data-ty]{--ty1:2.3vw;--ty2:1.3vw;--ty3:.92vw;--ty4:.7vw;--ty5:.8vw;--ty6:.7vw;--ty7:.66vw}
+@media (max-width:760px){html[data-ty]{--ty1:24px;--ty2:17px;--ty3:14px;--ty4:11.5px;--ty5:10px;--ty6:12px;--ty7:9px}}
+html[data-ty] body :is(.bs-h,.wl-h,.mn-t,.mh-h,.wl-fb,.pf-n,.pc-h){font-size:calc(var(--ty1)*var(--k1,1))!important}
+html[data-ty] body :is(.pk-n,.ch-t,.ch-k,.mh-o){font-size:calc(var(--ty2)*var(--k2,1))!important}
+html[data-ty] body :is(.bs-p,.wl-sub,.mn-s,.pk-d,.pk-i,.ch-p,.mh-p,.mh-c li,.wl-fc li,.sw2,.sw button,.mh-r .sw2 span){font-size:calc(var(--ty3)*var(--k3,1))!important}
+html[data-ty] body :is(.bs-tag,.pk-tags i,.sx,.hs3){font-size:calc(var(--ty4)*var(--k4,1))!important}
+html[data-ty] body :is(.mh-k,.wl-fk,header.menu .mn,header.menu .lg,.hb span,.p3 span){font-size:calc(var(--ty5)*var(--k5,1))!important}
+html[data-ty] body .pill{font-size:calc(var(--ty6)*var(--k6,1))!important}
+html[data-ty] body .pk-fn{font-size:calc(var(--ty7)*var(--k7,1))!important}
+.pst.tys{top:74px;bottom:auto;width:300px}
+.pst.tys label{grid-template-columns:104px 1fr 52px}

@@ -242,6 +242,33 @@ function txBar() {
 }
 
 // Preview only: the weight-loss block. ?wl=1..4 (0 = not shown)
+// Type studio (preview, ?ty): one size per role across the site; presets and a slider per role. Values stay in this browser only.
+const TY_ROLES: [string, string, string][] = [["k1", "כותרת", ".bs-h"], ["k2", "תת כותרת / שם מוצר", ".pk-n"], ["k3", "טקסט", ".bs-p"], ["k4", "תגיות", ".bs-tag"], ["k5", "מונו", ".mh-k"], ["k6", "כפתור (CTA)", ".pill"], ["k7", "אותיות קטנות", ".pk-fn"]];
+function tyBar() {
+  const root = document.documentElement;
+  const pn = document.createElement("div");
+  pn.className = "pst tys";
+  const presets: [string, string, number | null][] = [["off", "כמו היום", null], ["1", "אחיד", 1], ["0.92", "אחיד, קטן", 0.92], ["1.12", "אחיד, גדול", 1.12]];
+  pn.innerHTML = '<div class="pst-h"><span>גודל הכתב בכל האתר</span></div><div class="pst-b">' + presets.map((p) => '<button type="button" data-p="' + p[0] + '">' + p[1] + '</button>').join("") + '</div><h6>כל סוג כתב בנפרד</h6>' + TY_ROLES.map((r) => '<label>' + r[1] + '<input type="range" data-k="' + r[0] + '" min="0.6" max="1.8" step="0.01" value="1"><output>1</output></label>').join("") + '<p>כל סוג כתב מקבל גודל אחד בכל האתר. המספר מימין הוא הגודל בפיקסלים במסך הזה. שלח לי צילום של הלוח כשתחליט.</p>';
+  const show = () => pn.querySelectorAll<HTMLInputElement>("input").forEach((i, k) => {
+    const el = document.querySelector<HTMLElement>(TY_ROLES[k][2]);
+    (i.nextElementSibling as HTMLElement).textContent = (el ? parseFloat(getComputedStyle(el).fontSize).toFixed(1) : "") + " · " + Number(i.value).toFixed(2);
+  });
+  const setAll = (v: number | null) => {
+    if (v === null) delete root.dataset.ty; else root.dataset.ty = "1";
+    pn.querySelectorAll<HTMLInputElement>("input").forEach((i) => { i.value = String(v === null ? 1 : v); root.style.setProperty("--" + i.dataset.k, i.value); i.disabled = v === null; });
+    window.setTimeout(show, 60);
+  };
+  pn.querySelectorAll<HTMLButtonElement>("button").forEach((b) => b.addEventListener("click", () => {
+    pn.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    setAll(b.dataset.p === "off" ? null : Number(b.dataset.p));
+  }));
+  pn.querySelectorAll<HTMLInputElement>("input").forEach((i) => i.addEventListener("input", () => { root.style.setProperty("--" + i.dataset.k, i.value); show(); }));
+  document.body.appendChild(pn);
+  (pn.querySelector('button[data-p="1"]') as HTMLButtonElement).click();
+  window.addEventListener("resize", show);
+}
+
 function wlBar() {
   const opts: [string, string][] = [["", "As live"], ["1", "1 Lime GLP-1 tag"], ["2", "2 Lime tag by the name"]];
   const bar = document.createElement("div");
@@ -758,6 +785,7 @@ export function SiteBehaviour() {
     stories();
     chooser();
     if (/[?&]wl=/.test(location.search)) wlBar();
+    if (/[?&]ty/.test(location.search) && window.self === window.top) tyBar();
     if (/[?&]tx=/.test(location.search)) txBar();
     if (/[?&]sw=/.test(location.search)) swBar();
     if (/[?&]sx=/.test(location.search)) sxBar();
