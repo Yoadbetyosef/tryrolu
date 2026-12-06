@@ -4,12 +4,13 @@ import { useEffect, useRef, useState } from "react";
 // Preview tool: the home page in a phone frame, with the choices beside it in plain view (nothing to find inside the phone).
 // This round (5 Dec): one size per type role across the site, on phones.
 const ROLES: [string, string, string][] = [["k1", "כותרת", ".bs-h"], ["k2", "תת כותרת / שם מוצר", ".pk-n"], ["k3", "טקסט", ".bs-p"], ["k4", "תגיות", ".bs-tag"], ["k5", "מונו", ".mh-k"], ["k6", "כפתור (CTA)", ".pill"], ["k7", "אותיות קטנות", ".pk-fn"]];
-const PRESETS: [string, string, number | null][] = [["off", "כמו היום", null], ["1", "אחיד", 1], ["0.92", "אחיד, קטן", 0.92], ["1.12", "אחיד, גדול", 1.12]];
+const REC: Record<string, number> = { k1: 1, k2: 1, k3: 1.1, k4: 1, k5: 1.1, k6: 1, k7: 1.2 }; // the recommended set for phones
+const PRESETS: [string, string, number | null][] = [["rec", "מומלץ", 1], ["off", "כמו היום", null], ["1", "אחיד", 1], ["0.92", "אחיד, קטן", 0.92], ["1.12", "אחיד, גדול", 1.12]];
 
 export function PhoneStudio() {
   const fr = useRef<HTMLIFrameElement>(null);
-  const [pre, setPre] = useState("1");
-  const [kv, setKv] = useState<Record<string, number>>(Object.fromEntries(ROLES.map((r) => [r[0], 1])));
+  const [pre, setPre] = useState("rec");
+  const [kv, setKv] = useState<Record<string, number>>({ ...REC });
   const [px, setPx] = useState<Record<string, string>>({});
   const measure = () => window.setTimeout(() => {
     const d = fr.current?.contentDocument; const w = fr.current?.contentWindow;
@@ -22,8 +23,9 @@ export function PhoneStudio() {
     const d = fr.current?.contentDocument;
     if (!d) return;
     if (v === null) delete d.documentElement.dataset.ty; else d.documentElement.dataset.ty = "1";
-    ROLES.forEach((r) => { d.documentElement.style.setProperty("--" + r[0], String(v === null ? 1 : v)); });
-    setKv(Object.fromEntries(ROLES.map((r) => [r[0], v === null ? 1 : v])));
+    const val = (k: string) => (v === null ? 1 : id === "rec" ? REC[k] : v);
+    ROLES.forEach((r) => { d.documentElement.style.setProperty("--" + r[0], String(val(r[0]))); });
+    setKv(Object.fromEntries(ROLES.map((r) => [r[0], val(r[0])])));
     measure();
   };
   const ready = () => {
@@ -32,6 +34,7 @@ export function PhoneStudio() {
     if (!d || !w) return;
     d.querySelectorAll<HTMLImageElement>(".fs img,.gl img,.wl img").forEach((i) => { i.loading = "eager"; });
     d.documentElement.dataset.ty = "1";
+    ROLES.forEach((r) => { d.documentElement.style.setProperty("--" + r[0], String(REC[r[0]])); });
     measure();
   };
   // the frame may finish loading before this component is live, so look for it as well as listening for it

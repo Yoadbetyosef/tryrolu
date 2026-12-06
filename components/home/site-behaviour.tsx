@@ -248,7 +248,8 @@ function tyBar() {
   const root = document.documentElement;
   const pn = document.createElement("div");
   pn.className = "pst tys";
-  const presets: [string, string, number | null][] = [["off", "כמו היום", null], ["1", "אחיד", 1], ["0.92", "אחיד, קטן", 0.92], ["1.12", "אחיד, גדול", 1.12]];
+  const REC: Record<string, number> = { k1: 1, k2: 1, k3: 1.18, k4: 1.15, k5: 1, k6: 1.3, k7: 1.15 }; // the recommended set for computers
+  const presets: [string, string, number | null][] = [["rec", "מומלץ", 1], ["off", "כמו היום", null], ["1", "אחיד", 1], ["0.92", "אחיד, קטן", 0.92], ["1.12", "אחיד, גדול", 1.12]];
   pn.innerHTML = '<div class="pst-h"><span>גודל הכתב בכל האתר</span></div><div class="pst-b">' + presets.map((p) => '<button type="button" data-p="' + p[0] + '">' + p[1] + '</button>').join("") + '</div><h6>כל סוג כתב בנפרד</h6>' + TY_ROLES.map((r) => '<label>' + r[1] + '<input type="range" data-k="' + r[0] + '" min="0.6" max="1.8" step="0.01" value="1"><output>1</output></label>').join("") + '<p>כל סוג כתב מקבל גודל אחד בכל האתר. המספר מימין הוא הגודל בפיקסלים במסך הזה. שלח לי צילום של הלוח כשתחליט.</p>';
   const show = () => pn.querySelectorAll<HTMLInputElement>("input").forEach((i, k) => {
     const el = document.querySelector<HTMLElement>(TY_ROLES[k][2]);
@@ -261,11 +262,12 @@ function tyBar() {
   };
   pn.querySelectorAll<HTMLButtonElement>("button").forEach((b) => b.addEventListener("click", () => {
     pn.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    setAll(b.dataset.p === "off" ? null : Number(b.dataset.p));
+    setAll(b.dataset.p === "off" ? null : b.dataset.p === "rec" ? 1 : Number(b.dataset.p));
+    if (b.dataset.p === "rec") { pn.querySelectorAll<HTMLInputElement>("input").forEach((i) => { i.value = String(REC[i.dataset.k || ""]); root.style.setProperty("--" + i.dataset.k, i.value); }); window.setTimeout(show, 60); }
   }));
   pn.querySelectorAll<HTMLInputElement>("input").forEach((i) => i.addEventListener("input", () => { root.style.setProperty("--" + i.dataset.k, i.value); show(); }));
   document.body.appendChild(pn);
-  (pn.querySelector('button[data-p="1"]') as HTMLButtonElement).click();
+  (pn.querySelector('button[data-p="rec"]') as HTMLButtonElement).click();
   window.addEventListener("resize", show);
 }
 
