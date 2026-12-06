@@ -8,9 +8,9 @@ import { useEffect, useRef, useState } from "react";
 // The photos are his own files, whole and untouched; size and position are CSS variables on .hd, set from the preview's sliders.
 // The three hair products, as the site's own product cards (working names and wording until the pharmacy list is confirmed).
 const PRODUCTS: [string, boolean, string, string, string][] = [
-  ["pill-sq-yellow-1.webp", true, "Rolu Grow", "Finasteride + Minoxidil", "One daily tablet made to help slow hair loss and regrow thicker, fuller hair."],
+  ["pill-sq-yellow-1.webp", true, "Rolu Grow", "Finasteride + Minoxidil", "A daily tablet to help slow hair loss and regrow hair."],
   ["pill-ov-blue-1.webp", false, "Finasteride", "Finasteride", "A daily tablet to help slow hair loss."],
-  ["pill-ov-gold-1.webp", false, "Oral Minoxidil", "Minoxidil", "A daily tablet to help regrow thicker, fuller hair."],
+  ["pill-ov-gold-1.webp", false, "Oral Minoxidil", "Minoxidil", "A daily tablet to help regrow thicker hair."],
 ];
 function Cards({ cls }: { cls: string }) {
   return (
