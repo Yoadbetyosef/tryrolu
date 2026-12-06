@@ -325,6 +325,20 @@ function hdStudio() {
   setD(m ? m[1] : "2");
 }
 
+// Blend preview (?gb, 6 Dec): the header of each block sits on a gradient that runs into its photo, instead of the grey panel.
+function gbBar() {
+  const root = document.documentElement;
+  root.dataset.hd = "1";
+  const opts: [string, string][] = [["", "כמו היום (אפור)"], ["1", "1 גרדיאנט עד התמונה"], ["2", "2 גרדיאנט + פחות כיתוב"]];
+  const bar = document.createElement("div");
+  bar.className = "hvb icb";
+  const set = (id: string) => { if (id) root.dataset.gb = id; else delete root.dataset.gb; Array.from(bar.children).forEach((b, k) => b.setAttribute("aria-pressed", String(opts[k][0] === id))); };
+  opts.forEach(([id, n]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.addEventListener("click", () => set(id)); bar.appendChild(b); });
+  document.body.appendChild(bar);
+  const m = /[?&]gb=([12])/.exec(location.search);
+  set(m ? m[1] : "1");
+}
+
 function wlBar() {
   const opts: [string, string][] = [["", "As live"], ["1", "1 Lime GLP-1 tag"], ["2", "2 Lime tag by the name"]];
   const bar = document.createElement("div");
@@ -841,6 +855,7 @@ export function SiteBehaviour() {
     stories();
     chooser();
     if (/[?&]wl=/.test(location.search)) wlBar();
+    if (/[?&]gb/.test(location.search) && window.self === window.top) gbBar();
     if (/[?&]hd/.test(location.search) && window.self === window.top) hdStudio();
     if (/[?&]df/.test(location.search) && window.self === window.top) dfBar();
     if (/[?&]cl/.test(location.search) && window.self === window.top) window.setTimeout(clBar, 0);

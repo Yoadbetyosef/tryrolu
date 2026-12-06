@@ -2423,3 +2423,24 @@ html[data-hd="1"] .hd-g.gl1{display:flex;justify-content:center;gap:1vw;position
 }
 .hd[data-who="him"] .hd-w{color:var(--ink)}
 @media (max-width:760px){.hd{--fh:150}}
+/* Blend preview (6 Dec, ?gb), computers: each block's header sits on a gradient that runs straight into its photo
+   (cream at the top, the photo's own top colours where they meet), so there is no grey panel and no frame edge at the top.
+   gb=2 also drops the second line of words that sat on the photo. Sizes, places and cards are unchanged. */
+.hvb.icb{direction:rtl;flex-wrap:wrap;max-width:94vw;justify-content:center}
+@media (min-width:761px){
+  html[data-gb]:not([data-who="him"]) #sex .bs-in{background:linear-gradient(to bottom,#F9F6EA 0,rgba(249,246,234,0) 31.74vw),linear-gradient(to right,#e3eac0 0%,#e1e8bf 10%,#e1e7be 20%,#e0e7b9 30%,#dae4b8 50%,#d8e2b1 60%,#d4deab 70%,#d0daa8 80%,#ccd6a2 90%,#ccd6a3 100%)}
+  html[data-gb]:not([data-who="him"]) #sex .fs{border-radius:0 0 3.2vw 3.2vw}
+  html[data-gb]:not([data-who="him"]) #sex .bs-in>.bs-tag{background:#fff}
+  html[data-gb] #wl{background:linear-gradient(to bottom,#F9F6EA 0,#fdf6e9 27.22vw)}
+  html[data-gb] #wl .wl-f{border-radius:0 0 3.2vw 3.2vw}
+  html[data-gb] .hd{background:linear-gradient(to bottom,#F9F6EA 0,var(--hdtop,#F9F6EA) 29vw)}
+  html[data-gb] .hd[data-who="him"]{--hdtop:#fdf6ea}
+  html[data-gb] .hd .hd-f{border-radius:0 0 3.2vw 3.2vw}
+  html[data-gb="2"] :is(#sex .fs-s:not(.him) .mh,#wl .wt,.hd .hd-w){display:none!important}
+}
+/* 6 Dec: hair photo on the cream-to-sky gradient (hair-duo-3); frame colour behind it follows */
+.hd-f{background:#F6F1E6}
+.hd-w{color:var(--ink)}
+@media (min-width:761px){
+  html[data-gb] .hd{background:linear-gradient(to bottom,#F9F6EA 0,var(--hdtop,#f6f0e4) 32.54vw)}
+}
