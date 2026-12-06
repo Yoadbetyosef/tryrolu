@@ -834,6 +834,7 @@ export function SiteBehaviour() {
     document.documentElement.dataset.tx = "1"; // the photo changes through a soft veil of light, slowly (his choice, 5 Dec 2026)
     if (!/[?&]wl=/.test(location.search)) document.documentElement.dataset.wl6 = "1"; // weight-loss cards: the GLP-1 tag filled lime (his choice, 5 Dec 2026)
     if (!/[?&]cl/.test(location.search)) document.documentElement.dataset.cl = "a"; // quiet photos: one line and a headline on each, more air between blocks (his choice, 5 Dec 2026)
+    if (!/[?&]df/.test(location.search)) document.documentElement.dataset.df = "1"; // computer polish: same gap above both blocks, one left edge on the photos, full-width card buttons (6 Dec 2026)
     document.documentElement.dataset.mf = "1"; // phone polish: even gaps, one button size, shorter product frames (6 Dec 2026)
     document.documentElement.dataset.ty = "1"; // one size per type role, site-wide (his choice, 5 Dec 2026)
     document.documentElement.dataset.sm = "1"; // phones: her photo in the sex block sized and placed as he set it, carried on below for her card (5 Dec 2026)

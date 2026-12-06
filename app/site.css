@@ -2266,10 +2266,7 @@ html[data-cl] .bs-in>.pill{margin-top:1.9vw!important}
   html[data-mf] body[data-fs="d"] .fs-w{padding:22px 0 0!important}
   html[data-mf] .bs-in,html[data-mf] .wl-in{padding-top:72px!important}
   html[data-mf] .wt{left:20px!important;right:20px!important}
-  html[data-mf] .wl-g .pk-ph,html[data-mf] .gl-r .pk-ph{aspect-ratio:1/.44!important}
-  html[data-mf] .wl-g .pk-ph{padding-bottom:10px!important}
-  html[data-mf] .wl-g .pk-ph.cap img{height:78px!important}
-  html[data-mf] .wl-g .pk-ph:not(.cap) img{height:60px!important}
+  /* the shorter product frames and smaller product pictures of this round were taken back on 6 Dec (his call): cards and pictures at their earlier size */
   html[data-mf] .gl .pf .pk-tags{flex-wrap:nowrap;gap:5px}
   html[data-mf] .gl .pf .pk-tags i{padding-left:8px;padding-right:8px;white-space:nowrap}
 }
