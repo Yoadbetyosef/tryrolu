@@ -2599,3 +2599,8 @@ html[data-gg="c"]{--gapc:#F9F6EA}
    vertical scroller of its own (overflow-y follows overflow-x), so an up/down drag that started on a card was kept by the row.
    The rows scroll sideways only now, and the up/down part of the gesture goes to the page. */
 .hd-g,.gl-r,.pk.him,.wl-g,html[data-wl] .wl-g,.fs-t{overflow-y:hidden!important;overscroll-behavior-y:auto!important;touch-action:pan-x pan-y!important}
+/* 6 Dec: hair cards — the pill always in the middle of its square; the dots under the cards removed */
+.hd-g .pk-ph{display:flex!important;align-items:center!important;justify-content:center!important}
+.hd-g .pk-ph img{position:static!important;margin:0 auto!important;transform:none;flex:none}
+html[data-hd="1"] .hd-dt{display:none!important}
+@media (max-width:760px){html[data-hd="1"] .hd-g.gl1{bottom:14px}}
