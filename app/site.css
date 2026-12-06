@@ -2316,3 +2316,5 @@ html[data-ic]:not([data-ic="8"]) :is(.wl-g,.fs .fs-s:not(.him) .gl) :is(.pk-c,.p
 html[data-ic]:not([data-ic="8"]) :is(.wl-g,.fs .fs-s:not(.him) .gl) .pk-ph{background:rgba(255,255,255,.55)!important}
 html[data-ic]:not([data-ic="8"]) :is(.wl-g,.fs .fs-s:not(.him) .gl) .pk-tags i{border-color:rgba(36,36,36,.35)!important;color:#242424!important}
 html[data-ic]:not([data-ic="8"]) :is(.wl-g,.fs .fs-s:not(.him) .gl) .pill{background:#242424!important;border-color:#242424!important;color:#fff!important}
+html[data-ic] #sex .bs-in{background:var(--ics)!important}
+html[data-ic="8"] #sex :is(.ch-b,.bs-h,.bs-p){color:#fff}
