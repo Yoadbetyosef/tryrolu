@@ -328,6 +328,72 @@ function hdStudio() {
   setD(m ? m[1] : "2");
 }
 
+
+// Product-display preview (?pd, 6 Dec): the products of each block shown in a technical, icy way on its photo, the
+// Get started button under them. Built from the block's own cards (same names, lines, links); the cards are hidden while a
+// design is on. Designs: 1 ice ring, 2 3D carousel, 3 scanner, 4 pedestal + ice chips, 5 floating bubbles. Products change
+// only when you choose (arrows, tapping a pill, swiping) unless "החלפה אוטומטית" is turned on.
+type PdItem = { img: string; name: string; tags: string[]; ins: string; txt: string; href: string };
+const PD_OPTS: [string, string][] = [["0", "כמו היום"], ["1", "1 טבעת קרח"], ["2", "2 קרוסלה"], ["3", "3 סורק"], ["4", "4 בסיס + שבבים"], ["5", "5 בועות"]];
+let pdTimer = 0;
+function pdBuild() {
+  const blocks: [string, string][] = [["#sex .fs-s:not(.him) .gl", "her"], ["#sex .gl-r", "him"], [".wl-g", "wl"], [".hd-g.gl1", "hd"]];
+  blocks.forEach(([sel, key]) => {
+    const cont = document.querySelector<HTMLElement>(sel); if (!cont || !cont.parentElement) return;
+    if (cont.parentElement.querySelector(":scope>.pd")) return;
+    const items: PdItem[] = Array.from(cont.querySelectorAll<HTMLElement>(":scope>.pk-c,:scope>.pf")).map((c) => {
+      const n = c.querySelector(".pk-n,.pf-n")?.cloneNode(true) as HTMLElement | undefined; n?.querySelectorAll(".sx").forEach((x) => x.remove());
+      return { img: c.querySelector<HTMLImageElement>(".pk-ph img")?.getAttribute("src") || "", name: (n?.innerHTML || "").trim(), tags: Array.from(c.querySelectorAll(".pk-tags i")).map((i) => i.textContent || ""), ins: c.querySelector(".pk-i")?.textContent || "", txt: c.querySelector(".pk-d")?.textContent || "", href: c.querySelector<HTMLAnchorElement>(".pill")?.getAttribute("href") || "#" };
+    });
+    if (!items.length) return;
+    const pd = document.createElement("div"); pd.className = "pd"; pd.dataset.k = key; pd.style.setProperty("--n", String(items.length));
+    const pad = (i: number) => (i + 1 < 10 ? "0" : "") + (i + 1);
+    pd.innerHTML = '<div class="pd-st"><span class="pd-ring"></span><span class="pd-scan"></span><span class="pd-br"></span>'
+      + '<div class="pd-car">' + items.map((it, i) => '<button type="button" class="pd-p" data-i="' + i + '" aria-label="' + it.name.replace(/<[^>]+>/g, "") + '" style="--i:' + i + '"><span class="pd-bub"></span><img src="' + it.img + '" alt=""></button>').join("") + '</div>'
+      + '<span class="pd-base"></span></div>'
+      + '<div class="pd-chips">' + items.map((it, i) => '<button type="button" data-i="' + i + '" aria-label="' + it.name.replace(/<[^>]+>/g, "") + '"><img src="' + it.img + '" alt=""></button>').join("") + '</div>'
+      + '<div class="pd-ctl"><button type="button" class="pd-pv" aria-label="Previous">‹</button><span class="pd-ct"><b>01</b> / ' + pad(items.length - 1) + '</span><button type="button" class="pd-nx" aria-label="Next">›</button></div>'
+      + '<div class="pd-in">' + items.map((it, i) => '<div class="pd-it" data-i="' + i + '"><span class="pk-tags">' + it.tags.map((t) => "<i>" + t + "</i>").join("") + '</span><h3 class="pk-n">' + it.name + '</h3>' + (it.ins ? '<p class="pk-i">' + it.ins + '</p>' : "") + (it.txt ? '<p class="pk-d">' + it.txt + '</p>' : "") + '<a class="pill" href="' + it.href + '">Get started</a></div>').join("") + '</div>';
+    cont.parentElement.appendChild(pd);
+    let cur = 0;
+    const go = (i: number) => {
+      cur = (i + items.length) % items.length; pd.style.setProperty("--c", String(cur));
+      pd.querySelectorAll<HTMLElement>("[data-i]").forEach((e) => e.classList.toggle("on", Number(e.dataset.i) === cur));
+      const b = pd.querySelector(".pd-ct b"); if (b) b.textContent = pad(cur);
+    };
+    pd.querySelectorAll<HTMLElement>(".pd-p,.pd-chips button").forEach((b) => b.addEventListener("click", () => go(Number(b.dataset.i))));
+    pd.querySelector(".pd-pv")?.addEventListener("click", () => go(cur - 1));
+    pd.querySelector(".pd-nx")?.addEventListener("click", () => go(cur + 1));
+    let sx = 0; const st = pd.querySelector<HTMLElement>(".pd-st");
+    st?.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
+    st?.addEventListener("touchend", (e) => { const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1)); }, { passive: true });
+    (pd as HTMLElement & { _go?: (i: number) => void; _cur?: () => number })._go = go;
+    (pd as HTMLElement & { _cur?: () => number })._cur = () => cur;
+    if (items.length < 2) pd.classList.add("one");
+    go(0);
+  });
+}
+function pdAuto(on: boolean) {
+  window.clearInterval(pdTimer); if (!on) return;
+  pdTimer = window.setInterval(() => document.querySelectorAll<HTMLElement & { _go?: (i: number) => void; _cur?: () => number }>(".pd").forEach((p) => { if (p._go && p._cur && !p.matches(":hover")) p._go(p._cur() + 1); }), 3200);
+}
+function pdBar() {
+  const root = document.documentElement; pdBuild();
+  const bar = document.createElement("div"); bar.className = "hvb pdb";
+  const set = (id: string) => { if (id === "0") delete root.dataset.pd; else root.dataset.pd = id; bar.querySelectorAll<HTMLElement>("[data-d]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.d === id))); };
+  PD_OPTS.forEach(([id, n]) => { const b = document.createElement("button"); b.type = "button"; b.dataset.d = id; b.textContent = n; b.addEventListener("click", () => set(id)); bar.appendChild(b); });
+  document.body.appendChild(bar);
+  const bar2 = document.createElement("div"); bar2.className = "hvb pdb2";
+  const pos: [string, string][] = [["l", "שמאל"], ["c", "מרכז"], ["r", "ימין"]];
+  const setP = (id: string) => { root.dataset.pdp = id; bar2.querySelectorAll<HTMLElement>("[data-p]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.p === id))); };
+  pos.forEach(([id, n]) => { const b = document.createElement("button"); b.type = "button"; b.dataset.p = id; b.textContent = "מיקום: " + n; b.addEventListener("click", () => setP(id)); bar2.appendChild(b); });
+  const au = document.createElement("button"); au.type = "button"; au.textContent = "החלפה אוטומטית"; au.setAttribute("aria-pressed", "false");
+  au.addEventListener("click", () => { const on = au.getAttribute("aria-pressed") !== "true"; au.setAttribute("aria-pressed", String(on)); pdAuto(on); }); bar2.appendChild(au);
+  document.body.appendChild(bar2);
+  const m = /[?&]pd=([0-5])/.exec(location.search); set(m ? m[1] : "1"); setP("r");
+  (window as unknown as { roluPd?: (d: string, p: string, a: boolean) => void }).roluPd = (d, p, a) => { set(d); setP(p); pdAuto(a); };
+}
+
 // Blend preview (?gb, 6 Dec): the header of each block sits on a gradient that runs into its photo, instead of the grey panel.
 let gbFitOn = false;
 function gbFit() {
@@ -882,6 +948,7 @@ export function SiteBehaviour() {
     // 6 Dec, live: headers on the gradient with fewer words (2), the hair block (1), white strip between the blocks
     { const root = document.documentElement; root.dataset.gb = "2"; root.dataset.hd = "1"; root.dataset.gg = "w"; gbFit(); }
     if (/[?&]gb/.test(location.search) && window.self === window.top) gbBar();
+    if (/[?&]pd/.test(location.search)) pdBar();
     if (/[?&]hd/.test(location.search) && window.self === window.top) hdStudio();
     if (/[?&]df/.test(location.search) && window.self === window.top) dfBar();
     if (/[?&]cl/.test(location.search) && window.self === window.top) window.setTimeout(clBar, 0);

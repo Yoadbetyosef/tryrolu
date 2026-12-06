@@ -2604,3 +2604,112 @@ html[data-gg="c"]{--gapc:#F9F6EA}
 .hd-g .pk-ph img{position:static!important;margin:0 auto!important;transform:none;flex:none}
 html[data-hd="1"] .hd-dt{display:none!important}
 @media (max-width:760px){html[data-hd="1"] .hd-g.gl1{bottom:14px}}
+/* ===== 6 Dec — product-display preview (?pd): products on the photo, technical and icy, Get started under them ===== */
+.pd{display:none}
+html[data-pd] :is(#sex .fs-s .gl,#sex .gl-r,.wl-g,.hd-g.gl1){display:none!important}
+html[data-pd] .pd{display:flex;flex-direction:column;align-items:stretch;position:absolute;z-index:3;bottom:2.4vw;width:23vw;color:#fff;--c:0;--n:3}
+html[data-pd][data-pdp="r"] .pd{right:3vw}
+html[data-pd][data-pdp="l"] .pd{left:3vw}
+html[data-pd][data-pdp="c"] .pd{left:50%;transform:translateX(-50%)}
+.pd button{appearance:none;border:0;background:none;padding:0;color:inherit;font:inherit;cursor:pointer}
+.pd-st{position:relative;height:13vw;perspective:70vw;margin-bottom:.8vw}
+.pd-car{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.pd-p{position:absolute;left:50%;top:50%;width:6.4vw;height:6.4vw;margin:-3.2vw 0 0 -3.2vw;display:grid;place-items:center;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .5s,filter .5s;opacity:0;pointer-events:none}
+.pd-p img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 .8vw 1vw rgba(20,30,40,.3));position:relative;z-index:1}
+.pd-p.on{opacity:1;pointer-events:auto}
+.pd-bub,.pd-ring,.pd-scan,.pd-br,.pd-base{display:none}
+@keyframes pdspin{from{rotate:y 0deg}to{rotate:y 360deg}}
+@keyframes pdbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-.6vw)}}
+@keyframes pdring{to{transform:rotate(360deg)}}
+@keyframes pdscan{0%{top:6%}100%{top:94%}}
+/* the info: an ice-glass panel, one product at a time, Get started at the bottom */
+.pd-in{display:grid;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.45);border-radius:1.6vw;padding:1vw 1.1vw 1.1vw;-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1vw 3vw rgba(20,30,40,.12)}
+.pd-it{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(.4vw);transition:opacity .45s,transform .45s,visibility .45s}
+.pd-it.on{opacity:1;visibility:visible;transform:none}
+.pd-it .pk-n{color:#fff;margin:.6vw 0 0}
+.pd-it .pk-i{margin:.3vw 0 0;opacity:.8}
+.pd-it .pk-d{margin:.25vw 0 0;min-height:0}
+.pd-it .pill{display:flex;margin-top:1vw;background:#fff;border-color:#fff;color:var(--ink);width:100%}
+.pd .pk-tags i{border-color:rgba(255,255,255,.6);color:#fff}
+.pd .pk-tags i:first-child{background:#DAE9AD;border-color:#DAE9AD;color:var(--ink)}
+.pd-ctl{display:flex;align-items:center;justify-content:space-between;margin:0 0 .6vw;font-family:var(--mono);font-size:var(--ty5,.8vw);letter-spacing:.1em}
+.pd-ctl button{width:2.2vw;height:2.2vw;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:1.1vw;line-height:1}
+.pd-ctl b{font-weight:400}
+.pd.one .pd-ctl{visibility:hidden}
+.pd-chips{display:none}
+/* 1 — ice ring: the pill turns slowly inside a ring of ice */
+html[data-pd="1"] .pd-ring{display:block;position:absolute;left:50%;top:50%;width:12vw;height:12vw;margin:-6vw 0 0 -6vw;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),rgba(255,255,255,.12) 55%,rgba(188,216,243,.18));border:1px solid rgba(255,255,255,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 2vw rgba(255,255,255,.4)}
+html[data-pd="1"] .pd-ring::after{content:"";position:absolute;inset:-.5vw;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,255,255,0),rgba(255,255,255,.95) 18%,rgba(188,216,243,0) 32%,rgba(255,255,255,0) 60%,rgba(218,233,173,.9) 76%,rgba(255,255,255,0) 88%);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));mask:radial-gradient(closest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));animation:pdring 7s linear infinite}
+html[data-pd="1"] .pd-p.on img{animation:pdspin 6s linear infinite}
+html[data-pd="1"] .pd-p:not(.on){transform:scale(.6)}
+/* 2 — 3D carousel: every pill on a turning ring, the chosen one in front */
+html[data-pd="2"] .pd-car{transform:translateZ(-8vw) rotateY(calc(var(--c) * -360deg / var(--n)))}
+html[data-pd="2"] .pd-p{opacity:.55;pointer-events:auto;transform:rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(8vw) scale(.8);filter:blur(.5px) saturate(.8)}
+html[data-pd="2"] .pd-p.on{opacity:1;filter:none;transform:rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(8vw) scale(1.1)}
+html[data-pd="2"] .pd-base{display:block;position:absolute;left:12%;right:12%;bottom:4%;height:2.6vw;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:radial-gradient(closest-side,rgba(255,255,255,.35),rgba(255,255,255,0));transform:rotateX(70deg)}
+/* 3 — scanner: corner marks, a line of light passing over the pill */
+html[data-pd="3"] .pd-st{background:rgba(255,255,255,.1);border-radius:1.6vw;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.35);overflow:hidden}
+html[data-pd="3"] .pd-br{display:block;position:absolute;inset:.9vw;background:linear-gradient(#fff,#fff) 0 0/1.2vw 1px,linear-gradient(#fff,#fff) 0 0/1px 1.2vw,linear-gradient(#fff,#fff) 100% 0/1.2vw 1px,linear-gradient(#fff,#fff) 100% 0/1px 1.2vw,linear-gradient(#fff,#fff) 0 100%/1.2vw 1px,linear-gradient(#fff,#fff) 0 100%/1px 1.2vw,linear-gradient(#fff,#fff) 100% 100%/1.2vw 1px,linear-gradient(#fff,#fff) 100% 100%/1px 1.2vw;background-repeat:no-repeat;opacity:.9}
+html[data-pd="3"] .pd-scan{display:block;position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff 30%,#DAE9AD 50%,#fff 70%,rgba(255,255,255,0));box-shadow:0 0 1.4vw .3vw rgba(255,255,255,.7);animation:pdscan 2.6s ease-in-out infinite alternate;z-index:2}
+html[data-pd="3"] .pd-p.on img{animation:pdspin 9s linear infinite}
+html[data-pd="3"] .pd-p:not(.on){transform:translateX(40%) scale(.7)}
+/* 4 — pedestal and ice chips: the pill floats over a glowing base; small chips below to choose */
+html[data-pd="4"] .pd-base{display:block;position:absolute;left:50%;bottom:8%;width:10vw;height:2.4vw;margin-left:-5vw;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.9),rgba(218,233,173,.45) 55%,rgba(255,255,255,0));border:1px solid rgba(255,255,255,.7);box-shadow:0 0 2vw rgba(255,255,255,.6)}
+html[data-pd="4"] .pd-p.on{animation:pdbob 3.4s ease-in-out infinite}
+html[data-pd="4"] .pd-p.on img{animation:pdspin 10s linear infinite}
+html[data-pd="4"] .pd-p:not(.on){transform:translateY(-30%) scale(.5)}
+html[data-pd="4"] .pd-chips{display:flex;justify-content:center;gap:.5vw;margin:0 0 .7vw}
+.pd-chips button{width:3vw;height:3vw;border-radius:.9vw;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:grid;place-items:center;transition:background .3s,transform .3s}
+.pd-chips button img{width:62%;height:62%;object-fit:contain}
+.pd-chips button.on{background:rgba(255,255,255,.5);transform:translateY(-.2vw)}
+html[data-pd="4"] .pd-ctl{display:none}
+/* 5 — bubbles: all the pills float in ice bubbles; the chosen one comes forward */
+html[data-pd="5"] .pd-p{opacity:.75;pointer-events:auto;width:5vw;height:5vw;margin:-2.5vw 0 0 -2.5vw;transform:translateX(calc((var(--i) - (var(--n) - 1) / 2) * 5.6vw)) scale(.78);animation:pdbob 3.6s ease-in-out infinite;animation-delay:calc(var(--i) * -.9s)}
+html[data-pd="5"] .pd-p.on{opacity:1;transform:translateX(calc((var(--i) - (var(--n) - 1) / 2) * 5.6vw)) scale(1.12)}
+html[data-pd="5"] .pd-bub{display:block;position:absolute;inset:-12%;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.75),rgba(255,255,255,.12) 40%,rgba(188,216,243,.16) 70%,rgba(255,255,255,.4));border:1px solid rgba(255,255,255,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html[data-pd="5"] .pd-p img{width:62%;height:62%}
+html[data-pd="5"] .pd-ctl{display:none}
+@media (prefers-reduced-motion:reduce){.pd *{animation:none!important}}
+.pdb2{top:auto;bottom:16px}
+@media (max-width:760px){
+  html[data-pd] .pd,html[data-pd][data-pdp] .pd{left:14px;right:14px;width:auto;bottom:14px;transform:none}
+  .pd-st{height:150px;margin-bottom:8px}
+  .pd-p{width:72px;height:72px;margin:-36px 0 0 -36px}
+  html[data-pd="5"] .pd-p{width:58px;height:58px;margin:-29px 0 0 -29px;transform:translateX(calc((var(--i) - (var(--n) - 1) / 2) * 66px)) scale(.78)}
+  html[data-pd="5"] .pd-p.on{transform:translateX(calc((var(--i) - (var(--n) - 1) / 2) * 66px)) scale(1.1)}
+  html[data-pd="1"] .pd-ring{width:132px;height:132px;margin:-66px 0 0 -66px}
+  html[data-pd="2"] .pd-car{transform:translateZ(-90px) rotateY(calc(var(--c) * -360deg / var(--n)))}
+  html[data-pd="2"] .pd-p,html[data-pd="2"] .pd-p.on{transform:rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(90px) scale(.8)}
+  html[data-pd="2"] .pd-p.on{transform:rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(90px) scale(1.1)}
+  html[data-pd="2"] .pd-base{height:30px}
+  html[data-pd="4"] .pd-base{width:120px;height:28px;margin-left:-60px}
+  .pd-chips button{width:40px;height:40px;border-radius:12px}
+  html[data-pd="4"] .pd-chips{gap:8px;margin-bottom:8px}
+  .pd-in{border-radius:20px;padding:14px 16px 16px}
+  .pd-it .pk-n{margin-top:8px}.pd-it .pk-i{margin-top:4px}.pd-it .pk-d{margin-top:3px}.pd-it .pill{margin-top:12px}
+  .pd-ctl{margin-bottom:8px}.pd-ctl button{width:34px;height:34px;font-size:16px}
+  html[data-pd="3"] .pd-st{border-radius:20px}
+  html[data-pd="3"] .pd-br{inset:12px}
+
+}
+html[data-pd] .pd>*{flex:none!important;height:auto;min-height:0}
+html[data-pd] .pd>.pd-st{height:13vw}
+@media (max-width:760px){html[data-pd] .pd>.pd-st{height:150px}}
+/* pd fixes: the bob moves the pill's insides so it doesn't undo the bubble's place; the block's own photo rules never reach the pills */
+html[data-pd="5"] .pd-p{animation:none}
+html[data-pd="5"] .pd-p>*{animation:pdbob 3.6s ease-in-out infinite;animation-delay:inherit}
+html[data-pd="5"] .pd-p:nth-child(2)>*{animation-delay:-.9s}html[data-pd="5"] .pd-p:nth-child(3)>*{animation-delay:-1.8s}html[data-pd="5"] .pd-p:nth-child(4)>*{animation-delay:-2.7s}
+html body .pd .pd-p img,html body .pd .pd-chips img{position:relative!important;inset:auto!important;width:100%!important;height:100%!important;max-width:none!important;min-width:0!important;object-fit:contain!important;transform:none;opacity:1!important;margin:0!important}
+html body .pd .pd-chips img{width:62%!important;height:62%!important}
+html[data-pd="5"] body .pd .pd-p img{width:62%!important;height:62%!important}
+html[data-pd="5"] .pd-p img{position:absolute!important;left:19%!important;top:19%!important}
+html body .pd .pd-p img,html body .pd .pd-chips img{transform:none!important;scale:none!important;translate:none!important}
+html[data-pd="1"] body .pd .pd-p.on img,html[data-pd="3"] body .pd .pd-p.on img,html[data-pd="4"] body .pd .pd-p.on img{transform:none}
+.pd-it .pill{justify-content:center;text-align:center}
+@media (min-width:761px){html[data-pd] #sex .pd{bottom:5.6vw}}
+html body :is(#wl,#sex,#hair) .pd .pd-p img{width:100%!important;height:100%!important;max-height:100%!important;object-fit:contain!important}
+html[data-pd="5"] body :is(#wl,#sex,#hair) .pd .pd-p img{width:62%!important;height:62%!important}
+html body :is(#wl,#sex,#hair) .pd .pd-chips img{width:62%!important;height:62%!important}
+html[data-pd] .pd .pd-p{display:block}
+html body :is(#wl,#sex,#hair) .pd .pd-p img{position:absolute!important;left:0!important;top:0!important}
+html[data-pd="5"] body :is(#wl,#sex,#hair) .pd .pd-p img{left:19%!important;top:19%!important}
