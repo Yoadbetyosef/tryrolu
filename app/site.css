@@ -2536,3 +2536,5 @@ html[data-gg="c"]{--gapc:#F9F6EA}
   /* weight loss, his new photo is light at the top: the words on it in ink */
   html[data-wl4="w"] .wt{color:var(--ink)!important}
 }
+/* 6 Dec: the round arrow on the sex photos is removed on computers as well (it was already hidden on phones); delete this line to bring it back */
+.pc-go{display:none!important}
