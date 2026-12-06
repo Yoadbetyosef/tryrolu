@@ -2273,3 +2273,11 @@ html[data-cl] .bs-in>.pill{margin-top:1.9vw!important}
   html[data-mf] .gl .pf .pk-tags{flex-wrap:nowrap;gap:5px}
   html[data-mf] .gl .pf .pk-tags i{padding-left:8px;padding-right:8px;white-space:nowrap}
 }
+/* 6 Dec (preview): computer polish — html[data-df]. Same gap above both blocks, one left edge for what sits on the photos,
+   one button height in all product cards. Photos untouched. */
+@media (min-width:761px){
+  html[data-df] body[data-fs="d"] .fs-w{padding-bottom:0!important}
+  html[data-df][data-pk="2"] .gl{left:5vw}
+  html[data-df] .pk-fn{margin-left:5vw!important}
+  html[data-df] .wl-g .pk-c .pill,html[data-df] .gl-r .pk-c .pill{width:100%!important;padding:.95em 0!important;text-align:center;box-sizing:border-box}
+}
