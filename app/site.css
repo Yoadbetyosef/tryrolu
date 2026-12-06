@@ -2278,3 +2278,10 @@ html[data-cl] .bs-in>.pill{margin-top:1.9vw!important}
   html[data-df] .pk-fn{margin-left:5vw!important}
   html[data-df] .wl-g .pk-c .pill,html[data-df] .gl-r .pk-c .pill{width:100%!important;padding:.95em 0!important;text-align:center;box-sizing:border-box}
 }
+/* 6 Dec: a finger that lands on a product card must still be able to scroll the page. The rows were limited to sideways panning
+   (touch-action:pan-x), which froze the page under the finger; both directions are allowed now and the browser follows the gesture. */
+.gl-r,.pk.him,.wl-g,html[data-wl] .wl-g{touch-action:pan-x pan-y!important;overscroll-behavior-x:contain;overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:760px){
+  .gl-r,.wl-g,html[data-wl] .wl-g{scroll-snap-type:x mandatory!important;scroll-padding-left:0}
+  .gl-r>.pk-c,.wl-g>.pk-c{scroll-snap-align:start;scroll-snap-stop:normal}
+}
