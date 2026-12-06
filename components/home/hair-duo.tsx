@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // Hair block (preview, 5 Dec 2026): his photos of the two women in pink and of the man on the sky, in a light section.
 // Site parts and sizes only. Designs by html[data-hd]:
@@ -32,8 +32,18 @@ export function HairDuo() {
   const [who, setWho] = useState<"her" | "him">("her");
   // phones: the man comes first
   useEffect(() => { if (window.matchMedia("(max-width: 760px)").matches) setWho("him"); }, []);
+  // phones: the cards swipe one at a time, centred; the dots under them show which one is in view and can be tapped
+  const sec = useRef<HTMLElement>(null);
+  const [cur, setCur] = useState(0);
+  const row = () => sec.current?.querySelector<HTMLElement>(".hd-g.gl1") ?? null;
+  useEffect(() => {
+    const r = row(); if (!r) return;
+    const on = () => { const c = Array.from(r.children) as HTMLElement[]; const mid = r.scrollLeft + r.clientWidth / 2; let b = 0, d = 1e9; c.forEach((e, i) => { const x = Math.abs(e.offsetLeft + e.offsetWidth / 2 - mid); if (x < d) { d = x; b = i; } }); setCur(b); };
+    r.addEventListener("scroll", on, { passive: true }); return () => r.removeEventListener("scroll", on);
+  }, []);
+  const goTo = (i: number) => { const r = row(); if (!r) return; const e = r.children[i] as HTMLElement; r.scrollTo({ left: e.offsetLeft + e.offsetWidth / 2 - r.clientWidth / 2, behavior: "smooth" }); };
   return (
-    <section className={"hd"} id={"hair"} data-who={who}>
+    <section ref={sec} className={"hd"} id={"hair"} data-who={who}>
       <div className={"hd-t"}>
         <span className={"bs-tag"}>{"hair regrowth"}</span>
         <h2 className={"hd-h"}>{"Grow back more of "}<em>{"you"}</em>{"."}</h2>
@@ -58,6 +68,7 @@ export function HairDuo() {
           <strong className={"hd-b"}>{"More hair."}<br />{"More you."}</strong>
         </div>
         <Cards cls={"hd-g gl1"} />
+        <div className={"hd-dt"} role={"tablist"} aria-label={"Products"}>{PRODUCTS.map((p, i) => (<button key={p[2]} type={"button"} role={"tab"} aria-label={p[2]} aria-selected={cur === i} className={cur === i ? "on" : ""} onClick={() => goTo(i)} />))}</div>
       </div>
       <div className={"hd-c"}>
         <a className={"hd-cd w"} href={"https://tryrolu.com/intake"}><img src={"/assets/img/hair-duo-3.webp"} alt={""} loading={"lazy"} decoding={"async"} /><span className={"hd-cl"}><i className={"hd-k"}>{"Hair regrowth"}</i><b className={"hd-cn"}>{"For her"}</b></span><span className={"hd-go"} aria-hidden={"true"}></span></a>

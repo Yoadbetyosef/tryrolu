@@ -2585,3 +2585,13 @@ html[data-gg="c"]{--gapc:#F9F6EA}
   html[data-gb][data-hd="1"] .hd{--hg:16px}
   html[data-gb][data-hd="1"] .hd{margin-bottom:0}
 }
+/* 6 Dec, phones: hair cards swipe one at a time and the card in view sits in the middle, the next ones peeking at both sides;
+   dots under them (the site's slide dots) show which one is in view */
+.hd-dt{display:none}
+@media (max-width:760px){
+  html[data-hd="1"] .hd-g.gl1{left:0;right:0;bottom:36px;gap:10px;padding:0 calc(50vw - 128.5px);scroll-snap-type:x mandatory;scroll-padding:0}
+  html[data-hd="1"] .hd-g.gl1 .pk-c{scroll-snap-align:center;scroll-snap-stop:always}
+  html[data-hd="1"] .hd-dt{display:flex;position:absolute;z-index:3;left:50%;bottom:14px;transform:translateX(-50%);gap:8px;align-items:center}
+  .hd-dt button{appearance:none;border:0;padding:0;width:8px;height:8px;border-radius:99px;background:rgba(36,36,36,.25);cursor:pointer;transition:width .35s cubic-bezier(.2,.8,.2,1),background .3s}
+  .hd-dt button.on{width:24px;background:var(--ink)}
+}
