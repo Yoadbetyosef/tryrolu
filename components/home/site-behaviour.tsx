@@ -300,6 +300,26 @@ function dfBar() {
   set("1");
 }
 
+// Hair pill block (preview, ?hp): designs, mirror image, and sliders for the photo (numbers shown so they can be read back and fixed).
+function hpStudio() {
+  const el = document.querySelector<HTMLElement>(".hp"); if (!el) return;
+  const root = document.documentElement;
+  const opts: [string, string][] = [["1", "1 גלולה רחבה"], ["2", "2 שתי גלולות, מראה"], ["3", "3 גלולה עומדת"], ["4", "4 קפסולה בשני צבעים"]];
+  const rows: [string, string, number, number, number, number][] = [["z", "גודל (זום)", 1, 3, 0.01, 1], ["x", "שמאלה / ימינה", 0, 100, 1, 62], ["y", "למעלה / למטה", 0, 100, 1, 35], ["s", "גודל הגלולה", 0.6, 1.25, 0.01, 1]];
+  const pn = document.createElement("div");
+  pn.className = "pst wls";
+  pn.innerHTML = '<div class="pst-h"><span>הגלולה עם התמונה שלו</span></div><div class="pst-b d" style="margin-top:8px">' + opts.map((o) => '<button type="button" data-d="' + o[0] + '">' + o[1] + '</button>').join("") + '</div><div class="pst-b m" style="margin:8px 0"><button type="button" data-m="">רגיל</button><button type="button" data-m="1">תמונת מראה</button></div>' + rows.map((r) => '<label>' + r[1] + '<input type="range" data-k="' + r[0] + '" min="' + r[2] + '" max="' + r[3] + '" step="' + r[4] + '" value="' + r[5] + '"><output>' + r[5] + '</output></label>').join("") + '<div class="pst-b" style="margin-top:8px"><button type="button" class="rs">איפוס</button></div><p>כשמצאת מה שאתה אוהב, תכתוב לי את המספרים ואקבע אותם.</p>';
+  const setD = (id: string) => { root.dataset.hp = id; pn.querySelectorAll<HTMLElement>("[data-d]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.d === id))); };
+  const setM = (id: string) => { if (id) root.dataset.hpm = id; else delete root.dataset.hpm; pn.querySelectorAll<HTMLElement>("[data-m]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.m === id))); };
+  pn.querySelectorAll<HTMLElement>("[data-d]").forEach((b) => b.addEventListener("click", () => setD(b.dataset.d || "1")));
+  pn.querySelectorAll<HTMLElement>("[data-m]").forEach((b) => b.addEventListener("click", () => setM(b.dataset.m || "")));
+  pn.querySelectorAll<HTMLInputElement>("input").forEach((i) => i.addEventListener("input", () => { el.style.setProperty("--" + i.dataset.k, i.value); (i.nextElementSibling as HTMLElement).textContent = i.value; }));
+  pn.querySelector(".rs")?.addEventListener("click", () => pn.querySelectorAll<HTMLInputElement>("input").forEach((i, k) => { i.value = String(rows[k][5]); i.dispatchEvent(new Event("input")); }));
+  document.body.appendChild(pn);
+  const m = /[?&]hp=([1234])/.exec(location.search);
+  setD(m ? m[1] : "1"); setM("");
+}
+
 function wlBar() {
   const opts: [string, string][] = [["", "As live"], ["1", "1 Lime GLP-1 tag"], ["2", "2 Lime tag by the name"]];
   const bar = document.createElement("div");
@@ -816,6 +836,7 @@ export function SiteBehaviour() {
     stories();
     chooser();
     if (/[?&]wl=/.test(location.search)) wlBar();
+    if (/[?&]hp/.test(location.search) && window.self === window.top) hpStudio();
     if (/[?&]df/.test(location.search) && window.self === window.top) dfBar();
     if (/[?&]cl/.test(location.search) && window.self === window.top) window.setTimeout(clBar, 0);
     if (/[?&]ty/.test(location.search) && window.self === window.top) tyBar();

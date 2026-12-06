@@ -2291,3 +2291,55 @@ html[data-cl] .bs-in>.pill{margin-top:1.9vw!important}
   html[data-sm][data-who="him"] body[data-fs="d"] .fs{height:calc(var(--sh)*1vw)}
   html[data-sm] body[data-fs="d"] .fs .fs-s.him .gl{bottom:calc(var(--gb)*1vw)}
 }
+/* Hair pill block (preview, 5 Dec): shown only with html[data-hp]. Site parts and sizes; his photo whole, inside a pill.
+   --z zoom · --x --y which part of the photo shows · --s size of the pill. html[data-hpm] = mirror image. */
+.hp{display:none;background:#F5F5F3;color:var(--ink);padding:9.5vw 0 7vw;--z:1;--x:62;--y:35;--s:1}
+html[data-hp] .hp{display:block}
+.hp-t{display:flex;flex-direction:column;align-items:center;text-align:center}
+.hp-h{margin:1.15vw 0 0;font-family:var(--breit);font-weight:400;font-size:2.3vw;line-height:1.1;letter-spacing:-.02em}
+.hp-h em{font-style:normal;display:inline-block;padding:.02em .42em .1em;border:1px solid currentColor;border-radius:50%}
+.hp-p{margin:1vw 0 0;font-family:var(--body);font-size:.92vw;letter-spacing:-.03em;opacity:.7}
+.hp-t .pill{margin-top:1.7vw;background:var(--ink);border-color:var(--ink);color:#fff}
+.hp-r{margin-top:5.2vw;display:flex;justify-content:center;align-items:center;gap:1.4vw}
+.hp-pl{position:relative;flex:none;overflow:hidden;border-radius:999px;width:calc(var(--pw)*var(--s)*1vw);height:calc(var(--ph)*var(--s)*1vw);background:#2f5f78}
+.hp-i{position:absolute;inset:0}
+.hp-i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:calc(var(--x)*1%) calc(var(--y)*1%);transform:scale(var(--z));transform-origin:calc(var(--x)*1%) calc(var(--y)*1%);display:block}
+html[data-hpm] .hp-pl.a .hp-i{transform:scaleX(-1)}
+.hp-pl.b,.hp-pl.c{display:none}
+.hp-k{margin:0;font-family:var(--mono);font-weight:300;font-size:.8vw;letter-spacing:.095em;text-transform:uppercase}
+.hp-b{display:block;margin-top:1.1vw;font-family:var(--breit);font-weight:400;font-size:2.3vw;line-height:1.14;letter-spacing:-.02em}
+/* 1 · one wide pill */
+html[data-hp="1"] .hp-r{--pw:88;--ph:38}
+/* 2 · two pills: the photo and its mirror image, facing each other */
+html[data-hp="2"] .hp-r{--pw:43.3;--ph:30}
+html[data-hp="2"] .hp-pl.b{display:block}
+html[data-hp="2"] .hp-pl.a .hp-i{transform:scaleX(-1)}
+html[data-hp="2"][data-hpm] .hp-pl.a .hp-i{transform:none}
+html[data-hp="2"][data-hpm] .hp-pl.b .hp-i{transform:scaleX(-1)}
+/* 3 · one upright pill */
+html[data-hp="3"] .hp-r{--pw:32;--ph:46}
+/* 4 · a two-tone capsule: the photo half and a Sky half with the words */
+html[data-hp="4"] .hp-r{--pw:44;--ph:38;gap:0}
+html[data-hp="4"] .hp-t .pill,html[data-hp="4"] .hp-p{display:none}
+html[data-hp="4"] .hp-pl.a{border-radius:999px 0 0 999px}
+html[data-hp="4"] .hp-pl.c{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:0 9vw 0 5vw;border-radius:0 999px 999px 0;background:#BCD8F3;color:var(--ink)}
+html[data-hp="4"] .hp-pl.c .pill{margin-top:1.7vw;background:var(--ink);border-color:var(--ink);color:#fff}
+/* type roles */
+html[data-ty] body :is(.hp-h,.hp-b){font-size:calc(var(--ty1)*var(--k1,1))!important}
+html[data-ty] body .hp-p{font-size:calc(var(--ty3)*var(--k3,1))!important}
+html[data-ty] body .hp-k{font-size:calc(var(--ty5)*var(--k5,1))!important}
+@media (max-width:760px){
+  .hp{padding:72px 0 56px}
+  .hp-t{padding:0 22px}
+  .hp-h{margin-top:14px;font-size:24px}
+  .hp-p{margin-top:12px;font-size:15px}
+  .hp .pill{margin-top:24px!important;width:190px;height:50px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+  .hp-r{margin-top:44px;flex-direction:column;gap:12px}
+  .hp-k{font-size:11px}.hp-b{margin-top:8px;font-size:24px}
+  html[data-hp="1"] .hp-r{--pw:92;--ph:56}
+  html[data-hp="2"] .hp-r{--pw:92;--ph:50}
+  html[data-hp="3"] .hp-r{--pw:78;--ph:122}
+  html[data-hp="4"] .hp-r{--pw:86;--ph:78;gap:0}
+  html[data-hp="4"] .hp-pl.a{border-radius:999px 999px 0 0}
+  html[data-hp="4"] .hp-pl.c{border-radius:0 0 999px 999px;align-items:center;text-align:center;justify-content:flex-start;padding:34px 20px 0}
+}
