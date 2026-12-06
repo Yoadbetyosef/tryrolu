@@ -329,16 +329,23 @@ function hdStudio() {
 }
 
 // Blend preview (?gb, 6 Dec): the header of each block sits on a gradient that runs into its photo, instead of the grey panel.
-function gbBar() {
+let gbFitOn = false;
+function gbFit() {
   const root = document.documentElement;
-  root.dataset.hd = "1";
   // where each photo starts inside its block, measured (the header's height is not a fixed share of the width on every screen)
   const fit = () => {
     const one = (sec: string, fr: string, name: string) => { const a = document.querySelector(sec), b = document.querySelector(fr); if (a && b) root.style.setProperty(name, (Math.ceil(b.getBoundingClientRect().top - a.getBoundingClientRect().top) + 2) + "px"); };
     one("#sex .bs-in", "#sex .fs", "--gbs"); { const a = document.querySelector("#sex .bs-in"), b = document.querySelector("#sex .fs"); if (a && b) root.style.setProperty("--gbt", (b.getBoundingClientRect().top - a.getBoundingClientRect().top).toFixed(2) + "px"); } one("#wl", "#wl .wl-f", "--gbw"); one(".hd", ".hd .hd-f", "--gbh");
   };
-  fit(); window.addEventListener("resize", fit); window.setTimeout(fit, 600); window.setTimeout(fit, 2500);
+  fit();
+  if (gbFitOn) return; gbFitOn = true;
+  window.addEventListener("resize", fit); window.setTimeout(fit, 600); window.setTimeout(fit, 2500);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+}
+function gbBar() {
+  const root = document.documentElement;
+  root.dataset.hd = "1";
+  const fit = gbFit;
   const opts: [string, string][] = [["", "כמו היום (אפור)"], ["1", "1 גרדיאנט עד התמונה"], ["2", "2 גרדיאנט + פחות כיתוב"]];
   const bar = document.createElement("div");
   bar.className = "hvb icb";
@@ -351,7 +358,7 @@ function gbBar() {
   document.body.appendChild(bar);
   const bar2 = document.createElement("div"); bar2.className = "hvb icb gg";
   gaps.forEach(([id, n]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.addEventListener("click", () => setG(id)); bar2.appendChild(b); gbtn.push(b); });
-  document.body.appendChild(bar2); setG("");
+  document.body.appendChild(bar2); setG(root.dataset.gg || "");
   const m = /[?&]gb=([12])/.exec(location.search);
   set(m ? m[1] : "2");
 }
@@ -872,6 +879,8 @@ export function SiteBehaviour() {
     stories();
     chooser();
     if (/[?&]wl=/.test(location.search)) wlBar();
+    // 6 Dec, live: headers on the gradient with fewer words (2), the hair block (1), white strip between the blocks
+    { const root = document.documentElement; root.dataset.gb = "2"; root.dataset.hd = "1"; root.dataset.gg = "w"; gbFit(); }
     if (/[?&]gb/.test(location.search) && window.self === window.top) gbBar();
     if (/[?&]hd/.test(location.search) && window.self === window.top) hdStudio();
     if (/[?&]df/.test(location.search) && window.self === window.top) dfBar();

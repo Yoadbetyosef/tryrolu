@@ -2398,8 +2398,8 @@ html[data-hd="1"] .hd{--ex:12.6}
 html[data-hd="1"] .hd-g.lo{display:none}
 html[data-hd="1"] .hd-g.gl1{display:flex;justify-content:center;gap:1vw;position:absolute;z-index:3;left:0;right:0;bottom:1.5vw;padding:0}
 .hd-g.gl1 .pk-c{flex:0 0 19vw;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);border-radius:1.6vw;padding:1.1vw 1.1vw 1.2vw;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
-.hd-g.gl1 .pk-ph{background:rgba(255,255,255,.22);border-radius:1.1vw;aspect-ratio:1/.5}
-.hd-g.gl1 .pk-ph img{width:auto;height:5.2vw}
+.hd-g.gl1 .pk-ph{background:rgba(255,255,255,.22);border-radius:1.1vw;aspect-ratio:1/.6}
+.hd-g.gl1 .pk-ph img{width:15.1%;height:auto}
 .hd-g.gl1 .pk-tags{margin-top:.9vw}
 .hd-g.gl1 .pk-tags i{border-color:rgba(255,255,255,.6)}
 .hd-g.gl1 .pk-tags i.hd-bs{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
@@ -2411,7 +2411,7 @@ html[data-hd="1"] .hd-g.gl1{display:flex;justify-content:center;gap:1vw;position
   html[data-hd="1"] .hd-g.gl1{justify-content:flex-start;left:14px;right:0;bottom:14px;gap:10px;padding:0 14px 0 0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
   .hd-g.gl1::-webkit-scrollbar{display:none}
   .hd-g.gl1 .pk-c{flex:0 0 257px;border-radius:18px;padding:12px;scroll-snap-align:start}
-  .hd-g.gl1 .pk-ph{border-radius:12px}.hd-g.gl1 .pk-ph img{height:69px}
+  .hd-g.gl1 .pk-ph{border-radius:12px}
   .hd-g.gl1 .pk-tags,.hd-g.gl1 .pk-n{margin-top:12px}
   .hd-g.gl1 .pk-c .pill{margin-top:16px!important}
 }
@@ -2513,4 +2513,26 @@ html[data-gg="c"]{--gapc:#F9F6EA}
 @media (min-width:761px){
   /* 6 Dec: his corrected hair photo (hair-him-sky-3) — header colours follow its top row */
   html[data-gb] .hd[data-who="him"]{background:linear-gradient(to bottom,#F9F6EA 0,rgba(249,246,234,0) var(--gbh,32.54vw)),linear-gradient(to right,#eff2f4 0%,#f3f4f1 10%,#f4f2ec 20%,#f9f3eb 30%,#f4f3ec 50%,#f3eee7 60%,#f2eae3 70%,#f6efe6 80%,#f8eee6 90%,#f3ede4 100%)}
+}
+
+/* 6 Dec: phones — the hair block shows his upright photos whole (9:16), nothing cropped; the glass cards sit at the bottom as in the other blocks */
+@media (max-width:760px){
+  .hd{--fh:177.78}
+  .hd-f img.w,.hd-f img.m{left:0;top:0;width:100%;height:100%;min-width:0;object-fit:cover;transform:none}
+}
+/* 6 Dec: a small strip in the gap colour between weight loss and hair too, so every block is its own rounded shape:
+   weight loss ends on the gap colour under its rounded photo, the hair block's gradient starts 2.4vw lower with rounded top corners */
+@media (min-width:761px){
+  html[data-gb] #wl{background:linear-gradient(to bottom,var(--gapc) 0,var(--gapc) 8vw,#F9F6EA 8vw,#F9F6EA calc(100% - 8vw),var(--gapc) calc(100% - 8vw))}
+  html[data-gb][data-hd="1"] .hd{--hg:2.4vw;--hdbg:linear-gradient(to bottom,#F9F6EA 0,#f6f0e4 100%);background:var(--gapc);padding-top:calc(9.5vw + var(--hg))}
+  html[data-gb][data-hd="1"] .hd[data-who="him"]{background:var(--gapc);--hdbg:linear-gradient(to bottom,#F9F6EA 0,rgba(249,246,234,0) 100%),linear-gradient(to right,#eff2f4 0%,#f3f4f1 10%,#f4f2ec 20%,#f9f3eb 30%,#f4f3ec 50%,#f3eee7 60%,#f2eae3 70%,#f6efe6 80%,#f8eee6 90%,#f3ede4 100%)}
+  html[data-gb][data-hd="1"] .hd::before{content:"";position:absolute;left:0;right:0;top:var(--hg);height:calc(var(--gbh,32.54vw) - var(--hg));border-radius:3.2vw 3.2vw 0 0;background:var(--hdbg)}
+  html[data-gb][data-hd="1"] .hd>.hd-t,html[data-gb][data-hd="1"] .hd>.hd-f{position:relative;z-index:1}
+}
+@media (max-width:760px){
+  /* phones: the three hair products as the site's light cards under the photo, so no face is covered */
+  html[data-hd="1"] .hd-g.gl1{display:none}
+  html[data-hd="1"] .hd-g.lo{display:flex;padding:20px 20px 56px;scroll-padding-left:20px}
+  /* weight loss, his new photo is light at the top: the words on it in ink */
+  html[data-wl4="w"] .wt{color:var(--ink)!important}
 }

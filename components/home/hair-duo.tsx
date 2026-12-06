@@ -47,8 +47,8 @@ export function HairDuo() {
       </div>
       <div className={"hd-f"}>
         <div className={"hd-pi"}>
-          <img className={"w"} src={"/assets/img/hair-duo-3.webp"} alt={"Two women on a soft sky-blue background, one with long curls blown by a red hair dryer, the other laughing in sunglasses"} loading={"lazy"} decoding={"async"} />
-          <img className={"m"} src={"/assets/img/hair-him-sky-3.webp"} alt={"A man with curly hair laughing, a yellow Rolu tablet between his teeth"} loading={"lazy"} decoding={"async"} />
+          <picture><source media={"(max-width: 760px)"} srcSet={"/assets/img/hair-duo-tall-1.webp"} /><img className={"w"} src={"/assets/img/hair-duo-3.webp"} alt={"Two women on a soft sky-blue background, one with long curls blown by a red hair dryer, the other laughing in sunglasses"} loading={"lazy"} decoding={"async"} /></picture>
+          <picture><source media={"(max-width: 760px)"} srcSet={"/assets/img/hair-him-sky-tall-1.webp"} /><img className={"m"} src={"/assets/img/hair-him-sky-3.webp"} alt={"A man with curly hair laughing, a yellow Rolu tablet between his teeth"} loading={"lazy"} decoding={"async"} /></picture>
           <span className={"hd-mx"} aria-hidden={"true"}></span>
         </div>
         <div className={"hd-w"}>
