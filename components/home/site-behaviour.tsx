@@ -837,6 +837,7 @@ export function SiteBehaviour() {
     if (!/[?&]df/.test(location.search)) document.documentElement.dataset.df = "1"; // computer polish: same gap above both blocks, one left edge on the photos, full-width card buttons (6 Dec 2026)
     document.documentElement.dataset.mf = "1"; // phone polish: even gaps, one button size, shorter product frames (6 Dec 2026)
     document.documentElement.dataset.ty = "1"; // one size per type role, site-wide (his choice, 5 Dec 2026)
+    if (!location.hash && window.self === window.top) window.scrollTo(0, 0); // open at the top, whatever the browser remembered
     document.documentElement.dataset.sm = "1"; // phones: her photo in the sex block sized and placed as he set it, carried on below for her card (5 Dec 2026)
     document.documentElement.dataset.wl = "17"; document.documentElement.dataset.wl2 = "a"; document.documentElement.dataset.wl3 = "1"; if (!/[?&]wl=k/.test(location.search)) document.documentElement.dataset.wl4 = "w"; // weight loss: her seated photo, cards on it, the floor carried on below (his choice, 5 Dec 2026)
     cardRows();
