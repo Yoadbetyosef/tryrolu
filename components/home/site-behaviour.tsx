@@ -300,6 +300,18 @@ function dfBar() {
   set("1");
 }
 
+// Hair block (preview, ?hr): three designs.
+function hrBar() {
+  const opts: [string, string][] = [["1", "1 Growing ring"], ["2", "2 Strand field"], ["3", "3 Spec sheet"]];
+  const bar = document.createElement("div");
+  bar.className = "hvb";
+  const set = (id: string) => { document.documentElement.dataset.hr = id; Array.from(bar.children).forEach((b, k) => b.setAttribute("aria-pressed", String(opts[k][0] === id))); };
+  opts.forEach(([id, n]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.addEventListener("click", () => set(id)); bar.appendChild(b); });
+  document.body.appendChild(bar);
+  const m = /[?&]hr=([123])/.exec(location.search);
+  set(m ? m[1] : "1");
+}
+
 function wlBar() {
   const opts: [string, string][] = [["", "As live"], ["1", "1 Lime GLP-1 tag"], ["2", "2 Lime tag by the name"]];
   const bar = document.createElement("div");
@@ -816,6 +828,7 @@ export function SiteBehaviour() {
     stories();
     chooser();
     if (/[?&]wl=/.test(location.search)) wlBar();
+    if (/[?&]hr/.test(location.search) && window.self === window.top) hrBar();
     if (/[?&]df/.test(location.search) && window.self === window.top) dfBar();
     if (/[?&]cl/.test(location.search) && window.self === window.top) window.setTimeout(clBar, 0);
     if (/[?&]ty/.test(location.search) && window.self === window.top) tyBar();

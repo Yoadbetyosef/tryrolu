@@ -2,8 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 
 // Preview tool: the home page in a phone frame, with the choices beside it in plain view (nothing to find inside the phone).
-// This round (6 Dec): phone polish — spacing, one button size, shorter product frames.
-const OPTS: [string, string][] = [["1", "אחרי התיקונים"], ["", "כמו היום"]];
+// This round (6 Dec): three designs for the hair regrowth block.
+const OPTS: [string, string][] = [["1", "1 טבעת צומחת"], ["2", "2 שדה שערות"], ["3", "3 טבלה נקייה"]];
 
 export function PhoneStudio() {
   const fr = useRef<HTMLIFrameElement>(null);
@@ -11,17 +11,16 @@ export function PhoneStudio() {
   const apply = (id: string) => {
     setCur(id);
     const r = fr.current?.contentDocument?.documentElement;
-    if (!r) return;
-    if (id) r.dataset.mf = id; else delete r.dataset.mf;
+    if (r) r.dataset.hr = id;
   };
   // the frame may finish loading before this component is live, so look for it rather than only listening for it
   useEffect(() => {
     const t = window.setInterval(() => {
-      const d = fr.current?.contentDocument;
-      if (d && d.readyState === "complete" && d.querySelector(".bs-h")) {
+      const d = fr.current?.contentDocument; const w = fr.current?.contentWindow;
+      if (d && w && d.readyState === "complete" && d.querySelector(".hr")) {
         window.clearInterval(t);
-        d.querySelectorAll<HTMLImageElement>(".fs img,.gl img,.wl img").forEach((i) => { i.loading = "eager"; });
         apply("1");
+        window.setTimeout(() => { const h = d.querySelector<HTMLElement>(".hr"); if (h) w.scrollTo(0, h.getBoundingClientRect().top + w.scrollY - 10); }, 900);
       }
     }, 300);
     return () => window.clearInterval(t);
@@ -33,11 +32,11 @@ export function PhoneStudio() {
         <iframe ref={fr} src={"/"} title={"Rolu on a phone"} />
       </div>
       <div className={"pst phs-p"}>
-        <div className={"pst-h"}><span>{"ליטוש הטלפון"}</span></div>
+        <div className={"pst-h"}><span>{"סקשן השיער, בטלפון"}</span></div>
         <div className={"pst-b"} style={{ marginTop: 10 }}>
-          {OPTS.map(([id, n]) => (<button key={id || "x"} type={"button"} aria-pressed={cur === id} onClick={() => apply(id)}>{n}</button>))}
+          {OPTS.map(([id, n]) => (<button key={id} type={"button"} aria-pressed={cur === id} onClick={() => apply(id)}>{n}</button>))}
         </div>
-        <p>{"לוחצים כדי להשוות. גוללים בתוך הטלפון כדי לראות את כל הסקשנים."}</p>
+        <p>{"לוחצים על כפתור והטלפון משמאל מתעדכן. בתוך הטלפון אפשר לגרור את המחוון של החודשים וללחוץ for her / for him."}</p>
       </div>
     </div>
   );
