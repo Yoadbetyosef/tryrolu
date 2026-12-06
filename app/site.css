@@ -2453,3 +2453,28 @@ html[data-hd="1"] .hd-g.gl1{display:flex;justify-content:center;gap:1vw;position
   html[data-gb] #wl::before{content:"";position:absolute;left:0;right:0;top:0;height:27.4vw;border-radius:3.2vw 3.2vw 0 0;background:linear-gradient(to bottom,#F9F6EA,#fdf6e9)}
   html[data-gb] #wl>*{position:relative;z-index:1}
 }
+/* 6 Dec: his new hair photo (hair-him-sky-2) is wider framed: it lies at full width from the top of the frame and has enough of
+   itself below, so the AI strip that continued the earlier photo is not used with it. */
+@media (min-width:761px){
+  html[data-hd="1"] .hd-f img.m{width:100vw;height:auto;min-width:0;left:0;top:0;transform:none}
+  html[data-hd="1"] .hd-mx{display:none!important}
+}
+/* 6 Dec (blend preview): the place where each photo starts is measured (--gbs / --gbw / --gbh, set in site-behaviour) instead of
+   assumed, so no hairline shows between header and photo on any screen width. In the sex block the photo's top edge melts
+   into the header (her hair reaches the very top of the file, which read as a cut); "for him" has its own header colours now. */
+@media (min-width:761px){
+  html[data-gb] #sex .bs-in{--st:linear-gradient(to right,#e3eac0 0%,#e1e8bf 10%,#e1e7be 20%,#e0e7b9 30%,#dae4b8 50%,#d8e2b1 60%,#d4deab 70%,#d0daa8 80%,#ccd6a2 90%,#ccd6a3 100%)}
+  html[data-gb][data-who="him"] #sex .bs-in{--st:linear-gradient(to right,#e0e5b4 0%,#dde3b0 10%,#d7dda9 20%,#d3daa4 30%,#d0d8a2 40%,#cfd69f 50%,#c9cf99 60%,#c7cd94 70%,#c2c990 80%,#bec38d 90%,#bcc28c 100%)}
+  html[data-gb] #sex .bs-in,html[data-gb]:not([data-who="him"]) #sex .bs-in{background:linear-gradient(to bottom,#F9F6EA 0,rgba(249,246,234,0) var(--gbs,31.8vw)) 0 0/100% calc(var(--gbs,31.8vw) + 4vw) no-repeat,var(--st) 0 0/100% calc(var(--gbs,31.8vw) + 4vw) no-repeat,#F5F5F3}
+  html[data-gb] #sex .fs{border-radius:0 0 3.2vw 3.2vw}
+  html[data-gb] #sex .bs-in>.bs-tag{background:#fff}
+  html[data-gb] #sex .fs .fs-s picture img{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 3.4vw);mask-image:linear-gradient(to bottom,transparent 0,#000 3.4vw)}
+  html[data-gb="2"] #sex .fs-s .mh{display:none!important}
+  html[data-gb] #wl::before{height:var(--gbw,27.4vw)}
+  html[data-gb] .hd{background:linear-gradient(to bottom,#F9F6EA 0,#f6f0e4 var(--gbh,32.54vw))}
+  html[data-gb] .hd[data-who="him"]{background:linear-gradient(to bottom,#F9F6EA 0,rgba(249,246,234,0) var(--gbh,32.54vw)),linear-gradient(to right,#f1f5fb 0%,#f5f8f4 10%,#f8f7f0 20%,#faf5f0 30%,#f7f7f1 50%,#f9f4ec 60%,#fbf1e9 70%,#fdf3ea 80%,#fdf4ec 100%)}
+}
+@media (min-width:761px){
+  html[data-gb] #sex .fs .fs-s picture img{-webkit-mask-image:none;mask-image:none}
+  html[data-gb] #sex .fs{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 3.4vw);mask-image:linear-gradient(to bottom,transparent 0,#000 3.4vw)}
+}

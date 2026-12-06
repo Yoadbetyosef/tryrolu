@@ -173,11 +173,14 @@ function mmBar() {
 // a mouse wheel over them turns sideways until the row ends, and a mouse can simply drag them.
 function cardRows() {
   document.querySelectorAll<HTMLElement>(".gl-r,.pk.him,.wl-g").forEach((row) => {
-    row.setAttribute("data-lenis-prevent", "");
+    // 6 Dec: the row no longer switches the page's smooth scroll off (that made the page stick for a moment whenever the
+    // pointer was over the cards). The row takes the wheel only while it really has somewhere to go sideways; otherwise
+    // the event carries on to the page's own scroll exactly as anywhere else.
     let wt = 0;
     row.addEventListener("wheel", (e) => {
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // already a sideways gesture
       const max = row.scrollWidth - row.clientWidth;
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { if (max > 1) e.stopPropagation(); return; } // a sideways gesture: the row scrolls by itself
+      if (max <= 1) return; // nothing to scroll sideways: the page scrolls
       const to = row.scrollLeft + e.deltaY;
       if ((e.deltaY > 0 && row.scrollLeft >= max - 1) || (e.deltaY < 0 && row.scrollLeft <= 0)) return; // at the end: let the page go on
       e.preventDefault();
@@ -329,6 +332,13 @@ function hdStudio() {
 function gbBar() {
   const root = document.documentElement;
   root.dataset.hd = "1";
+  // where each photo starts inside its block, measured (the header's height is not a fixed share of the width on every screen)
+  const fit = () => {
+    const one = (sec: string, fr: string, name: string) => { const a = document.querySelector(sec), b = document.querySelector(fr); if (a && b) root.style.setProperty(name, (Math.ceil(b.getBoundingClientRect().top - a.getBoundingClientRect().top) + 2) + "px"); };
+    one("#sex .bs-in", "#sex .fs", "--gbs"); one("#wl", "#wl .wl-f", "--gbw"); one(".hd", ".hd .hd-f", "--gbh");
+  };
+  fit(); window.addEventListener("resize", fit); window.setTimeout(fit, 600); window.setTimeout(fit, 2500);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   const opts: [string, string][] = [["", "כמו היום (אפור)"], ["1", "1 גרדיאנט עד התמונה"], ["2", "2 גרדיאנט + פחות כיתוב"]];
   const bar = document.createElement("div");
   bar.className = "hvb icb";
