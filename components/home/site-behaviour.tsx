@@ -821,6 +821,7 @@ export function SiteBehaviour() {
     document.documentElement.dataset.sw = "4"; // the "for him / for her" next button by the photo (his choice, 5 Dec 2026)
     document.documentElement.dataset.tx = "1"; // the photo changes through a soft veil of light, slowly (his choice, 5 Dec 2026)
     if (!/[?&]wl=/.test(location.search)) document.documentElement.dataset.wl6 = "1"; // weight-loss cards: the GLP-1 tag filled lime (his choice, 5 Dec 2026)
+    if (!/[?&]cl/.test(location.search)) document.documentElement.dataset.cl = "a"; // quiet photos: one line and a headline on each, more air between blocks (his choice, 5 Dec 2026)
     document.documentElement.dataset.ty = "1"; // one size per type role, site-wide (his choice, 5 Dec 2026)
     document.documentElement.dataset.sm = "1"; // phones: her photo in the sex block sized and placed as he set it, carried on below for her card (5 Dec 2026)
     document.documentElement.dataset.wl = "17"; document.documentElement.dataset.wl2 = "a"; document.documentElement.dataset.wl3 = "1"; if (!/[?&]wl=k/.test(location.search)) document.documentElement.dataset.wl4 = "w"; // weight loss: her seated photo, cards on it, the floor carried on below (his choice, 5 Dec 2026)
