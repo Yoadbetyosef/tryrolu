@@ -2291,3 +2291,50 @@ html[data-cl] .bs-in>.pill{margin-top:1.9vw!important}
   html[data-sm][data-who="him"] body[data-fs="d"] .fs{height:calc(var(--sh)*1vw)}
   html[data-sm] body[data-fs="d"] .fs .fs-s.him .gl{bottom:calc(var(--gb)*1vw)}
 }
+/* Hair film block, round 2 (preview, 5 Dec): only the site's own parts and sizes. Shown only with html[data-hx].
+   The header stays (sticky) and the film frame climbs over it. --a climb 0→1, --b hold 0→1 (set in hair-film.tsx). */
+.hx{display:none;position:relative;background:#F5F5F3;color:var(--ink);--a:0;--b:0}
+html[data-hx] .hx{display:block}
+.hx-t{position:sticky;top:0;z-index:0;padding-top:9.5vw;display:flex;flex-direction:column;align-items:center;text-align:center}
+.hx-h{margin:1.15vw 0 0;font-family:var(--breit);font-weight:400;font-size:2.3vw;line-height:1.1;letter-spacing:-.02em}
+.hx-h em{font-style:normal;display:inline-block;padding:.02em .42em .1em;border:1px solid currentColor;border-radius:50%}
+.hx-p{margin:1vw 0 0;font-family:var(--body);font-size:.92vw;letter-spacing:-.03em;opacity:.7}
+.hx-t .pill{margin-top:1.7vw;background:var(--ink);border-color:var(--ink);color:#fff}
+.hx-r{position:relative;z-index:1;margin-top:5.2vw}
+.hx-f{position:relative;height:100vh;height:100svh;border-radius:3.2vw;overflow:hidden;background:#2a1c10}
+.hx-f video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hx-m{display:none!important}
+.hx-w{position:absolute;left:5vw;bottom:4.4vw;display:flex;flex-direction:column;align-items:flex-start;color:#fff;z-index:2}
+.hx-k{margin:0;font-family:var(--mono);font-weight:300;font-size:.8vw;letter-spacing:.095em;text-transform:uppercase}
+.hx-b{display:block;margin-top:1.1vw;font-family:var(--breit);font-weight:400;font-size:2.3vw;line-height:1.14;letter-spacing:-.02em}
+.hx-w .pill{margin-top:1.7vw;background:#fff;border-color:#fff;color:var(--ink)}
+.hx-f::after{content:"";position:absolute;inset:auto 0 0 0;height:42%;background:linear-gradient(to top,rgba(0,0,0,.4),transparent);pointer-events:none;z-index:1}
+/* the header sinks back a little as it is covered (all three) */
+html[data-hx] .hx-t>*{opacity:calc(1 - clamp(0,calc((var(--a) - .62)*3.2),1)*.6)}
+/* 2 · comes in narrow, opens to the full width as it climbs */
+html[data-hx="2"] .hx-f{clip-path:inset(0 calc((1 - var(--a))*17vw) round 3.2vw)}
+html[data-hx="2"] .hx-f video{transform:scale(calc(1.12 - var(--a)*.12))}
+/* 3 · climbs, then holds on the screen while the words come in one by one */
+html[data-hx="3"] .hx-r{height:190vh}
+html[data-hx="3"] .hx-f{position:sticky;top:0}
+html[data-hx="3"] .hx-w>*{--o:clamp(0,calc((var(--b) - var(--d,.1))*5),1);opacity:var(--o);transform:translateY(calc((1 - var(--o))*1.4vw))}
+html[data-hx="3"] .hx-w>:nth-child(2){--d:.3}
+html[data-hx="3"] .hx-w>:nth-child(3){--d:.5}
+html[data-hx="3"] .hx-f::after{opacity:clamp(0,calc(var(--b)*4),1)}
+/* type roles */
+html[data-ty] body :is(.hx-h,.hx-b){font-size:calc(var(--ty1)*var(--k1,1))!important}
+html[data-ty] body .hx-p{font-size:calc(var(--ty3)*var(--k3,1))!important}
+html[data-ty] body .hx-k{font-size:calc(var(--ty5)*var(--k5,1))!important}
+@media (max-width:760px){
+  .hx-t{padding:72px 22px 0}
+  .hx-h{margin-top:14px;font-size:24px}
+  .hx-p{margin-top:12px;font-size:15px}
+  .hx-t .pill,.hx-w .pill{margin-top:24px;width:190px;height:50px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+  .hx-r{margin-top:44px}
+  .hx-f{border-radius:26px}
+  .hx-d{display:none!important}.hx-m{display:block!important}
+  .hx-w{left:20px;right:20px;bottom:34px}
+  .hx-k{font-size:11px}.hx-b{margin-top:8px;font-size:24px}
+  html[data-hx="2"] .hx-f{clip-path:inset(0 calc((1 - var(--a))*13vw) round 26px)}
+  html[data-hx="3"] .hx-w>*{transform:translateY(calc((1 - var(--o))*14px))}
+}

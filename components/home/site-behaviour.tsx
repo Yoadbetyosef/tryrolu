@@ -300,6 +300,18 @@ function dfBar() {
   set("1");
 }
 
+// Hair film block (preview, ?hx): three ways for the film to climb over the header.
+function hxBar() {
+  const opts: [string, string][] = [["1", "1 Climbs over"], ["2", "2 Opens as it climbs"], ["3", "3 Climbs and holds"]];
+  const bar = document.createElement("div");
+  bar.className = "hvb";
+  const set = (id: string) => { document.documentElement.dataset.hx = id; window.dispatchEvent(new Event("resize")); Array.from(bar.children).forEach((b, k) => b.setAttribute("aria-pressed", String(opts[k][0] === id))); };
+  opts.forEach(([id, n]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.addEventListener("click", () => set(id)); bar.appendChild(b); });
+  document.body.appendChild(bar);
+  const m = /[?&]hx=([123])/.exec(location.search);
+  set(m ? m[1] : "1");
+}
+
 function wlBar() {
   const opts: [string, string][] = [["", "As live"], ["1", "1 Lime GLP-1 tag"], ["2", "2 Lime tag by the name"]];
   const bar = document.createElement("div");
@@ -816,6 +828,7 @@ export function SiteBehaviour() {
     stories();
     chooser();
     if (/[?&]wl=/.test(location.search)) wlBar();
+    if (/[?&]hx/.test(location.search) && window.self === window.top) hxBar();
     if (/[?&]df/.test(location.search) && window.self === window.top) dfBar();
     if (/[?&]cl/.test(location.search) && window.self === window.top) window.setTimeout(clBar, 0);
     if (/[?&]ty/.test(location.search) && window.self === window.top) tyBar();
