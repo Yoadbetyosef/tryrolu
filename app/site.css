@@ -2565,3 +2565,23 @@ html[data-gg="c"]{--gapc:#F9F6EA}
   html[data-gb] body .fs-w.fs-w{padding:28px 0!important}
   html[data-gb][data-pk] .fs-w .pk-fn{margin-top:0!important;margin-bottom:0!important}
 }
+/* 6 Dec, phones: hair block — the man first (his tab first and chosen), each upright photo carries on below with an AI-made
+   continuation (a separate file under the photo; the photo itself is untouched), and the three products sit on it as glass cards,
+   like the other blocks. Spacing: every block's header starts 72px below its own colour, and 16px of white between blocks. */
+.hd-ex{display:none}
+@media (max-width:760px){
+  .hd-ch button:nth-child(2){order:-1}
+  .hd{--fh:220.56}
+  .hd-f img.w,.hd-f img.m{left:0;top:0;width:100%;height:177.78vw;min-width:0;object-fit:cover;transform:none}
+  .hd-ex{display:block;position:absolute;left:0;top:calc(177.78vw - 1px);width:100%;height:calc(42.78vw + 1px);background:0 0/100% 100% no-repeat;transition:opacity .5s;opacity:0}
+  .hd-ex.w{background-image:url(/assets/img/hair-duo-tall-ext-1.webp)}
+  .hd-ex.m{background-image:url(/assets/img/hair-him-sky-tall-ext-1.webp)}
+  .hd:not([data-who="him"]) .hd-ex.w,.hd[data-who="him"] .hd-ex.m{opacity:1}
+  html[data-hd="1"] .hd-g.lo{display:none}
+  html[data-hd="1"] .hd-g.gl1{display:flex;bottom:14px}
+  html[data-hd="1"] .hd{padding-bottom:0}
+  html[data-gb] #wl{background:linear-gradient(to bottom,#F9F6EA 0,#F9F6EA calc(100% - 60px),var(--gapc) calc(100% - 60px))}
+  html[data-gb] #wl .wl-in{padding-top:72px}
+  html[data-gb][data-hd="1"] .hd{--hg:16px}
+  html[data-gb][data-hd="1"] .hd{margin-bottom:0}
+}
