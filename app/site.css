@@ -2355,3 +2355,13 @@ html[data-ty] body .hd-k{font-size:calc(var(--ty5)*var(--k5,1))!important}
   .hd-go{right:14px;bottom:14px}
 }
 .phs-p label{grid-template-columns:118px 1fr 36px}
+/* hair block: the three products as the site's own product cards */
+.hd-g{position:relative;z-index:3;display:grid;grid-template-columns:repeat(3,1fr);gap:1.4vw;padding:5.2vw 7vw 7vw}
+html[data-hd="2"] .hd-g{padding-top:0}
+.hd-g .pk-tags i.hd-bs{background:var(--yellow);border-color:var(--yellow)}
+@media (max-width:760px){
+  .hd-g{display:flex;gap:12px;padding:44px 20px 56px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .hd-g::-webkit-scrollbar{display:none}
+  .hd-g .pk-c{flex:0 0 257px;scroll-snap-align:start}
+  html[data-hd="2"] .hd-g{padding-top:0}
+}

@@ -6,6 +6,12 @@ import { useState } from "react";
 // 1 like the sex block: header in the middle, her / him choice in the oval, one full-width rounded frame whose photo changes with the choice
 // 2 like the reference he sent: words at the left with two buttons, the women large at the right on the section's own light grey, two wide cards below (her / him)
 // The photos are his own files, whole and untouched; size and position are CSS variables on .hd, set from the preview's sliders.
+// The three hair products, as the site's own product cards (working names and wording until the pharmacy list is confirmed).
+const PRODUCTS: [string, boolean, string, string, string][] = [
+  ["pill-sq-yellow-1.webp", true, "Rolu Grow", "Finasteride + Minoxidil", "One daily tablet made to help slow hair loss and regrow thicker, fuller hair."],
+  ["pill-ov-blue-1.webp", false, "Finasteride", "Finasteride", "A daily tablet to help slow hair loss."],
+  ["pill-ov-gold-1.webp", false, "Oral Minoxidil", "Minoxidil", "A daily tablet to help regrow thicker, fuller hair."],
+];
 export function HairDuo() {
   const [who, setWho] = useState<"her" | "him">("her");
   return (
@@ -34,6 +40,18 @@ export function HairDuo() {
       <div className={"hd-c"}>
         <a className={"hd-cd w"} href={"https://tryrolu.com/intake"}><img src={"/assets/img/hair-duo-1.webp"} alt={""} loading={"lazy"} decoding={"async"} /><span className={"hd-cl"}><i className={"hd-k"}>{"Hair regrowth"}</i><b className={"hd-cn"}>{"For her"}</b></span><span className={"hd-go"} aria-hidden={"true"}></span></a>
         <a className={"hd-cd m"} href={"https://tryrolu.com/intake"}><img src={"/assets/img/hair-him-sky-1.webp"} alt={""} loading={"lazy"} decoding={"async"} /><span className={"hd-cl"}><i className={"hd-k"}>{"Hair regrowth"}</i><b className={"hd-cn"}>{"For him"}</b></span><span className={"hd-go"} aria-hidden={"true"}></span></a>
+      </div>
+      <div className={"hd-g"}>
+        {PRODUCTS.map(([img, best, name, inside, text]) => (
+          <article className={"pk-c"} key={name}>
+            <span className={"pk-ph"}><img src={"/assets/img/" + img} alt={""} loading={"lazy"} /></span>
+            <span className={"pk-tags"}>{best ? <i className={"hd-bs"}>{"Best seller"}</i> : null}<i>{"Rx"}</i><i>{"Daily"}</i></span>
+            <h3 className={"pk-n"}>{name}</h3>
+            <p className={"pk-i"}>{inside}</p>
+            <p className={"pk-d"}>{text}</p>
+            <a className={"pill"} href={"https://tryrolu.com/intake"}>{"Get started"}</a>
+          </article>
+        ))}
       </div>
     </section>
   );
