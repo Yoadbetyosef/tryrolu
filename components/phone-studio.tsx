@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 
 // Preview tool: the home page in a phone frame, with the choices beside it in plain view (nothing to find inside the phone).
 // This round (5 Dec): three ways to make the page cleaner, on phones.
-const OPTS: [string, string][] = [["", "כמו היום"], ["a", "1 תמונות שקטות"], ["b", "2 מוצרים מתחת לתמונות"], ["c", "3 שבבים דקים"]];
+const OPTS: [string, string][] = [["", "כמו היום"], ["a", "1 תמונות שקטות"], ["b", "2 מוצרים מתחת לתמונות"], ["c", "3 שבבים דקים"], ["d", "4 שבבים עם תמונת מוצר"]];
 
 export function PhoneStudio() {
   const fr = useRef<HTMLIFrameElement>(null);
@@ -12,7 +12,8 @@ export function PhoneStudio() {
     setCur(id);
     const r = fr.current?.contentDocument?.documentElement;
     if (!r) return;
-    if (id) r.dataset.cl = id; else delete r.dataset.cl;
+    if (id) r.dataset.cl = id === "d" ? "c" : id; else delete r.dataset.cl;
+    if (id === "d") r.dataset.clp = "1"; else delete r.dataset.clp;
     r.dataset.pk = id === "b" ? "1" : "2";
     if (id === "b") delete r.dataset.sm; else r.dataset.sm = "1";
   };

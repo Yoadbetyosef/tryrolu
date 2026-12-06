@@ -273,18 +273,19 @@ function tyBar() {
 
 // "Cleaner" round (preview, ?cl): three ways to quieten the page. b also moves the products under the photos.
 function clSet(root: HTMLElement, id: string) {
-  if (id) root.dataset.cl = id; else delete root.dataset.cl;
+  if (id) root.dataset.cl = id === "d" ? "c" : id; else delete root.dataset.cl;
+  if (id === "d") root.dataset.clp = "1"; else delete root.dataset.clp;
   root.dataset.pk = id === "b" ? "1" : "2";
   if (id === "b") delete root.dataset.sm; else root.dataset.sm = "1";
 }
 function clBar() {
-  const opts: [string, string][] = [["", "As live"], ["a", "1 Quiet photos"], ["b", "2 Products under the photos"], ["c", "3 Slim chips"]];
+  const opts: [string, string][] = [["", "As live"], ["a", "1 Quiet photos"], ["b", "2 Products under the photos"], ["c", "3 Slim chips"], ["d", "4 Chips with the product"]];
   const bar = document.createElement("div");
   bar.className = "hvb";
   const set = (id: string) => { clSet(document.documentElement, id); Array.from(bar.children).forEach((b, k) => b.setAttribute("aria-pressed", String(opts[k][0] === id))); };
   opts.forEach(([id, n]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.addEventListener("click", () => set(id)); bar.appendChild(b); });
   document.body.appendChild(bar);
-  const m = /[?&]cl=([abc])/.exec(location.search);
+  const m = /[?&]cl=([abcd])/.exec(location.search);
   set(m ? m[1] : "a");
 }
 

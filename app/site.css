@@ -2236,3 +2236,16 @@ html[data-cl] .ch{margin-bottom:-1.6vw}
   html[data-cl="b"] .wl-g{justify-content:flex-start!important}
   html[data-cl] .ch{margin-bottom:-22px}
 }
+/* c with the product shown: a small round picture of the product at the start of each chip — html[data-cl="c"][data-clp] */
+html[data-cl="c"][data-clp] :is(.wl-g,.gl) .pk-ph{display:grid!important;place-items:center;align-items:center!important;flex:none;order:-1;width:2.9vw!important;height:2.9vw;aspect-ratio:1!important;padding:0!important;border-radius:50%!important;background:rgba(255,255,255,.3)!important;overflow:hidden;box-sizing:border-box}
+html[data-cl="c"][data-clp] :is(.wl-g,.gl) .pk-ph img{height:72%!important;width:auto!important;max-width:72%;object-fit:contain;filter:none}
+html[data-cl="c"][data-clp] :is(.wl-g,.gl) :is(.pk-c,.pf){padding-left:.7vw;justify-content:flex-start}
+html[data-cl="c"][data-clp] :is(.wl-g,.gl) .pk-c .pill,html[data-cl="c"][data-clp] .gl .pf .pill{margin-left:auto!important}
+html[data-cl="c"][data-clp] .gl .pf{display:flex!important}
+@media (max-width:760px){
+  html[data-cl="c"][data-clp] :is(.wl-g,.gl) .pk-ph{width:40px!important;height:40px}
+  html[data-cl="c"][data-clp] :is(.wl-g,.gl) :is(.pk-c,.pf){padding-left:9px}
+}
+html[data-cl="c"][data-clp] :is(.wl-g,.gl) .pk-ph{display:flex!important;align-items:center!important;justify-content:center}
+html[data-cl="c"][data-clp] :is(.wl-g,.gl) .pk-ph img,html[data-cl="c"][data-clp] .gl .pf .pk-ph img,html[data-cl="c"][data-clp] .wl-g .pk-ph.cap img{height:70%!important;width:auto!important;max-width:none!important;margin:0!important;position:static!important;transform:none!important;animation:none!important}
+html[data-cl="c"] :is(.wl-g,.gl) .pill{align-self:center!important;margin-top:0!important;margin-bottom:0!important}
