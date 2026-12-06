@@ -2291,3 +2291,12 @@ html[data-cl] .bs-in>.pill{margin-top:1.9vw!important}
   html[data-sm][data-who="him"] body[data-fs="d"] .fs{height:calc(var(--sh)*1vw)}
   html[data-sm] body[data-fs="d"] .fs .fs-s.him .gl{bottom:calc(var(--gb)*1vw)}
 }
+/* 6 Dec: weight loss, computers — her photo on the new cream-to-yellow gradient (wl-her-seat-2; same size and place, the earlier
+   photo is kept as wl-her-seat-1). The part added below the photo and the small base patch carry the same chair, cardigan and legs
+   as before on the new background; the old right-edge patch is no longer needed. Words in ink, since white does not read on cream. */
+@media (min-width:761px){
+  html[data-wl2="a"] .wl-x::before{background-image:url(/assets/img/wl-her-seat-ext-6.jpg)}
+  html[data-wl2="a"] .wl-f picture.p3::before{background-image:url(/assets/img/wl-her-seat-base-2.png)}
+  html[data-wl2] .wl-f picture.p3::after{display:none}
+  html[data-wl4="w"] .wt{color:var(--ink)!important}
+}
