@@ -271,6 +271,23 @@ function tyBar() {
   window.addEventListener("resize", show);
 }
 
+// "Cleaner" round (preview, ?cl): three ways to quieten the page. b also moves the products under the photos.
+function clSet(root: HTMLElement, id: string) {
+  if (id) root.dataset.cl = id; else delete root.dataset.cl;
+  root.dataset.pk = id === "b" ? "1" : "2";
+  if (id === "b") delete root.dataset.sm; else root.dataset.sm = "1";
+}
+function clBar() {
+  const opts: [string, string][] = [["", "As live"], ["a", "1 Quiet photos"], ["b", "2 Products under the photos"], ["c", "3 Slim chips"]];
+  const bar = document.createElement("div");
+  bar.className = "hvb";
+  const set = (id: string) => { clSet(document.documentElement, id); Array.from(bar.children).forEach((b, k) => b.setAttribute("aria-pressed", String(opts[k][0] === id))); };
+  opts.forEach(([id, n]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.addEventListener("click", () => set(id)); bar.appendChild(b); });
+  document.body.appendChild(bar);
+  const m = /[?&]cl=([abc])/.exec(location.search);
+  set(m ? m[1] : "a");
+}
+
 function wlBar() {
   const opts: [string, string][] = [["", "As live"], ["1", "1 Lime GLP-1 tag"], ["2", "2 Lime tag by the name"]];
   const bar = document.createElement("div");
@@ -787,6 +804,7 @@ export function SiteBehaviour() {
     stories();
     chooser();
     if (/[?&]wl=/.test(location.search)) wlBar();
+    if (/[?&]cl/.test(location.search) && window.self === window.top) window.setTimeout(clBar, 0);
     if (/[?&]ty/.test(location.search) && window.self === window.top) tyBar();
     if (/[?&]tx=/.test(location.search)) txBar();
     if (/[?&]sw=/.test(location.search)) swBar();
