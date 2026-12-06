@@ -2291,3 +2291,28 @@ html[data-cl] .bs-in>.pill{margin-top:1.9vw!important}
   html[data-sm][data-who="him"] body[data-fs="d"] .fs{height:calc(var(--sh)*1vw)}
   html[data-sm] body[data-fs="d"] .fs .fs-s.him .gl{bottom:calc(var(--gb)*1vw)}
 }
+/* Ice preview (5 Dec, ?ic): only the women are kept; the sections and frames take colour. Not live.
+   --ics section colour · --icb frame colour (the frame is where the photo was) · --ict words. */
+.hvb.icb{direction:rtl;flex-wrap:wrap;max-width:94vw;justify-content:center}
+html[data-ic]{--ics:#F9F6EA;--icb:linear-gradient(to bottom,#F9F6EA 0,#BCD8F3 100%);--ict:#242424}
+html[data-ic="2"]{--ics:#BCD8F3;--icb:linear-gradient(to bottom,rgba(255,255,255,.55),rgba(255,255,255,.18))}
+html[data-ic="3"]{--ics:linear-gradient(to bottom,#F9F6EA 0,#BCD8F3 70%);--icb:transparent}
+html[data-ic="4"]{--icb:linear-gradient(to bottom,#F9F6EA 0,#DAE9AD 100%)}
+html[data-ic="5"]{--icb:linear-gradient(115deg,#DAE9AD 0,#BCD8F3 100%)}
+html[data-ic="6"]{--icb:radial-gradient(ellipse 60% 75% at 50% 45%,#BCD8F3 0,#F9F6EA 78%)}
+html[data-ic="7"]{--ics:#F5F5F3;--icb:#F9F6EA}
+html[data-ic="8"]{--ics:#242424;--icb:linear-gradient(to bottom,#242424 0,#5b7389 100%);--ict:#fff}
+html[data-ic="9"] #wl{--icb:linear-gradient(to bottom,#F9F6EA 0,#DAE9AD 100%)}
+html[data-ic="10"]{--icb:linear-gradient(to bottom,#BCD8F3 0,#F9F6EA 100%)}
+html[data-ic] :is(#sex,#wl){background:var(--ics)!important}
+html[data-ic="8"] :is(#sex,#wl){color:#fff}
+html[data-ic="8"] :is(#sex,#wl) :is(.bs-in,.wl-t)>.pill,html[data-ic="8"] :is(#sex,#wl) :is(.wl-b,.ch) .pill{background:#fff!important;border-color:#fff!important;color:#242424!important}
+html[data-ic] :is(.fs,.fs .fs-s:not(.him),.wl-f){background:var(--icb)!important}
+html[data-ic] :is(.wl-f picture,.wl-x,.fs .fs-s:not(.him) picture){background:transparent!important}
+html[data-ic] :is(.wl-x,.wl-f picture,.fs .fs-s:not(.him) picture)::before,html[data-ic] :is(.wl-x,.wl-f picture,.fs .fs-s:not(.him) picture)::after{display:none!important}
+html[data-ic] .wt,html[data-ic] .fs .fs-s:not(.him) :is(.pc,.mh){color:var(--ict)!important}
+/* the glass cards become ice cards on the light colours */
+html[data-ic]:not([data-ic="8"]) :is(.wl-g,.fs .fs-s:not(.him) .gl) :is(.pk-c,.pf){color:#242424!important;background:rgba(255,255,255,.5)!important;border-color:rgba(255,255,255,.95)!important}
+html[data-ic]:not([data-ic="8"]) :is(.wl-g,.fs .fs-s:not(.him) .gl) .pk-ph{background:rgba(255,255,255,.55)!important}
+html[data-ic]:not([data-ic="8"]) :is(.wl-g,.fs .fs-s:not(.him) .gl) .pk-tags i{border-color:rgba(36,36,36,.35)!important;color:#242424!important}
+html[data-ic]:not([data-ic="8"]) :is(.wl-g,.fs .fs-s:not(.him) .gl) .pill{background:#242424!important;border-color:#242424!important;color:#fff!important}

@@ -300,6 +300,36 @@ function dfBar() {
   set("1");
 }
 
+// Ice preview (?ic, 5 Dec): only the two women are kept (background-removed copies of his photos), on coloured / frosted sections.
+const ICE_CUT: [string, string, string][] = [
+  [".fs .fs-s:not(.him) picture img", "sex-her-wide-2", "https://d8j0ntlcm91z4.cloudfront.net/user_3DSL63TGngiexHNYyHPnuPUiRZB/hf_20261206_041850_fd50b644-592c-43ef-a40d-5724d3204651.png"],
+  [".fs .fs-s:not(.him) picture source", "sex-her-tall-1", "https://d8j0ntlcm91z4.cloudfront.net/user_3DSL63TGngiexHNYyHPnuPUiRZB/hf_20261206_041851_822ab1e4-a483-412f-93f8-923e03cfb49c.png"],
+  [".wl-f picture.p3 img", "wl-her-seat-1", "https://d8j0ntlcm91z4.cloudfront.net/user_3DSL63TGngiexHNYyHPnuPUiRZB/hf_20261206_041851_7f65301d-4cd7-4347-b10a-4c24a9cbe808.png"],
+  [".wl-f picture.p4 img", "wl-her-tall-2", "https://d8j0ntlcm91z4.cloudfront.net/user_3DSL63TGngiexHNYyHPnuPUiRZB/hf_20261206_041852_a9cf927b-1cf0-428d-86ce-7f2c3ed6bb98.png"],
+];
+export const ICE_OPTS: [string, string][] = [["", "כמו היום"], ["1", "1 קרח תכלת"], ["2", "2 תכלת מלא"], ["3", "3 גרדיאנט תכלת, בלי מסגרת"], ["4", "4 קרח ליים"], ["5", "5 ליים → תכלת"], ["6", "6 הילה תכלת"], ["7", "7 קרם נקי"], ["8", "8 לילה"], ["9", "9 מעורב: תכלת + ליים"], ["10", "10 תכלת → קרם הפוך"]];
+function iceSet(id: string) {
+  const root = document.documentElement;
+  if (id) root.dataset.ic = id; else delete root.dataset.ic;
+  ICE_CUT.forEach(([sel, , cut]) => {
+    document.querySelectorAll<HTMLElement>(sel).forEach((e) => {
+      const attr = e.tagName === "SOURCE" ? "srcset" : "src";
+      if (!e.dataset.o) e.dataset.o = e.getAttribute(attr) || "";
+      e.setAttribute(attr, id ? cut : e.dataset.o);
+      if (e.tagName === "IMG") { e.removeAttribute("loading"); }
+    });
+  });
+}
+function iceBar() {
+  const bar = document.createElement("div");
+  bar.className = "hvb icb";
+  const set = (id: string) => { iceSet(id); Array.from(bar.children).forEach((b, k) => b.setAttribute("aria-pressed", String(ICE_OPTS[k][0] === id))); };
+  ICE_OPTS.forEach(([id, n]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.addEventListener("click", () => set(id)); bar.appendChild(b); });
+  document.body.appendChild(bar);
+  const m = /[?&]ic=(\d+)/.exec(location.search);
+  set(m ? m[1] : "1");
+}
+
 function wlBar() {
   const opts: [string, string][] = [["", "As live"], ["1", "1 Lime GLP-1 tag"], ["2", "2 Lime tag by the name"]];
   const bar = document.createElement("div");
@@ -816,6 +846,8 @@ export function SiteBehaviour() {
     stories();
     chooser();
     if (/[?&]wl=/.test(location.search)) wlBar();
+    (window as unknown as { roluIce?: (id: string) => void }).roluIce = iceSet;
+    if (/[?&]ic/.test(location.search) && window.self === window.top) iceBar();
     if (/[?&]df/.test(location.search) && window.self === window.top) dfBar();
     if (/[?&]cl/.test(location.search) && window.self === window.top) window.setTimeout(clBar, 0);
     if (/[?&]ty/.test(location.search) && window.self === window.top) tyBar();
