@@ -328,6 +328,35 @@ function hdStudio() {
   setD(m ? m[1] : "2");
 }
 
+
+// Card-position preview (?cp, 6 Dec): sliders to move the product cards on each photo — up/down, sideways, size.
+// Moves only the cards; the photos stay as they are. "העתק ערכים" copies the numbers so they can be made the default.
+const CP_B: [string, string, string][] = [["sx", "סקס", "#sex .fs-s .gl,#sex .gl-r"], ["wl", "הרזיה", ".wl-g"], ["hd", "שיער", ".hd-g.gl1"]];
+function cpPanel(host: HTMLElement) {
+  const root = document.documentElement; root.dataset.cp = "1";
+  const ph = window.matchMedia("(max-width: 760px)").matches;
+  const yMin = ph ? -200 : -70;
+  const cur: Record<string, number> = {};
+  CP_B.forEach(([k]) => { cur[k + "y"] = 0; cur[k + "x"] = 0; cur[k + "s"] = 1; });
+  const hd = host.ownerDocument;
+  const pn = hd.createElement("div"); pn.className = "pst cpp";
+  pn.innerHTML = '<div class="pst-h"><span>מיקום הכרטיסיות על התמונות</span><span>–</span></div>'
+    + CP_B.map(([k, n]) => '<h6>' + n + '</h6>'
+      + '<label><span>למעלה / למטה</span><input type="range" data-k="' + k + 'y" min="' + yMin + '" max="10" step="0.5"><output></output></label>'
+      + '<label><span>ימינה / שמאלה</span><input type="range" data-k="' + k + 'x" min="-60" max="60" step="0.5"><output></output></label>'
+      + '<label><span>גודל</span><input type="range" data-k="' + k + 's" min="0.6" max="1.3" step="0.01"><output></output></label>').join("")
+    + '<div class="pst-b"><button type="button" class="rs">איפוס</button><button type="button" class="cp">העתק ערכים</button></div>'
+    + '<p>המספרים ביחידות של רוחב המסך (vw). התמונות לא זזות, רק הכרטיסיות.</p>';
+  const ins = Array.from(pn.querySelectorAll<HTMLInputElement>("input"));
+  const apply = () => { Object.keys(cur).forEach((k) => root.style.setProperty("--cp-" + k, String(cur[k]))); };
+  const show = () => { ins.forEach((i) => { i.value = String(cur[i.dataset.k as string]); (i.nextElementSibling as HTMLElement).textContent = i.value; }); apply(); };
+  ins.forEach((i) => i.addEventListener("input", () => { cur[i.dataset.k as string] = Number(i.value); (i.nextElementSibling as HTMLElement).textContent = i.value; apply(); }));
+  pn.querySelector(".rs")?.addEventListener("click", () => { CP_B.forEach(([k]) => { cur[k + "y"] = 0; cur[k + "x"] = 0; cur[k + "s"] = 1; }); show(); });
+  pn.querySelector<HTMLElement>(".cp")?.addEventListener("click", (e) => { try { navigator.clipboard.writeText((ph ? "phone " : "desktop ") + JSON.stringify(cur)); } catch { /* */ } (e.target as HTMLElement).textContent = "הועתק"; });
+  pn.querySelector(".pst-h")?.addEventListener("click", () => pn.classList.toggle("min"));
+  host.appendChild(pn); show();
+}
+
 // Blend preview (?gb, 6 Dec): the header of each block sits on a gradient that runs into its photo, instead of the grey panel.
 let gbFitOn = false;
 function gbFit() {
@@ -882,6 +911,8 @@ export function SiteBehaviour() {
     // 6 Dec, live: headers on the gradient with fewer words (2), the hair block (1), white strip between the blocks
     { const root = document.documentElement; root.dataset.gb = "2"; root.dataset.hd = "1"; root.dataset.gg = "w"; gbFit(); }
     if (/[?&]gb/.test(location.search) && window.self === window.top) gbBar();
+    (window as unknown as { roluCpPanel?: (h: HTMLElement) => void }).roluCpPanel = cpPanel;
+    if (/[?&]cp/.test(location.search) && window.self === window.top) cpPanel(document.body);
     if (/[?&]hd/.test(location.search) && window.self === window.top) hdStudio();
     if (/[?&]df/.test(location.search) && window.self === window.top) dfBar();
     if (/[?&]cl/.test(location.search) && window.self === window.top) window.setTimeout(clBar, 0);

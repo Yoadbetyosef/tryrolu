@@ -2604,3 +2604,9 @@ html[data-gg="c"]{--gapc:#F9F6EA}
 .hd-g .pk-ph img{position:static!important;margin:0 auto!important;transform:none;flex:none}
 html[data-hd="1"] .hd-dt{display:none!important}
 @media (max-width:760px){html[data-hd="1"] .hd-g.gl1{bottom:14px}}
+/* 6 Dec — card-position preview (?cp): the cards move by translate/scale only, nothing else changes */
+html[data-cp] body :is(#sex .fs-s .gl,#sex .gl-r){translate:calc(var(--cp-sxx,0) * 1vw) calc(var(--cp-sxy,0) * 1vw)!important;scale:var(--cp-sxs,1)!important;transform-origin:50% 100%}
+html[data-cp] body :is(.wl-g){translate:calc(var(--cp-wlx,0) * 1vw) calc(var(--cp-wly,0) * 1vw)!important;scale:var(--cp-wls,1)!important;transform-origin:50% 100%}
+html[data-cp] body :is(.hd-g.gl1){translate:calc(var(--cp-hdx,0) * 1vw) calc(var(--cp-hdy,0) * 1vw)!important;scale:var(--cp-hds,1)!important;transform-origin:50% 100%}
+.cpp{max-height:calc(100vh - 120px);overflow:auto}
+.phs .cpp{position:static;width:auto;max-height:none;margin-top:10px;box-shadow:none}
