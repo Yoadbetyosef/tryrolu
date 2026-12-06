@@ -2300,3 +2300,126 @@ html[data-cl] .bs-in>.pill{margin-top:1.9vw!important}
   html[data-wl2] .wl-f picture.p3::after{display:none}
   html[data-wl4="w"] .wt{color:var(--ink)!important}
 }
+/* Hair block (preview, 5 Dec): shown only with html[data-hd]. 1 like the sex block · 2 like his reference (words left, photo right, two cards).
+   Women: --z size (1 = whole photo fits the frame's height) --x --y position --fh height (vw). Man: --mz --mx --my. Her card: --cz --cx --cy. */
+.hd{display:none;position:relative;background:#F5F5F3;color:var(--ink);padding-top:9.5vw;--z:1.6;--x:50;--y:22;--fh:56;--mz:1;--mx:70;--my:30;--cz:2.6;--cx:22;--cy:24}
+html[data-hd] .hd{display:block}
+.hd-t{display:flex;flex-direction:column;align-items:center;text-align:center}
+.hd-h{margin:1.15vw 0 0;font-family:var(--breit);font-weight:400;font-size:2.3vw;line-height:1.1;letter-spacing:-.02em}
+.hd-h em{font-style:normal;display:inline-block;padding:.02em .42em .1em;border:1px solid currentColor;border-radius:50%}
+.hd-p{margin:1vw 0 0;font-family:var(--body);font-size:.92vw;letter-spacing:-.03em;opacity:.7}
+.hd-ch{display:flex;gap:1.2vw;margin-top:1.7vw}
+.hd-ch button{appearance:none;background:none;border:1.5px solid transparent;border-radius:50%;padding:.42em .95em .5em;font-family:var(--body);font-size:1.3vw;letter-spacing:-.02em;color:inherit;opacity:.4;cursor:pointer;transition:opacity .3s,border-color .3s}
+.hd-ch button.on{opacity:1;border-color:currentColor}
+.hd .pill{margin-top:1.7vw;background:var(--ink);border-color:var(--ink);color:#fff}
+.hd-bt{display:none;gap:.8vw}
+.hd-f{position:relative;margin-top:5.2vw;height:calc(var(--fh)*1vw);border-radius:3.2vw;overflow:hidden;background:#EBEBEC}
+.hd-f img{position:absolute;display:block;max-width:none;width:auto;transition:opacity .5s}
+.hd-f img.w{height:calc(var(--fh)*var(--z)*1vw);left:calc(var(--x)*1%);top:calc(var(--y)*1%);transform:translate(calc(var(--x)*-1%),calc(var(--y)*-1%))}
+.hd-f img.m{height:calc(var(--fh)*var(--mz)*1vw);min-width:100%;object-fit:cover;left:calc(var(--mx)*1%);top:calc(var(--my)*1%);transform:translate(calc(var(--mx)*-1%),calc(var(--my)*-1%));opacity:0}
+.hd[data-who="him"] .hd-f img.m{opacity:1}
+.hd[data-who="him"] .hd-f img.w{opacity:0}
+.hd-w{position:absolute;left:9vw;top:6vw;z-index:2}
+.hd.now .hd-w{display:none}
+.hd-k{margin:0;font-style:normal;font-family:var(--mono);font-weight:300;font-size:.8vw;letter-spacing:.095em;text-transform:uppercase}
+.hd-b{display:block;margin-top:1.1vw;font-family:var(--breit);font-weight:400;font-size:2.3vw;line-height:1.14;letter-spacing:-.02em}
+.hd-c{display:none}
+/* 2 · like his reference */
+html[data-hd="2"] .hd{background:#EBEBEC;padding-top:7vw}
+html[data-hd="2"] .hd-t{position:relative;z-index:2;align-items:flex-start;text-align:left;margin-left:7vw;width:36vw;height:calc((var(--fh) - 12)*1vw)}
+html[data-hd="2"] .hd-ch,html[data-hd="2"] .hd .pill.one,html[data-hd="2"] .hd-w{display:none}
+html[data-hd="2"] .hd-bt{display:flex}
+html[data-hd="2"] .hd-f{position:absolute;right:0;top:0;width:60vw;margin:0;border-radius:0;background:none}
+html[data-hd="2"] .hd-f img.w{opacity:1}html[data-hd="2"] .hd-f img.m{opacity:0}
+html[data-hd="2"] .hd-c{position:relative;z-index:3;display:grid;grid-template-columns:1fr 1fr;gap:1.4vw;padding:0 7vw 7vw}
+.hd-cd{position:relative;display:block;height:20vw;border-radius:1.6vw;overflow:hidden;color:var(--ink);text-decoration:none;background:#E9E8EA}
+.hd-cd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.hd-cd.w img{object-position:calc(var(--cx)*1%) calc(var(--cy)*1%);transform-origin:calc(var(--cx)*1%) calc(var(--cy)*1%);transform:scale(var(--cz))}
+.hd-cd.m img{object-position:calc(var(--mx)*1%) calc(var(--my)*1%);transform-origin:calc(var(--mx)*1%) calc(var(--my)*1%);transform:scale(var(--mz))}
+.hd-cl{position:absolute;left:1.6vw;top:1.5vw;display:flex;flex-direction:column;gap:.6vw;z-index:2}
+.hd-cn{font-weight:400;font-family:var(--breit);font-size:1.3vw;letter-spacing:-.02em}
+.hd-go{position:absolute;right:1.4vw;bottom:1.4vw;width:2.8vw;height:2.8vw;min-width:34px;min-height:34px;border-radius:50%;z-index:2;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23242424' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8h9M9 4.5 12.5 8 9 11.5'/%3E%3C/svg%3E") center/44% no-repeat;transition:background-color .3s}
+.hd-cd:hover .hd-go{background-color:var(--yellow)}
+html[data-ty] body :is(.hd-h,.hd-b){font-size:calc(var(--ty1)*var(--k1,1))!important}
+html[data-ty] body :is(.hd-cn,.hd-ch button){font-size:calc(var(--ty2)*var(--k2,1))!important}
+html[data-ty] body .hd-p{font-size:calc(var(--ty3)*var(--k3,1))!important}
+html[data-ty] body .hd-k{font-size:calc(var(--ty5)*var(--k5,1))!important}
+@media (max-width:760px){
+  .hd{padding-top:72px;--z:1.15;--x:45;--y:10;--fh:150;--mz:1;--mx:68;--my:30;--cz:2.2;--cx:25;--cy:22}
+  .hd-t{padding:0 22px}
+  .hd-h{margin-top:14px;font-size:24px}
+  .hd-p{margin-top:12px;font-size:15px}
+  .hd-ch{gap:10px;margin-top:22px}.hd-ch button{font-size:17px}
+  .hd .pill{margin-top:24px;width:190px;height:50px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+  .hd-f{margin-top:44px;border-radius:26px}
+  .hd-w{left:20px;top:35px}
+  .hd-k{font-size:11px}.hd-b{margin-top:8px;font-size:24px}
+  html[data-hd="2"] .hd{padding-top:72px}
+  html[data-hd="2"] .hd-t{margin:0;width:auto;height:auto;align-items:center;text-align:center}
+  html[data-hd="2"] .hd-bt{gap:8px}html[data-hd="2"] .hd-bt .pill{width:150px}
+  html[data-hd="2"] .hd-f{position:relative;width:auto;margin-top:36px}
+  html[data-hd="2"] .hd-c{grid-template-columns:1fr;gap:12px;padding:0 20px 56px;margin-top:-40px}
+  .hd-cd{height:56vw;border-radius:22px}
+  .hd-cl{left:18px;top:16px;gap:6px}.hd-cn{font-size:17px}
+  .hd-go{right:14px;bottom:14px}
+}
+.phs-p label{grid-template-columns:118px 1fr 36px}
+/* hair block: the three products as the site's own product cards */
+.hd-g{position:relative;z-index:3;display:grid;grid-template-columns:repeat(3,1fr);gap:1.4vw;padding:5.2vw 7vw 7vw}
+html[data-hd="2"] .hd-g{padding-top:0}
+.hd-g .pk-tags i.hd-bs{background:var(--yellow);border-color:var(--yellow)}
+@media (max-width:760px){
+  .hd-g{display:flex;gap:12px;padding:44px 20px 56px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .hd-g::-webkit-scrollbar{display:none}
+  .hd-g .pk-c{flex:0 0 257px;scroll-snap-align:start}
+  html[data-hd="2"] .hd-g{padding-top:0}
+}
+/* 6 Dec: his new photo of the two women in the pink room (hair-duo-2) replaces the pink-chair one (kept in the repo: hair-duo-1). */
+.hd{--z:1.35;--x:50;--y:30;--cz:1.5;--cx:30;--cy:35}
+.hd-f{background:#F0C3CF}
+.hd-w{color:#fff}
+html[data-hd="2"] .hd{background:#F5F5F3}
+html[data-hd="2"] .hd-f{border-radius:0 0 0 3.2vw;background:#F0C3CF}
+html[data-hd="2"] .hd-cd{background:#F0C3CF}
+@media (max-width:760px){
+  .hd{--z:1;--x:42;--y:0;--cz:1.4;--cx:30;--cy:35}
+  html[data-hd="2"] .hd-f{border-radius:26px}
+}
+.hd-cd.w .hd-cl{color:#fff}
+/* 6 Dec, design 1: values he set (zoom 1.35 · 50 · 30 · height 57.75); the frame grows 12.6vw below the photo's own edge
+   (--ex) so the site's see-through cards can sit there. Her photo simply continues (it has that much left below);
+   his continues with an AI strip (.hd-mx). The photos keep their size and place: they are laid out against the 57.75 box (.hd-pi). */
+.hd{--fh:57.75;--ex:0}
+html[data-hd="1"] .hd{--ex:12.6}
+.hd-f{height:calc((var(--fh) + var(--ex))*1vw)}
+.hd-pi{position:absolute;left:0;right:0;top:0;height:calc(var(--fh)*1vw)}
+.hd-mx{display:none}
+.hd-g.gl1{display:none}
+html[data-hd="1"] .hd-g.lo{display:none}
+html[data-hd="1"] .hd-g.gl1{display:flex;justify-content:center;gap:1vw;position:absolute;z-index:3;left:0;right:0;bottom:1.5vw;padding:0}
+.hd-g.gl1 .pk-c{flex:0 0 19vw;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);border-radius:1.6vw;padding:1.1vw 1.1vw 1.2vw;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.hd-g.gl1 .pk-ph{background:rgba(255,255,255,.22);border-radius:1.1vw;aspect-ratio:1/.5}
+.hd-g.gl1 .pk-ph img{width:auto;height:5.2vw}
+.hd-g.gl1 .pk-tags{margin-top:.9vw}
+.hd-g.gl1 .pk-tags i{border-color:rgba(255,255,255,.6)}
+.hd-g.gl1 .pk-tags i.hd-bs{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+.hd-g.gl1 .pk-n{margin-top:.9vw}
+.hd-g.gl1 :is(.pk-i,.pk-d){display:none}
+.hd-g.gl1 .pk-c .pill{margin-top:1.1vw!important;background:#fff;border-color:#fff;color:var(--ink)}
+@media (max-width:760px){
+  html[data-hd="1"] .hd{--ex:0}
+  html[data-hd="1"] .hd-g.gl1{justify-content:flex-start;left:14px;right:0;bottom:14px;gap:10px;padding:0 14px 0 0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .hd-g.gl1::-webkit-scrollbar{display:none}
+  .hd-g.gl1 .pk-c{flex:0 0 257px;border-radius:18px;padding:12px;scroll-snap-align:start}
+  .hd-g.gl1 .pk-ph{border-radius:12px}.hd-g.gl1 .pk-ph img{height:69px}
+  .hd-g.gl1 .pk-tags,.hd-g.gl1 .pk-n{margin-top:12px}
+  .hd-g.gl1 .pk-c .pill{margin-top:16px!important}
+}
+/* his photo carries on below its own edge (AI continuation, a separate file under the photo; the photo itself is untouched).
+   Placed for the values he set (height 57.75, zoom 1): strip = photo rows 2124–2640 at 100vw / 3520. Computers only. */
+@media (min-width:761px){
+  html[data-hd="1"] .hd-mx{display:block;position:absolute;left:0;top:56.034vw;width:100vw;height:14.659vw;background:url(/assets/img/hair-him-sky-ext-1.jpg) 0 0/100% 100% no-repeat;opacity:0;transition:opacity .5s}
+  html[data-hd="1"] .hd[data-who="him"] .hd-mx{opacity:1}
+}
+.hd[data-who="him"] .hd-w{color:var(--ink)}
+@media (max-width:760px){.hd{--fh:150}}
