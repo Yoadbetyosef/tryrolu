@@ -2503,3 +2503,10 @@ html[data-gg="c"]{--gapc:#F9F6EA}
 @media (min-width:761px){
   html[data-gb] #sex .fs{-webkit-mask-image:none;mask-image:none}
 }
+/* 6 Dec: the top of her hair. In her photo the hair reaches the very top edge of the file; with the frame gone that read as a cut.
+   A separate piece (her own hair completed upward, cut out on transparent) sits just above the photo and overlaps its first rows
+   with a soft fade. Her photo file, her face and its colours are untouched. Placed in photo pixels: x 1208–1765, y −57…+90 of 3312 wide. */
+@media (min-width:761px){
+  html[data-gb] #sex .bs-in::after{content:"";position:absolute;z-index:2;left:36.473vw;top:calc(var(--gbt,31.74vw) - 1.721vw);width:16.818vw;height:4.438vw;background:url(/assets/img/sex-her-hairtop-1.png) 0 0/100% 100% no-repeat;pointer-events:none;transition:opacity .35s}
+  html[data-gb][data-who="him"] #sex .bs-in::after{opacity:0}
+}

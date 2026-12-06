@@ -335,7 +335,7 @@ function gbBar() {
   // where each photo starts inside its block, measured (the header's height is not a fixed share of the width on every screen)
   const fit = () => {
     const one = (sec: string, fr: string, name: string) => { const a = document.querySelector(sec), b = document.querySelector(fr); if (a && b) root.style.setProperty(name, (Math.ceil(b.getBoundingClientRect().top - a.getBoundingClientRect().top) + 2) + "px"); };
-    one("#sex .bs-in", "#sex .fs", "--gbs"); one("#wl", "#wl .wl-f", "--gbw"); one(".hd", ".hd .hd-f", "--gbh");
+    one("#sex .bs-in", "#sex .fs", "--gbs"); { const a = document.querySelector("#sex .bs-in"), b = document.querySelector("#sex .fs"); if (a && b) root.style.setProperty("--gbt", (b.getBoundingClientRect().top - a.getBoundingClientRect().top).toFixed(2) + "px"); } one("#wl", "#wl .wl-f", "--gbw"); one(".hd", ".hd .hd-f", "--gbh");
   };
   fit(); window.addEventListener("resize", fit); window.setTimeout(fit, 600); window.setTimeout(fit, 2500);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
