@@ -729,7 +729,7 @@ body.hdr-hide:not(.nav-open) .menu{transform:translateY(-105%)}
 }
 .hvb{position:fixed;z-index:90;left:50%;top:16px;transform:translateX(-50%);display:flex;gap:2px;align-items:center;background:#242424;color:#F9F6EA;border-radius:999px;padding:5px;font-family:var(--mono);font-size:11px;letter-spacing:.095em;text-transform:uppercase;white-space:nowrap;box-shadow:0 6px 24px rgba(0,0,0,.3)}
 .hvb button{font:inherit;text-transform:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;border-radius:999px;padding:.75em 1em;cursor:pointer}
-.hvb button[aria-pressed="true"]{background:#DAE9AD;color:#242424}
+.hvb button[aria-pressed="true"]{background:var(--yellow);color:#242424}
 @media (max-width:760px){.hvb{display:none}}
 
 /* A slow running line between the treatment cards and the weight-loss block: the press names, quiet grey, H2 type. Rests when off screen. */
@@ -1327,7 +1327,7 @@ html[data-pk] .bs[data-who="him"] .fs-s:not(.him) .pc{opacity:0;pointer-events:n
 .pc.him .pc-c,.pc.him .pc-h{left:63vw}
 .pc-c{top:6vw;display:flex;gap:.5vw}
 .pc-c i{font-style:normal;font-family:var(--body);font-size:.86vw;letter-spacing:-.02em;line-height:1;padding:.6em 1.05em .68em;border-radius:999px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.5);color:#fff}
-.pc-c i.y{background:#DAE9AD;border-color:#DAE9AD;color:var(--ink)}
+.pc-c i.y{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
 .pc-h{top:9.3vw;width:23vw;font-family:var(--breit);font-weight:400;font-size:2.5vw;line-height:1.14;letter-spacing:-.02em}
 .pc-n{top:15.8vw;font-family:var(--body);font-size:1.5vw;letter-spacing:-.03em}
 .pc-n sup,.pf-n sup{font-size:.45em;vertical-align:.9em;margin-left:.15em;letter-spacing:0}
@@ -1428,7 +1428,7 @@ html[data-md] .pc.him .mh{left:62vw}
 .mh-r{display:flex;align-items:flex-start;gap:.5vw}
 .mh-o{font-family:var(--body);font-size:1.9vw;letter-spacing:-.03em;line-height:1;padding:.4em .95em .48em;border:1.5px solid #fff;border-radius:50%}
 .mh-o sup{font-size:.4em;vertical-align:1.1em;margin-left:.15em}
-.mh-t{font-style:normal;font-family:var(--body);font-size:.86vw;letter-spacing:-.02em;line-height:1;padding:.55em 1em .62em;border-radius:999px;background:#DAE9AD;color:var(--ink);margin-top:-.3vw}
+.mh-t{font-style:normal;font-family:var(--body);font-size:.86vw;letter-spacing:-.02em;line-height:1;padding:.55em 1em .62em;border-radius:999px;background:var(--yellow);color:var(--ink);margin-top:-.3vw}
 .mh-k{font-family:var(--mono);font-weight:300;font-size:.74vw;letter-spacing:.095em;text-transform:uppercase}
 .mh-h{font-family:var(--breit);font-weight:400;font-size:2.4vw;line-height:1.14;letter-spacing:-.02em}
 .mh-p{font-family:var(--body);font-size:1.05vw;letter-spacing:-.03em;line-height:1.35}
@@ -1476,7 +1476,7 @@ html[data-md="c"] .mh-c li:last-child{border-bottom:1px solid rgba(255,255,255,.
 /* Preview (5 Dec): where "HSA/FSA eligible" could sit. html[data-hs="1..4"]; none = not shown. */
 .hs1,.hs2,.hs3,.hs4{display:none!important}
 html[data-hs="1"] .mh-c li.hs1{display:flex!important}
-html[data-hs="2"] .mh .hs2{display:inline-flex!important;order:-1;align-items:center;gap:.4vw;font-style:normal;font-family:var(--body);font-size:.86vw;letter-spacing:-.02em;line-height:1;padding:.5em 1em .55em .7em;border-radius:999px;background:#DAE9AD;color:var(--ink);margin-bottom:1.2vw}
+html[data-hs="2"] .mh .hs2{display:inline-flex!important;order:-1;align-items:center;gap:.4vw;font-style:normal;font-family:var(--body);font-size:.86vw;letter-spacing:-.02em;line-height:1;padding:.5em 1em .55em .7em;border-radius:999px;background:var(--yellow);color:var(--ink);margin-bottom:1.2vw}
 html[data-hs="2"] .mh .hs2::before{content:"";width:1.15vw;height:1.15vw;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23242424' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.2'/%3E%3Cpath d='M7.8 12.4l2.9 2.9 5.6-6.2'/%3E%3C/svg%3E") center/contain no-repeat}
 html[data-hs="3"] .hs3{display:flex!important;align-items:center;gap:.4vw;margin-top:.9vw;font-family:var(--body);font-size:.78vw;letter-spacing:-.02em;line-height:1}
 html[data-hs="3"] .hs3::before{content:"";width:1.1vw;height:1.1vw;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23242424' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.2'/%3E%3Cpath d='M7.8 12.4l2.9 2.9 5.6-6.2'/%3E%3C/svg%3E") center/contain no-repeat}
@@ -1524,12 +1524,12 @@ html[data-sx] .sx{display:inline-block;font-style:normal;vertical-align:top;whit
 .pk-n .sx,.pf-n .sx{margin-left:.45em;position:relative;top:-.15em}
 .mh-r .sx{margin-left:-.1vw;margin-top:-.35vw}
 /* 1 — lime pill, raised beside the name */
-html[data-sx="1"] .sx{font-family:var(--body);font-size:.72vw;letter-spacing:-.02em;padding:.42em .85em .5em;border-radius:999px;background:#DAE9AD;color:var(--ink)}
+html[data-sx="1"] .sx{font-family:var(--body);font-size:.72vw;letter-spacing:-.02em;padding:.42em .85em .5em;border-radius:999px;background:var(--yellow);color:var(--ink)}
 /* 2 — see-through pill with a thin outline */
 html[data-sx="2"] .sx{font-family:var(--body);font-size:.72vw;letter-spacing:-.02em;padding:.38em .85em .46em;border-radius:999px;border:1px solid currentColor;background:rgba(255,255,255,.14)}
 /* 3 — plain mono caps after a small dot */
 html[data-sx="3"] .sx{font-family:var(--mono);font-weight:300;font-size:.62vw;letter-spacing:.095em;text-transform:uppercase;padding-top:.5em}
-html[data-sx="3"] .sx::before{content:"";display:inline-block;width:.38em;height:.38em;border-radius:50%;background:#DAE9AD;margin-right:.55em;vertical-align:.12em}
+html[data-sx="3"] .sx::before{content:"";display:inline-block;width:.38em;height:.38em;border-radius:50%;background:var(--yellow);margin-right:.55em;vertical-align:.12em}
 /* 4 — a tiny brand oval */
 html[data-sx="4"] .sx{font-family:var(--body);font-size:.72vw;letter-spacing:-.02em;padding:.34em .95em .44em;border:1px solid currentColor;border-radius:50%}
 @media (max-width:760px){
@@ -1676,7 +1676,7 @@ html[data-wl="3"] .wl-p b{font-weight:400;font-family:var(--body);font-size:1.35
 html[data-wl="3"] .wl-p span{font-family:var(--mono);font-weight:300;font-size:.72vw;letter-spacing:.095em;text-transform:uppercase;opacity:.6}
 html[data-wl="3"] .wl-b{position:absolute;top:calc(100% + 24.5vw);margin:0}
 /* 4 — the brand oval, filled in lime, behind her: she steps out of it */
-html[data-wl="4"] .wl-o{display:block;left:50%;top:47%;width:44vw;height:27vw;transform:translate(-50%,-50%);border-radius:50%;background:#DAE9AD}
+html[data-wl="4"] .wl-o{display:block;left:50%;top:47%;width:44vw;height:27vw;transform:translate(-50%,-50%);border-radius:50%;background:var(--yellow)}
 html[data-wl="4"] .wl-ph{right:13vw}
 @media (max-width:760px){
   .wl-in{height:auto;padding:56px 0 0;display:flex;flex-direction:column}
@@ -2165,7 +2165,7 @@ html[data-wl4="w"] .wt .wl-fc li::before{filter:invert(1)}
 /* 5 Dec (preview): a lime "GLP-1" tag on the weight-loss cards, the way the sex cards carry "sex" — html[data-wl6]:
    1 = the GLP-1 tag in the tag row filled lime · 2 = a lime GLP-1 tag beside the product name, the tag row keeps only Daily / Weekly */
 .sx.wg{display:none!important}
-html[data-wl6="1"] .wl-g .pk-tags i:first-child{background:#DAE9AD!important;border-color:#DAE9AD!important;color:var(--ink)!important}
+html[data-wl6="1"] .wl-g .pk-tags i:first-child{background:var(--yellow)!important;border-color:var(--yellow)!important;color:var(--ink)!important}
 html[data-wl6="2"] .sx.wg{display:inline-block!important}
 html[data-wl6="2"] .wl-g .pk-tags i:first-child{display:none}
 /* 5 Dec (preview): one size per type role, site-wide — html[data-ty]. Each role has one base size (computers in vw, phones in px) and a
@@ -2291,3 +2291,7 @@ html[data-cl] .bs-in>.pill{margin-top:1.9vw!important}
   html[data-sm][data-who="him"] body[data-fs="d"] .fs{height:calc(var(--sh)*1vw)}
   html[data-sm] body[data-fs="d"] .fs .fs-s.him .gl{bottom:calc(var(--gb)*1vw)}
 }
+
+/* Preview (5 Dec, ?yl): the brand yellow back in place of the lime, to compare. Not live. */
+html[data-yl="1"]{--yellow:#EFFF00}
+html[data-yl="1"] .rowc a:nth-child(6){--c:#EFFF00;--c2:#EFFF00}
