@@ -2291,3 +2291,54 @@ html[data-cl] .bs-in>.pill{margin-top:1.9vw!important}
   html[data-sm][data-who="him"] body[data-fs="d"] .fs{height:calc(var(--sh)*1vw)}
   html[data-sm] body[data-fs="d"] .fs .fs-s.him .gl{bottom:calc(var(--gb)*1vw)}
 }
+/* Hair film block (preview, 5 Dec): shown only with html[data-hf]. --p runs 0→1 over the scroll of the block. */
+.hf{display:none;position:relative;height:300vh;background:#F5F5F3;color:var(--ink);--p:0}
+html[data-hf] .hf{display:block}
+.hf-s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.hf-t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 5vw}
+.hf-h{margin:1.6vw 0 0;font-family:var(--breit);font-weight:400;font-size:6.4vw;line-height:1.04;letter-spacing:-.025em}
+.hf-h em{font-style:normal;display:inline-block;padding:0 .42em .08em;margin:0 .04em;border:1.5px solid currentColor;border-radius:50%;font-family:var(--body);letter-spacing:-.03em}
+.hf-p{margin:1.6vw 0 0;font-family:var(--body);font-size:.92vw;letter-spacing:-.03em;opacity:.7}
+.hf-k{font-family:var(--mono);font-weight:300;font-size:.8vw;letter-spacing:.095em;text-transform:uppercase}
+.hf-t>.hf-k{position:absolute;left:0;right:0;bottom:2.4vw;opacity:calc(.6 - var(--p)*6)}
+.hf-v{position:absolute;inset:0;overflow:hidden;will-change:transform,clip-path}
+.hf-m{position:absolute;inset:0}
+.hf-m video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hf-ph{display:none!important}
+.hf-w{display:none}
+.hf-o{position:absolute;left:5vw;bottom:4.2vw;display:flex;flex-direction:column;align-items:flex-start;gap:1.1vw;color:#fff;--o:clamp(0,calc((var(--p) - .68)*6),1);opacity:var(--o);transform:translateY(calc((1 - var(--o))*2vw))}
+.hf-oh{margin:0;font-family:var(--breit);font-weight:400;font-size:3.3vw;line-height:1.08;letter-spacing:-.02em}
+.hf-o .pill{margin-top:.6vw;background:#fff;border-color:#fff;color:var(--ink)}
+.hf-v::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(to top,rgba(0,0,0,.42),transparent);opacity:var(--o,0);pointer-events:none}
+.hf-v{--o:clamp(0,calc((var(--p) - .68)*6),1)}
+.hf-o{z-index:2}
+/* 1 · a sheet that climbs and covers the page; the words sink back a little */
+html[data-hf="1"] .hf-v{--a:clamp(0,calc(var(--p)/.62),1);transform:translateY(calc((1 - var(--a))*100%));border-radius:calc((1 - var(--a))*3.2vw) calc((1 - var(--a))*3.2vw) 0 0}
+html[data-hf="1"] .hf-t{--a:clamp(0,calc(var(--p)/.62),1);transform:scale(calc(1 - var(--a)*.08));opacity:calc(1 - var(--a)*.5)}
+/* 2 · a small window rises to the middle, then opens to the whole screen */
+html[data-hf="2"] .hf-v{--a:clamp(0,calc(var(--p)/.34),1);--b:clamp(0,calc((var(--p) - .3)/.36),1);transform:translateY(calc((1 - var(--a))*82%));clip-path:inset(calc((1 - var(--b))*24%) calc((1 - var(--b))*33%) calc((1 - var(--b))*24%) calc((1 - var(--b))*33%) round calc((1 - var(--b))*2.4vw))}
+html[data-hf="2"] .hf-m{transform:scale(calc(1.18 - var(--b)*.18))}
+html[data-hf="2"] .hf-t{--b:clamp(0,calc((var(--p) - .3)/.36),1);opacity:calc(1 - var(--b))}
+/* 3 · the film rises behind the words; the words turn white where it passes */
+html[data-hf="3"] .hf-v{--a:clamp(0,calc(var(--p)/.62),1);clip-path:inset(calc((1 - var(--a))*100%) 0 0 0)}
+html[data-hf="3"] .hf-m{transform:translateY(calc((1 - var(--a))*14%)) scale(1.02)}
+html[data-hf="3"] .hf-w{display:flex;position:absolute;inset:0;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 5vw;color:#fff;z-index:1}
+html[data-hf="3"] .hf-w .bs-tag{color:var(--ink)}html[data-hf="3"] .hf-w .hf-p{opacity:.9}
+html[data-hf="3"] .hf-oh{display:none}
+html[data-hf="3"] .hf-o{left:0;right:0;align-items:center}
+html[data-hf="3"] .hf-m::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.18)}
+@media (max-width:760px){
+  .hf{height:280vh}
+  .hf-t{padding:0 20px}
+  .hf-h{margin-top:18px;font-size:46px}
+  .hf-p{margin-top:16px;font-size:15px}
+  .hf-k{font-size:11px}
+  .hf-t>.hf-k{bottom:26px}
+  .hf-d{display:none!important}.hf-ph{display:block!important}
+  .hf-o{left:20px;right:20px;bottom:34px;gap:12px}
+  .hf-oh{font-size:34px}
+  .hf-o .pill{margin-top:6px;width:190px;height:50px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+  html[data-hf="1"] .hf-v{border-radius:calc((1 - var(--a))*26px) calc((1 - var(--a))*26px) 0 0}
+  html[data-hf="2"] .hf-v{clip-path:inset(calc((1 - var(--b))*27%) calc((1 - var(--b))*16%) calc((1 - var(--b))*27%) calc((1 - var(--b))*16%) round calc((1 - var(--b))*22px))}
+  html[data-hf="3"] .hf-w{padding:0 20px}
+}
