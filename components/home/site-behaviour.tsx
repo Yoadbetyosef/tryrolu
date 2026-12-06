@@ -336,7 +336,7 @@ function gbBar() {
   opts.forEach(([id, n]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.addEventListener("click", () => set(id)); bar.appendChild(b); });
   document.body.appendChild(bar);
   const m = /[?&]gb=([12])/.exec(location.search);
-  set(m ? m[1] : "1");
+  set(m ? m[1] : "2");
 }
 
 function wlBar() {

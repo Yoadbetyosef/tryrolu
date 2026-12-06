@@ -2444,3 +2444,12 @@ html[data-hd="1"] .hd-g.gl1{display:flex;justify-content:center;gap:1vw;position
 @media (min-width:761px){
   html[data-gb] .hd{background:linear-gradient(to bottom,#F9F6EA 0,var(--hdtop,#f6f0e4) 32.54vw)}
 }
+/* 6 Dec (blend preview): every block is a rounded shape that ends in its own colour — nothing of the block's colour is left
+   outside its rounded corners. Sex: the gradient stops where the photo starts, so the corners under the photo show the grey of
+   the note below. Weight loss: the cream header is a rounded shape on that grey, and the corners under its photo show the cream that follows. */
+@media (min-width:761px){
+  html[data-gb]:not([data-who="him"]) #sex .bs-in{background:linear-gradient(to bottom,#F9F6EA 0,rgba(249,246,234,0) 31.74vw) 0 0/100% 31.8vw no-repeat,linear-gradient(to right,#e3eac0 0%,#e1e8bf 10%,#e1e7be 20%,#e0e7b9 30%,#dae4b8 50%,#d8e2b1 60%,#d4deab 70%,#d0daa8 80%,#ccd6a2 90%,#ccd6a3 100%) 0 0/100% 31.8vw no-repeat,#F5F5F3}
+  html[data-gb] #wl{position:relative;background:linear-gradient(to bottom,#F5F5F3 0,#F5F5F3 8vw,#F9F6EA 8vw)}
+  html[data-gb] #wl::before{content:"";position:absolute;left:0;right:0;top:0;height:27.4vw;border-radius:3.2vw 3.2vw 0 0;background:linear-gradient(to bottom,#F9F6EA,#fdf6e9)}
+  html[data-gb] #wl>*{position:relative;z-index:1}
+}
