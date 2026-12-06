@@ -2478,3 +2478,28 @@ html[data-hd="1"] .hd-g.gl1{display:flex;justify-content:center;gap:1vw;position
   html[data-gb] #sex .fs .fs-s picture img{-webkit-mask-image:none;mask-image:none}
   html[data-gb] #sex .fs{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 3.4vw);mask-image:linear-gradient(to bottom,transparent 0,#000 3.4vw)}
 }
+/* 6 Dec (blend preview): the strip between the sex block and the weight-loss block. Even space above and below the small note,
+   and its colour is one value (--gapc): grey as today, white (html[data-gg="w"]) or the next block's cream (html[data-gg="c"]). */
+.hvb.gg{bottom:70px}
+html{--gapc:#F5F5F3}
+html[data-gg="w"]{--gapc:#fff}
+html[data-gg="c"]{--gapc:#F9F6EA}
+@media (min-width:761px){
+  html[data-gb] #sex .bs-in,html[data-gb]:not([data-who="him"]) #sex .bs-in{background:linear-gradient(to bottom,#F9F6EA 0,rgba(249,246,234,0) var(--gbs,31.8vw)) 0 0/100% calc(var(--gbs,31.8vw) + 4vw) no-repeat,var(--st) 0 0/100% calc(var(--gbs,31.8vw) + 4vw) no-repeat,var(--gapc)}
+  html[data-gb] #sex{background:var(--gapc)}
+  html[data-gb] #wl{background:linear-gradient(to bottom,var(--gapc) 0,var(--gapc) 8vw,#F9F6EA 8vw)}
+  html[data-gb][data-pk] #sex .pk-fn{margin-top:3.2vw!important;margin-bottom:3.2vw!important}
+}
+.hvb.gg{top:auto;bottom:70px}
+@media (min-width:761px){
+  html[data-gb] .fs-w{background:var(--gapc)!important;padding-top:3.2vw!important;padding-bottom:3.2vw!important}
+  html[data-gb][data-pk] .fs-w .pk-fn{margin-top:0!important;margin-bottom:0!important}
+}
+@media (min-width:761px){
+  html[data-gb][data-pk] body[data-fs] .fs-w.fs-w,html[data-gb] body .fs-w.fs-w{background:var(--gapc)!important;padding:3.2vw 0!important;height:auto!important}
+}
+/* 6 Dec: the sex photo's top is no longer melted into the header (he did not like the soft edge); the top of her hair is
+   completed by a separate piece placed above the photo instead (see .fs::before below when it is added). */
+@media (min-width:761px){
+  html[data-gb] #sex .fs{-webkit-mask-image:none;mask-image:none}
+}

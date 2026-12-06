@@ -342,9 +342,16 @@ function gbBar() {
   const opts: [string, string][] = [["", "כמו היום (אפור)"], ["1", "1 גרדיאנט עד התמונה"], ["2", "2 גרדיאנט + פחות כיתוב"]];
   const bar = document.createElement("div");
   bar.className = "hvb icb";
-  const set = (id: string) => { if (id) root.dataset.gb = id; else delete root.dataset.gb; Array.from(bar.children).forEach((b, k) => b.setAttribute("aria-pressed", String(opts[k][0] === id))); };
+  const set = (id: string) => { if (id) root.dataset.gb = id; else delete root.dataset.gb; Array.from(bar.children).forEach((b, k) => b.setAttribute("aria-pressed", String(opts[k][0] === id))); window.setTimeout(fit, 50); };
   opts.forEach(([id, n]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.addEventListener("click", () => set(id)); bar.appendChild(b); });
+  // the strip between the blocks (where the small note sits): grey as today, white, or the cream of the next block
+  const gaps: [string, string][] = [["", "רווח: אפור"], ["w", "רווח: לבן"], ["c", "רווח: קרם"]];
+  const gbtn: HTMLButtonElement[] = [];
+  const setG = (id: string) => { if (id) root.dataset.gg = id; else delete root.dataset.gg; gbtn.forEach((b, k) => b.setAttribute("aria-pressed", String(gaps[k][0] === id))); };
   document.body.appendChild(bar);
+  const bar2 = document.createElement("div"); bar2.className = "hvb icb gg";
+  gaps.forEach(([id, n]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.addEventListener("click", () => setG(id)); bar2.appendChild(b); gbtn.push(b); });
+  document.body.appendChild(bar2); setG("");
   const m = /[?&]gb=([12])/.exec(location.search);
   set(m ? m[1] : "2");
 }
