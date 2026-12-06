@@ -328,6 +328,77 @@ function hdStudio() {
   setD(m ? m[1] : "2");
 }
 
+
+// Frost preview (?fz, 6 Dec): a frosty-ice layer on the backgrounds of the blocks (the header gradients that run into the photos).
+// It sits behind the words and stops before each photo starts — nothing is laid over the photos. Every layer has its own slider.
+type FzK = "fa" | "fg" | "fc" | "fs" | "fm" | "fb" | "bx" | "by" | "fh" | "sa" | "ft" | "fd" | "fv";
+const FZ_SL: [FzK, string, number, number, number][] = [
+  ["fa", "עוצמה כללית", 0, 1, 0.01], ["fg", "גרעיניות", 0, 1, 0.01], ["fc", "פתיתי כפור", 0, 1, 0.01], ["fs", "קווי קרח", 0, 1, 0.01],
+  ["fm", "ערפל חלבי", 0, 1, 0.01], ["fb", "הילת קרח", 0, 1, 0.01], ["bx", "הילה: ימינה/שמאלה", 0, 100, 1], ["by", "הילה: למעלה/למטה", 0, 100, 1],
+  ["fh", "ברק", 0, 1, 0.01], ["sa", "זווית הברק", 0, 180, 1], ["ft", "גוון קר (תכלת)", 0, 1, 0.01], ["fd", "דעיכה לפני התמונה", 0, 60, 1], ["fv", "תנועה עדינה", 0, 1, 1],
+];
+const FZ_P: [string, string, Record<FzK, number>][] = [
+  ["0", "כמו היום", { fa: 0, fg: 0, fc: 0, fs: 0, fm: 0, fb: 0, bx: 22, by: 25, fh: 0, sa: 115, ft: 0, fd: 25, fv: 0 }],
+  ["1", "כפור עדין", { fa: 1, fg: 0.35, fc: 0.3, fs: 0, fm: 0.25, fb: 0.35, bx: 22, by: 25, fh: 0.15, sa: 115, ft: 0.1, fd: 25, fv: 0 }],
+  ["2", "קרח", { fa: 1, fg: 0.3, fc: 0.55, fs: 0.25, fm: 0.2, fb: 0.5, bx: 78, by: 20, fh: 0.35, sa: 120, ft: 0.3, fd: 25, fv: 0 }],
+  ["3", "חלבי", { fa: 1, fg: 0.2, fc: 0.15, fs: 0, fm: 0.6, fb: 0.6, bx: 30, by: 30, fh: 0.1, sa: 100, ft: 0.15, fd: 30, fv: 0 }],
+  ["4", "נצנוץ", { fa: 1, fg: 0.25, fc: 0.85, fs: 0.15, fm: 0.15, fb: 0.3, bx: 70, by: 35, fh: 0.45, sa: 135, ft: 0.2, fd: 20, fv: 1 }],
+];
+function fzInject() {
+  const doc = document;
+  const add = (host: Element | null, ref: string, from: Element | null, pseudo: string | null) => {
+    if (!host || host.querySelector(":scope>.fz")) return;
+    const d = doc.createElement("div"); d.className = "fz"; d.dataset.ref = ref; d.setAttribute("aria-hidden", "true");
+    d.innerHTML = "<i class='m'></i><i class='b'></i><i class='t'></i><i class='s'></i><i class='c'></i><i class='h'></i><i class='g'></i>";
+    host.insertBefore(d, host.firstChild);
+    (d as HTMLElement & { _src?: [Element | null, string | null] })._src = [from, pseudo];
+  };
+  add(doc.querySelector("#sex .bs-in"), "sex", doc.querySelector("#sex .bs-in"), null);
+  add(doc.querySelector("#wl"), "wl", doc.querySelector("#wl"), "::before");
+  add(doc.querySelector(".hd"), "hd", doc.querySelector(".hd"), "::before");
+  const fit = () => {
+    const root = doc.documentElement, cs = getComputedStyle(root);
+    doc.querySelectorAll<HTMLElement & { _src?: [Element | null, string | null] }>(".fz").forEach((d) => {
+      const [el, ps] = d._src || [null, null]; if (!el) return;
+      if (!ps) { d.style.top = "0px"; d.style.height = cs.getPropertyValue("--gbs").trim() || "400px"; d.style.borderRadius = getComputedStyle(el).borderRadius; return; }
+      const b = getComputedStyle(el, ps); d.style.top = b.top; d.style.height = b.height; d.style.borderRadius = b.borderRadius;
+    });
+  };
+  fit(); window.addEventListener("resize", fit); window.setTimeout(fit, 700); window.setTimeout(fit, 2600);
+  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(fit);
+}
+function fzSet(v: Partial<Record<FzK, number>>) {
+  const root = document.documentElement;
+  (Object.keys(v) as FzK[]).forEach((k) => {
+    const n = v[k] as number;
+    if (k === "fv") { if (n) root.dataset.fv = "1"; else delete root.dataset.fv; return; }
+    root.style.setProperty("--" + k, k === "bx" || k === "by" ? n + "%" : k === "sa" ? n + "deg" : k === "fd" ? n + "%" : String(n));
+  });
+}
+// builds the panel inside `host` (this page's body, or the phone-preview page around the iframe) and drives this page
+function fzPanel(host: HTMLElement) {
+  const root = document.documentElement; root.dataset.fz = "1"; fzInject();
+  const cur: Record<FzK, number> = { ...FZ_P[2][2] };
+  const hd = host.ownerDocument;
+  const pn = hd.createElement("div");
+  pn.className = "pst fzp";
+  pn.innerHTML = '<div class="pst-h"><span>קרח פרוסטי על הרקעים</span><span class="mn">–</span></div>'
+    + '<h6>סגנונות מוכנים</h6><div class="pst-b">' + FZ_P.map((p) => '<button type="button" data-p="' + p[0] + '">' + p[1] + '</button>').join("") + '</div>'
+    + '<h6>כוונון</h6>' + FZ_SL.map(([k, n, a, b, st]) => '<label><span>' + n + '</span><input type="range" data-k="' + k + '" min="' + a + '" max="' + b + '" step="' + st + '"><output></output></label>').join("")
+    + '<h6>להשוואה</h6><div class="pst-b"><button type="button" class="tw">בלי / עם</button><button type="button" class="cp">העתק ערכים</button></div>'
+    + '<p>השכבה יושבת רק על הרקע של הכותרות ונעלמת לפני שהתמונה מתחילה. על התמונות עצמן לא נוגעים.</p>';
+  const ins = Array.from(pn.querySelectorAll<HTMLInputElement>("input"));
+  const show = () => { ins.forEach((i) => { const k = i.dataset.k as FzK; i.value = String(cur[k]); (i.nextElementSibling as HTMLElement).textContent = String(cur[k]); }); fzSet(cur); };
+  ins.forEach((i) => i.addEventListener("input", () => { cur[i.dataset.k as FzK] = Number(i.value); (i.nextElementSibling as HTMLElement).textContent = i.value; fzSet(cur); pn.querySelectorAll("[data-p]").forEach((b) => b.setAttribute("aria-pressed", "false")); }));
+  pn.querySelectorAll<HTMLElement>("[data-p]").forEach((b) => b.addEventListener("click", () => { const p = FZ_P.find((x) => x[0] === b.dataset.p); if (!p) return; Object.assign(cur, p[2]); show(); pn.querySelectorAll("[data-p]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); }));
+  const tw = pn.querySelector<HTMLElement>(".tw"); tw?.addEventListener("click", () => { const off = root.dataset.fz === "1"; root.dataset.fz = off ? "0" : "1"; tw.setAttribute("aria-pressed", String(off)); });
+  pn.querySelector<HTMLElement>(".cp")?.addEventListener("click", (e) => { const t = JSON.stringify(cur); try { navigator.clipboard.writeText(t); } catch { /* */ } (e.target as HTMLElement).textContent = "הועתק"; });
+  pn.querySelector(".pst-h")?.addEventListener("click", () => pn.classList.toggle("min"));
+  host.appendChild(pn);
+  pn.querySelector<HTMLElement>('[data-p="2"]')?.setAttribute("aria-pressed", "true");
+  show();
+}
+
 // Blend preview (?gb, 6 Dec): the header of each block sits on a gradient that runs into its photo, instead of the grey panel.
 let gbFitOn = false;
 function gbFit() {
@@ -882,6 +953,8 @@ export function SiteBehaviour() {
     // 6 Dec, live: headers on the gradient with fewer words (2), the hair block (1), white strip between the blocks
     { const root = document.documentElement; root.dataset.gb = "2"; root.dataset.hd = "1"; root.dataset.gg = "w"; gbFit(); }
     if (/[?&]gb/.test(location.search) && window.self === window.top) gbBar();
+    (window as unknown as { roluFzPanel?: (h: HTMLElement) => void }).roluFzPanel = fzPanel;
+    if (/[?&]fz/.test(location.search) && window.self === window.top) fzPanel(document.body);
     if (/[?&]hd/.test(location.search) && window.self === window.top) hdStudio();
     if (/[?&]df/.test(location.search) && window.self === window.top) dfBar();
     if (/[?&]cl/.test(location.search) && window.self === window.top) window.setTimeout(clBar, 0);

@@ -2604,3 +2604,32 @@ html[data-gg="c"]{--gapc:#F9F6EA}
 .hd-g .pk-ph img{position:static!important;margin:0 auto!important;transform:none;flex:none}
 html[data-hd="1"] .hd-dt{display:none!important}
 @media (max-width:760px){html[data-hd="1"] .hd-g.gl1{bottom:14px}}
+
+/* 6 Dec — frost preview (?fz): a frosty-ice layer on the block backgrounds (the header gradients), behind the words, fading out
+   before each photo starts. Off unless html[data-fz="1"]. Layers: m milky clouds, b ice glow, t cool tint, s ice lines,
+   c frost specks, h sheen, g grain — each with its own opacity variable. */
+.fz{display:none}
+html[data-fz="1"] .fz{display:block;position:absolute;left:0;right:0;top:0;height:400px;pointer-events:none;z-index:0;overflow:hidden;opacity:var(--fa,1);
+  -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - var(--fd,25%)),transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - var(--fd,25%)),transparent 100%)}
+html[data-fz="1"] #sex .bs-in{position:relative}
+html[data-fz="1"] #sex .bs-in>*:not(.fz){position:relative;z-index:1}
+html[data-fz="1"] #sex .bs-in>.fs{z-index:1}
+.fz i{position:absolute;inset:0;display:block}
+.fz .m{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0075' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 2.2 -.95'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/900px 900px;opacity:var(--fm,0)}
+.fz .b{inset:-20%;background:radial-gradient(closest-side at var(--bx,22%) var(--by,25%),rgba(255,255,255,.95),rgba(255,255,255,0)),radial-gradient(closest-side at calc(100% - var(--bx,22%)) calc(var(--by,25%) + 30%),rgba(188,216,243,.9),rgba(188,216,243,0));background-size:70% 90%,60% 80%;background-repeat:no-repeat;background-position:var(--bx,22%) var(--by,25%),calc(100% - var(--bx,22%)) calc(var(--by,25%) + 30%);filter:blur(30px);opacity:var(--fb,0)}
+.fz .t{background:linear-gradient(to bottom,rgba(188,216,243,.85),rgba(188,216,243,.35));mix-blend-mode:soft-light;opacity:var(--ft,0)}
+.fz .s{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .42' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 5 -3.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/520px 520px;opacity:var(--fs,0)}
+.fz .c{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.62' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 11 -7.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/260px 260px;opacity:var(--fc,0)}
+.fz .h{background:linear-gradient(var(--sa,115deg),rgba(255,255,255,0) 28%,rgba(255,255,255,.75) 44%,rgba(255,255,255,0) 52%,rgba(255,255,255,0) 62%,rgba(255,255,255,.4) 68%,rgba(255,255,255,0) 74%);opacity:var(--fh,0)}
+.fz .g{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/260px 260px;mix-blend-mode:overlay;opacity:var(--fg,0)}
+html[data-fv="1"] .fz .h{animation:fzsh 9s ease-in-out infinite alternate}
+html[data-fv="1"] .fz .c{animation:fztw 4.5s ease-in-out infinite alternate}
+html[data-fv="1"] .fz .b{animation:fzbl 14s ease-in-out infinite alternate}
+@keyframes fzsh{from{transform:translateX(-18%)}to{transform:translateX(18%)}}
+@keyframes fztw{from{filter:brightness(1)}to{filter:brightness(1.35)}}
+@keyframes fzbl{from{transform:translate(-3%,-2%)}to{transform:translate(3%,3%)}}
+@media (prefers-reduced-motion:reduce){html[data-fv="1"] .fz i{animation:none!important}}
+.fzp .mn{opacity:.6}
+.fzp label{grid-template-columns:104px 1fr 34px}
+html[data-fz] #wl>.fz,html[data-fz] .hd>.fz,html[data-fz] #sex .bs-in>.fz{position:absolute;z-index:0}
+.phs .fzp{position:static;width:auto;max-height:none;margin-top:10px;box-shadow:none}
