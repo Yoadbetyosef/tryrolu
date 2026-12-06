@@ -12,6 +12,22 @@ const PRODUCTS: [string, boolean, string, string, string][] = [
   ["pill-ov-blue-1.webp", false, "Finasteride", "Finasteride", "A daily tablet to help slow hair loss."],
   ["pill-ov-gold-1.webp", false, "Oral Minoxidil", "Minoxidil", "A daily tablet to help regrow thicker, fuller hair."],
 ];
+function Cards({ cls }: { cls: string }) {
+  return (
+    <div className={cls}>
+        {PRODUCTS.map(([img, best, name, inside, text]) => (
+          <article className={"pk-c"} key={name}>
+            <span className={"pk-ph"}><img src={"/assets/img/" + img} alt={""} loading={"lazy"} /></span>
+            <span className={"pk-tags"}>{best ? <i className={"hd-bs"}>{"Best seller"}</i> : null}<i>{"Rx"}</i><i>{"Daily"}</i></span>
+            <h3 className={"pk-n"}>{name}</h3>
+            <p className={"pk-i"}>{inside}</p>
+            <p className={"pk-d"}>{text}</p>
+            <a className={"pill"} href={"https://tryrolu.com/intake"}>{"Get started"}</a>
+          </article>
+        ))}
+      </div>
+  );
+}
 export function HairDuo() {
   const [who, setWho] = useState<"her" | "him">("her");
   return (
@@ -30,29 +46,22 @@ export function HairDuo() {
         </div>
       </div>
       <div className={"hd-f"}>
-        <img className={"w"} src={"/assets/img/hair-duo-2.webp"} alt={"Two women in a pink room, one with long curls blown by a red hair dryer, the other laughing in sunglasses"} loading={"lazy"} decoding={"async"} />
-        <img className={"m"} src={"/assets/img/hair-him-sky-1.webp"} alt={"A man with curly hair laughing, a yellow Rolu tablet between his teeth"} loading={"lazy"} decoding={"async"} />
+        <div className={"hd-pi"}>
+          <img className={"w"} src={"/assets/img/hair-duo-2.webp"} alt={"Two women in a pink room, one with long curls blown by a red hair dryer, the other laughing in sunglasses"} loading={"lazy"} decoding={"async"} />
+          <img className={"m"} src={"/assets/img/hair-him-sky-1.webp"} alt={"A man with curly hair laughing, a yellow Rolu tablet between his teeth"} loading={"lazy"} decoding={"async"} />
+          <span className={"hd-mx"} aria-hidden={"true"}></span>
+        </div>
         <div className={"hd-w"}>
           <p className={"hd-k"}>{"Rx only · For her and for him"}</p>
           <strong className={"hd-b"}>{"More hair."}<br />{"More you."}</strong>
         </div>
+        <Cards cls={"hd-g gl1"} />
       </div>
       <div className={"hd-c"}>
         <a className={"hd-cd w"} href={"https://tryrolu.com/intake"}><img src={"/assets/img/hair-duo-2.webp"} alt={""} loading={"lazy"} decoding={"async"} /><span className={"hd-cl"}><i className={"hd-k"}>{"Hair regrowth"}</i><b className={"hd-cn"}>{"For her"}</b></span><span className={"hd-go"} aria-hidden={"true"}></span></a>
         <a className={"hd-cd m"} href={"https://tryrolu.com/intake"}><img src={"/assets/img/hair-him-sky-1.webp"} alt={""} loading={"lazy"} decoding={"async"} /><span className={"hd-cl"}><i className={"hd-k"}>{"Hair regrowth"}</i><b className={"hd-cn"}>{"For him"}</b></span><span className={"hd-go"} aria-hidden={"true"}></span></a>
       </div>
-      <div className={"hd-g"}>
-        {PRODUCTS.map(([img, best, name, inside, text]) => (
-          <article className={"pk-c"} key={name}>
-            <span className={"pk-ph"}><img src={"/assets/img/" + img} alt={""} loading={"lazy"} /></span>
-            <span className={"pk-tags"}>{best ? <i className={"hd-bs"}>{"Best seller"}</i> : null}<i>{"Rx"}</i><i>{"Daily"}</i></span>
-            <h3 className={"pk-n"}>{name}</h3>
-            <p className={"pk-i"}>{inside}</p>
-            <p className={"pk-d"}>{text}</p>
-            <a className={"pill"} href={"https://tryrolu.com/intake"}>{"Get started"}</a>
-          </article>
-        ))}
-      </div>
+      <Cards cls={"hd-g lo"} />
     </section>
   );
 }

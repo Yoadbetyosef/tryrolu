@@ -2377,3 +2377,40 @@ html[data-hd="2"] .hd-cd{background:#F0C3CF}
   html[data-hd="2"] .hd-f{border-radius:26px}
 }
 .hd-cd.w .hd-cl{color:#fff}
+/* 6 Dec, design 1: values he set (zoom 1.35 · 50 · 30 · height 57.75); the frame grows 12.6vw below the photo's own edge
+   (--ex) so the site's see-through cards can sit there. Her photo simply continues (it has that much left below);
+   his continues with an AI strip (.hd-mx). The photos keep their size and place: they are laid out against the 57.75 box (.hd-pi). */
+.hd{--fh:57.75;--ex:0}
+html[data-hd="1"] .hd{--ex:12.6}
+.hd-f{height:calc((var(--fh) + var(--ex))*1vw)}
+.hd-pi{position:absolute;left:0;right:0;top:0;height:calc(var(--fh)*1vw)}
+.hd-mx{display:none}
+.hd-g.gl1{display:none}
+html[data-hd="1"] .hd-g.lo{display:none}
+html[data-hd="1"] .hd-g.gl1{display:flex;justify-content:center;gap:1vw;position:absolute;z-index:3;left:0;right:0;bottom:1.5vw;padding:0}
+.hd-g.gl1 .pk-c{flex:0 0 19vw;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);border-radius:1.6vw;padding:1.1vw 1.1vw 1.2vw;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.hd-g.gl1 .pk-ph{background:rgba(255,255,255,.22);border-radius:1.1vw;aspect-ratio:1/.5}
+.hd-g.gl1 .pk-ph img{width:auto;height:5.2vw}
+.hd-g.gl1 .pk-tags{margin-top:.9vw}
+.hd-g.gl1 .pk-tags i{border-color:rgba(255,255,255,.6)}
+.hd-g.gl1 .pk-tags i.hd-bs{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+.hd-g.gl1 .pk-n{margin-top:.9vw}
+.hd-g.gl1 :is(.pk-i,.pk-d){display:none}
+.hd-g.gl1 .pk-c .pill{margin-top:1.1vw!important;background:#fff;border-color:#fff;color:var(--ink)}
+@media (max-width:760px){
+  html[data-hd="1"] .hd{--ex:0}
+  html[data-hd="1"] .hd-g.gl1{justify-content:flex-start;left:14px;right:0;bottom:14px;gap:10px;padding:0 14px 0 0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .hd-g.gl1::-webkit-scrollbar{display:none}
+  .hd-g.gl1 .pk-c{flex:0 0 257px;border-radius:18px;padding:12px;scroll-snap-align:start}
+  .hd-g.gl1 .pk-ph{border-radius:12px}.hd-g.gl1 .pk-ph img{height:69px}
+  .hd-g.gl1 .pk-tags,.hd-g.gl1 .pk-n{margin-top:12px}
+  .hd-g.gl1 .pk-c .pill{margin-top:16px!important}
+}
+/* his photo carries on below its own edge (AI continuation, a separate file under the photo; the photo itself is untouched).
+   Placed for the values he set (height 57.75, zoom 1): strip = photo rows 2124–2640 at 100vw / 3520. Computers only. */
+@media (min-width:761px){
+  html[data-hd="1"] .hd-mx{display:block;position:absolute;left:0;top:56.034vw;width:100vw;height:14.659vw;background:url(/assets/img/hair-him-sky-ext-1.jpg) 0 0/100% 100% no-repeat;opacity:0;transition:opacity .5s}
+  html[data-hd="1"] .hd[data-who="him"] .hd-mx{opacity:1}
+}
+.hd[data-who="him"] .hd-w{color:var(--ink)}
+@media (max-width:760px){.hd{--fh:150}}
