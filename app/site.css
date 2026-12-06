@@ -2595,3 +2595,7 @@ html[data-gg="c"]{--gapc:#F9F6EA}
   .hd-dt button{appearance:none;border:0;padding:0;width:8px;height:8px;border-radius:99px;background:rgba(36,36,36,.25);cursor:pointer;transition:width .35s cubic-bezier(.2,.8,.2,1),background .3s}
   .hd-dt button.on{width:24px;background:var(--ink)}
 }
+/* 6 Dec, phones: a finger on a row of cards can still move the page up and down. A row that scrolls sideways also became a
+   vertical scroller of its own (overflow-y follows overflow-x), so an up/down drag that started on a card was kept by the row.
+   The rows scroll sideways only now, and the up/down part of the gesture goes to the page. */
+.hd-g,.gl-r,.pk.him,.wl-g,html[data-wl] .wl-g,.fs-t{overflow-y:hidden!important;overscroll-behavior-y:auto!important;touch-action:pan-x pan-y!important}
