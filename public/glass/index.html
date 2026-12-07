@@ -598,6 +598,53 @@ body[data-fl="1"] .flow .f1,body[data-fl="2"] .flow .f2,body[data-fl="3"] .flow 
  #how .f3 .ch{bottom:96px!important}
  #how .f2 .ch{bottom:auto!important;top:14px!important}
 }
+/* r15 frosted calculator, numbers in Mono */
+.calc{position:relative;display:grid;gap:14px;justify-items:start;width:100%;max-width:340px;padding:20px 20px 16px;border-radius:24px;color:var(--ink);
+ background:radial-gradient(120% 90% at 100% 0,rgba(218,233,173,.5),transparent 62%),linear-gradient(140deg,rgba(255,255,255,.6),rgba(255,255,255,.16));
+ border:1px solid rgba(255,255,255,.95);-webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);
+ box-shadow:0 22px 44px -28px rgba(40,60,90,.4),inset 0 1px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.4)}
+.calc .cl{font-family:"Mono";font-size:var(--mo);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);line-height:1}
+.calc .cn{display:flex;align-items:baseline;gap:8px;line-height:.9}
+.calc .cn b{font-family:"Mono";font-weight:300;font-size:clamp(52px,4.6vw,76px);letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.calc .cn i{font-style:normal;font-family:"Mono";font-size:var(--mo);letter-spacing:.06em;text-transform:uppercase}
+.calc .cw{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px}
+.calc .cv{font-family:"Mono";font-size:var(--mo);letter-spacing:.06em;text-transform:uppercase;line-height:1;padding:8px 12px;border-radius:99px;background:var(--g);font-variant-numeric:tabular-nums;white-space:nowrap}
+.calc input{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;margin:0;cursor:pointer}
+.calc input::-webkit-slider-runnable-track{height:3px;border-radius:9px;background:linear-gradient(90deg,var(--ink) var(--p,30%),rgba(36,36,36,.16) var(--p,30%))}
+.calc input::-moz-range-track{height:3px;border-radius:9px;background:linear-gradient(90deg,var(--ink) var(--p,30%),rgba(36,36,36,.16) var(--p,30%))}
+.calc input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9.5px;border-radius:50%;background:rgba(255,255,255,.9);border:1.5px solid var(--ink);box-shadow:0 3px 8px rgba(36,36,36,.18)}
+.calc input::-moz-range-thumb{width:19px;height:19px;border-radius:50%;background:#fff;border:1.5px solid var(--ink)}
+.calc small{font-size:12px;line-height:1.35;color:var(--mut)}
+/* ruler strip */
+.calc .rul{position:relative;width:100%;height:46px;overflow:hidden;cursor:grab;touch-action:pan-y;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent);mask-image:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent)}
+.calc .rul:active{cursor:grabbing}
+.calc .rul::before{content:"";position:absolute;left:50%;top:0;height:30px;width:12px;margin-left:-6px;border-radius:99px;background:var(--g)}
+.calc .st{position:absolute;left:50%;top:0;height:100%;width:2241px;background-image:linear-gradient(90deg,var(--ink) 0 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(36,36,36,.3) 0 1.5px,transparent 1.5px);background-size:40px 30px,8px 18px;background-repeat:repeat-x;background-position:-.75px 0,-.75px 6px;will-change:transform}
+.calc .st u{position:absolute;top:34px;transform:translateX(-50%);text-decoration:none;font-family:"Mono";font-size:10px;letter-spacing:.04em;color:var(--mut)}
+.calc.big .rul{height:64px}.calc.big .rul::before{height:44px}.calc.big .st{background-size:40px 44px,8px 24px;background-position:-.75px 0,-.75px 10px}.calc.big .st u{top:50px}
+.calc .hint{display:flex;width:100%;justify-content:space-between}
+/* dial of dots */
+.calc .dial{position:relative;width:100%}.calc .dial svg{display:block;width:100%;height:auto;overflow:visible}
+.calc .dial circle{fill:rgba(36,36,36,.16);transition:fill .25s}.calc .dial circle.on{fill:var(--ink)}.calc .dial circle.hd{fill:var(--g);stroke:var(--ink);stroke-width:1.5}
+.calc .dial .cn{position:absolute;left:0;right:0;bottom:0;justify-content:center}
+.calc .dial .cl{position:absolute;left:0;right:0;bottom:calc(clamp(52px,4.6vw,76px)*.9 + 10px);text-align:center}
+/* readout */
+.calc .lv{display:flex;align-items:center;gap:7px}.calc .lv::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ink);animation:lv 1.6s ease-in-out infinite}
+@keyframes lv{50%{opacity:.2}}
+.calc .seg{display:grid;grid-template-columns:repeat(28,1fr);gap:3px;width:100%;height:22px}
+.calc .seg i{border-radius:2px;background:rgba(36,36,36,.14);transition:background .2s}.calc .seg i.on{background:var(--ink)}.calc .seg i.hd{background:var(--g);box-shadow:0 0 0 1px var(--ink)}
+.calc .rows{display:grid;width:100%}.calc .rows div{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid rgba(36,36,36,.12);font-family:"Mono";font-size:var(--mo);letter-spacing:.06em;text-transform:uppercase}
+.calc .rows span{color:var(--mut)}
+.calc .br{position:absolute;width:12px;height:12px;border:0 solid var(--ink);opacity:.55}
+.calc .br:nth-of-type(1){top:10px;left:10px;border-top-width:1px;border-left-width:1px}.calc .br:nth-of-type(2){top:10px;right:10px;border-top-width:1px;border-right-width:1px}
+.calc .br:nth-of-type(3){bottom:10px;left:10px;border-bottom-width:1px;border-left-width:1px}.calc .br:nth-of-type(4){bottom:10px;right:10px;border-bottom-width:1px;border-right-width:1px}
+.calc.hud{border-radius:14px;padding:24px 24px 20px}
+/* curve */
+.calc .cvz{width:100%}.calc .cvz svg{display:block;width:100%;height:auto;overflow:visible}
+.calc .cvz text{font-family:"Mono";font-size:10px;letter-spacing:.04em;fill:var(--ink)}.calc .cvz text.m{fill:rgba(36,36,36,.55)}
+.calc .cvz .gl{stroke:rgba(36,36,36,.16);stroke-dasharray:2 4}.calc .cvz .ln{fill:none;stroke:var(--ink);stroke-width:1.5}.calc .cvz .ar{fill:url(#cg)}
+.calc .cb{display:none}.calc.wb .cb{display:flex;width:100%;justify-content:center;margin-top:4px}
+@media(max-width:760px){.calc{max-width:none}.calc.wb{padding:22px 20px 20px}}
 #bar,.phw{display:none!important}
 </style></head>
 <body>
@@ -645,10 +692,19 @@ const fol=document.getElementById("follow"),fimg=fol.querySelector("img");
 document.addEventListener("pointermove",e=>{if(!(document.body.classList.contains("motion")&&document.body.classList.contains("lab"))||e.pointerType!=="mouse"||innerWidth<761)return;const p=e.target.closest&&e.target.closest(".p");fol.style.left=e.clientX+"px";fol.style.top=e.clientY+"px";if(p){fimg.src=p.dataset.img;fol.classList.add("on")}else fol.classList.remove("on")});
 // progress
 const prog=document.getElementById("prog");addEventListener("scroll",()=>{const m=document.documentElement.scrollHeight-innerHeight;prog.style.width=(m?scrollY/m*100:0)+"%"},{passive:true});
+
+// weight-loss calculator (dial of dots): 15% of starting weight. Desktop: under the headline. Phone: after the bottles, with its own Get started.
+let calc,W=200;function place(){const m=document.querySelector("#wl .meta");if(!m)return;const ph=matchMedia("(max-width:760px)").matches,si=m.parentElement;
+ if(!calc){calc=document.createElement("div");
+  calc.innerHTML=`<div class="dial"><svg viewBox="0 0 240 128">${Array.from({length:25},(_,i)=>{const a=Math.PI-i/24*Math.PI;return`<circle cx="${(120+104*Math.cos(a)).toFixed(1)}" cy="${(120-104*Math.sin(a)).toFixed(1)}" r="${(2+i/24*3.6).toFixed(1)}"/>`}).join("")}</svg><span class="cl">You could lose</span><div class="cn"><b></b><i>lbs</i></div></div><div class="cw"><span class="cl">Starting weight</span><span class="cv"></span></div><input type="range" min="120" max="400" step="1" aria-label="Starting weight"><small>Estimate from average results in clinical studies. Individual results vary.</small><a class="btn cb" href="#">Get started</a>`;
+  const q=x=>calc.querySelector(x),inp=q("input");
+  const set=w=>{W=w=Math.max(120,Math.min(400,Math.round(w)));const f=(w-120)/280,k=Math.round(f*24);q(".cn b").textContent=Math.round(w*.15);inp.value=w;inp.style.setProperty("--p",f*100+"%");q(".cv").textContent=w+" lbs";calc.querySelectorAll("circle").forEach((c,i)=>{c.classList.toggle("on",i<k);c.classList.toggle("hd",i==k)})};
+  inp.oninput=()=>set(+inp.value);set(W);matchMedia("(max-width:760px)").addEventListener("change",place)}
+ calc.className="calc"+(ph?" wb":"");if(ph)si.append(calc);else m.insertBefore(calc,m.querySelector(":scope>div:last-of-type"))}
 // bar
 const bar=document.getElementById("bar"),ifr=document.querySelector(".phw iframe");
 function draw(){bar.innerHTML=[["1","1 · Side by side"],["2","2 · Door card"],["3","3 · One frame"]].map(([k,l])=>`<button data-fl="${k}" class="${S.fl==k?"on":""}">${l}</button>`).join("")+`<i></i><button data-v="d" class="${S.v=="d"?"on":""}">Desktop</button><button data-v="m" class="${S.v=="m"?"on":""}">Phone</button>`}
-function go(){document.body.className=(CL[S.t]||"lab")+(S.embed?" embed":"");document.body.dataset.bg=S.bg;document.body.dataset.tm=S.tm;document.body.dataset.cs=S.cs;document.body.dataset.ly=S.ly;document.body.dataset.sx=S.sx;document.body.dataset.cl=S.cl;document.body.dataset.bs="a";document.body.dataset.fl=S.fl;document.body.classList.toggle("ph",S.v=="m"&&!S.embed);if(S.v=="m"&&!S.embed)ifr.src=`?t=${S.t}&bg=${S.bg}&tm=${S.tm}&cs=${S.cs}&wk=${S.wk}&ly=${S.ly}&sx=${S.sx}&cl=${S.cl}&hl=${S.hl}&fl=${S.fl}&embed=1`;draw();}
+function go(){document.body.className=(CL[S.t]||"lab")+(S.embed?" embed":"");document.body.dataset.bg=S.bg;document.body.dataset.tm=S.tm;document.body.dataset.cs=S.cs;document.body.dataset.ly=S.ly;document.body.dataset.sx=S.sx;document.body.dataset.cl=S.cl;document.body.dataset.bs="a";document.body.dataset.fl=S.fl;place();document.body.classList.toggle("ph",S.v=="m"&&!S.embed);if(S.v=="m"&&!S.embed)ifr.src=`?t=${S.t}&bg=${S.bg}&tm=${S.tm}&cs=${S.cs}&wk=${S.wk}&ly=${S.ly}&sx=${S.sx}&cl=${S.cl}&hl=${S.hl}&fl=${S.fl}&embed=1`;draw();}
 bar.onclick=e=>{const b=e.target.closest("button");if(!b)return;Object.assign(S,b.dataset);go()};
 go();
 document.querySelectorAll(".p.no-tilt").forEach(c=>{c.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.classList.add("tl");c.style.transform=`rotateY(${(x*14).toFixed(2)}deg) rotateX(${(-y*10).toFixed(2)}deg) translateZ(8px)`});c.addEventListener("pointerleave",()=>{c.classList.remove("tl");c.style.transform=""})});
