@@ -928,7 +928,7 @@ export function SiteBehaviour() {
     { const root = document.documentElement; root.dataset.gb = "2"; root.dataset.hd = "1"; root.dataset.gg = "w"; gbFit(); }
     if (/[?&]gb/.test(location.search) && window.self === window.top) gbBar();
     // 3D glass preview: on in this preview; the panel shows on the desktop page (the phone page gets it beside the phone)
-    { const w = window as unknown as { roluG3Panel?: (h: HTMLElement) => void }; w.roluG3Panel = g3Panel; document.documentElement.dataset.g3 = "1"; g3Wire(document); if (window.self === window.top && !/[?&]nog3/.test(location.search) && !window.matchMedia("(max-width: 760px)").matches) g3Panel(document.body); }
+    { const w = window as unknown as { roluG3Panel?: (h: HTMLElement) => void }; w.roluG3Panel = g3Panel; document.documentElement.dataset.g3 = "1"; g3Wire(document); if (window.self === window.top && /[?&]g3/.test(location.search) && !window.matchMedia("(max-width: 760px)").matches) g3Panel(document.body); }
     if (/[?&]hd/.test(location.search) && window.self === window.top) hdStudio();
     if (/[?&]df/.test(location.search) && window.self === window.top) dfBar();
     if (/[?&]cl/.test(location.search) && window.self === window.top) window.setTimeout(clBar, 0);
