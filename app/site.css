@@ -2620,3 +2620,12 @@ html[data-g3="1"] :is(.wl-g .pk-c,#sex .gl .pk-c,#sex .gl .pf,.hd-g .pk-c):hover
 html[data-g3="0"] .g3l{display:none}
 .cpp{max-height:calc(100vh - 120px);overflow:auto;overscroll-behavior:contain}
 .phs .cpp{position:static;width:auto;max-height:none;margin-top:10px;box-shadow:none}
+
+/* 6 Dec — size preview: bottle / vial size inside the weight-loss cards (1 = live) */
+html[data-g3] .wl-g .pk-ph.cap img{scale:var(--g3-bt,1)}
+html[data-g3] .wl-g .pk-ph.vial img{scale:var(--g3-vl,1)}
+@media (hover:hover) and (pointer:fine) and (min-width:761px){
+html[data-g3="1"] .wl-g .pk-c:hover .pk-ph.cap img{scale:calc(var(--g3-bt,1) * 1.12)}
+html[data-g3="1"] .wl-g .pk-c:hover .pk-ph.vial img{scale:calc(var(--g3-vl,1) * 1.12)}
+}
+html[data-g3] .wl-g .pk-ph{overflow:visible!important}

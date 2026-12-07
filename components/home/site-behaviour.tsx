@@ -351,13 +351,17 @@ function g3Wire(doc: Document) {
 function g3Panel(host: HTMLElement) {
   const win = window, doc = document, root = doc.documentElement; root.dataset.g3 = "1"; g3Wire(doc);
   const ph = win.matchMedia("(max-width: 760px)").matches;
-  const cur: Record<string, number> = { sx: 1, wl: 1, hd: 1 };
+  const cur: Record<string, number> = { sx: 1, wl: 1, hd: 1, bt: 1, vl: 1 };
   const hd = host.ownerDocument;
   const pn = hd.createElement("div"); pn.className = "pst cpp";
-  pn.innerHTML = '<div class="pst-h"><span>כרטיסיות 3D זכוכית</span><span>–</span></div>'
+  pn.innerHTML = '<div class="pst-h"><span>גודל הכרטיסיות והבקבוקים</span><span>–</span></div>'
     + '<h6>אפקט</h6><div class="pst-b"><button type="button" class="e1" aria-pressed="true">3D דלוק</button><button type="button" class="e0">כבוי (כמו היום)</button></div>'
-    + '<h6>גודל הכרטיסיות (1 = הגודל באתר היום)</h6>'
-    + G3_B.map(([k, n]) => '<label><span>' + n + '</span><input type="range" data-k="' + k + '" min="0.6" max="1.2" step="0.01"><output></output></label>').join("")
+    + '<h6>הרזיה (1 = הגודל באתר היום)</h6>'
+    + '<label><span>כרטיסיה</span><input type="range" data-k="wl" min="0.6" max="1.3" step="0.01"><output></output></label>'
+    + '<label><span>בקבוק טבליות</span><input type="range" data-k="bt" min="0.5" max="1.8" step="0.01"><output></output></label>'
+    + '<label><span>בקבוקון זריקה</span><input type="range" data-k="vl" min="0.5" max="1.8" step="0.01"><output></output></label>'
+    + '<h6>שאר הכרטיסיות</h6>'
+    + G3_B.filter(([k]) => k !== "wl").map(([k, n]) => '<label><span>' + n + '</span><input type="range" data-k="' + k + '" min="0.6" max="1.3" step="0.01"><output></output></label>').join("")
     + '<div class="pst-b"><button type="button" class="rs">איפוס</button><button type="button" class="cp">העתק ערכים</button></div>'
     + '<p>' + (ph ? "בטלפון הכרטיסים נשארים כמו היום, בלי אנימציה, כדי שהגלילה תהיה חלקה. כאן רק הגודל." : "העבר את העכבר על כרטיס: הוא נוטה, יש השתקפות אור, והמוצר מתרומם.") + '</p>';
   const ins = Array.from(pn.querySelectorAll<HTMLInputElement>("input"));
@@ -367,7 +371,7 @@ function g3Panel(host: HTMLElement) {
   const b1 = pn.querySelector<HTMLElement>(".e1"), b0 = pn.querySelector<HTMLElement>(".e0");
   const fx = (on: boolean) => { root.dataset.g3 = on ? "1" : "0"; b1?.setAttribute("aria-pressed", String(on)); b0?.setAttribute("aria-pressed", String(!on)); };
   b1?.addEventListener("click", () => fx(true)); b0?.addEventListener("click", () => fx(false));
-  pn.querySelector(".rs")?.addEventListener("click", () => { cur.sx = 1; cur.wl = 1; cur.hd = 1; show(); });
+  pn.querySelector(".rs")?.addEventListener("click", () => { Object.keys(cur).forEach((k) => { cur[k] = 1; }); show(); });
   pn.querySelector<HTMLElement>(".cp")?.addEventListener("click", (e) => { try { navigator.clipboard.writeText((ph ? "phone " : "desktop ") + JSON.stringify(cur)); } catch { /* */ } (e.target as HTMLElement).textContent = "הועתק"; });
   pn.querySelector(".pst-h")?.addEventListener("click", () => pn.classList.toggle("min"));
   host.appendChild(pn); show();
@@ -928,7 +932,7 @@ export function SiteBehaviour() {
     { const root = document.documentElement; root.dataset.gb = "2"; root.dataset.hd = "1"; root.dataset.gg = "w"; gbFit(); }
     if (/[?&]gb/.test(location.search) && window.self === window.top) gbBar();
     // 3D glass preview: on in this preview; the panel shows on the desktop page (the phone page gets it beside the phone)
-    { const w = window as unknown as { roluG3Panel?: (h: HTMLElement) => void }; w.roluG3Panel = g3Panel; document.documentElement.dataset.g3 = "1"; g3Wire(document); if (window.self === window.top && /[?&]g3/.test(location.search) && !window.matchMedia("(max-width: 760px)").matches) g3Panel(document.body); }
+    { const w = window as unknown as { roluG3Panel?: (h: HTMLElement) => void }; w.roluG3Panel = g3Panel; document.documentElement.dataset.g3 = "1"; g3Wire(document); if (window.self === window.top && !/[?&]nog3/.test(location.search) && !window.matchMedia("(max-width: 760px)").matches) g3Panel(document.body); }
     if (/[?&]hd/.test(location.search) && window.self === window.top) hdStudio();
     if (/[?&]df/.test(location.search) && window.self === window.top) dfBar();
     if (/[?&]cl/.test(location.search) && window.self === window.top) window.setTimeout(clBar, 0);
