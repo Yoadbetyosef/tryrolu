@@ -314,7 +314,7 @@ const D={
 const T=[["b","Glass"]];
 const BG=[["0","Sky (now)"],["1","Fog grey"],["2","Cloud"],["3","Deeper sky"],["4","Dawn"],["5","Stone"],["6","Overcast"]];
 const CL={a:"lab",b:"glass",c:"lab motion",d:"glass motion",e:"lab glass",f:"lab glass dark motion"};
-const Q=new URLSearchParams(location.search);const S={cs:Q.get("cs")||"n",tm:Q.get("tm")||"m",bg:Q.get("bg")||"1",t:Q.get("t")||"b",v:Q.get("v")||"d",embed:Q.has("embed")};
+const Q=new URLSearchParams(location.search);const S={wk:Q.get("wk")||"mid",cs:Q.get("cs")||"n",tm:Q.get("tm")||"m",bg:Q.get("bg")||"1",t:Q.get("t")||"b",v:Q.get("v")||"d",embed:Q.has("embed")};
 if(S.embed)document.body.classList.add("embed");
 const prod=p=>`<a class="p${p.w===1?" hide":""}" data-w="${p.w??""}" data-img="${A+p.img}.webp" href="#"><span class="pi"><img src="${A+p.img}.webp" alt=""></span><b class="pn">${p.n}</b><span class="pmid">${p.i?`<span class="ping">${p.i}</span>`:""}${p.d?`<span class="pd">${p.d}</span>`:""}</span><span class="tags">${p.t.map(x=>`<i>${x}</i>`).join("")}</span><span class="pg">Get started</span></a>`;
 const sec=(id,k,n)=>`<section class="sec" id="${id}" data-who="0"><div class="sec-in"><div class="meta"><span class="stag">${k.tag}</span><h2 class="h2">${k.h}</h2><p class="tx">${k.p}</p>${k.who?`<div class="who">${k.who.map((w,i)=>`<button class="${i?"":"on"}" data-i="${i}">${w}</button>`).join("")}</div>`:""}<div><a class="btn" href="#">Get started</a></div></div><div class="media">${k.photos.map((f,i)=>`<picture class="${i?"off":""}"><source media="(max-width:760px)" srcset="${A+k.tall[i]}.webp"><img src="${A+f}.webp" alt=""></picture>`).join("")}</div><div class="plist">${k.prods.map(prod).join("")}</div></div></section>`;
@@ -356,5 +356,10 @@ document.querySelectorAll(".plist").forEach(l=>{let t,moved=false,user=false;l.a
 
 // links that go nowhere yet must not jump the page to the top
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href="#"]');if(a)e.preventDefault()});
+
+// phone: when a row of cards first comes into view, its first card wakes up once (light, black CTA, one hop)
+{const TOUCH=S.embed||matchMedia("(hover:none)").matches;if(TOUCH){const wake=l=>{const r=l.getBoundingClientRect();let best,bd=1e9;l.querySelectorAll(".p:not(.hide)").forEach(c=>{const d=Math.abs(c.getBoundingClientRect().left-r.left-20);if(d<bd){bd=d;best=c}});if(!best||best.classList.contains("act"))return;best.classList.remove("jp");void best.offsetWidth;best.classList.add("jp");if(S.tm!=="c"){document.querySelectorAll(".p.act").forEach(x=>x.classList.remove("act"));best._sw=1;best.classList.add("act")}};
+ const seen=new WeakSet();const mk=(mode)=>new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting||seen.has(en.target)||S.wk!==mode)return;seen.add(en.target);setTimeout(()=>wake(en.target),mode==="sec"?1000:250)}),mode==="mid"?{rootMargin:"-42% 0px -42% 0px"}:{threshold:.9});
+ const om=mk("mid"),os=mk("sec");document.querySelectorAll(".plist").forEach(l=>{om.observe(l);os.observe(l)})}}
 </script>
 </body></html>
