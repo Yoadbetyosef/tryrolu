@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   // Pictures, films and fonts are kept by the browser instead of being re-checked on every visit.
   // When a picture is replaced, give the new file a new name so everyone gets it straight away.
+  // Home page = the Glass design (public/glass). The previous home stays at /classic.
+  async rewrites() {
+    return { beforeFiles: [{ source: "/", destination: "/glass/index.html" }], afterFiles: [], fallback: [] };
+  },
   async headers() {
     return [
       { source: "/assets/fonts/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
