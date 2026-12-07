@@ -2605,16 +2605,18 @@ html[data-gg="c"]{--gapc:#F9F6EA}
 html[data-hd="1"] .hd-dt{display:none!important}
 @media (max-width:760px){html[data-hd="1"] .hd-g.gl1{bottom:14px}}
 
-/* 6 Dec — 3D glass cards preview: tilt + glare + product lift; size per block (1 = live) */
+/* 6 Dec — 3D glass cards preview: tilt + glare + product lift on computers only (mouse); phones keep today's cards and scroll as before. Size per block (1 = live) */
 html[data-g3] body :is(#sex .fs-s .gl,#sex .gl-r){scale:var(--g3-sx,1)!important;transform-origin:50% 100%}
 html[data-g3] body .wl-g{scale:var(--g3-wl,1)!important;transform-origin:50% 100%}
 html[data-g3] body .hd-g.gl1{scale:var(--g3-hd,1)!important;transform-origin:50% 100%}
-html[data-g3="1"] :is(.wl-g .pk-c,#sex .gl .pk-c,#sex .gl .pf,.hd-g .pk-c){transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s;will-change:transform}
+@media (hover:hover) and (pointer:fine) and (min-width:761px){
+html[data-g3="1"] :is(.wl-g .pk-c,#sex .gl .pk-c,#sex .gl .pf,.hd-g .pk-c){transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s}
 html[data-g3="1"] :is(.wl-g .pk-c,#sex .gl .pk-c,#sex .gl .pf,.hd-g .pk-c).g3-on{transition:transform .08s linear,box-shadow .4s;box-shadow:0 30px 60px -20px rgba(0,0,0,.35)}
 html[data-g3="1"] .g3l{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:5;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.34),transparent 45%);opacity:0;transition:opacity .35s}
 html[data-g3="1"] .g3-on>.g3l{opacity:1}
-html[data-g3="0"] .g3l{display:none}
 html[data-g3="1"] :is(.wl-g,#sex .gl,.hd-g) .pk-ph img{transition:translate .6s cubic-bezier(.2,.7,.2,1),scale .6s cubic-bezier(.2,.7,.2,1),rotate .6s cubic-bezier(.2,.7,.2,1),filter .6s}
-html[data-g3="1"] :is(.wl-g .pk-c,#sex .gl .pk-c,#sex .gl .pf,.hd-g .pk-c):is(:hover,:active) .pk-ph img{translate:0 -6%;scale:1.12;rotate:-4deg;filter:drop-shadow(0 22px 18px rgba(0,0,0,.28))}
-.cpp{max-height:calc(100vh - 120px);overflow:auto}
+html[data-g3="1"] :is(.wl-g .pk-c,#sex .gl .pk-c,#sex .gl .pf,.hd-g .pk-c):hover .pk-ph img{translate:0 -6%;scale:1.12;rotate:-4deg;filter:drop-shadow(0 22px 18px rgba(0,0,0,.28))}
+}
+html[data-g3="0"] .g3l{display:none}
+.cpp{max-height:calc(100vh - 120px);overflow:auto;overscroll-behavior:contain}
 .phs .cpp{position:static;width:auto;max-height:none;margin-top:10px;box-shadow:none}

@@ -337,7 +337,7 @@ let g3On = false;
 function g3Wire(doc: Document) {
   if (g3On) return; g3On = true;
   doc.addEventListener("pointermove", (e) => {
-    if (e.pointerType !== "mouse" || doc.documentElement.dataset.g3 !== "1") return;
+    if (e.pointerType !== "mouse" || e.buttons || doc.documentElement.dataset.g3 !== "1") return;
     const t = (e.target as HTMLElement).closest?.(G3_SEL) as HTMLElement | null;
     doc.querySelectorAll<HTMLElement>(".g3-on").forEach((c) => { if (c !== t) { c.classList.remove("g3-on"); c.style.transform = ""; } });
     if (!t) return;
@@ -359,7 +359,7 @@ function g3Panel(host: HTMLElement) {
     + '<h6>גודל הכרטיסיות (1 = הגודל באתר היום)</h6>'
     + G3_B.map(([k, n]) => '<label><span>' + n + '</span><input type="range" data-k="' + k + '" min="0.6" max="1.2" step="0.01"><output></output></label>').join("")
     + '<div class="pst-b"><button type="button" class="rs">איפוס</button><button type="button" class="cp">העתק ערכים</button></div>'
-    + '<p>' + (ph ? "בטלפון: המוצר מתרומם כשנוגעים בכרטיס." : "העבר את העכבר על כרטיס: הוא נוטה, יש השתקפות אור, והמוצר מתרומם.") + '</p>';
+    + '<p>' + (ph ? "בטלפון הכרטיסים נשארים כמו היום, בלי אנימציה, כדי שהגלילה תהיה חלקה. כאן רק הגודל." : "העבר את העכבר על כרטיס: הוא נוטה, יש השתקפות אור, והמוצר מתרומם.") + '</p>';
   const ins = Array.from(pn.querySelectorAll<HTMLInputElement>("input"));
   const apply = () => { Object.keys(cur).forEach((k) => root.style.setProperty("--g3-" + k, String(cur[k]))); };
   const show = () => { ins.forEach((i) => { i.value = String(cur[i.dataset.k as string]); (i.nextElementSibling as HTMLElement).textContent = i.value; }); apply(); };
@@ -928,7 +928,7 @@ export function SiteBehaviour() {
     { const root = document.documentElement; root.dataset.gb = "2"; root.dataset.hd = "1"; root.dataset.gg = "w"; gbFit(); }
     if (/[?&]gb/.test(location.search) && window.self === window.top) gbBar();
     // 3D glass preview: on in this preview; the panel shows on the desktop page (the phone page gets it beside the phone)
-    { const w = window as unknown as { roluG3Panel?: (h: HTMLElement) => void }; w.roluG3Panel = g3Panel; document.documentElement.dataset.g3 = "1"; g3Wire(document); if (window.self === window.top && !/[?&]nog3/.test(location.search)) g3Panel(document.body); }
+    { const w = window as unknown as { roluG3Panel?: (h: HTMLElement) => void }; w.roluG3Panel = g3Panel; document.documentElement.dataset.g3 = "1"; g3Wire(document); if (window.self === window.top && !/[?&]nog3/.test(location.search) && !window.matchMedia("(max-width: 760px)").matches) g3Panel(document.body); }
     if (/[?&]hd/.test(location.search) && window.self === window.top) hdStudio();
     if (/[?&]df/.test(location.search) && window.self === window.top) dfBar();
     if (/[?&]cl/.test(location.search) && window.self === window.top) window.setTimeout(clBar, 0);
