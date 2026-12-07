@@ -2622,3 +2622,24 @@ html[data-g3="0"] .g3l{display:none}
 .phs .cpp{position:static;width:auto;max-height:none;margin-top:10px;box-shadow:none}
 /* 6 Dec — no glare on the 3D cards: the tilt stays, the light spot is gone */
 html[data-g3] .g3l{display:none!important}
+
+/* 6 Dec — weight-loss size preview (data-ws): squares and bottles bigger together; text unchanged */
+body>.pst.wsp{right:auto;left:14px}
+html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"])[data-ws="b"] .wl-g .pk-ph.cap img{height:8.6vw!important}
+html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"])[data-ws="b"] .wl-g .pk-ph:not(.cap) img{height:6.6vw!important}
+@media (max-width:760px){html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"])[data-ws="b"] .wl-g .pk-ph.cap img{height:116px!important}html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"])[data-ws="b"] .wl-g .pk-ph:not(.cap) img{height:89px!important}}
+html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"])[data-ws="c"] .wl-g .pk-ph.cap img{height:10.6vw!important}
+html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"])[data-ws="c"] .wl-g .pk-ph:not(.cap) img{height:8.2vw!important}
+@media (max-width:760px){html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"])[data-ws="c"] .wl-g .pk-ph.cap img{height:140px!important}html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"])[data-ws="c"] .wl-g .pk-ph:not(.cap) img{height:107px!important}}
+html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"])[data-ws="d"] .wl-g .pk-ph.cap img{height:12.6vw!important}
+html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"])[data-ws="d"] .wl-g .pk-ph:not(.cap) img{height:9.8vw!important}
+@media (max-width:760px){html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"])[data-ws="d"] .wl-g .pk-ph.cap img{height:164px!important}html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"])[data-ws="d"] .wl-g .pk-ph:not(.cap) img{height:125px!important}}
+
+/* the square grows with the bottle so nothing is cut */
+html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"])[data-ws="b"] .wl-g .pk-ph{height:11.8vw!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important}
+@media (max-width:760px){html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"])[data-ws="b"] .wl-g .pk-ph{height:156px!important}}
+html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"])[data-ws="c"] .wl-g .pk-ph{height:13.8vw!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important}
+@media (max-width:760px){html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"])[data-ws="c"] .wl-g .pk-ph{height:180px!important}}
+html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"])[data-ws="d"] .wl-g .pk-ph{height:15.8vw!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important}
+@media (max-width:760px){html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"])[data-ws="d"] .wl-g .pk-ph{height:204px!important}}
+html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"])[data-ws] .wl-g .pk-ph img{margin:0!important;position:static!important}

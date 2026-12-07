@@ -12,7 +12,7 @@ export function PhoneStudio() {
   const g3h = useRef<HTMLDivElement>(null);
   // 3D glass round (6 Dec): the size sliders of the page inside the phone, built here beside the phone
   useEffect(() => {
-    const go = () => { let n = 0; const t = window.setInterval(() => { const w = fr.current?.contentWindow as (Window & { roluG3Panel?: (h: HTMLElement) => void }) | null; n++; if (w?.roluG3Panel && g3h.current && w.document.querySelector(".hd")) { window.clearInterval(t); g3h.current.innerHTML = ""; w.roluG3Panel(g3h.current); } else if (n > 120) window.clearInterval(t); }, 150); };
+    const go = () => { let n = 0; const t = window.setInterval(() => { const w = fr.current?.contentWindow as (Window & { roluG3Panel?: (h: HTMLElement) => void }) | null; n++; if (w?.roluG3Panel && g3h.current && w.document.querySelector(".hd")) { window.clearInterval(t); g3h.current.innerHTML = ""; (w as unknown as { roluWsPanel: (h: HTMLElement) => void }).roluWsPanel(g3h.current); } else if (n > 120) window.clearInterval(t); }, 150); };
     go(); const f = fr.current; f?.addEventListener("load", go); return () => f?.removeEventListener("load", go);
   }, []);
   const [gb, setGb] = useState("2");

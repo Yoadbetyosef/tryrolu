@@ -373,6 +373,21 @@ function g3Panel(host: HTMLElement) {
   host.appendChild(pn); show();
 }
 
+
+// Weight-loss size preview (6 Dec): 4 sizes for the product squares and the bottles in them (A = live). Text sizes stay.
+const WS_N: [string, string][] = [["a", "A · כמו היום"], ["b", "B · גדול"], ["c", "C · גדול מאוד"], ["d", "D · הכי גדול"]];
+function wsPanel(host: HTMLElement) {
+  const doc = document, win = window; const hd = host.ownerDocument;
+  const pn = hd.createElement("div"); pn.className = "pst cpp wsp";
+  pn.innerHTML = '<div class="pst-h"><span>הרזיה · גודל הכרטיסיות והמוצרים</span><span>–</span></div><div class="pst-b wsb">'
+    + WS_N.map(([k, t]) => '<button type="button" data-k="' + k + '">' + t + "</button>").join("") + "</div><p>הריבוע והבקבוקים גדלים יחד. הטקסט וה-Get started נשארים באותו גודל.</p>";
+  const set = (k: string) => { doc.documentElement.dataset.ws = k; pn.querySelectorAll<HTMLElement>(".wsb button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === k))); };
+  const jump = () => { const t = doc.querySelector<HTMLElement>(".wl-g"); if (!t) return; const y = t.getBoundingClientRect().top + win.scrollY - win.innerHeight * 0.45; const L = (win as unknown as { roluLenis?: { scrollTo: (y: number, o: object) => void } }).roluLenis; if (L) L.scrollTo(y, { immediate: true }); else win.scrollTo(0, y); };
+  pn.querySelectorAll<HTMLElement>(".wsb button").forEach((b) => b.addEventListener("click", () => { set(b.dataset.k as string); window.setTimeout(jump, 60); }));
+  pn.querySelector(".pst-h")?.addEventListener("click", () => pn.classList.toggle("min"));
+  host.appendChild(pn); set("b"); window.setTimeout(jump, 700);
+}
+
 // Blend preview (?gb, 6 Dec): the header of each block sits on a gradient that runs into its photo, instead of the grey panel.
 let gbFitOn = false;
 function gbFit() {
@@ -927,6 +942,7 @@ export function SiteBehaviour() {
     // 6 Dec, live: headers on the gradient with fewer words (2), the hair block (1), white strip between the blocks
     { const root = document.documentElement; root.dataset.gb = "2"; root.dataset.hd = "1"; root.dataset.gg = "w"; gbFit(); }
     if (/[?&]gb/.test(location.search) && window.self === window.top) gbBar();
+    { (window as unknown as { roluWsPanel?: (h: HTMLElement) => void }).roluWsPanel = wsPanel; if (window.self === window.top && !window.matchMedia("(max-width: 760px)").matches) window.setTimeout(() => wsPanel(document.body), 300); }
     // 3D glass preview: on in this preview; the panel shows on the desktop page (the phone page gets it beside the phone)
     { const w = window as unknown as { roluG3Panel?: (h: HTMLElement) => void }; w.roluG3Panel = g3Panel; document.documentElement.dataset.g3 = "1"; g3Wire(document); if (window.self === window.top && /[?&]g3/.test(location.search) && !window.matchMedia("(max-width: 760px)").matches) g3Panel(document.body); }
     if (/[?&]hd/.test(location.search) && window.self === window.top) hdStudio();
