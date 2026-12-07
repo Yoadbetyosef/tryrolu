@@ -2620,3 +2620,5 @@ html[data-g3="1"] :is(.wl-g .pk-c,#sex .gl .pk-c,#sex .gl .pf,.hd-g .pk-c):hover
 html[data-g3="0"] .g3l{display:none}
 .cpp{max-height:calc(100vh - 120px);overflow:auto;overscroll-behavior:contain}
 .phs .cpp{position:static;width:auto;max-height:none;margin-top:10px;box-shadow:none}
+/* 6 Dec — no glare on the 3D cards: the tilt stays, the light spot is gone */
+html[data-g3] .g3l{display:none!important}
