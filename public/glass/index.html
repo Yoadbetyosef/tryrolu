@@ -283,6 +283,85 @@ body.glass .who button.on{background:#E4E4E2;color:var(--ink)}
 /* phone scrolling: native momentum, one card per swipe, the page never gets caught by the row */
 @media(max-width:760px){.plist{overscroll-behavior-x:contain;scroll-padding-inline:20px;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}.plist .p{scroll-snap-stop:always}}
 body.embed .plist{overscroll-behavior-x:contain;scroll-padding-inline:20px}
+
+/* ===== round 3: layouts (computer). Same sections, same words, bigger photos ===== */
+@media(min-width:761px){
+/* shared: words in two columns under / over the photo */
+body[data-ly="2"] .meta,body[data-ly="6"] .meta{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:4vw;row-gap:18px;align-items:start}
+body[data-ly="2"] .meta>.stag,body[data-ly="6"] .meta>.stag{grid-column:1;grid-row:1}
+body[data-ly="2"] .meta>.h2,body[data-ly="6"] .meta>.h2{grid-column:1;grid-row:2/5;margin:0}
+body[data-ly="2"] .meta>.tx,body[data-ly="6"] .meta>.tx{grid-column:2;grid-row:2}
+body[data-ly="2"] .meta>.who,body[data-ly="6"] .meta>.who{grid-column:2;grid-row:3}
+body[data-ly="2"] .meta>div:last-child,body[data-ly="6"] .meta>div:last-child{grid-column:2;grid-row:4}
+/* 2 · photo first: the photo across the whole section, words under it, cards under them */
+body[data-ly="2"] .sec-in{grid-template-columns:1fr;gap:3vw}
+body[data-ly="2"] .media{order:-1;aspect-ratio:16/9}
+/* 3 · tall split: a tall photo on the left, the words on the right in the middle of it */
+body[data-ly="3"] .sec-in{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:5vw;align-items:center}
+body[data-ly="3"] .media{order:-1;aspect-ratio:4/5}
+body[data-ly="3"] .meta{padding-right:2vw}
+/* 4 · centred: words centred on top, a wide photo under them */
+body[data-ly="4"] .sec-in{grid-template-columns:1fr;gap:3vw}
+body[data-ly="4"] .meta{justify-items:center;text-align:center;max-width:760px;margin:1vw auto 0}
+body[data-ly="4"] .media{aspect-ratio:2/1}
+/* 5 · zig-zag: big photo, sides change from section to section */
+body[data-ly="5"] .sec-in{grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:4vw;align-items:end}
+body[data-ly="5"] .media{aspect-ratio:3/2}
+body[data-ly="5"] #wl .sec-in{grid-template-columns:minmax(0,9fr) minmax(0,3fr)}
+body[data-ly="5"] #wl .media{order:-1}
+/* 6 · edge to edge: the photo is the top of the section, words and cards under it */
+body[data-ly="6"] .sec-in{grid-template-columns:1fr;gap:3vw;overflow:hidden}
+body[data-ly="6"] .media{order:-1;aspect-ratio:21/9;margin:-3vw -3vw 0;border-radius:36px 36px 0 0}
+/* keep faces in frame on the wide shapes */
+body[data-ly="2"] #sex .media img,body[data-ly="4"] #sex .media img,body[data-ly="6"] #sex .media img{object-position:50% 20%}
+body[data-ly="2"] #wl .media img,body[data-ly="4"] #wl .media img,body[data-ly="6"] #wl .media img{object-position:50% 26%}
+body[data-ly="2"] #hair .media picture:first-child img,body[data-ly="4"] #hair .media picture:first-child img,body[data-ly="6"] #hair .media picture:first-child img{object-position:50% 8%}
+body[data-ly="3"] #wl .media img{object-position:50% 40%}
+body[data-ly="2"] #hair .media picture:nth-child(2) img,body[data-ly="4"] #hair .media picture:nth-child(2) img,body[data-ly="6"] #hair .media picture:nth-child(2) img{transform:none;object-position:50% 42%}
+}
+
+/* 6 · edge to edge, whole photos: no cropping, the photo keeps its own shape, the section gets longer */
+@media(min-width:761px){
+body[data-ly="6"] .media{aspect-ratio:auto!important}
+body[data-ly="6"] .media picture{position:relative;inset:auto;display:block}
+body[data-ly="6"] .media picture.off{display:none}
+body[data-ly="6"] .media picture img,body[data-ly="6"] #hair .media picture img,body[data-ly="6"] #wl .media picture img,body[data-ly="6"] #sex .media picture img{position:static;width:100%;height:auto;object-fit:contain;transform:none!important}
+}
+
+/* ===== round 4: the sex section, her bigger and the products beside her (computer) ===== */
+@media(min-width:761px){
+body:not([data-sx="0"]) #sex .sec-in{align-items:stretch}
+body:not([data-sx="0"]) #sex .media{order:0;aspect-ratio:auto;min-height:0}
+body:not([data-sx="0"]) #sex .media img{object-position:38% 30%}
+body:not([data-sx="0"]) #sex .media picture:nth-child(2) img{object-position:50% 30%}
+body:not([data-sx="0"]) #sex .plist{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0;padding:0;overscroll-behavior-x:contain}
+body:not([data-sx="0"]) #sex .plist::-webkit-scrollbar{display:none}
+body:not([data-sx="0"]) #sex .p{scroll-snap-align:start;flex:0 0 100%}
+body:not([data-sx="0"]) #sex .plist:has(.p:not(.hide)~.p:not(.hide)) .p{flex-basis:88%}
+/* 1 · beside her: words | her, tall | the product */
+body[data-sx="1"] #sex .sec-in{grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,3fr);grid-template-areas:"meta media plist";gap:2.4vw}
+body[data-sx="1"] #sex .meta{grid-area:meta;align-self:center}
+body[data-sx="1"] #sex .media{grid-area:media;aspect-ratio:4/5}
+body[data-sx="1"] #sex .plist{grid-area:plist;align-self:stretch}
+body[data-sx="1"] #sex .p{flex-basis:100%}
+/* 2 · on the photo: zig-zag, the glass card(s) sitting on the bottom right of her photo */
+body[data-sx="2"] #sex .sec-in{grid-template-columns:minmax(0,3fr) minmax(0,9fr);grid-template-areas:"meta media";align-items:end}
+body[data-sx="2"] #sex .meta{grid-area:meta}
+body[data-sx="2"] #sex .media{grid-area:media;aspect-ratio:4/3}
+body[data-sx="2"] #sex .plist{grid-area:media;align-self:end;justify-self:end;width:min(300px,30%);margin:0 22px 22px 0;z-index:2}
+/* 3 · words + cards on the right: her big on the left, words above the product on the right */
+body[data-sx="3"] #sex .sec-in{grid-template-columns:minmax(0,8fr) minmax(0,4fr);grid-template-areas:"media meta" "media plist";grid-template-rows:auto 1fr;gap:2.4vw 3vw}
+body[data-sx="3"] #sex .meta{grid-area:meta}
+body[data-sx="3"] #sex .media{grid-area:media;aspect-ratio:1/1;align-self:start;width:100%;height:auto}
+body[data-sx="3"] #sex .plist{grid-area:plist;align-self:end}
+/* 4 · half and half: her on one half, words and two products on the other */
+body[data-sx="4"] #sex .sec-in{grid-template-columns:minmax(0,6fr) minmax(0,6fr);grid-template-areas:"media meta" "media plist";grid-template-rows:auto 1fr;gap:2.4vw 3vw}
+body[data-sx="4"] #sex .meta{grid-area:meta}
+body[data-sx="4"] #sex .media{grid-area:media;aspect-ratio:5/6;align-self:start;width:100%;height:auto}
+body[data-sx="4"] #sex .plist{grid-area:plist;align-self:end}
+body[data-sx="4"] #sex .plist .p{flex-basis:calc(50% - 6px)!important}
+body[data-sx="4"] #sex .plist:has(.p:not(.hide)~.p:not(.hide)) .p{flex-basis:calc(46% - 6px)!important}
+}
 #bar,.phw{display:none!important}
 </style></head>
 <body>
@@ -314,7 +393,7 @@ const D={
 const T=[["b","Glass"]];
 const BG=[["0","Sky (now)"],["1","Fog grey"],["2","Cloud"],["3","Deeper sky"],["4","Dawn"],["5","Stone"],["6","Overcast"]];
 const CL={a:"lab",b:"glass",c:"lab motion",d:"glass motion",e:"lab glass",f:"lab glass dark motion"};
-const Q=new URLSearchParams(location.search);const S={wk:Q.get("wk")||"mid",cs:Q.get("cs")||"n",tm:Q.get("tm")||"m",bg:Q.get("bg")||"1",t:Q.get("t")||"b",v:Q.get("v")||"d",embed:Q.has("embed")};
+const Q=new URLSearchParams(location.search);const S={sx:Q.get("sx")||"3",ly:Q.get("ly")||"5",wk:Q.get("wk")||"mid",cs:Q.get("cs")||"n",tm:Q.get("tm")||"m",bg:Q.get("bg")||"1",t:Q.get("t")||"b",v:Q.get("v")||"d",embed:Q.has("embed")};
 if(S.embed)document.body.classList.add("embed");
 const prod=p=>`<a class="p${p.w===1?" hide":""}" data-w="${p.w??""}" data-img="${A+p.img}.webp" href="#"><span class="pi"><img src="${A+p.img}.webp" alt=""></span><b class="pn">${p.n}</b><span class="pmid">${p.i?`<span class="ping">${p.i}</span>`:""}${p.d?`<span class="pd">${p.d}</span>`:""}</span><span class="tags">${p.t.map(x=>`<i>${x}</i>`).join("")}</span><span class="pg">Get started</span></a>`;
 const sec=(id,k,n)=>`<section class="sec" id="${id}" data-who="0"><div class="sec-in"><div class="meta"><span class="stag">${k.tag}</span><h2 class="h2">${k.h}</h2><p class="tx">${k.p}</p>${k.who?`<div class="who">${k.who.map((w,i)=>`<button class="${i?"":"on"}" data-i="${i}">${w}</button>`).join("")}</div>`:""}<div><a class="btn" href="#">Get started</a></div></div><div class="media">${k.photos.map((f,i)=>`<picture class="${i?"off":""}"><source media="(max-width:760px)" srcset="${A+k.tall[i]}.webp"><img src="${A+f}.webp" alt=""></picture>`).join("")}</div><div class="plist">${k.prods.map(prod).join("")}</div></div></section>`;
@@ -332,8 +411,8 @@ document.addEventListener("pointermove",e=>{if(!(document.body.classList.contain
 const prog=document.getElementById("prog");addEventListener("scroll",()=>{const m=document.documentElement.scrollHeight-innerHeight;prog.style.width=(m?scrollY/m*100:0)+"%"},{passive:true});
 // bar
 const bar=document.getElementById("bar"),ifr=document.querySelector(".phw iframe");
-function draw(){bar.innerHTML=BG.map(([k,l])=>`<button data-bg="${k}" class="${S.bg==k?"on":""}">${l}</button>`).join("")+`<i></i>${[["n","Shadow now"],["s","Sit on shadow"]].map(([k,l])=>`<button data-cs="${k}" class="${S.cs==k?"on":""}">${l}</button>`).join("")}<i></i>${[["m","Like motivated"],["a","Touch"],["b","Touch + swipe"],["c","Jump only"]].map(([k,l])=>`<button data-tm="${k}" class="${S.tm==k?"on":""}">${l}</button>`).join("")}<i></i><button data-v="d" class="${S.v=="d"?"on":""}">Desktop</button><button data-v="m" class="${S.v=="m"?"on":""}">Phone</button>`}
-function go(){document.body.className=(CL[S.t]||"lab")+(S.embed?" embed":"");document.body.dataset.bg=S.bg;document.body.dataset.tm=S.tm;document.body.dataset.cs=S.cs;document.body.classList.toggle("ph",S.v=="m"&&!S.embed);if(S.v=="m"&&!S.embed)ifr.src=`?t=${S.t}&bg=${S.bg}&tm=${S.tm}&cs=${S.cs}&embed=1`;draw();}
+function draw(){bar.innerHTML=[["1","1 · Beside her"],["2","2 · On the photo"],["3","3 · Words + cards right"],["4","4 · Half and half"],["0","Zig-zag as is"]].map(([k,l])=>`<button data-sx="${k}" class="${S.sx==k?"on":""}">${l}</button>`).join("")+`<i></i><button data-v="d" class="${S.v=="d"?"on":""}">Desktop</button><button data-v="m" class="${S.v=="m"?"on":""}">Phone</button>`}
+function go(){document.body.className=(CL[S.t]||"lab")+(S.embed?" embed":"");document.body.dataset.bg=S.bg;document.body.dataset.tm=S.tm;document.body.dataset.cs=S.cs;document.body.dataset.ly=S.ly;document.body.dataset.sx=S.sx;document.body.classList.toggle("ph",S.v=="m"&&!S.embed);if(S.v=="m"&&!S.embed)ifr.src=`?t=${S.t}&bg=${S.bg}&tm=${S.tm}&cs=${S.cs}&wk=${S.wk}&ly=${S.ly}&sx=${S.sx}&embed=1`;draw();}
 bar.onclick=e=>{const b=e.target.closest("button");if(!b)return;Object.assign(S,b.dataset);go()};
 go();
 document.querySelectorAll(".p.no-tilt").forEach(c=>{c.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.classList.add("tl");c.style.transform=`rotateY(${(x*14).toFixed(2)}deg) rotateX(${(-y*10).toFixed(2)}deg) translateZ(8px)`});c.addEventListener("pointerleave",()=>{c.classList.remove("tl");c.style.transform=""})});
