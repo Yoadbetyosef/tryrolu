@@ -244,16 +244,40 @@ body.glass[data-bg="6"]{background:linear-gradient(180deg,#E9EDF1 0%,#C3CCD6 45%
  body.lab .p .pi{height:110px!important}body.lab .p .pi img{height:80px!important}
  body.glass .sec-in{padding:18px;border-radius:26px}
 }
-#bar,.phw{display:none!important}
 .pr-t img{opacity:1!important;filter:brightness(0);opacity:.85!important}
 body.glass:not(.lab) #wl .p .pi img[src*="vial"],body.glass:not(.lab) #wl .p .pi img[src*="bottle"]{height:170px}
 @media(max-width:760px){body.glass:not(.lab) #wl .p .pi img[src*="vial"],body.glass:not(.lab) #wl .p .pi img[src*="bottle"]{height:160px}body.glass:not(.lab) #wl .p .pi::after{bottom:2px}}
 body.glass:not(.lab) .p.act .pi img{translate:0 -10%;scale:1.12;rotate:-4deg;filter:drop-shadow(0 22px 18px rgba(0,0,0,.2))}
 body.glass:not(.lab) .p.act .pi::after{transform:scaleX(.7);opacity:.5}
-body.glass:not(.lab) .p.act .pg{background:var(--ink);color:#fff;border-top-color:transparent}
-body.glass:not(.lab) .p.act .pg::after{transform:translateX(4px)}
 body.glass:not(.lab) .p{transition:background .5s,border-color .5s,box-shadow .5s}
+
+/* motivated-style jump: one hop on entering the card, lands with a small bounce */
+body.glass:not(.lab) .p:hover .pi img,body.glass:not(.lab) .p.act .pi img{translate:none;scale:none;rotate:none;filter:none}
+body.glass:not(.lab) .p:hover .pi::after,body.glass:not(.lab) .p.act .pi::after{transform:none;opacity:1}
+body.glass:not(.lab) .p .pi img{transition:none}
+body.glass:not(.lab) .p.jp .pi img{animation:pj 1.05s linear both!important}
+body.glass:not(.lab) .p.jp .pi::after{animation:ps 1.05s linear both!important}
+@keyframes pj{0%{translate:0 0;rotate:0deg;animation-timing-function:cubic-bezier(.2,.7,.3,1)}19%{translate:0 -18%;rotate:-6.4deg;animation-timing-function:ease-in-out}30%{translate:0 -18.4%;rotate:-5deg;animation-timing-function:cubic-bezier(.5,0,.9,.5)}61%{translate:0 0;rotate:0deg;animation-timing-function:cubic-bezier(.2,.7,.3,1)}74%{translate:0 -2.3%;rotate:1.1deg;animation-timing-function:ease-in}90%{translate:0 0;rotate:0deg}100%{translate:0 0;rotate:0deg}}
+@keyframes ps{0%{transform:scale(1,1);opacity:1;animation-timing-function:cubic-bezier(.2,.7,.3,1)}19%{transform:scale(1.31,2.66);opacity:.34}30%{transform:scale(1.31,2.66);opacity:.34;animation-timing-function:cubic-bezier(.5,0,.9,.5)}61%{transform:scale(1,1);opacity:1}74%{transform:scale(1.04,1.2);opacity:.92}90%,100%{transform:scale(1,1);opacity:1}}
+/* phone: light + black CTA only while a finger is on the card */
+body.glass:not(.lab) .p.act .pg{background:var(--ink);color:#fff;border-top-color:transparent}
 body.glass:not(.lab) .p.act{background:linear-gradient(180deg,rgba(255,255,255,.3) 0%,rgba(255,255,255,.62) 48%,rgba(255,255,255,.96) 82%,#fff 100%);border-color:rgba(255,255,255,.95)}
+body[data-tm="c"] .p.act .pg{background:none!important;color:inherit!important}body[data-tm="c"] .p.act{background:none}
+/* hair: him closer */
+#hair .media picture:nth-child(2) img{transform:scale(1.4);transform-origin:38% 36%}
+@media(max-width:760px){#hair .media picture:nth-child(2) img{transform:scale(1.3);transform-origin:40% 34%}}
+
+/* cards: Sit — product sits on its shadow like motivated */
+body[data-cs="s"].glass:not(.lab) .p .pi,body[data-cs="t"].glass:not(.lab) .p .pi{place-items:end center;padding-bottom:30px;box-sizing:border-box}
+body[data-cs="s"].glass:not(.lab) .p .pi img,body[data-cs="t"].glass:not(.lab) .p .pi img{filter:drop-shadow(0 2px 2px rgba(0,0,0,.12))}
+body[data-cs="s"].glass:not(.lab) .p .pi::after,body[data-cs="t"].glass:not(.lab) .p .pi::after{bottom:26px;width:160px;margin-left:-80px;height:7px;background:radial-gradient(closest-side,rgba(0,0,0,.28),rgba(0,0,0,.08) 60%,transparent)}
+/* cards: Tile — white tile for the product, words below on the page (motivated card) */
+body[data-cs="t"].glass:not(.lab) .p{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:0 0 10px;justify-content:flex-start}
+body[data-cs="t"].glass:not(.lab) .p .pi{background:#fff!important;border-radius:24px;height:300px;margin-bottom:12px}
+body[data-cs="t"].glass:not(.lab) .p>*:not(.pi){margin-left:6px;margin-right:6px}
+body[data-cs="t"].glass:not(.lab) .p .pg{margin:6px 0 0}
+@media(max-width:760px){body[data-cs="t"].glass:not(.lab) .p .pi{height:250px}}
+#bar,.phw{display:none!important}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="cr"><path d="M-5 143H450V335H200V700H-5Z"/></clipPath><clipPath id="cn"><rect x="-5" y="143" width="560" height="560"/></clipPath></defs><symbol id="rolu" viewBox="0 0 1835 690"><g clip-path="url(#cr)"><path d="M0 663C0 662 0 513 0 331L0 0L94 0L188 -0L188 71L188 143L281 143C384 144 384 144 412 151C489 171 530 229 537 328C538 337 538 404 538 503L538 664L444 664L350 664L350 503C350 320 350 329 342 308C317 245 218 251 194 318C188 334 189 323 188 501L188 664L94 664C21 664 1 664 0 663Z"/></g><path fill-rule="evenodd" transform="translate(-1496 0)" d="M2227 673C2070 663 1954 542 1958 394C1963 225 2128 102 2303 137C2400 156 2480 224 2513 314C2530 361 2533 416 2520 466C2488 593 2361 683 2227 673ZM2270 509C2347 488 2374 386 2319 326C2280 283 2215 281 2172 320C2121 368 2128 458 2187 496C2211 511 2243 516 2270 509Z"/><path transform="translate(-654 0)" d="M1729 663C1729 662 1729 513 1729 331L1730 0L1821 0L1913 -0L1913 332L1913 664L1821 664C1749 664 1730 664 1729 663Z"/><g transform="translate(1297 0) rotate(180 269 403.5)"><g clip-path="url(#cn)"><path d="M0 663C0 662 0 513 0 331L0 0L94 0L188 -0L188 71L188 143L281 143C384 144 384 144 412 151C489 171 530 229 537 328C538 337 538 404 538 503L538 664L444 664L350 664L350 503C350 320 350 329 342 308C317 245 218 251 194 318C188 334 189 323 188 501L188 664L94 664C21 664 1 664 0 663Z"/></g></g></symbol><symbol id="mk" viewBox="-100 -100 200 200"><path fill-rule="evenodd" d="M-12 -50A56 56 0 1 0 -12 62A56 56 0 1 0 -12 -50ZM-12 -18A24 24 0 1 1 -12 30A24 24 0 1 1 -12 -18Z"/><g transform="translate(52 -34) rotate(28)"><path d="M8.5 8.9L20.8 -26.9A22 22 0 1 0 -20.8 -26.9L-8.5 8.9A9 9 0 0 0 8.5 8.9Z"/></g></symbol></svg>
@@ -284,7 +308,7 @@ const D={
 const T=[["b","Glass"]];
 const BG=[["0","Sky (now)"],["1","Fog grey"],["2","Cloud"],["3","Deeper sky"],["4","Dawn"],["5","Stone"],["6","Overcast"]];
 const CL={a:"lab",b:"glass",c:"lab motion",d:"glass motion",e:"lab glass",f:"lab glass dark motion"};
-const Q=new URLSearchParams(location.search);const S={bg:Q.get("bg")||"0",t:Q.get("t")||"b",v:Q.get("v")||"d",embed:Q.has("embed")};
+const Q=new URLSearchParams(location.search);const S={cs:Q.get("cs")||"n",tm:Q.get("tm")||"b",bg:Q.get("bg")||"1",t:Q.get("t")||"b",v:Q.get("v")||"d",embed:Q.has("embed")};
 if(S.embed)document.body.classList.add("embed");
 const prod=p=>`<a class="p${p.w===1?" hide":""}" data-w="${p.w??""}" data-img="${A+p.img}.webp" href="#"><span class="pi"><img src="${A+p.img}.webp" alt=""></span><b class="pn">${p.n}</b><span class="pmid">${p.i?`<span class="ping">${p.i}</span>`:""}${p.d?`<span class="pd">${p.d}</span>`:""}</span><span class="tags">${p.t.map(x=>`<i>${x}</i>`).join("")}</span><span class="pg">Get started</span></a>`;
 const sec=(id,k,n)=>`<section class="sec" id="${id}" data-who="0"><div class="sec-in"><div class="meta"><span class="stag">${k.tag}</span><h2 class="h2">${k.h}</h2><p class="tx">${k.p}</p>${k.who?`<div class="who">${k.who.map((w,i)=>`<button class="${i?"":"on"}" data-i="${i}">${w}</button>`).join("")}</div>`:""}<div><a class="btn" href="#">Get started</a></div></div><div class="media">${k.photos.map((f,i)=>`<picture class="${i?"off":""}"><source media="(max-width:760px)" srcset="${A+k.tall[i]}.webp"><img src="${A+f}.webp" alt=""></picture>`).join("")}</div><div class="plist">${k.prods.map(prod).join("")}</div></div></section>`;
@@ -302,8 +326,8 @@ document.addEventListener("pointermove",e=>{if(!(document.body.classList.contain
 const prog=document.getElementById("prog");addEventListener("scroll",()=>{const m=document.documentElement.scrollHeight-innerHeight;prog.style.width=(m?scrollY/m*100:0)+"%"},{passive:true});
 // bar
 const bar=document.getElementById("bar"),ifr=document.querySelector(".phw iframe");
-function draw(){bar.innerHTML=BG.map(([k,l])=>`<button data-bg="${k}" class="${S.bg==k?"on":""}">${l}</button>`).join("")+`<i></i><button data-v="d" class="${S.v=="d"?"on":""}">Desktop</button><button data-v="m" class="${S.v=="m"?"on":""}">Phone</button>`}
-function go(){document.body.className=(CL[S.t]||"lab")+(S.embed?" embed":"");document.body.dataset.bg=S.bg;document.body.classList.toggle("ph",S.v=="m"&&!S.embed);if(S.v=="m"&&!S.embed)ifr.src=`?t=${S.t}&bg=${S.bg}&embed=1`;draw();}
+function draw(){bar.innerHTML=BG.map(([k,l])=>`<button data-bg="${k}" class="${S.bg==k?"on":""}">${l}</button>`).join("")+`<i></i>${[["n","Shadow now"],["s","Sit on shadow"]].map(([k,l])=>`<button data-cs="${k}" class="${S.cs==k?"on":""}">${l}</button>`).join("")}<i></i>${[["a","Touch"],["b","Touch + swipe"],["c","Jump only"]].map(([k,l])=>`<button data-tm="${k}" class="${S.tm==k?"on":""}">${l}</button>`).join("")}<i></i><button data-v="d" class="${S.v=="d"?"on":""}">Desktop</button><button data-v="m" class="${S.v=="m"?"on":""}">Phone</button>`}
+function go(){document.body.className=(CL[S.t]||"lab")+(S.embed?" embed":"");document.body.dataset.bg=S.bg;document.body.dataset.tm=S.tm;document.body.dataset.cs=S.cs;document.body.classList.toggle("ph",S.v=="m"&&!S.embed);if(S.v=="m"&&!S.embed)ifr.src=`?t=${S.t}&bg=${S.bg}&tm=${S.tm}&cs=${S.cs}&embed=1`;draw();}
 bar.onclick=e=>{const b=e.target.closest("button");if(!b)return;Object.assign(S,b.dataset);go()};
 go();
 document.querySelectorAll(".p.no-tilt").forEach(c=>{c.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.classList.add("tl");c.style.transform=`rotateY(${(x*14).toFixed(2)}deg) rotateX(${(-y*10).toFixed(2)}deg) translateZ(8px)`});c.addEventListener("pointerleave",()=>{c.classList.remove("tl");c.style.transform=""})});
@@ -312,10 +336,19 @@ const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){cons
 document.querySelectorAll(".rv").forEach(el=>io.observe(el));
 document.addEventListener("pointermove",e=>{const b=document.body;if(!(b.classList.contains("motion")&&b.classList.contains("glass")&&!b.classList.contains("lab"))||e.pointerType!=="mouse")return;document.querySelectorAll(".sec-in").forEach(p=>{const r=p.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom){p.style.transform="";return}const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;p.style.transform=`perspective(1600px) rotateY(${x*3}deg) rotateX(${-y*3}deg)`})},{passive:true});
 
-// phone: the card in view acts like hover (bottle jumps, card brightens)
-if(matchMedia("(hover:none)").matches){const ao=new IntersectionObserver(es=>es.forEach(en=>en.target.classList.toggle("act",en.intersectionRatio>=.7)),{threshold:[0,.7,1]});document.querySelectorAll(".p").forEach(c=>ao.observe(c))}
 
 // header: white over the film; scrolling down hides it, scrolling up brings it back on a white bar
 {const tp=document.querySelector(".top"),hr=document.querySelector(".hero");let ly=scrollY;const hc=()=>{const y=scrollY,top=y<8,down=y>ly+2,up=y<ly-2;tp.classList.toggle("dk",hr.getBoundingClientRect().bottom<tp.offsetHeight/2);if(top){tp.classList.remove("hid","bar")}else if(down&&y>tp.offsetHeight){tp.classList.add("hid")}else if(up){tp.classList.remove("hid");tp.classList.add("bar")}ly=y};addEventListener("scroll",hc,{passive:true});addEventListener("resize",hc);hc()}
+
+// product jump (motivated): mouse enters a card -> one hop; phones: depends on the touch option
+{const TOUCH=S.embed||matchMedia("(hover:none)").matches;const jump=c=>{c.classList.remove("jp");void c.offsetWidth;c.classList.add("jp")};
+document.querySelectorAll(".p").forEach(c=>{c.addEventListener("animationend",e=>{if(e.animationName==="pj")c.classList.remove("jp")});
+ c.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"&&!TOUCH)jump(c)});
+ c.addEventListener("pointerdown",e=>{if(!TOUCH)return;jump(c);if(S.tm!=="c"){document.querySelectorAll(".p.act").forEach(x=>x!==c&&x.classList.remove("act"));c.classList.add("act");clearTimeout(c._t)}});
+ const off=()=>{clearTimeout(c._t);c._t=setTimeout(()=>c.classList.remove("act"),700)};c.addEventListener("pointerup",off);c.addEventListener("pointercancel",off)});
+document.querySelectorAll(".plist").forEach(l=>{let t,moved=false,user=false;l.addEventListener("pointerdown",()=>user=true,{passive:true});l.addEventListener("touchstart",()=>user=true,{passive:true});l.addEventListener("scroll",()=>{if(!user)return;moved=true;clearTimeout(t);t=setTimeout(()=>{if(!moved||S.tm==="a"||!TOUCH)return;moved=false;user=false;const r=l.getBoundingClientRect(),cx=r.left+r.width/2;let best,bd=1e9;l.querySelectorAll(".p:not(.hide)").forEach(c=>{const b=c.getBoundingClientRect(),d=Math.abs(b.left+b.width/2-cx);if(d<bd){bd=d;best=c}});if(best)jump(best)},140)},{passive:true})})}
+
+// links that go nowhere yet must not jump the page to the top
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href="#"]');if(a)e.preventDefault()});
 </script>
 </body></html>
