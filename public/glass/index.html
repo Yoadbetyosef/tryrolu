@@ -36,7 +36,8 @@ body.ph .phw{display:grid}
 .phone iframe{width:390px;height:848px;border:0;border-radius:50px;display:block;background:#fff}
 
 /* ===== shared structure ===== */
-.top{position:fixed;z-index:50;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:18px var(--pad);color:#fff;mix-blend-mode:difference}
+.top{position:fixed;z-index:50;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:18px var(--pad);color:#fff;transition:color .3s}
+.top.dk{color:#111}
 .logo{display:flex;align-items:center;gap:10px}
 .logo svg{height:26px;width:auto;fill:currentColor}
 .logo .mk{height:22px}
@@ -311,5 +312,8 @@ document.addEventListener("pointermove",e=>{const b=document.body;if(!(b.classLi
 
 // phone: the card in view acts like hover (bottle jumps, card brightens)
 if(matchMedia("(hover:none)").matches){const ao=new IntersectionObserver(es=>es.forEach(en=>en.target.classList.toggle("act",en.intersectionRatio>=.7)),{threshold:[0,.7,1]});document.querySelectorAll(".p").forEach(c=>ao.observe(c))}
+
+// header: white over the film, black over the light page
+{const tp=document.querySelector(".top"),hr=document.querySelector(".hero");const hc=()=>tp.classList.toggle("dk",hr.getBoundingClientRect().bottom<tp.offsetHeight/2);addEventListener("scroll",hc,{passive:true});addEventListener("resize",hc);hc()}
 </script>
 </body></html>
