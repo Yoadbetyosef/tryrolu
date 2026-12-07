@@ -10,7 +10,7 @@ import { useEffect, useRef, useState } from "react";
 const PRODUCTS: [string, boolean, string, string, string][] = [
   ["pill-grow-green-1.webp", true, "Rolu Grow", "Finasteride + Minoxidil", "One daily tablet made to help slow hair loss and regrow thicker, fuller hair."],
   ["pill-finasteride-orange-1.webp", false, "Finasteride", "Finasteride", "A daily tablet to help slow hair loss."],
-  ["pill-ov-gold-1.webp", false, "Oral Minoxidil", "Minoxidil", "A daily tablet to help regrow thicker, fuller hair."],
+  ["pill-minoxidil-white-1.webp", false, "Oral Minoxidil", "Minoxidil", "A daily tablet to help regrow thicker, fuller hair."],
 ];
 function Cards({ cls }: { cls: string }) {
   return (
