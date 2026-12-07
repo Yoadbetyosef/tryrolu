@@ -328,6 +328,16 @@ function hdStudio() {
   setD(m ? m[1] : "2");
 }
 
+
+// The photos on their natural backgrounds, as they were before the gradient round (the new ones stay in the repo).
+const NAT: [string, string][] = [["sex-her-wide-3", "sex-her-wide-2"], ["sex-her-tall-2", "sex-her-tall-1"], ["sex-him-wide-3", "sex-him-wide-2"], ["sex-him-tall-3", "sex-him-tall-2"], ["wl-her-seat-2", "wl-her-seat-1"], ["wl-her-tall-3", "wl-her-tall-2"]];
+function natPhotos() {
+  const fix = (v: string | null) => { if (!v) return v; let o = v; NAT.forEach(([a, b]) => { o = o.split("/" + a + ".").join("/" + b + "."); }); return o; };
+  document.querySelectorAll<HTMLImageElement | HTMLSourceElement>("#sex img,#sex source,#wl img,#wl source").forEach((e) => {
+    (["src", "srcset"] as const).forEach((at) => { const v = e.getAttribute(at); const n = fix(v); if (n && n !== v) e.setAttribute(at, n); });
+  });
+}
+
 // Blend preview (?gb, 6 Dec): the header of each block sits on a gradient that runs into its photo, instead of the grey panel.
 let gbFitOn = false;
 function gbFit() {
@@ -880,7 +890,11 @@ export function SiteBehaviour() {
     chooser();
     if (/[?&]wl=/.test(location.search)) wlBar();
     // 6 Dec, live: headers on the gradient with fewer words (2), the hair block (1), white strip between the blocks
-    { const root = document.documentElement; root.dataset.gb = "2"; root.dataset.hd = "1"; root.dataset.gg = "w"; gbFit(); }
+    // 6 Dec (evening): back to the natural photos (?nat=0 shows the gradient version, which is kept as it was).
+    // The gradient-header blend is off with them; the hair block stays.
+    { const root = document.documentElement; const nat = !/[?&]nat=0/.test(location.search);
+      if (nat) { root.dataset.nat = "1"; root.dataset.hd = "1"; natPhotos(); }
+      else { root.dataset.gb = "2"; root.dataset.hd = "1"; root.dataset.gg = "w"; gbFit(); } }
     if (/[?&]gb/.test(location.search) && window.self === window.top) gbBar();
     if (/[?&]hd/.test(location.search) && window.self === window.top) hdStudio();
     if (/[?&]df/.test(location.search) && window.self === window.top) dfBar();

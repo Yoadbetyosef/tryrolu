@@ -2604,3 +2604,13 @@ html[data-gg="c"]{--gapc:#F9F6EA}
 .hd-g .pk-ph img{position:static!important;margin:0 auto!important;transform:none;flex:none}
 html[data-hd="1"] .hd-dt{display:none!important}
 @media (max-width:760px){html[data-hd="1"] .hd-g.gl1{bottom:14px}}
+
+/* 6 Dec (evening): natural photos again (html[data-nat]): the weight-loss strip under her photo and its small patch go back
+   to the ones made for the natural photo; white words on it as before */
+@media (min-width:761px){
+  html[data-nat][data-wl2="a"] .wl-x::before{background-image:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3DSL63TGngiexHNYyHPnuPUiRZB/ebb08fea-7d7e-4d43-a13f-abb134130341.jpg)}
+  html[data-nat][data-wl2="a"] .wl-f picture.p3::before{background-image:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3DSL63TGngiexHNYyHPnuPUiRZB/8eb3f9ce-80f7-4315-8b8b-40c61f64b81e.png)}
+  html[data-nat][data-wl2] .wl-f picture.p3::after{display:block}
+  html[data-nat][data-wl4="w"] .wt{color:#fff!important}
+}
+@media (max-width:760px){html[data-nat][data-wl4="w"] .wt{color:#fff!important}}
