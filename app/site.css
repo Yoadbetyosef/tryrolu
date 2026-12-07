@@ -2606,9 +2606,9 @@ html[data-hd="1"] .hd-dt{display:none!important}
 @media (max-width:760px){html[data-hd="1"] .hd-g.gl1{bottom:14px}}
 
 /* 6 Dec — 3D glass cards preview: tilt + glare + product lift on computers only (mouse); phones keep today's cards and scroll as before. Size per block (1 = live) */
-html[data-g3] body :is(#sex .fs-s .gl,#sex .gl-r){scale:var(--g3-sx,1)!important;transform-origin:50% 100%}
-html[data-g3] body .wl-g{scale:var(--g3-wl,1)!important;transform-origin:50% 100%}
-html[data-g3] body .hd-g.gl1{scale:var(--g3-hd,1)!important;transform-origin:50% 100%}
+html[data-g3] body :is(#sex .fs-s .gl,#sex .gl-r){scale:var(--g3-sx,1)!important;translate:calc(var(--g3-sxx,0) * 1vw) calc(var(--g3-sxy,0) * 1vw)!important;transform-origin:50% 100%}
+html[data-g3] body .wl-g{scale:var(--g3-wl,1)!important;translate:calc(var(--g3-wlx,0) * 1vw) calc(var(--g3-wly,0) * 1vw)!important;transform-origin:50% 100%}
+html[data-g3] body .hd-g.gl1{scale:var(--g3-hd,1)!important;translate:calc(var(--g3-hdx,0) * 1vw) calc(var(--g3-hdy,0) * 1vw)!important;transform-origin:50% 100%}
 @media (hover:hover) and (pointer:fine) and (min-width:761px){
 html[data-g3="1"] :is(.wl-g .pk-c,#sex .gl .pk-c,#sex .gl .pf,.hd-g .pk-c){transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s}
 html[data-g3="1"] :is(.wl-g .pk-c,#sex .gl .pk-c,#sex .gl .pf,.hd-g .pk-c).g3-on{transition:transform .08s linear,box-shadow .4s;box-shadow:0 30px 60px -20px rgba(0,0,0,.35)}
@@ -2629,3 +2629,10 @@ html[data-g3="1"] .wl-g .pk-c:hover .pk-ph.cap img{scale:calc(var(--g3-bt,1) * 1
 html[data-g3="1"] .wl-g .pk-c:hover .pk-ph.vial img{scale:calc(var(--g3-vl,1) * 1.12)}
 }
 html[data-g3] .wl-g .pk-ph{overflow:visible!important}
+
+html[data-g3] .wl-g .pk-ph img{translate:calc(var(--g3-bx,0) * 1%) calc(var(--g3-by,0) * 1%)}
+@media (hover:hover) and (pointer:fine) and (min-width:761px){
+html[data-g3="1"] .wl-g .pk-c:hover .pk-ph img{translate:calc(var(--g3-bx,0) * 1%) calc(var(--g3-by,0) * 1% - 6%)}
+}
+.cpp label{grid-template-columns:118px 1fr 34px}
+body>.pst.cpp{right:auto;left:14px}

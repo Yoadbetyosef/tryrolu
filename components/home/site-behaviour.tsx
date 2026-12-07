@@ -351,17 +351,25 @@ function g3Wire(doc: Document) {
 function g3Panel(host: HTMLElement) {
   const win = window, doc = document, root = doc.documentElement; root.dataset.g3 = "1"; g3Wire(doc);
   const ph = win.matchMedia("(max-width: 760px)").matches;
-  const cur: Record<string, number> = { sx: 1, wl: 1, hd: 1, bt: 1, vl: 1 };
+  const cur: Record<string, number> = { sx: 1, wl: 1, hd: 1, bt: 1, vl: 1, wlx: 0, wly: 0, bx: 0, by: 0, sxx: 0, sxy: 0, hdx: 0, hdy: 0 };
+  const yMin = ph ? -120 : -40;
   const hd = host.ownerDocument;
   const pn = hd.createElement("div"); pn.className = "pst cpp";
   pn.innerHTML = '<div class="pst-h"><span>גודל הכרטיסיות והבקבוקים</span><span>–</span></div>'
     + '<h6>אפקט</h6><div class="pst-b"><button type="button" class="e1" aria-pressed="true">3D דלוק</button><button type="button" class="e0">כבוי (כמו היום)</button></div>'
+    + '<div class="pst-b"><button type="button" class="jw">קפוץ להרזיה ↓</button><button type="button" class="js">סקס</button><button type="button" class="jh">שיער</button></div>'
     + '<h6>הרזיה (1 = הגודל באתר היום)</h6>'
     + '<label><span>כרטיסיה</span><input type="range" data-k="wl" min="0.6" max="1.3" step="0.01"><output></output></label>'
     + '<label><span>בקבוק טבליות</span><input type="range" data-k="bt" min="0.5" max="1.8" step="0.01"><output></output></label>'
     + '<label><span>בקבוקון זריקה</span><input type="range" data-k="vl" min="0.5" max="1.8" step="0.01"><output></output></label>'
+    + '<label><span>כרטיסיות ← →</span><input type="range" data-k="wlx" min="-60" max="60" step="0.5"><output></output></label>'
+    + '<label><span>כרטיסיות ↑ ↓</span><input type="range" data-k="wly" min="' + yMin + '" max="20" step="0.5"><output></output></label>'
+    + '<label><span>בקבוקים ← →</span><input type="range" data-k="bx" min="-60" max="60" step="1"><output></output></label>'
+    + '<label><span>בקבוקים ↑ ↓</span><input type="range" data-k="by" min="-60" max="60" step="1"><output></output></label>'
     + '<h6>שאר הכרטיסיות</h6>'
-    + G3_B.filter(([k]) => k !== "wl").map(([k, n]) => '<label><span>' + n + '</span><input type="range" data-k="' + k + '" min="0.6" max="1.3" step="0.01"><output></output></label>').join("")
+    + G3_B.filter(([k]) => k !== "wl").map(([k, n]) => '<label><span>' + n + ' גודל</span><input type="range" data-k="' + k + '" min="0.6" max="1.3" step="0.01"><output></output></label>'
+      + '<label><span>' + n + ' ← →</span><input type="range" data-k="' + k + 'x" min="-60" max="60" step="0.5"><output></output></label>'
+      + '<label><span>' + n + ' ↑ ↓</span><input type="range" data-k="' + k + 'y" min="' + yMin + '" max="20" step="0.5"><output></output></label>').join("")
     + '<div class="pst-b"><button type="button" class="rs">איפוס</button><button type="button" class="cp">העתק ערכים</button></div>'
     + '<p>' + (ph ? "בטלפון הכרטיסים נשארים כמו היום, בלי אנימציה, כדי שהגלילה תהיה חלקה. כאן רק הגודל." : "העבר את העכבר על כרטיס: הוא נוטה, יש השתקפות אור, והמוצר מתרומם.") + '</p>';
   const ins = Array.from(pn.querySelectorAll<HTMLInputElement>("input"));
@@ -371,10 +379,15 @@ function g3Panel(host: HTMLElement) {
   const b1 = pn.querySelector<HTMLElement>(".e1"), b0 = pn.querySelector<HTMLElement>(".e0");
   const fx = (on: boolean) => { root.dataset.g3 = on ? "1" : "0"; b1?.setAttribute("aria-pressed", String(on)); b0?.setAttribute("aria-pressed", String(!on)); };
   b1?.addEventListener("click", () => fx(true)); b0?.addEventListener("click", () => fx(false));
-  pn.querySelector(".rs")?.addEventListener("click", () => { Object.keys(cur).forEach((k) => { cur[k] = 1; }); show(); });
+  pn.querySelector(".rs")?.addEventListener("click", () => { Object.keys(cur).forEach((k) => { cur[k] = /^(sx|wl|hd|bt|vl)$/.test(k) ? 1 : 0; }); show(); });
   pn.querySelector<HTMLElement>(".cp")?.addEventListener("click", (e) => { try { navigator.clipboard.writeText((ph ? "phone " : "desktop ") + JSON.stringify(cur)); } catch { /* */ } (e.target as HTMLElement).textContent = "הועתק"; });
   pn.querySelector(".pst-h")?.addEventListener("click", () => pn.classList.toggle("min"));
+  const jump = (sel: string) => { const t = doc.querySelector<HTMLElement>(sel); if (!t) return; const y = t.getBoundingClientRect().top + win.scrollY - win.innerHeight * 0.5; const L = (win as unknown as { roluLenis?: { scrollTo: (y: number, o: object) => void } }).roluLenis; if (L) L.scrollTo(y, { immediate: true }); else win.scrollTo(0, y); };
+  pn.querySelector(".jw")?.addEventListener("click", () => jump(".wl-g"));
+  pn.querySelector(".js")?.addEventListener("click", () => jump("#sex .fs-s .gl"));
+  pn.querySelector(".jh")?.addEventListener("click", () => jump(".hd-g.gl1"));
   host.appendChild(pn); show();
+  if (host === doc.body) window.setTimeout(() => jump(".wl-g"), 600);
 }
 
 // Blend preview (?gb, 6 Dec): the header of each block sits on a gradient that runs into its photo, instead of the grey panel.
