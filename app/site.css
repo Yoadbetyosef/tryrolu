@@ -2622,3 +2622,11 @@ html[data-g3="0"] .g3l{display:none}
 .phs .cpp{position:static;width:auto;max-height:none;margin-top:10px;box-shadow:none}
 /* 6 Dec — no glare on the 3D cards: the tilt stays, the light spot is gone */
 html[data-g3] .g3l{display:none!important}
+
+/* 6 Dec — weight loss, size B: bigger bottles in the same squares (the cards keep today's height, so they don't climb up the photo).
+   On hover the card still tilts, but the bottle stays inside its square. */
+html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g .pk-ph.cap img{height:8.6vw!important}
+html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g .pk-ph:not(.cap) img{height:6.6vw!important}
+@media (max-width:760px){html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g .pk-ph.cap img{height:116px!important}html:is([data-wl="17"],[data-wl="18"],[data-wl="19"],[data-wl="20"]) .wl-g .pk-ph:not(.cap) img{height:89px!important}}
+.wl-g .pk-ph{overflow:hidden!important}
+html[data-g3="1"] .wl-g .pk-c:hover .pk-ph img{translate:0 0!important;scale:1.04!important;rotate:0deg!important;filter:drop-shadow(0 12px 12px rgba(0,0,0,.18))!important}
