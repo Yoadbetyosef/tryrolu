@@ -373,6 +373,49 @@ function g3Panel(host: HTMLElement) {
   host.appendChild(pn); show();
 }
 
+
+// Weight-loss card designs (6 Dec, preview): 7 ways to show the 4 products on her photo, each with Get started.
+// The photo is never touched; only the product layer changes. data-wc="0" = today's cards.
+const WC_N: [string, string][] = [["0", "היום"], ["1", "1 · פס אחד (Dock)"], ["2", "2 · שני מצבים: נפתח"], ["3", "3 · עמודה בצד"], ["4", "4 · אחד בכל פעם"], ["5", "5 · בקבוקים בלי כרטיס"], ["6", "6 · בחירה (Match)"], ["7", "7 · מתחת לתמונה"]];
+function wcBuild(doc: Document, n: string) {
+  doc.querySelectorAll(".wc").forEach((e) => e.remove());
+  doc.documentElement.dataset.wc = n; if (n === "0") return;
+  const f = doc.querySelector<HTMLElement>(".wl-f"); if (!f) return;
+  const P = Array.from(doc.querySelectorAll<HTMLElement>(".wl-g .pk-c")).map((a) => ({
+    img: a.querySelector("img")?.getAttribute("src") || "", n: (a.querySelector(".pk-n")?.firstChild?.textContent || "").trim(),
+    t: Array.from(a.querySelectorAll(".pk-tags i")).map((i) => i.textContent || ""), href: a.querySelector("a.pill")?.getAttribute("href") || "#",
+    k: a.querySelector(".pk-ph")?.classList.contains("vial") ? "vial" : "cap" }));
+  type Pr = typeof P[number];
+  const tg = (p: Pr) => '<span class="pk-tags">' + p.t.map((x) => "<i>" + x + "</i>").join("") + "</span>";
+  const im = (p: Pr) => '<img class="wc-im ' + p.k + '" src="' + p.img + '" alt="">';
+  const go = (p: Pr) => '<a class="pill" href="' + p.href + '">Get started</a>';
+  const nm = (p: Pr) => '<h3 class="pk-n">' + p.n + "</h3>";
+  const item = (p: Pr, c = "") => '<div class="wc-i' + c + '">' + im(p) + '<div class="wc-t">' + tg(p) + nm(p) + "</div>" + go(p) + "</div>";
+  let h = "";
+  if (n === "4") h = '<div class="wc-st">' + P.map((p, i) => item(p, i ? "" : " on")).join("") + '</div><div class="wc-nav">' + P.map((p, i) => '<button type="button" class="' + (i ? "" : "on") + '" data-i="' + i + '">' + im(p) + "</button>").join("") + "</div>";
+  else if (n === "6") h = '<div class="wc-sg sa"><button type="button" class="on" data-i="0">Semaglutide</button><button type="button" data-i="1">Tirzepatide</button></div><div class="wc-sg sb"><button type="button" class="on" data-i="0">Daily tablet</button><button type="button" data-i="1">Weekly shot</button></div><div class="wc-st">' + P.map((p, i) => item(p, i ? "" : " on")).join("") + "</div>";
+  else h = P.map((p) => item(p)).join("");
+  const el = doc.createElement("div"); el.className = "wc wc" + n; el.innerHTML = h;
+  if (n === "7") f.after(el); else f.appendChild(el);
+  const show = (i: number) => { el.querySelectorAll(".wc-st .wc-i").forEach((x, j) => x.classList.toggle("on", j === i)); el.querySelectorAll(".wc-nav button").forEach((x, j) => x.classList.toggle("on", j === i)); };
+  el.querySelectorAll<HTMLElement>(".wc-nav button").forEach((b) => b.addEventListener("click", () => show(Number(b.dataset.i))));
+  if (n === "6") { let A = 0, B = 0; const M = [[0, 1], [3, 2]];
+    const up = () => { el.querySelectorAll(".sa button").forEach((x, j) => x.classList.toggle("on", j === A)); el.querySelectorAll(".sb button").forEach((x, j) => x.classList.toggle("on", j === B)); show(M[A][B]); };
+    el.querySelectorAll<HTMLElement>(".sa button").forEach((b) => b.addEventListener("click", () => { A = Number(b.dataset.i); up(); }));
+    el.querySelectorAll<HTMLElement>(".sb button").forEach((b) => b.addEventListener("click", () => { B = Number(b.dataset.i); up(); })); }
+  if (n === "2") el.querySelectorAll<HTMLElement>(".wc-i").forEach((x) => x.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest("a")) return; const o = x.classList.contains("op"); el.querySelectorAll(".wc-i").forEach((y) => y.classList.remove("op")); if (!o) x.classList.add("op"); }));
+}
+function wcPanel(host: HTMLElement) {
+  const doc = document; const hd = host.ownerDocument;
+  const pn = hd.createElement("div"); pn.className = "pst cpp";
+  pn.innerHTML = '<div class="pst-h"><span>כרטיסי ההרזיה · 7 עיצובים</span><span>–</span></div><div class="pst-b wcb">'
+    + WC_N.map(([k, t]) => '<button type="button" data-k="' + k + '">' + t + "</button>").join("") + "</div><p>כל העיצובים עם Get started. התמונה שלה לא משתנה, רק שכבת המוצרים.</p>";
+  const set = (k: string) => { wcBuild(doc, k); pn.querySelectorAll<HTMLElement>(".wcb button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === k))); };
+  pn.querySelectorAll<HTMLElement>(".wcb button").forEach((b) => b.addEventListener("click", () => { set(b.dataset.k as string); doc.querySelector(".wl-f")?.scrollIntoView({ block: "center" }); }));
+  pn.querySelector(".pst-h")?.addEventListener("click", () => pn.classList.toggle("min"));
+  host.appendChild(pn); set(doc.documentElement.dataset.wc || "1");
+}
+
 // Blend preview (?gb, 6 Dec): the header of each block sits on a gradient that runs into its photo, instead of the grey panel.
 let gbFitOn = false;
 function gbFit() {
@@ -927,6 +970,8 @@ export function SiteBehaviour() {
     // 6 Dec, live: headers on the gradient with fewer words (2), the hair block (1), white strip between the blocks
     { const root = document.documentElement; root.dataset.gb = "2"; root.dataset.hd = "1"; root.dataset.gg = "w"; gbFit(); }
     if (/[?&]gb/.test(location.search) && window.self === window.top) gbBar();
+    // weight-loss card designs preview: panel on the desktop page; beside the phone on /phone-fs
+    { (window as unknown as { roluWcPanel?: (h: HTMLElement) => void }).roluWcPanel = wcPanel; if (window.self === window.top && !window.matchMedia("(max-width: 760px)").matches) window.setTimeout(() => wcPanel(document.body), 300); else document.documentElement.dataset.wc = "0"; }
     // 3D glass preview: on in this preview; the panel shows on the desktop page (the phone page gets it beside the phone)
     { const w = window as unknown as { roluG3Panel?: (h: HTMLElement) => void }; w.roluG3Panel = g3Panel; document.documentElement.dataset.g3 = "1"; g3Wire(document); if (window.self === window.top && /[?&]g3/.test(location.search) && !window.matchMedia("(max-width: 760px)").matches) g3Panel(document.body); }
     if (/[?&]hd/.test(location.search) && window.self === window.top) hdStudio();

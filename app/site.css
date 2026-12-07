@@ -2620,3 +2620,104 @@ html[data-g3="1"] :is(.wl-g .pk-c,#sex .gl .pk-c,#sex .gl .pf,.hd-g .pk-c):hover
 html[data-g3="0"] .g3l{display:none}
 .cpp{max-height:calc(100vh - 120px);overflow:auto;overscroll-behavior:contain}
 .phs .cpp{position:static;width:auto;max-height:none;margin-top:10px;box-shadow:none}
+
+/* 6 Dec — weight-loss card designs preview (data-wc 1..7). Photo untouched; only the product layer. */
+html[data-wc]:not([data-wc="0"]) .wl-g{display:none!important}
+.wc{position:absolute;z-index:4;color:#fff}
+.wc .pk-tags{margin:0;display:flex;gap:.35vw;flex-wrap:wrap}
+.wc .pk-tags i{border-color:rgba(255,255,255,.6)}
+.wc .pk-tags i:first-child{background:#DAE9AD;border-color:#DAE9AD;color:var(--ink)}
+.wc .pk-n{margin:0;font-size:1.3vw;color:inherit;line-height:1.1}
+.wc .pk-n .sx{display:none}
+.wc .pill{margin:0!important;height:auto;padding:1.05em 2em;font-size:.68vw;background:#fff;border-color:#fff;color:var(--ink);white-space:nowrap;text-align:center}
+.wc-im{display:block;height:5vw;width:auto;filter:drop-shadow(0 .5vw .7vw rgba(0,0,0,.2));transition:height .5s cubic-bezier(.2,.7,.2,1),transform .5s cubic-bezier(.2,.7,.2,1)}
+.wc-im.vial{height:4.3vw}
+.wc :is(.wc-i){transition:background .4s}
+.wc1,.wc2 .wc-i,.wc3 .wc-i,.wc4,.wc6{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.42);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+/* 1 dock */
+.wc1{left:50%;transform:translateX(-50%);bottom:2.4vw;display:flex;border-radius:1.6vw;padding:.8vw 0}
+.wc1 .wc-i{display:grid;grid-template-columns:auto auto;grid-template-rows:1fr auto;column-gap:.9vw;row-gap:.6vw;align-items:end;padding:0 1.4vw;border-left:1px solid rgba(255,255,255,.3)}
+.wc1 .wc-i:first-child{border-left:0}
+.wc1 .wc-im{grid-row:1/3;height:4.4vw}.wc1 .wc-im.vial{height:3.8vw}
+.wc1 .pk-tags{display:none}
+.wc1 .pill{padding:.9em 1.6em}
+/* 2 two states */
+.wc2{left:3.4vw;right:3.4vw;bottom:2.4vw;display:flex;gap:1vw;align-items:flex-end}
+.wc2 .wc-i{flex:1;display:grid;grid-template-columns:auto 1fr;column-gap:.9vw;align-items:end;border-radius:1.4vw;padding:.9vw;cursor:pointer}
+.wc2 .wc-im{height:3.6vw;grid-row:1}.wc2 .wc-im.vial{height:3.2vw}
+.wc2 .wc-t{display:grid;gap:0}
+.wc2 .pk-tags{max-height:0;opacity:0;overflow:hidden;transition:max-height .5s,opacity .4s,margin .5s}
+.wc2 .pill{grid-column:1/-1;margin-top:.8vw!important}
+.wc2 .wc-i:is(:hover,.op){background:rgba(255,255,255,.24)}
+.wc2 .wc-i:is(:hover,.op) .wc-im{height:7vw}.wc2 .wc-i:is(:hover,.op) .wc-im.vial{height:6vw}
+.wc2 .wc-i:is(:hover,.op) .pk-tags{max-height:3vw;opacity:1;margin-bottom:.7vw}
+/* 3 side column */
+.wc3{right:2.4vw;bottom:2.4vw;width:27vw;display:grid;gap:.55vw}
+.wc3 .wc-i{display:grid;grid-template-columns:3.6vw 1fr auto;column-gap:.9vw;align-items:center;border-radius:1.2vw;padding:.6vw .8vw .6vw .6vw}
+.wc3 .wc-im{height:3.4vw;justify-self:center}.wc3 .wc-im.vial{height:3vw}
+.wc3 .wc-t{display:grid;gap:.45vw}
+.wc3 .pill{padding:.9em 1.4em}
+/* 4 one at a time */
+.wc4{right:2.4vw;bottom:2.4vw;width:21vw;border-radius:1.6vw;padding:1vw}
+.wc4 .wc-st,.wc6 .wc-st{display:grid}
+.wc4 .wc-i,.wc6 .wc-i{grid-area:1/1;opacity:0;pointer-events:none;transition:opacity .45s;display:grid;gap:.8vw}
+.wc4 .wc-i.on,.wc6 .wc-i.on{opacity:1;pointer-events:auto}
+.wc4 .wc-im{height:9vw;justify-self:center;margin:.4vw 0}.wc4 .wc-im.vial{height:7.6vw}
+.wc4 .wc-t{display:grid;gap:.6vw}
+.wc4 .pill{width:100%}
+.wc-nav{display:flex;gap:.5vw;margin-top:.9vw}
+.wc-nav button{flex:1;height:3.4vw;border-radius:.9vw;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);display:grid;place-items:center;cursor:pointer;transition:background .3s,border-color .3s}
+.wc-nav button.on{background:rgba(255,255,255,.34);border-color:#fff}
+.wc-nav .wc-im{height:2.5vw;filter:none}.wc-nav .wc-im.vial{height:2.2vw}
+/* 5 bottles, no card */
+.wc5{left:3.4vw;right:3.4vw;bottom:2.4vw;display:flex;justify-content:space-around;align-items:flex-end}
+.wc5 .wc-i{display:grid;justify-items:center;gap:.8vw}
+.wc5 .wc-im{height:8vw;filter:drop-shadow(0 1vw 1vw rgba(0,0,0,.3))}.wc5 .wc-im.vial{height:6.8vw}
+.wc5 .wc-i:hover .wc-im{transform:translateY(-.5vw)}
+.wc5 .pk-tags{display:none}
+.wc5 .pk-n{text-shadow:0 1px 14px rgba(0,0,0,.35)}
+/* 6 match */
+.wc6{left:3.4vw;bottom:2.4vw;width:29vw;border-radius:1.6vw;padding:1vw;display:grid;gap:.6vw}
+.wc-sg{display:flex;background:rgba(36,36,36,.22);border-radius:99px;padding:.25vw}
+.wc-sg button{flex:1;font-family:var(--mono);font-size:.68vw;text-transform:uppercase;letter-spacing:-.01em;color:#fff;padding:.85em 0;border-radius:99px;transition:background .3s,color .3s;cursor:pointer}
+.wc-sg button.on{background:#fff;color:var(--ink)}
+.wc6 .wc-st{margin-top:.4vw}
+.wc6 .wc-i{grid-template-columns:6vw 1fr;align-items:center;column-gap:1vw}
+.wc6 .wc-im{height:6.4vw;justify-self:center}.wc6 .wc-im.vial{height:5.6vw}
+.wc6 .wc-t{display:grid;gap:.6vw}
+.wc6 .pill{grid-column:1/-1;width:100%}
+/* 7 under the photo */
+.wc7{position:static;display:flex;gap:1vw;margin-top:1.2vw;color:var(--ink);align-self:stretch}
+.wc7 .wc-i{flex:1;display:grid;grid-template-columns:5.6vw 1fr;column-gap:1vw;row-gap:1vw;align-items:center;background:#fff;border:1px solid rgba(36,36,36,.1);border-radius:1.6vw;padding:.9vw}
+.wc7 .wc-im{height:5.6vw;justify-self:center;filter:drop-shadow(0 .4vw .5vw rgba(0,0,0,.12))}.wc7 .wc-im.vial{height:4.8vw}
+.wc7 .wc-t{display:grid;gap:.6vw}
+.wc7 .pk-tags i{border-color:rgba(36,36,36,.35)}
+.wc7 .pill{grid-column:1/-1;width:100%;background:var(--ink);border-color:var(--ink);color:#fff}
+.pst .wcb{flex-wrap:wrap}
+@media (max-width:760px){
+ .wc .pk-n{font-size:18px}.wc .pill{font-size:12px}.wc .pk-tags{gap:6px}
+ .wc-im{height:60px}.wc-im.vial{height:52px}
+ .wc1,.wc2,.wc5,.wc7{left:14px;right:0;bottom:14px;transform:none;display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x pan-y;overscroll-behavior-y:auto;padding-right:14px;scroll-snap-type:x mandatory}
+ .wc1{background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0 14px 0 0;border-radius:0}
+ .wc1 .wc-i{flex:0 0 auto;border:1px solid rgba(255,255,255,.42)!important;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-radius:18px;padding:10px 12px;column-gap:10px;row-gap:8px;scroll-snap-align:start}
+ .wc1 .wc-im{height:52px}.wc1 .wc-im.vial{height:46px}
+ .wc2 .wc-i{flex:0 0 64vw;border-radius:18px;padding:12px;column-gap:10px;scroll-snap-align:start}
+ .wc2 .wc-im{height:46px}.wc2 .wc-im.vial{height:40px}
+ .wc2 .wc-i:is(.op) .wc-im{height:84px}.wc2 .wc-i:is(.op) .wc-im.vial{height:72px}
+ .wc2 .wc-i:hover:not(.op) .wc-im{height:46px}.wc2 .wc-i:hover:not(.op) .pk-tags{max-height:0;opacity:0;margin:0}
+ .wc2 .wc-i.op .pk-tags{max-height:40px;margin-bottom:8px}
+ .wc2 .pill{margin-top:12px!important}
+ .wc3{left:14px;right:14px;bottom:14px;width:auto;gap:8px}
+ .wc3 .wc-i{grid-template-columns:44px 1fr auto;border-radius:16px;padding:8px 10px 8px 8px;column-gap:10px}
+ .wc3 .wc-im{height:44px}.wc3 .wc-im.vial{height:40px}.wc3 .pk-n{font-size:15px}.wc3 .wc-t{gap:6px}.wc3 .pk-tags i{font-size:10px}
+ .wc4{left:14px;right:14px;bottom:14px;width:auto;border-radius:20px;padding:14px}
+ .wc4 .wc-im{height:110px;margin:4px 0}.wc4 .wc-im.vial{height:96px}.wc4 .wc-i{gap:10px}.wc4 .wc-t{gap:8px}
+ .wc-nav{gap:8px;margin-top:12px}.wc-nav button{height:48px;border-radius:12px}.wc-nav .wc-im{height:34px}.wc-nav .wc-im.vial{height:30px}
+ .wc5{justify-content:flex-start;gap:22px}.wc5 .wc-i{flex:0 0 auto;gap:10px;scroll-snap-align:start}.wc5 .wc-im{height:110px}.wc5 .wc-im.vial{height:92px}
+ .wc6{left:14px;right:14px;bottom:14px;width:auto;border-radius:20px;padding:12px;gap:8px}
+ .wc-sg{padding:3px}.wc-sg button{font-size:11px}
+ .wc6 .wc-i{grid-template-columns:76px 1fr;column-gap:12px;gap:10px}.wc6 .wc-im{height:84px}.wc6 .wc-im.vial{height:74px}.wc6 .wc-t{gap:8px}
+ .wc7{position:static;margin-top:12px;padding:0 14px 0 0}
+ .wc7 .wc-i{flex:0 0 72vw;grid-template-columns:70px 1fr;column-gap:12px;row-gap:12px;border-radius:18px;padding:12px;scroll-snap-align:start}
+ .wc7 .wc-im{height:70px}.wc7 .wc-im.vial{height:60px}
+}
