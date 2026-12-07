@@ -203,8 +203,8 @@ body.glass:not(.lab) .p:hover .pi::after{transform:scaleX(.7);opacity:.5}
 /* hover: the Get started row fills with our green */
 body.glass:not(.lab) .p .pg{margin:0 -10px;padding:13px 16px;border-radius:99px;border-top:1px solid rgba(36,36,36,.1);transition:background .35s,border-color .35s}
 body.glass:not(.lab) .p .pg::after{transition:transform .35s}
-body.glass:not(.lab) .p:hover .pg{background:var(--ink);color:#fff;border-top-color:transparent}
-body.glass:not(.lab) .p:hover .pg::after{transform:translateX(4px)}
+@media(hover:hover){body.glass:not(.lab):not(.embed) .p:hover .pg{background:var(--ink);color:#fff;border-top-color:transparent}}
+@media(hover:hover){body.glass:not(.lab):not(.embed) .p:hover .pg::after{transform:translateX(4px)}}
 
 
 .media picture{position:absolute;inset:0;transition:opacity .6s}
@@ -264,8 +264,8 @@ body.glass:not(.lab) .p.act .pg{background:var(--ink);color:#fff;border-top-colo
 body.glass:not(.lab) .p.act{background:linear-gradient(180deg,rgba(255,255,255,.3) 0%,rgba(255,255,255,.62) 48%,rgba(255,255,255,.96) 82%,#fff 100%);border-color:rgba(255,255,255,.95)}
 body[data-tm="c"] .p.act .pg{background:none!important;color:inherit!important}body[data-tm="c"] .p.act{background:none}
 /* hair: him closer */
-#hair .media picture:nth-child(2) img{transform:scale(1.4);transform-origin:38% 36%}
-@media(max-width:760px){#hair .media picture:nth-child(2) img{transform:scale(1.3);transform-origin:40% 34%}}
+#hair .media picture:nth-child(2) img{object-position:50% 42%;transform:scale(1.25);transform-origin:0% 50%}
+@media(max-width:760px){#hair .media picture:nth-child(2) img{object-position:0% 50%;transform:scale(1.2);transform-origin:0% 40%}}
 
 /* cards: Sit — product sits on its shadow like motivated */
 body[data-cs="s"].glass:not(.lab) .p .pi,body[data-cs="t"].glass:not(.lab) .p .pi{place-items:end center;padding-bottom:30px;box-sizing:border-box}
@@ -277,9 +277,13 @@ body[data-cs="t"].glass:not(.lab) .p .pi{background:#fff!important;border-radius
 body[data-cs="t"].glass:not(.lab) .p>*:not(.pi){margin-left:6px;margin-right:6px}
 body[data-cs="t"].glass:not(.lab) .p .pg{margin:6px 0 0}
 @media(max-width:760px){body[data-cs="t"].glass:not(.lab) .p .pi{height:250px}}
-#bar,.phw{display:none!important}
 /* her / him: chosen one in light grey, not black */
 body.glass .who button.on{background:#E4E4E2;color:var(--ink)}
+
+/* phone scrolling: native momentum, one card per swipe, the page never gets caught by the row */
+@media(max-width:760px){.plist{overscroll-behavior-x:contain;scroll-padding-inline:20px;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}.plist .p{scroll-snap-stop:always}}
+body.embed .plist{overscroll-behavior-x:contain;scroll-padding-inline:20px}
+#bar,.phw{display:none!important}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="cr"><path d="M-5 143H450V335H200V700H-5Z"/></clipPath><clipPath id="cn"><rect x="-5" y="143" width="560" height="560"/></clipPath></defs><symbol id="rolu" viewBox="0 0 1835 690"><g clip-path="url(#cr)"><path d="M0 663C0 662 0 513 0 331L0 0L94 0L188 -0L188 71L188 143L281 143C384 144 384 144 412 151C489 171 530 229 537 328C538 337 538 404 538 503L538 664L444 664L350 664L350 503C350 320 350 329 342 308C317 245 218 251 194 318C188 334 189 323 188 501L188 664L94 664C21 664 1 664 0 663Z"/></g><path fill-rule="evenodd" transform="translate(-1496 0)" d="M2227 673C2070 663 1954 542 1958 394C1963 225 2128 102 2303 137C2400 156 2480 224 2513 314C2530 361 2533 416 2520 466C2488 593 2361 683 2227 673ZM2270 509C2347 488 2374 386 2319 326C2280 283 2215 281 2172 320C2121 368 2128 458 2187 496C2211 511 2243 516 2270 509Z"/><path transform="translate(-654 0)" d="M1729 663C1729 662 1729 513 1729 331L1730 0L1821 0L1913 -0L1913 332L1913 664L1821 664C1749 664 1730 664 1729 663Z"/><g transform="translate(1297 0) rotate(180 269 403.5)"><g clip-path="url(#cn)"><path d="M0 663C0 662 0 513 0 331L0 0L94 0L188 -0L188 71L188 143L281 143C384 144 384 144 412 151C489 171 530 229 537 328C538 337 538 404 538 503L538 664L444 664L350 664L350 503C350 320 350 329 342 308C317 245 218 251 194 318C188 334 189 323 188 501L188 664L94 664C21 664 1 664 0 663Z"/></g></g></symbol><symbol id="mk" viewBox="-100 -100 200 200"><path fill-rule="evenodd" d="M-12 -50A56 56 0 1 0 -12 62A56 56 0 1 0 -12 -50ZM-12 -18A24 24 0 1 1 -12 30A24 24 0 1 1 -12 -18Z"/><g transform="translate(52 -34) rotate(28)"><path d="M8.5 8.9L20.8 -26.9A22 22 0 1 0 -20.8 -26.9L-8.5 8.9A9 9 0 0 0 8.5 8.9Z"/></g></symbol></svg>
@@ -310,7 +314,7 @@ const D={
 const T=[["b","Glass"]];
 const BG=[["0","Sky (now)"],["1","Fog grey"],["2","Cloud"],["3","Deeper sky"],["4","Dawn"],["5","Stone"],["6","Overcast"]];
 const CL={a:"lab",b:"glass",c:"lab motion",d:"glass motion",e:"lab glass",f:"lab glass dark motion"};
-const Q=new URLSearchParams(location.search);const S={cs:Q.get("cs")||"n",tm:Q.get("tm")||"b",bg:Q.get("bg")||"1",t:Q.get("t")||"b",v:Q.get("v")||"d",embed:Q.has("embed")};
+const Q=new URLSearchParams(location.search);const S={cs:Q.get("cs")||"n",tm:Q.get("tm")||"m",bg:Q.get("bg")||"1",t:Q.get("t")||"b",v:Q.get("v")||"d",embed:Q.has("embed")};
 if(S.embed)document.body.classList.add("embed");
 const prod=p=>`<a class="p${p.w===1?" hide":""}" data-w="${p.w??""}" data-img="${A+p.img}.webp" href="#"><span class="pi"><img src="${A+p.img}.webp" alt=""></span><b class="pn">${p.n}</b><span class="pmid">${p.i?`<span class="ping">${p.i}</span>`:""}${p.d?`<span class="pd">${p.d}</span>`:""}</span><span class="tags">${p.t.map(x=>`<i>${x}</i>`).join("")}</span><span class="pg">Get started</span></a>`;
 const sec=(id,k,n)=>`<section class="sec" id="${id}" data-who="0"><div class="sec-in"><div class="meta"><span class="stag">${k.tag}</span><h2 class="h2">${k.h}</h2><p class="tx">${k.p}</p>${k.who?`<div class="who">${k.who.map((w,i)=>`<button class="${i?"":"on"}" data-i="${i}">${w}</button>`).join("")}</div>`:""}<div><a class="btn" href="#">Get started</a></div></div><div class="media">${k.photos.map((f,i)=>`<picture class="${i?"off":""}"><source media="(max-width:760px)" srcset="${A+k.tall[i]}.webp"><img src="${A+f}.webp" alt=""></picture>`).join("")}</div><div class="plist">${k.prods.map(prod).join("")}</div></div></section>`;
@@ -328,7 +332,7 @@ document.addEventListener("pointermove",e=>{if(!(document.body.classList.contain
 const prog=document.getElementById("prog");addEventListener("scroll",()=>{const m=document.documentElement.scrollHeight-innerHeight;prog.style.width=(m?scrollY/m*100:0)+"%"},{passive:true});
 // bar
 const bar=document.getElementById("bar"),ifr=document.querySelector(".phw iframe");
-function draw(){bar.innerHTML=BG.map(([k,l])=>`<button data-bg="${k}" class="${S.bg==k?"on":""}">${l}</button>`).join("")+`<i></i>${[["n","Shadow now"],["s","Sit on shadow"]].map(([k,l])=>`<button data-cs="${k}" class="${S.cs==k?"on":""}">${l}</button>`).join("")}<i></i>${[["a","Touch"],["b","Touch + swipe"],["c","Jump only"]].map(([k,l])=>`<button data-tm="${k}" class="${S.tm==k?"on":""}">${l}</button>`).join("")}<i></i><button data-v="d" class="${S.v=="d"?"on":""}">Desktop</button><button data-v="m" class="${S.v=="m"?"on":""}">Phone</button>`}
+function draw(){bar.innerHTML=BG.map(([k,l])=>`<button data-bg="${k}" class="${S.bg==k?"on":""}">${l}</button>`).join("")+`<i></i>${[["n","Shadow now"],["s","Sit on shadow"]].map(([k,l])=>`<button data-cs="${k}" class="${S.cs==k?"on":""}">${l}</button>`).join("")}<i></i>${[["m","Like motivated"],["a","Touch"],["b","Touch + swipe"],["c","Jump only"]].map(([k,l])=>`<button data-tm="${k}" class="${S.tm==k?"on":""}">${l}</button>`).join("")}<i></i><button data-v="d" class="${S.v=="d"?"on":""}">Desktop</button><button data-v="m" class="${S.v=="m"?"on":""}">Phone</button>`}
 function go(){document.body.className=(CL[S.t]||"lab")+(S.embed?" embed":"");document.body.dataset.bg=S.bg;document.body.dataset.tm=S.tm;document.body.dataset.cs=S.cs;document.body.classList.toggle("ph",S.v=="m"&&!S.embed);if(S.v=="m"&&!S.embed)ifr.src=`?t=${S.t}&bg=${S.bg}&tm=${S.tm}&cs=${S.cs}&embed=1`;draw();}
 bar.onclick=e=>{const b=e.target.closest("button");if(!b)return;Object.assign(S,b.dataset);go()};
 go();
@@ -346,9 +350,9 @@ document.addEventListener("pointermove",e=>{const b=document.body;if(!(b.classLi
 {const TOUCH=S.embed||matchMedia("(hover:none)").matches;const jump=c=>{c.classList.remove("jp");void c.offsetWidth;c.classList.add("jp")};
 document.querySelectorAll(".p").forEach(c=>{c.addEventListener("animationend",e=>{if(e.animationName==="pj")c.classList.remove("jp")});
  c.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"&&!TOUCH)jump(c)});
- c.addEventListener("pointerdown",e=>{if(!TOUCH)return;jump(c);if(S.tm!=="c"){document.querySelectorAll(".p.act").forEach(x=>x!==c&&x.classList.remove("act"));c.classList.add("act");clearTimeout(c._t)}});
+ c.addEventListener("pointerdown",e=>{if(!TOUCH||S.tm==="m")return;jump(c);if(S.tm!=="c"){document.querySelectorAll(".p.act").forEach(x=>x!==c&&x.classList.remove("act"));c.classList.add("act");clearTimeout(c._t)}});
  const off=()=>{clearTimeout(c._t);c._sw=0;c._t=setTimeout(()=>{if(!c._sw)c.classList.remove("act")},700)};c.addEventListener("pointerup",off);c.addEventListener("pointercancel",off)});
-document.querySelectorAll(".plist").forEach(l=>{let t,moved=false,user=false;l.addEventListener("pointerdown",()=>user=true,{passive:true});l.addEventListener("touchstart",()=>user=true,{passive:true});l.addEventListener("scroll",()=>{if(!user)return;moved=true;clearTimeout(t);t=setTimeout(()=>{if(!moved||S.tm==="a"||!TOUCH)return;moved=false;user=false;const r=l.getBoundingClientRect(),cx=r.left+r.width/2;let best,bd=1e9;l.querySelectorAll(".p:not(.hide)").forEach(c=>{const b=c.getBoundingClientRect(),d=Math.abs(b.left+b.width/2-cx);if(d<bd){bd=d;best=c}});if(best){jump(best);if(S.tm!=="c"){document.querySelectorAll(".p.act").forEach(x=>{if(x!==best){clearTimeout(x._t);x.classList.remove("act")}});clearTimeout(best._t);best._sw=1;best.classList.add("act")}}},140)},{passive:true})})}
+document.querySelectorAll(".plist").forEach(l=>{let t,moved=false,user=false;l.addEventListener("pointerdown",()=>user=true,{passive:true});l.addEventListener("touchstart",()=>user=true,{passive:true});l.addEventListener("scroll",()=>{if(!user)return;moved=true;clearTimeout(t);t=setTimeout(()=>{if(!moved||S.tm==="a"||!TOUCH)return;moved=false;user=false;const r=l.getBoundingClientRect(),cx=S.tm==="m"?r.left+20:r.left+r.width/2;let best,bd=1e9;l.querySelectorAll(".p:not(.hide)").forEach(c=>{const b=c.getBoundingClientRect(),d=Math.abs((S.tm==="m"?b.left:b.left+b.width/2)-cx);if(d<bd){bd=d;best=c}});if(best){jump(best);if(S.tm!=="c"&&S.tm!=="m"){document.querySelectorAll(".p.act").forEach(x=>{if(x!==best){clearTimeout(x._t);x.classList.remove("act")}});clearTimeout(best._t);best._sw=1;best.classList.add("act")}}},140)},{passive:true})})}
 
 // links that go nowhere yet must not jump the page to the top
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href="#"]');if(a)e.preventDefault()});
