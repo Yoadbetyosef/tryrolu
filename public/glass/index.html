@@ -362,6 +362,242 @@ body[data-sx="4"] #sex .plist{grid-area:plist;align-self:end}
 body[data-sx="4"] #sex .plist .p{flex-basis:calc(50% - 6px)!important}
 body[data-sx="4"] #sex .plist:has(.p:not(.hide)~.p:not(.hide)) .p{flex-basis:calc(46% - 6px)!important}
 }
+/* ===== round 8: care team section ===== */
+.care{max-width:1440px;margin:0 auto;padding:6vw var(--pad) 2vw}
+.care .cv{display:none}
+body[data-cl="1"] .care .cv1,body[data-cl="2"] .care .cv2,body[data-cl="3"] .care .cv3{display:grid}
+.care .stag{justify-self:start}.care .h2{margin:0}
+.care .tx{color:var(--mut);max-width:40ch}
+.care .ph{position:relative;overflow:hidden;border-radius:28px}
+.care .ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 40%}
+/* chat bubbles */
+.chat{position:absolute;z-index:2;display:grid;gap:12px;width:min(440px,44%)}
+.chat .b{padding:18px 24px;border-radius:22px;font-family:"Supreme";font-size:clamp(15px,1.35vw,21px);line-height:1.3;opacity:0;transform:translateY(14px) scale(.98);transition:opacity .45s,transform .55s cubic-bezier(.2,.7,.2,1)}
+.chat .b.me{background:#fff;color:var(--ink);justify-self:start;max-width:92%}
+.chat .b.them{background:rgba(120,110,100,.55);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);color:#fff;justify-self:end;max-width:86%}
+.chat .dots{justify-self:start;display:flex;gap:7px;padding:16px 22px;border-radius:20px;background:#fff;opacity:0;transform:translateY(10px);transition:opacity .35s,transform .4s}
+.chat .dots i{width:9px;height:9px;border-radius:50%;background:#D9D9D6;animation:tp 1s infinite}.chat .dots i:nth-child(2){animation-delay:.15s}.chat .dots i:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,60%,100%{transform:translateY(0);opacity:.6}30%{transform:translateY(-3px);opacity:1}}
+.chat .dots,.chat .b.them{grid-row:2;grid-column:1}.chat .b.me{grid-row:1;grid-column:1}
+.chat .on{opacity:1!important;transform:none!important}
+.chat.out .b,.chat.out .dots{opacity:0!important;transform:translateY(-10px)!important;transition:opacity .4s,transform .5s}
+.care .who-row{display:flex;align-items:center;gap:10px;font-family:"Mono";font-size:var(--mo);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.care .who-row .live{width:8px;height:8px;border-radius:50%;background:#7BC47F;box-shadow:0 0 0 0 rgba(123,196,127,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(123,196,127,.55)}70%{box-shadow:0 0 0 10px rgba(123,196,127,0)}100%{box-shadow:0 0 0 0 rgba(123,196,127,0)}}
+.care .topics{display:flex;flex-wrap:wrap;gap:8px}
+.care .topics span{font-family:"Mono";font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;border-radius:99px;background:rgba(255,255,255,.7);border:1px solid rgba(36,36,36,.08);transition:background .3s,color .3s}
+.care .topics span.on{background:var(--ink);color:#fff}
+/* 1 · split: words left, photo right with the chat on its top right */
+.cv1{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:4vw;align-items:center}
+.cv1 .l{display:grid;gap:22px;align-content:center}
+.cv1 .ph{aspect-ratio:16/10}
+.cv1 .chat{right:28px;top:28px}
+/* 2 · full width: headline over, the photo edge to edge, the chat on its top right */
+.cv2{gap:2.6vw}
+.cv2 .hd{display:flex;align-items:flex-end;justify-content:space-between;gap:4vw}
+.cv2 .hd .t{display:grid;gap:18px}
+.cv2 .hd .r{display:grid;gap:16px;justify-items:start;max-width:420px}
+.cv2 .ph{aspect-ratio:21/9}
+.cv2 .chat{right:3vw;top:3vw}
+.cv2 .ph>img{object-position:40% 38%}
+/* 3 · chat window: photo left big, a live chat panel sitting over its top right edge */
+.cv3{grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:4vw;align-items:center}
+.cv3 .ph{aspect-ratio:4/3;overflow:visible;border-radius:0}
+.cv3 .ph .fr{position:absolute;inset:0;border-radius:28px;overflow:hidden}
+.cv3 .ph .fr img{width:100%;height:100%;object-fit:cover;object-position:22% 40%}
+.cv3 .win{position:absolute;right:-3vw;top:7%;z-index:3;width:min(330px,36%);background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.9);border-radius:24px;box-shadow:0 30px 70px -30px rgba(20,24,30,.45);padding:16px;display:grid;gap:12px}
+.cv3 .win .wh{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid rgba(36,36,36,.08)}
+.cv3 .win .av{width:30px;height:30px;border-radius:50%;background:var(--g);display:grid;place-items:center}
+.cv3 .win .av svg{width:16px;height:16px}
+.cv3 .win .chat{position:relative;width:auto;min-height:150px;align-content:start}
+.cv3 .win .chat .b{font-size:15px;padding:12px 16px;border-radius:16px}
+.cv3 .win .chat .b.me{background:var(--ink);color:#fff;justify-self:end}
+.cv3 .win .chat .b.them{background:#F1F1EF;color:var(--ink);justify-self:start;backdrop-filter:none}
+.cv3 .win .chat .dots{background:#F1F1EF;padding:12px 16px}
+.cv3 .r{display:grid;gap:22px;align-content:center}
+/* phones */
+@media(max-width:760px){
+ .care{padding:14vw var(--pad) 4vw}
+ .cv1,.cv3{grid-template-columns:1fr}
+ .cv1 .ph,.cv2 .ph{aspect-ratio:4/5}.cv1 .ph>img,.cv2 .ph>img{object-position:45% 40%}
+ .chat{width:auto;left:14px;right:14px!important;top:14px!important}.chat .b{font-size:15px;padding:13px 16px}
+ .cv2 .hd{flex-direction:column;align-items:flex-start}
+ .cv3 .ph{aspect-ratio:4/5}.cv3 .ph .fr img{object-position:45% 40%}
+ .cv3 .win{right:10px;left:10px;width:auto;top:auto;bottom:-96px}
+ .cv3 .win .chat{min-height:120px}
+ .cv3 .r{margin-top:118px}
+}
+/* ===== round 11: the doctor, with chat bubbles like the reference ===== */
+.care .cv2,.care .cv3{display:none!important}.care .cv1{display:grid!important}
+.care .chat{display:none!important}
+.cv1 .ph{aspect-ratio:16/10.4}
+.cv1 .ph>img{object-position:12% 40%!important}
+.ch{position:absolute;z-index:3;right:2.6%;top:5%;width:42%;height:84%;display:flex;flex-direction:column;justify-content:flex-start;gap:14px;pointer-events:none}
+.ch .m{max-width:92%;padding:22px 30px;border-radius:30px;font-family:"Supreme";font-size:clamp(17px,1.75vw,27px);line-height:1.22;letter-spacing:-.005em;transform-origin:var(--o,0% 100%);animation:pop .55s cubic-bezier(.34,1.56,.64,1) both}
+.ch .m.me{align-self:flex-start;background:#fff;color:#1d1d1d;--o:0% 100%;box-shadow:0 18px 40px -24px rgba(0,0,0,.35)}
+.ch .m.dr{align-self:flex-end;margin-left:12%;background:rgba(126,121,114,.72);-webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15);color:#fff;--o:100% 100%;border-radius:26px}
+.ch .ty{display:flex;align-items:center;gap:12px;padding:24px 30px;border-radius:30px;width:max-content;animation:pop .45s cubic-bezier(.34,1.56,.64,1) both}
+.ch .ty.me{align-self:flex-start;background:#fff;--o:0% 100%;transform-origin:0% 100%}
+.ch .ty.dr{align-self:flex-end;background:rgba(126,121,114,.72);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);transform-origin:100% 100%}
+.ch .ty i{width:clamp(11px,1vw,15px);height:clamp(11px,1vw,15px);border-radius:50%;background:#D3D3D0;animation:wave 1.25s ease-in-out infinite}
+.ch .ty.dr i{background:rgba(255,255,255,.75)}
+.ch .ty i:nth-child(2){animation-delay:.16s}.ch .ty i:nth-child(3){animation-delay:.32s}
+@keyframes wave{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-6px);opacity:1}}
+@keyframes pop{0%{opacity:0;transform:scale(.55) translateY(10px)}100%{opacity:1;transform:none}}
+.ch .out{animation:fadeup .45s ease forwards}
+@keyframes fadeup{to{opacity:0;transform:translateY(-14px) scale(.98)}}
+/* B · stack: the chat keeps going, older messages slide up and fade */
+body[data-bs="b"] .ch{justify-content:flex-end;top:4%;height:88%;-webkit-mask:linear-gradient(180deg,transparent 0,#000 18%);mask:linear-gradient(180deg,transparent 0,#000 18%)}
+body[data-bs="b"] .ch .m,body[data-bs="b"] .ch .ty{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+/* C · glass: every bubble frosted */
+body[data-bs="c"] .ch .m.me,body[data-bs="c"] .ch .ty.me{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);border:1px solid rgba(255,255,255,.75);color:#1d1d1d}
+body[data-bs="c"] .ch .m.dr,body[data-bs="c"] .ch .ty.dr{background:rgba(24,24,24,.42);border:1px solid rgba(255,255,255,.18)}
+body[data-bs="c"] .ch .ty.me i{background:rgba(29,29,29,.35)}
+/* D · big: large type, the chat takes the right of the photo */
+body[data-bs="d"] .ch{width:46%;right:2.2%}
+body[data-bs="d"] .ch .m{font-size:clamp(19px,2.3vw,34px);padding:26px 34px;border-radius:34px}
+body[data-bs="d"] .ch .m.dr{margin-left:10%}
+body[data-bs="d"] .care .cv1{grid-template-columns:minmax(0,3.4fr) minmax(0,8.6fr)}
+@media(max-width:760px){
+ .cv1 .ph{aspect-ratio:4/5!important}.cv1 .ph>img{object-position:40% 30%!important}
+ .ch{left:12px;right:12px;width:auto;top:auto;bottom:14px;height:62%;gap:10px;justify-content:flex-end}
+ .ch .m{font-size:17px;padding:15px 18px;border-radius:22px}.ch .m.dr{margin-left:12%}
+ .ch .ty{padding:16px 20px}
+ body[data-bs="d"] .ch .m{font-size:19px;padding:17px 20px}
+}
+/* bubble shape like the reference: wide soft rectangles, not pills */
+.ch .m{width:84%;max-width:none;box-sizing:border-box;border-radius:24px!important;padding:clamp(20px,2.2vw,34px) clamp(22px,2.6vw,40px)!important;font-size:clamp(15px,1.45vw,23px)!important;line-height:1.28}
+.ch .m.me{align-self:flex-start}
+.ch .m.dr{align-self:flex-end;margin-left:0!important}
+.ch .ty{width:36%;box-sizing:border-box;border-radius:24px!important;padding:clamp(16px,1.6vw,24px) clamp(22px,2.6vw,40px)!important;gap:clamp(9px,.9vw,14px)}
+body[data-bs="d"] .ch .m{font-size:clamp(17px,1.8vw,28px)!important}
+@media(max-width:760px){.ch .m{width:88%;padding:16px 18px!important;font-size:16px!important;border-radius:18px!important}.ch .ty{width:40%;padding:14px 18px!important;border-radius:18px!important}}
+/* reference shape: bubbles come out of the photo's edges — one side straight, the other rounded */
+.ch{right:0!important;width:41%!important}
+body[data-bs="d"] .ch{width:44%!important}
+.ch .m.me,.ch .ty.me{border-radius:0 28px 28px 0!important;align-self:flex-start}
+.ch .m.dr,.ch .ty.dr{border-radius:28px 0 0 28px!important;align-self:flex-end}
+.ch .m.me{width:86%}.ch .m.dr{width:84%}
+.ch .m{padding:clamp(22px,2.4vw,38px) clamp(24px,2.6vw,40px)!important}
+.ch .m.dr{padding-left:clamp(28px,3vw,46px)!important}
+.ch .ty.me{width:40%}
+.ch .m.me,.ch .ty.me{--o:0% 50%;transform-origin:0% 50%}
+.ch .m.dr,.ch .ty.dr{--o:100% 50%;transform-origin:100% 50%}
+@keyframes pop{0%{opacity:0;transform:scaleX(.6) scaleY(.85)}100%{opacity:1;transform:none}}
+@media(max-width:760px){.ch{left:0!important;right:0!important;width:auto!important}.ch .m.me{width:88%}.ch .m.dr{width:84%}.ch .m.me,.ch .ty.me{border-radius:0 20px 20px 0!important}.ch .m.dr,.ch .ty.dr{border-radius:20px 0 0 20px!important}}
+/* ===== exact reference proportions: big roomy bubbles on a full-width photo ===== */
+@media(min-width:761px){
+body .care .cv1{grid-template-columns:1fr!important;gap:2.6vw}
+body .care .cv1 .l{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:4vw;align-items:end}
+body .care .cv1 .l>.stag{grid-column:1}body .care .cv1 .l>.h2{grid-column:1}
+body .care .cv1 .l>.tx,body .care .cv1 .l>.topics,body .care .cv1 .l>.btn{grid-column:2}
+body .care .cv1 .l>.tx{grid-row:1/3;align-self:end}
+body .care .cv1 .ph{aspect-ratio:16/8.6!important}
+body .care .cv1 .ph>img{object-position:18% 38%!important}
+}
+.ch{right:0!important;left:auto!important;top:7%!important;width:42%!important;height:auto!important;gap:clamp(14px,1.6vw,26px)!important}
+.ch .m,.ch .ty{box-sizing:border-box;font-family:"Supreme";font-weight:400;letter-spacing:-.01em}
+.ch .m{font-size:clamp(15px,1.5vw,22px)!important;line-height:1.3!important}
+.ch .m.me{width:80%!important;align-self:flex-start!important;border-radius:30px!important;padding:clamp(28px,3.1vw,46px) clamp(26px,2.8vw,42px)!important;background:#fff;color:#2a2a2a}
+.ch .m.dr{width:80%!important;align-self:flex-end!important;border-radius:30px 0 0 30px!important;padding:clamp(26px,2.7vw,40px) clamp(30px,3.3vw,50px)!important;background:rgba(150,145,137,.82)!important;color:#fff}
+.ch .ty{width:36%!important;border-radius:30px!important;padding:clamp(22px,2.2vw,32px) clamp(26px,2.8vw,42px)!important;gap:clamp(10px,1vw,16px)!important}
+.ch .ty.me{align-self:flex-start!important;background:#fff;border-radius:30px!important}
+.ch .ty.dr{align-self:flex-end!important;border-radius:30px 0 0 30px!important;background:rgba(150,145,137,.82)!important;width:30%!important}
+.ch .ty i{width:clamp(10px,.95vw,14px)!important;height:clamp(10px,.95vw,14px)!important;background:#D8D8D6}
+.ch .ty.dr i{background:rgba(255,255,255,.8)}
+@keyframes pop{0%{opacity:0;transform:translateY(16px) scale(.94)}100%{opacity:1;transform:none}}
+.ch .m.me,.ch .ty.me{transform-origin:0% 100%}.ch .m.dr,.ch .ty.dr{transform-origin:100% 100%}
+/* glass + big keep their colours */
+body[data-bs="c"] .ch .m.me,body[data-bs="c"] .ch .ty.me{background:rgba(255,255,255,.66)!important}
+body[data-bs="c"] .ch .m.dr,body[data-bs="c"] .ch .ty.dr{background:rgba(24,24,24,.42)!important}
+body[data-bs="d"] .ch{width:56%!important}body[data-bs="d"] .ch .m{font-size:clamp(17px,1.8vw,27px)!important}
+@media(max-width:760px){
+ .ch{left:0!important;right:0!important;width:auto!important;top:auto!important;bottom:16px!important;gap:12px!important}
+ .ch .m{font-size:15px!important}
+ .ch .m.me{width:84%!important;margin-left:12px;padding:24px 22px!important;border-radius:22px!important}
+ .ch .m.dr{width:80%!important;padding:22px 24px!important;border-radius:22px 0 0 22px!important}
+ .ch .ty,.ch .ty.me{width:40%!important;margin-left:12px;padding:17px 22px!important;border-radius:22px!important}
+ .ch .ty.dr{margin-left:0;border-radius:22px 0 0 22px!important}
+}
+/* ===== round 12: online → your door ===== */
+#care{display:none!important}
+.flow{max-width:1440px;margin:0 auto;padding:6vw var(--pad) 3vw}
+.flow .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:4vw;margin-bottom:2.6vw}
+.flow .hd .t{display:grid;gap:16px}.flow .hd .stag{justify-self:start}.flow .h2{margin:0}
+.flow .hd .r{display:grid;gap:18px;max-width:400px;justify-items:start}.flow .tx{color:var(--mut)}
+.flow .fv{display:none}
+body[data-fl="1"] .flow .f1,body[data-fl="2"] .flow .f2,body[data-fl="3"] .flow .f3{display:block}
+.flow .fr{position:relative;overflow:hidden;border-radius:28px;background:#ddd}
+.flow .fr>img,.flow .ly>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.flow .doc>img,.flow .ly.doc>img{object-position:18% 38%}
+.flow .del>img,.flow .ly.del>img{object-position:34% 45%}
+.flow .lab{font-family:"Mono";font-size:var(--mo);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.flow .lab b{font-weight:400;color:var(--ink)}
+/* our ring of dots */
+.rd{position:absolute;z-index:6;width:clamp(86px,8.4vw,128px);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);border:1px solid rgba(255,255,255,.9);display:grid;place-items:center;box-shadow:0 24px 50px -24px rgba(20,24,30,.45)}
+.rd svg{width:64%;animation:rspin 16s linear infinite}
+@keyframes rspin{to{transform:rotate(360deg)}}
+/* status pill on the delivery photo */
+.sp{position:absolute;z-index:4;display:flex;align-items:center;gap:14px;background:#fff;border-radius:26px;padding:clamp(16px,1.6vw,24px) clamp(20px,2vw,30px);font-family:"Supreme";font-size:clamp(15px,1.3vw,20px);color:#2a2a2a;box-shadow:0 18px 40px -24px rgba(0,0,0,.4);white-space:nowrap}
+.sp .ic{position:relative;width:26px;height:26px;flex:none}
+.sp .ic svg{position:absolute;inset:0;width:100%;height:100%;animation:rspin 2.4s linear infinite;transition:opacity .3s}
+.sp .ic i{position:absolute;inset:0;border-radius:50%;background:var(--g);display:grid;place-items:center;transform:scale(0);transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.sp .ic i::after{content:"";width:5px;height:10px;border:solid #242424;border-width:0 1.8px 1.8px 0;transform:translateY(-1px) rotate(45deg)}
+.sp.done .ic svg{opacity:0}.sp.done .ic i{transform:scale(1)}
+.sp small{display:block;font-family:"Mono";font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:3px}
+.sp .tt{display:inline-block;animation:pop .45s cubic-bezier(.34,1.56,.64,1) both}
+/* 1 · side by side, the ring on the seam */
+.f1 .g{position:relative;display:grid;grid-template-columns:minmax(0,7.2fr) minmax(0,4.8fr);gap:14px;height:clamp(420px,42vw,620px)}
+.f1 .fr{height:100%}
+.f1 .rd{left:calc(60% - 0px);top:50%;transform:translate(-50%,-50%)}
+.f1 .sp{left:18px;bottom:18px}
+.f1 .labs{display:grid;grid-template-columns:minmax(0,7.2fr) minmax(0,4.8fr);gap:14px;margin-top:16px}
+/* 2 · the door card over the doctor */
+.f2 .g{position:relative;padding-bottom:7vw}
+.f2 .doc{aspect-ratio:16/8.4}
+.f2 .dw{position:absolute;left:3vw;bottom:0;width:26%;z-index:5}
+.f2 .dw .fr{aspect-ratio:4/5;box-shadow:0 0 0 8px rgba(255,255,255,.85),0 40px 70px -30px rgba(20,24,30,.5)}
+.f2 .dw .rd{right:-14%;top:-11%;width:clamp(74px,6.6vw,104px)}
+.f2 .sp{left:12px;bottom:12px;right:12px;font-size:clamp(13px,1.05vw,16px);padding:14px 16px;border-radius:20px}
+.f2 .lab{position:absolute;right:0;bottom:calc(7vw - 34px)}
+/* 3 · one frame, the ring is the clock */
+.f3 .fr{aspect-ratio:16/8.4}
+.f3 .ly{position:absolute;inset:0;opacity:0;transition:opacity .9s}
+.f3 .ly.on{opacity:1}
+.f3 .ly.del>img{transform:scale(1.04)}
+.f3 .sp{right:6%;top:38%;font-size:clamp(17px,1.7vw,26px);padding:clamp(22px,2.2vw,34px) clamp(26px,2.6vw,40px);border-radius:30px}
+.f3 .sp .ic{width:34px;height:34px}
+.f3 .dock{position:absolute;z-index:6;left:22px;bottom:22px;display:flex;align-items:center;gap:18px;padding:12px 24px 12px 12px;border-radius:99px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);border:1px solid rgba(255,255,255,.9)}
+.f3 .dock svg{width:54px;height:54px}
+.f3 .dock svg circle{opacity:.2}
+.f3 .dock svg.go circle{animation:lit .01s linear forwards;animation-delay:calc(var(--i)*var(--d)/12)}
+@keyframes lit{from{opacity:1}to{opacity:1}}
+.f3 .dock .lab{color:rgba(36,36,36,.45);transition:color .3s;cursor:default}
+.f3 .dock .lab.on{color:var(--ink)}
+/* bubbles inside this section (computer) */
+@media(min-width:761px){
+#how .f1 .ch{width:50%!important;top:6%!important}
+#how .f1 .ch .m{font-size:clamp(14px,1.2vw,18px)!important}
+#how .f1 .ch .m.me{padding:clamp(20px,2.1vw,30px) clamp(20px,2.1vw,30px)!important;width:84%!important}
+#how .f1 .ch .m.dr{padding:clamp(18px,1.9vw,28px) clamp(22px,2.3vw,34px)!important;width:82%!important}
+#how .f1 .ch .ty{padding:clamp(16px,1.6vw,22px) clamp(20px,2.1vw,30px)!important}
+#how .f1 .doc>img{object-position:90% 38%}
+#how .f1 .ch{width:46%!important}
+}
+@media(max-width:760px){
+ .flow{padding:16vw var(--pad) 8vw}
+ .flow .hd{flex-direction:column;align-items:flex-start;gap:18px;margin-bottom:24px}
+ .f1 .g{grid-template-columns:1fr;height:auto;gap:10px}.f1 .fr{height:auto;aspect-ratio:4/4.6}
+ .f1 .rd{left:50%;top:50%}.f1 .labs{display:none}
+ .flow .doc>img,.flow .ly.doc>img{object-position:40% 30%}
+ .f2 .g{padding-bottom:34vw}.f2 .doc{aspect-ratio:4/5}.f2 .dw{width:48%;left:14px}.f2 .lab{display:none}
+ .f2 .sp{font-size:12.5px;padding:11px 12px;gap:9px}.f2 .sp small{display:none}
+ .f3 .fr{aspect-ratio:4/5.4}.f3 .sp{right:auto;left:14px;top:auto;bottom:104px;font-size:17px}
+ .f3 .dock{left:12px;right:12px;bottom:12px;gap:12px;padding:8px 14px 8px 8px}.f3 .dock svg{width:42px;height:42px}
+ .f3 .dock .lab{font-size:9.5px;white-space:nowrap;letter-spacing:.05em}
+ #how .f3 .ch{bottom:96px!important}
+ #how .f2 .ch{bottom:auto!important;top:14px!important}
+}
 #bar,.phw{display:none!important}
 </style></head>
 <body>
@@ -393,7 +629,7 @@ const D={
 const T=[["b","Glass"]];
 const BG=[["0","Sky (now)"],["1","Fog grey"],["2","Cloud"],["3","Deeper sky"],["4","Dawn"],["5","Stone"],["6","Overcast"]];
 const CL={a:"lab",b:"glass",c:"lab motion",d:"glass motion",e:"lab glass",f:"lab glass dark motion"};
-const Q=new URLSearchParams(location.search);const S={sx:Q.get("sx")||"3",ly:Q.get("ly")||"5",wk:Q.get("wk")||"mid",cs:Q.get("cs")||"n",tm:Q.get("tm")||"m",bg:Q.get("bg")||"1",t:Q.get("t")||"b",v:Q.get("v")||"d",embed:Q.has("embed")};
+const Q=new URLSearchParams(location.search);const S={fl:Q.get("fl")||"1",bs:Q.get("bs")||"a",cl:Q.get("cl")||"1",hl:Q.get("hl")||"a",sx:Q.get("sx")||"3",ly:Q.get("ly")||"5",wk:Q.get("wk")||"mid",cs:Q.get("cs")||"n",tm:Q.get("tm")||"m",bg:Q.get("bg")||"1",t:Q.get("t")||"b",v:Q.get("v")||"d",embed:Q.has("embed")};
 if(S.embed)document.body.classList.add("embed");
 const prod=p=>`<a class="p${p.w===1?" hide":""}" data-w="${p.w??""}" data-img="${A+p.img}.webp" href="#"><span class="pi"><img src="${A+p.img}.webp" alt=""></span><b class="pn">${p.n}</b><span class="pmid">${p.i?`<span class="ping">${p.i}</span>`:""}${p.d?`<span class="pd">${p.d}</span>`:""}</span><span class="tags">${p.t.map(x=>`<i>${x}</i>`).join("")}</span><span class="pg">Get started</span></a>`;
 const sec=(id,k,n)=>`<section class="sec" id="${id}" data-who="0"><div class="sec-in"><div class="meta"><span class="stag">${k.tag}</span><h2 class="h2">${k.h}</h2><p class="tx">${k.p}</p>${k.who?`<div class="who">${k.who.map((w,i)=>`<button class="${i?"":"on"}" data-i="${i}">${w}</button>`).join("")}</div>`:""}<div><a class="btn" href="#">Get started</a></div></div><div class="media">${k.photos.map((f,i)=>`<picture class="${i?"off":""}"><source media="(max-width:760px)" srcset="${A+k.tall[i]}.webp"><img src="${A+f}.webp" alt=""></picture>`).join("")}</div><div class="plist">${k.prods.map(prod).join("")}</div></div></section>`;
@@ -411,8 +647,8 @@ document.addEventListener("pointermove",e=>{if(!(document.body.classList.contain
 const prog=document.getElementById("prog");addEventListener("scroll",()=>{const m=document.documentElement.scrollHeight-innerHeight;prog.style.width=(m?scrollY/m*100:0)+"%"},{passive:true});
 // bar
 const bar=document.getElementById("bar"),ifr=document.querySelector(".phw iframe");
-function draw(){bar.innerHTML=[["1","1 · Beside her"],["2","2 · On the photo"],["3","3 · Words + cards right"],["4","4 · Half and half"],["0","Zig-zag as is"]].map(([k,l])=>`<button data-sx="${k}" class="${S.sx==k?"on":""}">${l}</button>`).join("")+`<i></i><button data-v="d" class="${S.v=="d"?"on":""}">Desktop</button><button data-v="m" class="${S.v=="m"?"on":""}">Phone</button>`}
-function go(){document.body.className=(CL[S.t]||"lab")+(S.embed?" embed":"");document.body.dataset.bg=S.bg;document.body.dataset.tm=S.tm;document.body.dataset.cs=S.cs;document.body.dataset.ly=S.ly;document.body.dataset.sx=S.sx;document.body.classList.toggle("ph",S.v=="m"&&!S.embed);if(S.v=="m"&&!S.embed)ifr.src=`?t=${S.t}&bg=${S.bg}&tm=${S.tm}&cs=${S.cs}&wk=${S.wk}&ly=${S.ly}&sx=${S.sx}&embed=1`;draw();}
+function draw(){bar.innerHTML=[["1","1 · Side by side"],["2","2 · Door card"],["3","3 · One frame"]].map(([k,l])=>`<button data-fl="${k}" class="${S.fl==k?"on":""}">${l}</button>`).join("")+`<i></i><button data-v="d" class="${S.v=="d"?"on":""}">Desktop</button><button data-v="m" class="${S.v=="m"?"on":""}">Phone</button>`}
+function go(){document.body.className=(CL[S.t]||"lab")+(S.embed?" embed":"");document.body.dataset.bg=S.bg;document.body.dataset.tm=S.tm;document.body.dataset.cs=S.cs;document.body.dataset.ly=S.ly;document.body.dataset.sx=S.sx;document.body.dataset.cl=S.cl;document.body.dataset.bs="a";document.body.dataset.fl=S.fl;document.body.classList.toggle("ph",S.v=="m"&&!S.embed);if(S.v=="m"&&!S.embed)ifr.src=`?t=${S.t}&bg=${S.bg}&tm=${S.tm}&cs=${S.cs}&wk=${S.wk}&ly=${S.ly}&sx=${S.sx}&cl=${S.cl}&hl=${S.hl}&fl=${S.fl}&embed=1`;draw();}
 bar.onclick=e=>{const b=e.target.closest("button");if(!b)return;Object.assign(S,b.dataset);go()};
 go();
 document.querySelectorAll(".p.no-tilt").forEach(c=>{c.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.classList.add("tl");c.style.transform=`rotateY(${(x*14).toFixed(2)}deg) rotateX(${(-y*10).toFixed(2)}deg) translateZ(8px)`});c.addEventListener("pointerleave",()=>{c.classList.remove("tl");c.style.transform=""})});
@@ -440,5 +676,72 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 {const TOUCH=S.embed||matchMedia("(hover:none)").matches;if(TOUCH){const wake=l=>{const r=l.getBoundingClientRect();let best,bd=1e9;l.querySelectorAll(".p:not(.hide)").forEach(c=>{const d=Math.abs(c.getBoundingClientRect().left-r.left-20);if(d<bd){bd=d;best=c}});if(!best||best.classList.contains("act"))return;best.classList.remove("jp");void best.offsetWidth;best.classList.add("jp");if(S.tm!=="c"){document.querySelectorAll(".p.act").forEach(x=>x.classList.remove("act"));best._sw=1;best.classList.add("act")}};
  const seen=new WeakSet();const mk=(mode)=>new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting||seen.has(en.target)||S.wk!==mode)return;seen.add(en.target);setTimeout(()=>wake(en.target),mode==="sec"?1000:250)}),mode==="mid"?{rootMargin:"-42% 0px -42% 0px"}:{threshold:.9});
  const om=mk("mid"),os=mk("sec");document.querySelectorAll(".plist").forEach(l=>{om.observe(l);os.observe(l)})}}
+// ===== care team section =====
+{const C=[["Hey, I have a couple of questions about my treatment","Sure, how can I help?"],["Can I move my next delivery?","Of course. I have moved it for you."],["I would like to adjust my plan","Happy to. I will send it to your doctor to review."],["Is my order on its way?","Yes, it shipped today. Tracking is in your account."],["When should I take it?","It is all in your plan. Let us go through it together."]];
+const TP=["My treatment","Delivery","My plan","My order","How to take it"];
+const H={a:["Real doctors.<br>Real answers.","Ask anything about your treatment. A licensed care team replies."],b:["Care that<br>answers back.","Message your care team whenever you need it. Real people, real answers."],c:["Questions?<br>Just ask.","Your care team is one message away, from your first order onward."],d:["Your doctor,<br>in your pocket.","Ask, adjust and track your treatment with a licensed care team."]};
+const mark='<svg viewBox="0 0 24 24" fill="none" stroke="#242424" stroke-width="1.7"><circle cx="10" cy="14" r="5.5"/><circle cx="17.5" cy="6.5" r="2.6"/></svg>';
+const chat=()=>`<div class="chat"><div class="b me"></div><div class="dots"><i></i><i></i><i></i></div><div class="b them"></div></div>`;
+const words=(k)=>`<span class="stag">care team</span><h2 class="h2">${H[k][0]}</h2><p class="tx">${H[k][1]}</p>`;
+const live=`<div class="who-row"><span class="live"></span>Care team · online</div>`;
+const topics=`<div class="topics">${TP.map((t,i)=>`<span data-i="${i}">${t}</span>`).join("")}</div>`;
+const img=`<img src="${A}care-doctor-laptop-1.webp" alt="">`;
+const build=k=>`<div class="cv cv1"><div class="l">${words(k)}${topics}<a class="btn" href="#" style="justify-self:start">Get started</a></div><div class="ph">${img}${chat()}</div></div>
+<div class="cv cv2"><div class="hd"><div class="t">${words(k).replace('<p class="tx">'+H[k][1]+'</p>','')}</div><div class="r"><p class="tx">${H[k][1]}</p>${topics}</div></div><div class="ph">${img}${chat()}</div></div>
+<div class="cv cv3"><div class="ph"><div class="fr">${img}</div><div class="win"><div class="wh"><span class="av">${mark}</span><div style="display:grid;gap:2px"><b style="font-weight:400;font-family:'Supreme';font-size:14px">Rolu care team</b>${live}</div></div>${chat()}</div></div><div class="r">${words(k)}${topics}<a class="btn" href="#" style="justify-self:start">Get started</a></div></div>`;
+const sec=document.createElement("section");sec.className="care";sec.id="care";sec.innerHTML=build(S.hl||"a");
+document.getElementById("hair").after(sec);
+let n=0,T=[];const clear=()=>{T.forEach(clearTimeout);T=[]};
+const run=()=>{clear();const [q,a]=C[n%C.length];sec.querySelectorAll(".topics span").forEach((s,i)=>s.classList.toggle("on",i===n%C.length));
+ sec.querySelectorAll(".chat").forEach(c=>{c.classList.remove("out");const me=c.querySelector(".me"),th=c.querySelector(".them"),d=c.querySelector(".dots");me.textContent=q;th.textContent=a;[me,th,d].forEach(e=>e.classList.remove("on"));
+  T.push(setTimeout(()=>me.classList.add("on"),250),setTimeout(()=>d.classList.add("on"),1100),setTimeout(()=>{d.classList.remove("on");th.classList.add("on")},2500),setTimeout(()=>c.classList.add("out"),6200))});
+ T.push(setTimeout(()=>{n++;run()},6900))};
+let vis=0;new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!vis){vis=1;run()}else if(!e.isIntersecting&&vis){vis=0;clear()}}),{threshold:.3}).observe(sec);
+sec.addEventListener("click",e=>{const t=e.target.closest(".topics span");if(t){n=+t.dataset.i;run()}})
+bar.addEventListener("click",e=>{const b=e.target.closest("button[data-hl]");if(!b)return;const k=b.dataset.hl;sec.querySelectorAll(".h2").forEach(h=>h.innerHTML=H[k][0]);sec.querySelectorAll(".tx").forEach(t=>t.textContent=H[k][1])})}
+// ===== chat like the reference: dots that really type, bubbles that pop =====
+{const sec=document.getElementById("care");const C=[["Hey, I have a couple of questions about my treatment","Sure, how can I assist you?"],["Can I move my next delivery?","Of course. I have moved it for you."],["I would like to adjust my plan","Happy to. Let us look at it together now."],["Is my order on its way?","Yes, it shipped today. Tracking is in your account."],["When should I take it?","It is all in your plan. Let us go through it together."]];
+const ph=sec.querySelector(".cv1 .ph");const ch=document.createElement("div");ch.className="ch";ph.appendChild(ch);
+let n=0,T=[],live=0;const W=(f,ms)=>T.push(setTimeout(f,ms));const clr=()=>{T.forEach(clearTimeout);T=[]};
+const add=(cls,txt)=>{const e=document.createElement("div");if(txt==null){e.className="ty "+cls;e.innerHTML="<i></i><i></i><i></i>"}else{e.className="m "+cls;e.textContent=txt}ch.appendChild(e);
+ if(document.body.dataset.bs==="b"){while(ch.children.length>4)ch.firstElementChild.remove()}return e};
+const topic=i=>sec.querySelectorAll(".topics span").forEach((s,k)=>s.classList.toggle("on",k===i));
+const conv=()=>{const i=n%C.length,[q,a]=C[i];topic(i);const stack=document.body.dataset.bs==="b";
+ if(!stack)ch.innerHTML="";
+ let t1=add("me");                                   // patient typing
+ W(()=>{t1.remove();add("me",q)},1500);               // question pops
+ let t2;W(()=>{t2=add("dr")},2300);                   // doctor typing
+ W(()=>{t2.remove();add("dr",a)},4100);               // answer pops
+ let t3;W(()=>{t3=add("me")},5000);                   // patient starts typing again
+ W(()=>{if(stack){t3.remove();}else{[...ch.children].forEach(e=>e.classList.add("out"))}},8200);
+ W(()=>{n++;conv()},stack?8300:8700)};
+const start=()=>{clr();ch.innerHTML="";conv()};
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!live){live=1;start()}else if(!e.isIntersecting&&live){live=0;clr()}}),{threshold:.3}).observe(sec);
+sec.addEventListener("click",e=>{const t=e.target.closest(".topics span");if(t){n=+t.dataset.i;start()}});
+bar.addEventListener("click",e=>{if(e.target.closest("button[data-bs]")&&live)setTimeout(start,30)})}
+// ===== online → your door =====
+{const C=[["Hey, I have a couple of questions about my treatment","Sure, how can I assist you?"],["Can I move my next delivery?","Of course. I have moved it for you."],["I would like to adjust my plan","Happy to. Let us look at it together now."],["Is my order on its way?","Yes, it shipped today. Tracking is in your account."]];
+const ring=(cls="")=>`<svg class="${cls}" viewBox="0 0 100 100" style="--d:15s">${Array.from({length:12},(_,i)=>{const a=(i*30-90)*Math.PI/180;return `<circle style="--i:${i}" cx="${(50+38*Math.cos(a)).toFixed(2)}" cy="${(50+38*Math.sin(a)).toFixed(2)}" r="${(1.6+i*.5).toFixed(2)}" fill="#242424"/>`}).join("")}</svg>`;
+const doc=`<img src="${A}care-doctor-laptop-1.webp" alt=""><div class="ch"></div>`,del=`<img src="${A}delivery-door-pouch-1.webp" alt=""><div class="sp"><span class="ic">${ring()}<i></i></span><span><small>Your order</small><span class="tt">Packed</span></span></div>`;
+const hd=`<div class="hd"><div class="t"><span class="stag">how it works</span><h2 class="h2">Seen online.<br>Delivered to your door.</h2></div><div class="r"><p class="tx">A licensed doctor reviews you online. If treatment is right for you, it ships to your home.</p><a class="btn" href="#">Get started</a></div></div>`;
+const sec=document.createElement("section");sec.className="flow";sec.id="how";
+sec.innerHTML=hd+`<div class="fv f1"><div class="g"><div class="fr doc">${doc}</div><div class="fr del">${del}</div><div class="rd">${ring()}</div></div><div class="labs"><span class="lab"><b>01</b> · Online visit</span><span class="lab"><b>02</b> · To your door</span></div></div>
+<div class="fv f2"><div class="g"><div class="fr doc">${doc}</div><div class="dw"><div class="fr del">${del}</div><div class="rd">${ring()}</div></div><span class="lab"><b>01</b> · Online visit &nbsp;→&nbsp; <b>02</b> · To your door</span></div></div>
+<div class="fv f3"><div class="fr"><div class="ly doc on">${doc}</div><div class="ly del">${del}</div><div class="dock">${ring("pr")}<span class="lab l1 on">01 · Online visit</span><span class="lab l2">02 · To your door</span></div></div></div>`;
+document.getElementById("hair").after(sec);
+const mkChat=ch=>{let n=0,T=[];const W=(f,ms)=>T.push(setTimeout(f,ms));const add=(cls,txt)=>{const e=document.createElement("div");if(txt==null){e.className="ty "+cls;e.innerHTML="<i></i><i></i><i></i>"}else{e.className="m "+cls;e.textContent=txt}ch.appendChild(e);return e};
+ const conv=loop=>{const [q,a]=C[n%C.length];ch.innerHTML="";let t1=add("me"),t2;W(()=>{t1.remove();add("me",q)},1500);W(()=>{t2=add("dr")},2300);W(()=>{t2.remove();add("dr",a)},4100);W(()=>add("me"),5000);W(()=>[...ch.children].forEach(e=>e.classList.add("out")),8000);W(()=>{n++;if(loop)conv(true)},8600)};
+ return {start:(loop=true)=>{T.forEach(clearTimeout);T=[];conv(loop)},stop:()=>{T.forEach(clearTimeout);T=[];ch.innerHTML=""}}};
+const mkStat=sp=>{let T=[];const tt=sp.querySelector(".tt"),S=["Packed","On its way","At your door"];const set=i=>{tt.textContent=S[i];tt.style.animation="none";void tt.offsetWidth;tt.style.animation="";sp.classList.toggle("done",i===2)};
+ const run=loop=>{set(0);T.push(setTimeout(()=>set(1),1900),setTimeout(()=>set(2),3800),setTimeout(()=>{if(loop)run(true)},7200))};
+ return {start:(loop=true)=>{T.forEach(clearTimeout);T=[];run(loop)},stop:()=>{T.forEach(clearTimeout);T=[]}}};
+const q=(s)=>sec.querySelector(s);
+const c1=mkChat(q(".f1 .ch")),c2=mkChat(q(".f2 .ch")),c3=mkChat(q(".f3 .ch")),s1=mkStat(q(".f1 .sp")),s2=mkStat(q(".f2 .sp")),s3=mkStat(q(".f3 .sp"));
+let P=[];const f3=()=>{P.forEach(clearTimeout);P=[];const d=q(".f3 .ly.doc"),l=q(".f3 .ly.del"),pr=q(".f3 .pr"),l1=q(".f3 .l1"),l2=q(".f3 .l2");
+ pr.classList.remove("go");void pr.getBoundingClientRect();pr.classList.add("go");d.classList.add("on");l.classList.remove("on");l1.classList.add("on");l2.classList.remove("on");s3.stop();c3.start(false);
+ P.push(setTimeout(()=>{c3.stop();d.classList.remove("on");l.classList.add("on");l1.classList.remove("on");l2.classList.add("on");s3.start(false)},8600),setTimeout(f3,15000))};
+const start=()=>{c1.start();s1.start()},stop=()=>{[c1,c2,c3,s1,s2,s3].forEach(x=>x.stop());P.forEach(clearTimeout)};
+let live=0;new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!live){live=1;start()}else if(!e.isIntersecting&&live){live=0;stop()}}),{threshold:.2}).observe(sec);
+bar.addEventListener("click",e=>{if(e.target.closest("button[data-fl]")&&live)setTimeout(()=>{stop();start()},40)})}
 </script>
 </body></html>
