@@ -328,6 +328,51 @@ function hdStudio() {
   setD(m ? m[1] : "2");
 }
 
+
+// 3D glass preview (6 Dec): the product cards tilt toward the mouse with a light glare, and the product lifts out of its square.
+// A size slider per block scales the cards (1 = the size on the live site). Nothing else on the page changes.
+const G3_B: [string, string][] = [["sx", "סקס"], ["wl", "הרזיה"], ["hd", "שיער"]];
+const G3_SEL = ".wl-g .pk-c, #sex .gl .pk-c, #sex .gl .pf, .hd-g .pk-c";
+let g3On = false;
+function g3Wire(doc: Document) {
+  if (g3On) return; g3On = true;
+  doc.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse" || doc.documentElement.dataset.g3 !== "1") return;
+    const t = (e.target as HTMLElement).closest?.(G3_SEL) as HTMLElement | null;
+    doc.querySelectorAll<HTMLElement>(".g3-on").forEach((c) => { if (c !== t) { c.classList.remove("g3-on"); c.style.transform = ""; } });
+    if (!t) return;
+    if (!t.querySelector(":scope > .g3l")) { const l = doc.createElement("span"); l.className = "g3l"; t.appendChild(l); if (getComputedStyle(t).position === "static") t.style.position = "relative"; }
+    const r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    t.classList.add("g3-on");
+    t.style.transform = "perspective(900px) rotateY(" + ((x - 0.5) * 14).toFixed(2) + "deg) rotateX(" + ((0.5 - y) * 10).toFixed(2) + "deg)";
+    t.style.setProperty("--gx", (x * 100).toFixed(1) + "%"); t.style.setProperty("--gy", (y * 100).toFixed(1) + "%");
+  }, { passive: true });
+}
+function g3Panel(host: HTMLElement) {
+  const win = window, doc = document, root = doc.documentElement; root.dataset.g3 = "1"; g3Wire(doc);
+  const ph = win.matchMedia("(max-width: 760px)").matches;
+  const cur: Record<string, number> = { sx: 1, wl: 1, hd: 1 };
+  const hd = host.ownerDocument;
+  const pn = hd.createElement("div"); pn.className = "pst cpp";
+  pn.innerHTML = '<div class="pst-h"><span>כרטיסיות 3D זכוכית</span><span>–</span></div>'
+    + '<h6>אפקט</h6><div class="pst-b"><button type="button" class="e1" aria-pressed="true">3D דלוק</button><button type="button" class="e0">כבוי (כמו היום)</button></div>'
+    + '<h6>גודל הכרטיסיות (1 = הגודל באתר היום)</h6>'
+    + G3_B.map(([k, n]) => '<label><span>' + n + '</span><input type="range" data-k="' + k + '" min="0.6" max="1.2" step="0.01"><output></output></label>').join("")
+    + '<div class="pst-b"><button type="button" class="rs">איפוס</button><button type="button" class="cp">העתק ערכים</button></div>'
+    + '<p>' + (ph ? "בטלפון: המוצר מתרומם כשנוגעים בכרטיס." : "העבר את העכבר על כרטיס: הוא נוטה, יש השתקפות אור, והמוצר מתרומם.") + '</p>';
+  const ins = Array.from(pn.querySelectorAll<HTMLInputElement>("input"));
+  const apply = () => { Object.keys(cur).forEach((k) => root.style.setProperty("--g3-" + k, String(cur[k]))); };
+  const show = () => { ins.forEach((i) => { i.value = String(cur[i.dataset.k as string]); (i.nextElementSibling as HTMLElement).textContent = i.value; }); apply(); };
+  ins.forEach((i) => i.addEventListener("input", () => { cur[i.dataset.k as string] = Number(i.value); (i.nextElementSibling as HTMLElement).textContent = i.value; apply(); }));
+  const b1 = pn.querySelector<HTMLElement>(".e1"), b0 = pn.querySelector<HTMLElement>(".e0");
+  const fx = (on: boolean) => { root.dataset.g3 = on ? "1" : "0"; b1?.setAttribute("aria-pressed", String(on)); b0?.setAttribute("aria-pressed", String(!on)); };
+  b1?.addEventListener("click", () => fx(true)); b0?.addEventListener("click", () => fx(false));
+  pn.querySelector(".rs")?.addEventListener("click", () => { cur.sx = 1; cur.wl = 1; cur.hd = 1; show(); });
+  pn.querySelector<HTMLElement>(".cp")?.addEventListener("click", (e) => { try { navigator.clipboard.writeText((ph ? "phone " : "desktop ") + JSON.stringify(cur)); } catch { /* */ } (e.target as HTMLElement).textContent = "הועתק"; });
+  pn.querySelector(".pst-h")?.addEventListener("click", () => pn.classList.toggle("min"));
+  host.appendChild(pn); show();
+}
+
 // Blend preview (?gb, 6 Dec): the header of each block sits on a gradient that runs into its photo, instead of the grey panel.
 let gbFitOn = false;
 function gbFit() {
@@ -882,6 +927,8 @@ export function SiteBehaviour() {
     // 6 Dec, live: headers on the gradient with fewer words (2), the hair block (1), white strip between the blocks
     { const root = document.documentElement; root.dataset.gb = "2"; root.dataset.hd = "1"; root.dataset.gg = "w"; gbFit(); }
     if (/[?&]gb/.test(location.search) && window.self === window.top) gbBar();
+    // 3D glass preview: on in this preview; the panel shows on the desktop page (the phone page gets it beside the phone)
+    { const w = window as unknown as { roluG3Panel?: (h: HTMLElement) => void }; w.roluG3Panel = g3Panel; document.documentElement.dataset.g3 = "1"; g3Wire(document); if (window.self === window.top && !/[?&]nog3/.test(location.search)) g3Panel(document.body); }
     if (/[?&]hd/.test(location.search) && window.self === window.top) hdStudio();
     if (/[?&]df/.test(location.search) && window.self === window.top) dfBar();
     if (/[?&]cl/.test(location.search) && window.self === window.top) window.setTimeout(clBar, 0);
