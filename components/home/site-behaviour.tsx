@@ -377,6 +377,7 @@ function g3Panel(host: HTMLElement) {
 // Weight-loss card designs (6 Dec, preview): 7 ways to show the 4 products on her photo, each with Get started.
 // The photo is never touched; only the product layer changes. data-wc="0" = today's cards.
 const WC_N: [string, string][] = [["0", "היום"], ["1", "1 · פס אחד (Dock)"], ["2", "2 · שני מצבים: נפתח"], ["3", "3 · עמודה בצד"], ["4", "4 · אחד בכל פעם"], ["5", "5 · בקבוקים בלי כרטיס"], ["6", "6 · בחירה (Match)"], ["7", "7 · מתחת לתמונה"]];
+const WC_H: [string, string][] = [["8", "8 · כרטיסים לבנים"], ["9", "9 · בקבוקים בלי כרטיס"], ["10", "10 · שורה דקה אחת"], ["11", "11 · בחירה (Match)"], ["12", "12 · טאבים: טבליות / זריקות"], ["13", "13 · כפתורי מוצר קטנים"]];
 function wcBuild(doc: Document, n: string) {
   doc.querySelectorAll(".wc").forEach((e) => e.remove());
   doc.documentElement.dataset.wc = n; if (n === "0") return;
@@ -392,14 +393,19 @@ function wcBuild(doc: Document, n: string) {
   const nm = (p: Pr) => '<h3 class="pk-n">' + p.n + "</h3>";
   const item = (p: Pr, c = "") => '<div class="wc-i' + c + '">' + im(p) + '<div class="wc-t">' + tg(p) + nm(p) + "</div>" + go(p) + "</div>";
   let h = "";
-  if (n === "4") h = '<div class="wc-st">' + P.map((p, i) => item(p, i ? "" : " on")).join("") + '</div><div class="wc-nav">' + P.map((p, i) => '<button type="button" class="' + (i ? "" : "on") + '" data-i="' + i + '">' + im(p) + "</button>").join("") + "</div>";
+  const segs = '<div class="wc-sg sa"><button type="button" class="on" data-i="0">Semaglutide</button><button type="button" data-i="1">Tirzepatide</button></div><div class="wc-sg sb"><button type="button" class="on" data-i="0">Daily tablet</button><button type="button" data-i="1">Weekly shot</button></div>';
+  if (n === "11") h = segs + '<div class="wc-st">' + P.map((p, i) => item(p, i ? "" : " on")).join("") + "</div>";
+  else if (n === "12") h = '<div class="wc-sg sc"><button type="button" class="on" data-i="0">Tablets · daily</button><button type="button" data-i="1">Injections · weekly</button></div><div class="wc-two">' + P.map((p, i) => item(p, (i === 0 || i === 3) ? "" : " hid")).join("") + "</div>";
+  else if (n === "13") h = P.map((p) => '<a class="wc-i" href="' + p.href + '">' + im(p) + '<span class="pk-n">' + p.n + '</span><span class="wc-go">Get started</span></a>').join("");
+  else if (n === "4") h = '<div class="wc-st">' + P.map((p, i) => item(p, i ? "" : " on")).join("") + '</div><div class="wc-nav">' + P.map((p, i) => '<button type="button" class="' + (i ? "" : "on") + '" data-i="' + i + '">' + im(p) + "</button>").join("") + "</div>";
   else if (n === "6") h = '<div class="wc-sg sa"><button type="button" class="on" data-i="0">Semaglutide</button><button type="button" data-i="1">Tirzepatide</button></div><div class="wc-sg sb"><button type="button" class="on" data-i="0">Daily tablet</button><button type="button" data-i="1">Weekly shot</button></div><div class="wc-st">' + P.map((p, i) => item(p, i ? "" : " on")).join("") + "</div>";
   else h = P.map((p) => item(p)).join("");
   const el = doc.createElement("div"); el.className = "wc wc" + n; el.innerHTML = h;
-  if (n === "7") f.after(el); else f.appendChild(el);
+  if (Number(n) >= 8) { el.classList.add("wch"); (doc.querySelector(".wl-t") || f).appendChild(el); } else if (n === "7") f.after(el); else f.appendChild(el);
   const show = (i: number) => { el.querySelectorAll(".wc-st .wc-i").forEach((x, j) => x.classList.toggle("on", j === i)); el.querySelectorAll(".wc-nav button").forEach((x, j) => x.classList.toggle("on", j === i)); };
   el.querySelectorAll<HTMLElement>(".wc-nav button").forEach((b) => b.addEventListener("click", () => show(Number(b.dataset.i))));
-  if (n === "6") { let A = 0, B = 0; const M = [[0, 1], [3, 2]];
+  if (n === "12") el.querySelectorAll<HTMLElement>(".sc button").forEach((b) => b.addEventListener("click", () => { const k = Number(b.dataset.i); el.querySelectorAll(".sc button").forEach((x, j) => x.classList.toggle("on", j === k)); el.querySelectorAll(".wc-two .wc-i").forEach((x, j) => x.classList.toggle("hid", k === 0 ? !(j === 0 || j === 3) : !(j === 1 || j === 2))); }));
+  if (n === "6" || n === "11") { let A = 0, B = 0; const M = [[0, 1], [3, 2]];
     const up = () => { el.querySelectorAll(".sa button").forEach((x, j) => x.classList.toggle("on", j === A)); el.querySelectorAll(".sb button").forEach((x, j) => x.classList.toggle("on", j === B)); show(M[A][B]); };
     el.querySelectorAll<HTMLElement>(".sa button").forEach((b) => b.addEventListener("click", () => { A = Number(b.dataset.i); up(); }));
     el.querySelectorAll<HTMLElement>(".sb button").forEach((b) => b.addEventListener("click", () => { B = Number(b.dataset.i); up(); })); }
@@ -409,11 +415,16 @@ function wcPanel(host: HTMLElement) {
   const doc = document; const hd = host.ownerDocument;
   const pn = hd.createElement("div"); pn.className = "pst cpp";
   pn.innerHTML = '<div class="pst-h"><span>כרטיסי ההרזיה · 7 עיצובים</span><span>–</span></div><div class="pst-b wcb">'
-    + WC_N.map(([k, t]) => '<button type="button" data-k="' + k + '">' + t + "</button>").join("") + "</div><p>כל העיצובים עם Get started. התמונה שלה לא משתנה, רק שכבת המוצרים.</p>";
+    + WC_N.map(([k, t]) => '<button type="button" data-k="' + k + '">' + t + "</button>").join("") + "</div>"
+    + '<h6>באזור הכותרת, מעל התמונה (התמונה נקייה לגמרי)</h6><div class="pst-b wcb">' + WC_H.map(([k, t]) => '<button type="button" data-k="' + k + '">' + t + "</button>").join("") + "</div>"
+    + '<h6>כפתור Get started הגדול של הכותרת</h6><div class="pst-b wcc"><button type="button" data-c="1">עם</button><button type="button" data-c="0">בלי</button></div>'
+    + "<p>כל העיצובים עם Get started. התמונה שלה לא משתנה, רק שכבת המוצרים.</p>";
   const set = (k: string) => { wcBuild(doc, k); pn.querySelectorAll<HTMLElement>(".wcb button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === k))); };
-  pn.querySelectorAll<HTMLElement>(".wcb button").forEach((b) => b.addEventListener("click", () => { set(b.dataset.k as string); doc.querySelector(".wl-f")?.scrollIntoView({ block: "center" }); }));
+  pn.querySelectorAll<HTMLElement>(".wcb button").forEach((b) => b.addEventListener("click", () => { const k = b.dataset.k as string; set(k); const t = doc.querySelector<HTMLElement>(Number(k) >= 8 ? "#wl" : ".wl-f"); if (t) { const y = t.getBoundingClientRect().top + window.scrollY - (Number(k) >= 8 ? 0 : -t.offsetHeight + window.innerHeight * 0.9); const L = (window as unknown as { roluLenis?: { scrollTo: (y: number, o: object) => void } }).roluLenis; if (L) L.scrollTo(y, { immediate: true }); else window.scrollTo(0, y); } }));
+  const cc = (c: string) => { doc.documentElement.dataset.wcb = c; pn.querySelectorAll<HTMLElement>(".wcc button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.c === c))); };
+  pn.querySelectorAll<HTMLElement>(".wcc button").forEach((b) => b.addEventListener("click", () => cc(b.dataset.c as string))); cc("1");
   pn.querySelector(".pst-h")?.addEventListener("click", () => pn.classList.toggle("min"));
-  host.appendChild(pn); set(doc.documentElement.dataset.wc || "1");
+  host.appendChild(pn); set(doc.documentElement.dataset.wc && doc.documentElement.dataset.wc !== "0" ? doc.documentElement.dataset.wc : "8");
 }
 
 // Blend preview (?gb, 6 Dec): the header of each block sits on a gradient that runs into its photo, instead of the grey panel.
