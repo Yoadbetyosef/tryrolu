@@ -710,6 +710,32 @@ body.mo-open .m1{transform:none}
 .iv{position:relative;aspect-ratio:1;width:min(27vw,420px)}
 .iv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 86%,transparent);mask-composite:intersect}
 @media(max-width:760px){.iw{border-radius:28px;padding:64px 16px 28px;gap:14px}.iv{width:70%;margin:0 auto}.iw .btn{justify-self:stretch;justify-content:center;height:54px}}
+
+/* how it works in three steps (round 30, option 2). The two-photo version (.f1) stays in the code. */
+#how .fv{display:none}#how .n2{display:block}
+.hw .g{position:relative;display:grid;gap:14px}
+.hw .fr{height:100%}
+.flow .man>img{object-position:62% 40%}
+.hw .sp{left:18px;bottom:18px;transition:opacity .5s,transform .5s}.hw .sp.hid{opacity:0;transform:translateY(10px)}
+.hw .rd{width:clamp(64px,6vw,96px);transform:translate(-50%,-50%)}
+.n2 .g{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);height:clamp(520px,50vw,720px)}
+.n2 .man{grid-row:1/3}
+.n2 .r1{left:58.33%;top:25%}.n2 .r2{left:79.2%;top:50%}
+.n2 .labs{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:28px;margin-top:16px}
+@media(min-width:761px){
+#how .n2 .doc .ch{left:18px!important;right:18px!important;width:auto!important;top:auto!important;bottom:18px!important;height:auto!important;justify-content:flex-end}
+#how .n2 .man .ch{left:4%!important;right:auto!important;width:44%!important;top:6%!important}
+#how .n2 .doc .ch .m{font-size:clamp(13px,1.05vw,16px)!important;padding:16px 20px!important;width:auto!important;max-width:92%!important;border-radius:20px!important}
+#how .n2 .doc .ch .ty{padding:14px 18px!important}
+#how .n2 .man .ch .m{font-size:clamp(14px,1.2vw,18px)!important;padding:clamp(20px,2.1vw,30px)!important;width:84%!important}
+#how .n2 .doc>img{object-position:18% 30%}
+}
+@media(max-width:760px){
+ .n2 .g{grid-template-columns:1fr;grid-template-rows:none;height:auto;gap:10px}.hw .fr{height:auto;aspect-ratio:4/4.6}.n2 .man{grid-row:auto}
+ .n2 .labs{display:none}
+ .n2 .r1{left:50%;top:33.33%}.n2 .r2{left:50%;top:66.66%}
+ .hw .sp{left:12px;bottom:12px}
+}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="cr"><path d="M-5 143H450V335H200V700H-5Z"/></clipPath><clipPath id="cn"><rect x="-5" y="143" width="560" height="560"/></clipPath></defs><symbol id="rolu" viewBox="0 0 1835 690"><g clip-path="url(#cr)"><path d="M0 663C0 662 0 513 0 331L0 0L94 0L188 -0L188 71L188 143L281 143C384 144 384 144 412 151C489 171 530 229 537 328C538 337 538 404 538 503L538 664L444 664L350 664L350 503C350 320 350 329 342 308C317 245 218 251 194 318C188 334 189 323 188 501L188 664L94 664C21 664 1 664 0 663Z"/></g><path fill-rule="evenodd" transform="translate(-1496 0)" d="M2227 673C2070 663 1954 542 1958 394C1963 225 2128 102 2303 137C2400 156 2480 224 2513 314C2530 361 2533 416 2520 466C2488 593 2361 683 2227 673ZM2270 509C2347 488 2374 386 2319 326C2280 283 2215 281 2172 320C2121 368 2128 458 2187 496C2211 511 2243 516 2270 509Z"/><path transform="translate(-654 0)" d="M1729 663C1729 662 1729 513 1729 331L1730 0L1821 0L1913 -0L1913 332L1913 664L1821 664C1749 664 1730 664 1729 663Z"/><g transform="translate(1297 0) rotate(180 269 403.5)"><g clip-path="url(#cn)"><path d="M0 663C0 662 0 513 0 331L0 0L94 0L188 -0L188 71L188 143L281 143C384 144 384 144 412 151C489 171 530 229 537 328C538 337 538 404 538 503L538 664L444 664L350 664L350 503C350 320 350 329 342 308C317 245 218 251 194 318C188 334 189 323 188 501L188 664L94 664C21 664 1 664 0 663Z"/></g></g></symbol><symbol id="mk" viewBox="-100 -100 200 200"><path fill-rule="evenodd" d="M-12 -50A56 56 0 1 0 -12 62A56 56 0 1 0 -12 -50ZM-12 -18A24 24 0 1 1 -12 30A24 24 0 1 1 -12 -18Z"/><g transform="translate(52 -34) rotate(28)"><path d="M8.5 8.9L20.8 -26.9A22 22 0 1 0 -20.8 -26.9L-8.5 8.9A9 9 0 0 0 8.5 8.9Z"/></g></symbol></svg>
@@ -863,7 +889,20 @@ let P=[];const f3=()=>{P.forEach(clearTimeout);P=[];const d=q(".f3 .ly.doc"),l=q
  P.push(setTimeout(()=>{c3.stop();d.classList.remove("on");l.classList.add("on");l1.classList.remove("on");l2.classList.add("on");s3.start(false)},8600),setTimeout(f3,15000))};
 const start=()=>{c1.start();s1.start()},stop=()=>{[c1,c2,c3,s1,s2,s3].forEach(x=>x.stop());P.forEach(clearTimeout)};
 let live=0;new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!live){live=1;start()}else if(!e.isIntersecting&&live){live=0;stop()}}),{threshold:.2}).observe(sec);
-bar.addEventListener("click",e=>{if(e.target.closest("button[data-fl]")&&live)setTimeout(()=>{stop();start()},40)})}
+bar.addEventListener("click",e=>{if(e.target.closest("button[data-fl]")&&live)setTimeout(()=>{stop();start()},40)})
+// how it works in three steps: he reaches out, the doctor answers, it arrives (round 30, option 2)
+{const man=`<img src="${A}how-phone-start-1.jpg" alt=""><div class="ch cm"></div>`,doc2=`<img src="${A}care-doctor-laptop-1.webp" alt=""><div class="ch cd"></div>`;
+const L=["Reach out","Online visit","To your door"];
+sec.insertAdjacentHTML("beforeend",`<div class="fv hw n2"><div class="g"><div class="fr man">${man}</div><div class="fr doc">${doc2}</div><div class="fr del">${del}</div><div class="rd r1">${ring()}</div><div class="rd r2">${ring()}</div></div><div class="labs">${L.map((x,i)=>`<span class="lab"><b>0${i+1}</b> · ${x}</span>`).join("")}</div></div>`);
+const root=sec.querySelector(".n2"),cm=root.querySelector(".cm"),cd=root.querySelector(".cd"),sp=root.querySelector(".sp"),st=mkStat(sp);let n=0,T=[];const W=(f,ms)=>T.push(setTimeout(f,ms));
+const add=(c,cls,txt)=>{const e=document.createElement("div");if(txt==null){e.className="ty "+cls;e.innerHTML="<i></i><i></i><i></i>"}else{e.className="m "+cls;e.textContent=txt}c.appendChild(e);return e};
+const run=()=>{const [q,a]=C[n%C.length];cm.innerHTML="";cd.innerHTML="";st.stop();sp.classList.add("hid");
+ const t1=add(cm,"me");W(()=>{t1.remove();add(cm,"me",q)},1400);
+ let t2;W(()=>{t2=add(cd,"dr")},3800);W(()=>{t2.remove();add(cd,"dr",a)},5400);
+ W(()=>{sp.classList.remove("hid");st.start(false)},8200);
+ W(()=>[...cm.children,...cd.children].forEach(e=>e.classList.add("out")),14200);W(()=>{n++;run()},15000)};
+let lv=0;new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!lv){lv=1;T.forEach(clearTimeout);T=[];run()}else if(!e.isIntersecting&&lv){lv=0;T.forEach(clearTimeout);T=[];st.stop()}}),{threshold:.15}).observe(sec)}
+}
 </script>
 <script>
 // first screen: light follows the pointer inside the buttons
