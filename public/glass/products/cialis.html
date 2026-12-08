@@ -225,7 +225,7 @@ const EM=new URLSearchParams(location.search).has("embed");if(EM)document.body.c
 const $$=s=>[...document.querySelectorAll(s)];
 // gallery
 let gtm=0;const gt=document.querySelector(".gt"),th=$$(".th button"),dt=$$(".dots i");let gi=0;
-const gv=document.querySelector(".gt video");const gset=i=>{if(i===gi)return;if(gv&&i==1){gv.currentTime=0;gv.play().catch(()=>{})}gi=i;clearTimeout(gtm);gtm=setTimeout(()=>ggo(gi+1),5400);th.forEach((x,j)=>x.classList.toggle("on",i==j));dt.forEach((x,j)=>x.classList.toggle("on",i==j))};
+const gv=document.querySelector(".gt video");const gset=i=>{if(i===gi)return;if(gv&&i==2){gv.currentTime=0;gv.play().catch(()=>{})}gi=i;clearTimeout(gtm);gtm=setTimeout(()=>ggo(gi+1),5400);th.forEach((x,j)=>x.classList.toggle("on",i==j));dt.forEach((x,j)=>x.classList.toggle("on",i==j))};
 const ggo=i=>{i=(i+5)%5;gt.scrollTo({left:i*gt.clientWidth,behavior:"smooth"})};
 gt.addEventListener("scroll",()=>gset(Math.round(gt.scrollLeft/gt.clientWidth)),{passive:true});
 th.forEach((b,i)=>b.onclick=()=>ggo(i));dt.forEach((b,i)=>b.onclick=()=>ggo(i));gtm=setTimeout(()=>ggo(1),5400);document.querySelector(".ar.p").onclick=()=>ggo(gi-1);document.querySelector(".ar.n").onclick=()=>ggo(gi+1);

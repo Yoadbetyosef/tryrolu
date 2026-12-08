@@ -135,14 +135,15 @@ body[data-rc="4"]{--r:4px}body[data-rc="0"]{--r:0px}body[data-rc="4"] .th button
  <div class="gw">
   <div class="gl"><div class="gt">
     <div class="ct"><img src="/glass/assets/pill-minoxidil-white-1.webp" alt="Oral Minoxidil"></div><!-- no pill photo for this product yet -->
+    <div><img src="/glass/assets/pouch-oral-minoxidil.webp" alt="Oral Minoxidil with the Rolu pouch"></div>
     <div><img src="/glass/assets/delivery-door-pouch-1.webp" alt="" style="object-position:40% 45%"></div>
     <div><img src="/glass/assets/hair-duo-chair-1.webp" alt="" style="object-position:50% 30%"></div>
     <div><img src="/glass/assets/care-doctor-laptop-1.webp" alt="" style="object-position:50% 30%"></div>
    </div>
    <button class="ar p" aria-label="Previous"><svg viewBox="0 0 12 18"><path d="M10 1L2 9l8 8"/></svg></button><button class="ar n" aria-label="Next"><svg viewBox="0 0 12 18"><path d="M2 1l8 8-8 8"/></svg></button>
-   <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
+   <div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
   </div>
-  <div class="th"><button class="on ct"><img src="/glass/assets/pill-minoxidil-white-1.webp" alt=""></button><button><img src="/glass/assets/delivery-door-pouch-1.webp" alt="" style="object-position:40% 45%"></button><button><img src="/glass/assets/hair-duo-chair-1.webp" alt="" style="object-position:50% 30%"></button><button><img src="/glass/assets/care-doctor-laptop-1.webp" alt=""></button></div>
+  <div class="th"><button class="on ct"><img src="/glass/assets/pill-minoxidil-white-1.webp" alt=""></button><button><img src="/glass/assets/pouch-oral-minoxidil.webp" alt=""></button><button><img src="/glass/assets/delivery-door-pouch-1.webp" alt="" style="object-position:40% 45%"></button><button><img src="/glass/assets/hair-duo-chair-1.webp" alt="" style="object-position:50% 30%"></button><button><img src="/glass/assets/care-doctor-laptop-1.webp" alt=""></button></div>
  </div>
  <div class="inf">
   <div class="tags"><span>Rx</span><span>Daily</span></div>
@@ -224,8 +225,8 @@ const EM=new URLSearchParams(location.search).has("embed");if(EM)document.body.c
 const $$=s=>[...document.querySelectorAll(s)];
 // gallery
 let gtm=0;const gt=document.querySelector(".gt"),th=$$(".th button"),dt=$$(".dots i");let gi=0;
-const gv=document.querySelector(".gt video");const gset=i=>{if(i===gi)return;if(gv&&i==1){gv.currentTime=0;gv.play().catch(()=>{})}gi=i;clearTimeout(gtm);gtm=setTimeout(()=>ggo(gi+1),5400);th.forEach((x,j)=>x.classList.toggle("on",i==j));dt.forEach((x,j)=>x.classList.toggle("on",i==j))};
-const ggo=i=>{i=(i+4)%4;gt.scrollTo({left:i*gt.clientWidth,behavior:"smooth"})};
+const gv=document.querySelector(".gt video");const gset=i=>{if(i===gi)return;if(gv&&i==2){gv.currentTime=0;gv.play().catch(()=>{})}gi=i;clearTimeout(gtm);gtm=setTimeout(()=>ggo(gi+1),5400);th.forEach((x,j)=>x.classList.toggle("on",i==j));dt.forEach((x,j)=>x.classList.toggle("on",i==j))};
+const ggo=i=>{i=(i+5)%5;gt.scrollTo({left:i*gt.clientWidth,behavior:"smooth"})};
 gt.addEventListener("scroll",()=>gset(Math.round(gt.scrollLeft/gt.clientWidth)),{passive:true});
 th.forEach((b,i)=>b.onclick=()=>ggo(i));dt.forEach((b,i)=>b.onclick=()=>ggo(i));gtm=setTimeout(()=>ggo(1),5400);document.querySelector(".ar.p").onclick=()=>ggo(gi-1);document.querySelector(".ar.n").onclick=()=>ggo(gi+1);
 // accordions: one open per group
