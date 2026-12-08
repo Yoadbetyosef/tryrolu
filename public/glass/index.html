@@ -674,6 +674,34 @@ body[data-hr="4"] .chips{margin-top:clamp(70px,16vh,170px)}
  body[data-hr="4"] .hero .in{bottom:22px}body[data-hr="4"] .hpr{bottom:calc(22px + 3*62px + 16px + 14px)}body[data-hr="4"] .chips{margin-top:62px}body[data-hr="4"] .chip{height:62px}}
 
 #bar,.phw{display:none!important}
+
+/* menu: glass side sheet with product tiles (preview round 24, option 2) */
+#menu{position:fixed;inset:0;z-index:80;visibility:hidden;pointer-events:none;color:var(--ink);transition:visibility 0s .6s}
+body.mo-open #menu{visibility:visible;pointer-events:auto;transition:none}
+#menu .bk{position:absolute;inset:0;background:rgba(18,22,28,.3);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity .5s}
+body.mo-open #menu .bk{opacity:1}
+#menu .x{font-family:"Mono";font-size:var(--mo);letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:1px}
+#menu .rise{opacity:0;transform:translateY(28px);transition:opacity .55s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:0s}
+body.mo-open #menu .rise{opacity:1;transform:none;transition-delay:calc(.16s + var(--d,0)*.07s)}
+#menu .lk2{font-family:"Mono";font-size:var(--mo);letter-spacing:.06em;text-transform:uppercase}
+#menu .cnt{font-family:"Mono";font-size:var(--mo);color:var(--mut)}
+.m1{position:absolute;top:10px;right:10px;bottom:10px;width:min(470px,calc(100vw - 20px));border-radius:30px;padding:26px 26px 22px;display:flex;flex-direction:column;background:linear-gradient(160deg,rgba(255,255,255,.86),rgba(246,246,244,.7));-webkit-backdrop-filter:blur(30px) saturate(1.3);backdrop-filter:blur(30px) saturate(1.3);border:1px solid rgba(255,255,255,.9);box-shadow:0 40px 90px -30px rgba(20,30,50,.5);transform:translateX(108%);transition:transform .65s cubic-bezier(.2,.8,.2,1)}
+body.mo-open .m1{transform:none}
+.m1 .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:5vh}
+.m1 .ls{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;margin:0 -26px;padding:0 26px}.m1 .ls::-webkit-scrollbar{display:none}
+.m1 .it{border-top:1px solid var(--ln)}.m1 .it:last-of-type{border-bottom:1px solid var(--ln)}
+.m1 .it>button{display:grid;grid-template-columns:54px 1fr auto;gap:16px;align-items:center;width:100%;padding:18px 0;text-align:left}
+.m1 .it .lz{width:54px;height:54px;object-fit:contain;transition:transform .6s cubic-bezier(.2,1.5,.4,1)}.m1 .it>button:hover .lz,.m1 .it.op .lz{transform:translateY(-8px) rotate(-8deg)}
+.m1 .it b{font-family:"Sohne Breit";font-weight:400;font-size:clamp(24px,2vw,30px);letter-spacing:-.015em}
+.m1 .sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1)}.m1 .it.op .sub{grid-template-rows:1fr}
+.m1 .sub>div{overflow:hidden;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px}.m1 .it.op .sub>div{padding-bottom:20px}
+.m1 .sub a{display:flex;flex-direction:column;gap:7px;font-size:var(--tg);line-height:1.2}
+.m1 .th{display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:1/.82;border-radius:16px;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.95)}
+.m1 .th img{position:absolute;inset:12%;width:76%;height:76%;object-fit:contain;transition:transform .5s cubic-bezier(.2,1.5,.4,1)}
+.m1 .sub a:hover .th img{transform:scale(1.14) rotate(-6deg)}
+.m1 .ft{margin-top:auto;padding-top:16px;display:grid;gap:16px}.m1 .ft .r{display:flex;gap:22px}.m1 .ft .btn{justify-content:center;height:54px;background:var(--ink);color:#fff}
+@media(max-width:760px){.m1{top:8px;right:8px;bottom:8px;border-radius:26px;padding:20px}.m1 .hd{margin-bottom:3vh}.m1 .ls{margin:0 -20px;padding:0 20px}}
+@media(prefers-reduced-motion:reduce){.m1,#menu .rise,#menu .bk{transition:none}}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="cr"><path d="M-5 143H450V335H200V700H-5Z"/></clipPath><clipPath id="cn"><rect x="-5" y="143" width="560" height="560"/></clipPath></defs><symbol id="rolu" viewBox="0 0 1835 690"><g clip-path="url(#cr)"><path d="M0 663C0 662 0 513 0 331L0 0L94 0L188 -0L188 71L188 143L281 143C384 144 384 144 412 151C489 171 530 229 537 328C538 337 538 404 538 503L538 664L444 664L350 664L350 503C350 320 350 329 342 308C317 245 218 251 194 318C188 334 189 323 188 501L188 664L94 664C21 664 1 664 0 663Z"/></g><path fill-rule="evenodd" transform="translate(-1496 0)" d="M2227 673C2070 663 1954 542 1958 394C1963 225 2128 102 2303 137C2400 156 2480 224 2513 314C2530 361 2533 416 2520 466C2488 593 2361 683 2227 673ZM2270 509C2347 488 2374 386 2319 326C2280 283 2215 281 2172 320C2121 368 2128 458 2187 496C2211 511 2243 516 2270 509Z"/><path transform="translate(-654 0)" d="M1729 663C1729 662 1729 513 1729 331L1730 0L1821 0L1913 -0L1913 332L1913 664L1821 664C1749 664 1730 664 1729 663Z"/><g transform="translate(1297 0) rotate(180 269 403.5)"><g clip-path="url(#cn)"><path d="M0 663C0 662 0 513 0 331L0 0L94 0L188 -0L188 71L188 143L281 143C384 144 384 144 412 151C489 171 530 229 537 328C538 337 538 404 538 503L538 664L444 664L350 664L350 503C350 320 350 329 342 308C317 245 218 251 194 318C188 334 189 323 188 501L188 664L94 664C21 664 1 664 0 663Z"/></g></g></symbol><symbol id="mk" viewBox="-100 -100 200 200"><path fill-rule="evenodd" d="M-12 -50A56 56 0 1 0 -12 62A56 56 0 1 0 -12 -50ZM-12 -18A24 24 0 1 1 -12 30A24 24 0 1 1 -12 -18Z"/><g transform="translate(52 -34) rotate(28)"><path d="M8.5 8.9L20.8 -26.9A22 22 0 1 0 -20.8 -26.9L-8.5 8.9A9 9 0 0 0 8.5 8.9Z"/></g></symbol></svg>
@@ -831,5 +859,17 @@ bar.addEventListener("click",e=>{if(e.target.closest("button[data-fl]")&&live)se
 <script>
 // first screen: light follows the pointer inside the buttons
 document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".chip");if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty("--lx",(e.clientX-r.left)+"px");c.style.setProperty("--ly",(e.clientY-r.top)+"px")},{passive:true});
+</script>
+<div id="menu" aria-hidden="true"></div>
+<script>
+// menu: glass side sheet with product tiles
+{const A_="/glass/assets/",M=[["Weight loss","lozenge-wl-white-1","wl",[["Semaglutide Tablets","bottle-sema-tablets-blue-1"],["Semaglutide Injection","vial-sema-blue-1"],["Tirzepatide Injection","vial-tirz-purple-1"],["Tirzepatide Tablets","bottle-tirz-tablets-1"]]],["Have better sex","lozenge-ready-blue-1","sex",[["Rolu Desire™","pill-desire-purple-1"],["Rolu Ready™","pill-ready-blue-1"],["Rolu Ready Energy™","pill-ready-energy-yellow-1"],["Rolu Steady™","pill-steady-aqua-1"],["Rolu Daily Energy™","pill-daily-energy-yellow-1"],["Sildenafil","pill-sildenafil-blue-1"],["Tadalafil","pill-tadalafil-yellow-1"],["Viagra®","pill-viagra-blue-1"],["Cialis®","pill-cialis-yellow-1"]]],["Hair regrowth","lozenge-grow-green-1","hair",[["Rolu Grow™","pill-grow-green-1"],["Finasteride","pill-finasteride-orange-1"],["Oral Minoxidil","pill-minoxidil-white-1"]]]];
+ const m=document.getElementById("menu");
+ m.innerHTML=`<div class="bk"></div><div class="m1" role="dialog" aria-label="Menu"><div class="hd"><span class="lk2">Menu</span><button class="x">Close</button></div><div class="ls">${M.map(([n,p,id,L],i)=>`<div class="it rise${i==0?" op":""}" style="--d:${i}"><button><img class="lz" src="${A_+p}.webp" alt=""><b>${n}</b><span class="cnt">${String(L.length).padStart(2,"0")}</span></button><div class="sub"><div>${L.map(([x,f])=>`<a href="#${id}"><span class="th"><img loading="lazy" src="${A_+f}.webp" alt=""></span><span>${x}</span></a>`).join("")}</div></div></div>`).join("")}</div><div class="ft rise" style="--d:5"><div class="r lk2"><a href="#how">How it works</a><a href="#">Log in</a></div><a class="btn" href="#">Get started</a></div></div>`;
+ const open=o=>{document.body.classList.toggle("mo-open",o);m.setAttribute("aria-hidden",!o)};
+ document.addEventListener("click",e=>{const a=e.target.closest(".top nav a");if(a&&/menu/i.test(a.textContent)){e.preventDefault();open(true);return}
+  if(e.target.closest("#menu .x")||e.target.classList.contains("bk")||e.target.closest("#menu a")){open(false);return}
+  const it=e.target.closest(".m1 .it>button");if(it){const p=it.parentElement,was=p.classList.contains("op");m.querySelectorAll(".m1 .it").forEach(x=>x.classList.remove("op"));if(!was){p.classList.add("op");setTimeout(()=>p.scrollIntoView({block:"nearest",behavior:"smooth"}),520)}}});
+ addEventListener("keydown",e=>{if(e.key=="Escape")open(false)})}
 </script>
 </body></html>
