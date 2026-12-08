@@ -766,6 +766,11 @@ body.mo-open .m1{transform:none}
  #wl .meta{grid-column:2;grid-row:1;position:relative;z-index:2}
  #wl .plist{grid-column:1/-1;grid-row:2;position:relative;z-index:2;margin-top:0}
 }
+/* weight loss (phone): the tall magazine photo, shown whole, in the regular frame. To go back: tall[0]="wl-her-chair-close-1" and remove this block */
+@media(max-width:760px){
+ #wl .media{aspect-ratio:2480/3312!important;height:auto!important}
+ #wl .media picture img{object-position:50% 50%!important;transform:none!important}
+}
 /* have better sex, for her (phone): the bathroom photo, shown whole, in the frame (round 43, option 1) */
 @media(max-width:760px){
  #sex:has(.media picture:first-child:not(.off)) .media{aspect-ratio:2480/3312!important;height:auto!important}
@@ -794,7 +799,7 @@ const D={
    {w:1,n:"Tadalafil",t:["Rx"],i:"Generic Cialis®",d:"The active ingredient in Cialis®.",img:"pill-tadalafil-yellow-1"},
    {w:1,n:"Viagra®",t:["Rx","As needed"],i:"Sildenafil",d:"The brand-name tablet, taken when you need it.",img:"pill-viagra-blue-1"},
    {w:1,n:"Cialis®",t:["Rx"],i:"Tadalafil",d:"The brand-name tablet.",img:"pill-cialis-yellow-1"}]},
- wl:{tag:"weight loss",h:"Lose weight the way you want.",p:"There’s a plan for every body.",photos:["wl-her-mag-wide-1"],tall:["wl-her-chair-close-1"],
+ wl:{tag:"weight loss",h:"Lose weight the way you want.",p:"There’s a plan for every body.",photos:["wl-her-mag-wide-1"],tall:["wl-her-mag-tall-1"],
   prods:[{n:"Semaglutide Tablets",t:["GLP-1","Daily"],img:"bottle-sema-tablets-blue-1"},{n:"Semaglutide Injection",t:["GLP-1","Weekly"],img:"vial-sema-blue-1"},{n:"Tirzepatide Injection",t:["GLP-1 + GIP","Weekly"],img:"vial-tirz-purple-1"},{n:"Tirzepatide Tablets",t:["GLP-1 + GIP","Daily"],img:"bottle-tirz-tablets-1"}]},
  hair:{tag:"hair regrowth",h:"Grow back more of you.",p:"Prescription hair regrowth, for her and for him.",who:["for her","for him"],photos:["hair-duo-chair-1","hair-him-curly-1"],tall:["hair-duo-chair-1","hair-him-curly-1"],
   prods:[{n:"Rolu Grow™",t:["Best seller","Rx","Daily"],img:"pill-grow-green-1"},{n:"Finasteride",t:["Rx","Daily"],img:"pill-finasteride-orange-1"},{n:"Oral Minoxidil",t:["Rx","Daily"],img:"pill-minoxidil-white-1"}]}
@@ -927,7 +932,7 @@ const start=()=>{c1.start();s1.start()},stop=()=>{[c1,c2,c3,s1,s2,s3].forEach(x=
 let live=0;new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!live){live=1;start()}else if(!e.isIntersecting&&live){live=0;stop()}}),{threshold:.2}).observe(sec);
 bar.addEventListener("click",e=>{if(e.target.closest("button[data-fl]")&&live)setTimeout(()=>{stop();start()},40)})
 // how it works in three steps: he reaches out, the doctor answers, it arrives (round 30, option 2)
-{const man=`<img src="${A}how-phone-start-1.jpg" alt=""><div class="ch cm"></div>`,doc2=`<img src="${A}care-doctor-laptop-1.webp" alt=""><div class="ch cd"></div>`;
+{const man=`<img src="${A}how-phone-start-2.webp" alt=""><div class="ch cm"></div>`,doc2=`<img src="${A}care-doctor-laptop-1.webp" alt=""><div class="ch cd"></div>`;
 const L=["Reach out","Online visit","To your door"];
 sec.insertAdjacentHTML("beforeend",`<div class="fv hw n2"><div class="g"><div class="fr man">${man}</div><div class="fr doc">${doc2}</div><div class="fr del">${del}</div><div class="rd rc">${ring("pr")}</div></div><div class="labs">${L.map((x,i)=>`<span class="lab"><b>0${i+1}</b> · ${x}</span>`).join("")}</div></div>`);
 const root=sec.querySelector(".n2"),cm=root.querySelector(".cm"),cd=root.querySelector(".cd"),sp=root.querySelector(".sp"),pr=root.querySelector(".pr"),st=mkStat(sp);let n=0,T=[];const W=(f,ms)=>T.push(setTimeout(f,ms));
