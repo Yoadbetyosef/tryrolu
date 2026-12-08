@@ -757,6 +757,15 @@ body.mo-open .m1{transform:none}
  #sex:has(.media picture:first-child:not(.off)) .plist{grid-column:2;grid-row:2;position:relative;z-index:2;align-self:end;min-width:0}
  #sex .media picture:first-child img{object-position:0% 49.8%;transform:scale(1.27);transform-origin:0% 49.8%}
 }
+/* weight loss (desktop): the wide magazine photo across the top of the section, text and calculator on the right over a soft fade, cards below on white (round 46: text right, photo on top, zoom 1.16, x 100, y 13.5, height 86vh, fade 60% + 35%, fade stops at 28%).
+   To go back to the framed chair photo: photos[0]="wl-her-chair-full-1" and remove this block. Phone is unchanged. */
+@media(min-width:761px){
+ #wl .sec-in{grid-template-columns:minmax(0,1fr) clamp(300px,26vw,360px)!important;grid-template-rows:minmax(86vh,auto) auto;padding:44px;gap:44px 4vw;align-items:start;overflow:hidden;background:#fff}
+ #wl .media{position:absolute!important;grid-area:auto!important;order:0;top:0;left:0;right:0;bottom:auto;width:100%;height:calc(86vh + 66px);aspect-ratio:auto!important;border-radius:0;margin:0;z-index:0;background:none;-webkit-mask-image:linear-gradient(90deg,#000 60%,rgba(0,0,0,.28) 95%);mask-image:linear-gradient(90deg,#000 60%,rgba(0,0,0,.28) 95%)}
+ #wl .media picture img{object-position:100% 13.5%;transform:scale(1.16);transform-origin:100% 13.5%}
+ #wl .meta{grid-column:2;grid-row:1;position:relative;z-index:2}
+ #wl .plist{grid-column:1/-1;grid-row:2;position:relative;z-index:2;margin-top:0}
+}
 /* have better sex, for her (phone): the bathroom photo, shown whole, in the frame (round 43, option 1) */
 @media(max-width:760px){
  #sex:has(.media picture:first-child:not(.off)) .media{aspect-ratio:2480/3312!important;height:auto!important}
@@ -785,7 +794,7 @@ const D={
    {w:1,n:"Tadalafil",t:["Rx"],i:"Generic Cialis®",d:"The active ingredient in Cialis®.",img:"pill-tadalafil-yellow-1"},
    {w:1,n:"Viagra®",t:["Rx","As needed"],i:"Sildenafil",d:"The brand-name tablet, taken when you need it.",img:"pill-viagra-blue-1"},
    {w:1,n:"Cialis®",t:["Rx"],i:"Tadalafil",d:"The brand-name tablet.",img:"pill-cialis-yellow-1"}]},
- wl:{tag:"weight loss",h:"Lose weight the way you want.",p:"There’s a plan for every body.",photos:["wl-her-chair-full-1"],tall:["wl-her-chair-close-1"],
+ wl:{tag:"weight loss",h:"Lose weight the way you want.",p:"There’s a plan for every body.",photos:["wl-her-mag-wide-1"],tall:["wl-her-chair-close-1"],
   prods:[{n:"Semaglutide Tablets",t:["GLP-1","Daily"],img:"bottle-sema-tablets-blue-1"},{n:"Semaglutide Injection",t:["GLP-1","Weekly"],img:"vial-sema-blue-1"},{n:"Tirzepatide Injection",t:["GLP-1 + GIP","Weekly"],img:"vial-tirz-purple-1"},{n:"Tirzepatide Tablets",t:["GLP-1 + GIP","Daily"],img:"bottle-tirz-tablets-1"}]},
  hair:{tag:"hair regrowth",h:"Grow back more of you.",p:"Prescription hair regrowth, for her and for him.",who:["for her","for him"],photos:["hair-duo-chair-1","hair-him-curly-1"],tall:["hair-duo-chair-1","hair-him-curly-1"],
   prods:[{n:"Rolu Grow™",t:["Best seller","Rx","Daily"],img:"pill-grow-green-1"},{n:"Finasteride",t:["Rx","Daily"],img:"pill-finasteride-orange-1"},{n:"Oral Minoxidil",t:["Rx","Daily"],img:"pill-minoxidil-white-1"}]}
