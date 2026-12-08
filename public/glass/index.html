@@ -712,9 +712,7 @@ body.mo-open .m1{transform:none}
 @media(max-width:760px){.iw{border-radius:28px;padding:64px 16px 28px;gap:14px}.iv{width:70%;margin:0 auto}.iw .btn{justify-self:stretch;justify-content:center;height:54px}}
 
 /* how it works in three steps (round 30, option 2). The two-photo version (.f1) stays in the code. */
-#how .fv{display:none}
-@media(min-width:761px){#how .n2{display:block}}
-@media(max-width:760px){#how .f1{display:block}}
+#how .fv{display:none}#how .n2{display:block}
 .hw .g{position:relative;display:grid;gap:14px}
 .hw .fr{height:100%}
 .flow .man>img{object-position:62% 40%}
@@ -735,9 +733,18 @@ body.mo-open .m1{transform:none}
 #how .n2 .doc>img{object-position:18% 30%}
 }
 @media(max-width:760px){
- .n2 .g{grid-template-columns:1fr;grid-template-rows:none;height:auto;gap:10px}.hw .fr{height:auto;aspect-ratio:4/4.6}.n2 .man{grid-row:auto}
+ /* phone: he is wide on top, doctor and delivery side by side, the ring where they meet (round 34, option A) */
+ #how .n2 .g{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;gap:8px;height:auto}
+ #how .n2 .man{grid-column:1/3;grid-row:auto;aspect-ratio:16/10.5;height:auto}
+ #how .n2 .doc,#how .n2 .del{aspect-ratio:4/5;height:auto}
+ #how .n2 .rc{left:50%;top:51.2%;width:78px}
+ #how .n2 .doc>img{object-position:44% 30%}
+ #how .n2 .ch{left:8px!important;right:8px!important;width:auto!important;top:auto!important;bottom:8px!important;height:auto!important;gap:6px;justify-content:flex-end}
+ #how .n2 .man .ch{top:8px!important;bottom:auto!important;right:40%!important;justify-content:flex-start}
+ #how .n2 .ch .m{font-size:12px!important;padding:9px 11px!important;border-radius:14px!important;width:auto!important;max-width:94%!important;margin-left:0}
+ #how .n2 .ch .ty{padding:9px 12px!important}
+ #how .n2 .sp{left:8px;bottom:8px;right:8px;padding:9px 11px;border-radius:14px;font-size:12.5px;gap:8px}#how .n2 .sp small{font-size:8.5px}#how .n2 .sp .ic{width:18px;height:18px}
  .n2 .labs{display:none}
- .hw .sp{left:12px;bottom:12px}
 }
 </style></head>
 <body>
