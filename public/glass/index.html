@@ -1007,6 +1007,16 @@ body #sex:has(.media picture:first-child:not(.x9)) .plist .p .pg,body[data-hair]
 .hw9 .sd{flex:0 0 325px!important;aspect-ratio:325/427!important}
 .hw9 .cta-m{display:flex!important;justify-content:center;align-items:center;margin:22px 20px 0;height:48px;border-radius:99px;background:var(--ink,#242424);color:#fff;font-family:"Mono";font-size:var(--mo);letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
 #wl .sec-in{border-radius:40px!important}
+/* 9 Dec 2026 - phone "How it works": every size and gap as measured on the reference site at 390 and 440 wide
+   (photo = screen width - 65px at 325:427.4, 16px between photos; tabs 8px inside, 10px between, 12/13.2 text; 40 / 24 / 40px between heading, tabs, photos and button; button 46px).
+   Type sizes of the heading and of the text on the photos stay by the Rolu type rules. Delete this part to go back to the fixed 325px photos. */
+.hw9 .hd>div{gap:24px!important}
+.hw9 .tb{margin:40px 20px 0!important;padding:8px!important;gap:10px!important}
+.hw9 .tb button{height:auto!important;min-height:36.4px!important;padding:4px!important;font-size:12px!important;line-height:13.2px!important}
+.hw9 .sl{margin-top:24px!important;gap:16px!important}
+.hw9 .sd{flex:0 0 calc(100vw - 65px)!important;aspect-ratio:325/427.4!important}
+.hw9 .sd .c{bottom:32px!important;gap:20px!important}
+.hw9 .cta-m{margin:40px 20px 0!important;height:46px!important}
 }
 .hw9 .cta-m{display:none}
 </style>
