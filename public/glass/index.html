@@ -918,6 +918,37 @@ body[data-hair^="free"] #hair .plist .p .pi img{height:64px!important}
 body[data-hair^="free"] #hair .plist .p .tags{margin-top:auto!important}
 }
 </style>
+<style id="hw9">
+/* 9 Dec 2026 - "How it works" on the home page replaced by the three-photo slider from the product page.
+   The earlier chat/delivery version (#how.flow) is still built by the script and only hidden here: delete the next line to bring it back. */
+#how.flow{display:none!important}
+.hw9{--hp:max(var(--pad),calc((100vw - 1180px)/2));padding:110px 0 100px}
+.hw9 .hd{display:flex;justify-content:space-between;align-items:end;gap:20px;padding:0 var(--hp)}
+.hw9 .hd>div{display:grid;gap:14px;justify-items:start}
+.hw9 .hd .btn{width:178px;justify-content:center;padding:0}
+.hw9 .sl{display:flex;gap:25px;margin-top:40px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 var(--hp);scroll-padding:0 var(--hp)}
+.hw9 .sl::-webkit-scrollbar{display:none}
+.hw9 .sd{position:relative;flex:0 0 78.47vw;aspect-ratio:1130/640;border-radius:16px;overflow:hidden;scroll-snap-align:start;color:#fff}
+.hw9 .sd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hw9 .sd::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.5),transparent 42%)}
+.hw9 .sd .c{position:absolute;z-index:2;left:40px;bottom:36px;display:grid;gap:10px;max-width:420px}
+.hw9 .sd .h3{font-family:"Sohne Breit";font-weight:400;font-size:32px;line-height:35.2px;letter-spacing:-.025em}
+.hw9 .sd p{font-size:16px;line-height:20.8px;margin:0}
+.hw9 .tb{display:flex;gap:4px;width:max-content;margin:44px auto 0;background:#e9e9e6;border-radius:99px;padding:6px}
+.hw9 .tb button{height:48px;padding:0 44px;border-radius:99px;font-family:"Supreme";font-size:14px;color:var(--mut);font-weight:600;transition:background .3s,color .3s;border:0;background:none;cursor:pointer}
+.hw9 .tb button.on{background:var(--ink);color:#fff}
+@media(max-width:760px){
+.hw9{padding:72px 0}
+.hw9 .hd{display:block}.hw9 .hd .btn{display:none}
+.hw9 .sl{gap:12px;margin-top:20px}
+.hw9 .sd{flex:0 0 326px;aspect-ratio:326/430}
+.hw9 .sd .c{left:20px;right:20px;bottom:22px}
+.hw9 .sd img{object-position:var(--mx,50%) 50%!important}
+.hw9 .sd .h3{font-size:24px;line-height:26.4px}
+.hw9 .tb{margin:26px auto 0;max-width:calc(100vw - 40px)}
+.hw9 .tb button{height:44px;padding:0 14px;font-size:11px;line-height:12px;max-width:86px}
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="cr"><path d="M-5 143H450V335H200V700H-5Z"/></clipPath><clipPath id="cn"><rect x="-5" y="143" width="560" height="560"/></clipPath></defs><symbol id="rolu" viewBox="0 0 1835 690"><g clip-path="url(#cr)"><path d="M0 663C0 662 0 513 0 331L0 0L94 0L188 -0L188 71L188 143L281 143C384 144 384 144 412 151C489 171 530 229 537 328C538 337 538 404 538 503L538 664L444 664L350 664L350 503C350 320 350 329 342 308C317 245 218 251 194 318C188 334 189 323 188 501L188 664L94 664C21 664 1 664 0 663Z"/></g><path fill-rule="evenodd" transform="translate(-1496 0)" d="M2227 673C2070 663 1954 542 1958 394C1963 225 2128 102 2303 137C2400 156 2480 224 2513 314C2530 361 2533 416 2520 466C2488 593 2361 683 2227 673ZM2270 509C2347 488 2374 386 2319 326C2280 283 2215 281 2172 320C2121 368 2128 458 2187 496C2211 511 2243 516 2270 509Z"/><path transform="translate(-654 0)" d="M1729 663C1729 662 1729 513 1729 331L1730 0L1821 0L1913 -0L1913 332L1913 664L1821 664C1749 664 1730 664 1729 663Z"/><g transform="translate(1297 0) rotate(180 269 403.5)"><g clip-path="url(#cn)"><path d="M0 663C0 662 0 513 0 331L0 0L94 0L188 -0L188 71L188 143L281 143C384 144 384 144 412 151C489 171 530 229 537 328C538 337 538 404 538 503L538 664L444 664L350 664L350 503C350 320 350 329 342 308C317 245 218 251 194 318C188 334 189 323 188 501L188 664L94 664C21 664 1 664 0 663Z"/></g></g></symbol><symbol id="mk" viewBox="-100 -100 200 200"><path fill-rule="evenodd" d="M-12 -50A56 56 0 1 0 -12 62A56 56 0 1 0 -12 -50ZM-12 -18A24 24 0 1 1 -12 30A24 24 0 1 1 -12 -18Z"/><g transform="translate(52 -34) rotate(28)"><path d="M8.5 8.9L20.8 -26.9A22 22 0 1 0 -20.8 -26.9L-8.5 8.9A9 9 0 0 0 8.5 8.9Z"/></g></symbol></svg>
@@ -1116,5 +1147,20 @@ var d=null;pl.addEventListener("pointerdown",function(e){if(e.pointerType=="mous
 addEventListener("pointermove",function(e){if(!d)return;var dx=e.clientX-d.x;if(Math.abs(dx)>5){d.m=true;pl.classList.add("drag")}if(d.m)pl.scrollLeft=d.l-dx});
 addEventListener("pointerup",function(){if(d&&d.m){var k=function(e){e.preventDefault();e.stopPropagation()};pl.addEventListener("click",k,{capture:true,once:true});setTimeout(function(){pl.removeEventListener("click",k,true)},50)}pl.classList.remove("drag");d=null});
 pl.addEventListener("dragstart",function(e){e.preventDefault()});
+},100)})();</script>
+<script id="hw9js">/* 9 Dec 2026 - home "How it works": the product page slider */
+(function(){var A="/glass/assets/";var t=setInterval(function(){var old=document.querySelector("#how.flow");if(!old)return;clearInterval(t);
+var s=document.createElement("section");s.className="hw9";s.id="how-it-works";
+s.innerHTML='<div class="hd"><div><span class="stag">How it works</span><h2 class="h2">Seen online.<br>Delivered to your door.</h2></div><a class="btn" href="#">Get started</a></div>'+
+'<div class="sl">'+
+'<div class="sd"><img src="'+A+'how-phone-start-2.webp" alt="" style="object-position:50% 22%"><div class="c"><b class="h3">Let\u2019s start with you</b><p>Answer a few questions about your health and your goals.</p></div></div>'+
+'<div class="sd"><img src="'+A+'care-doctor-laptop-1.webp" alt="" style="object-position:50% 30%;--mx:62%"><div class="c"><b class="h3">Get prescribed online</b><p>A licensed doctor reviews you online and decides whether treatment is right for you.</p></div></div>'+
+'<div class="sd"><img src="'+A+'delivery-door-pouch-1.webp" alt="" style="object-position:50% 45%;--mx:40%"><div class="c"><b class="h3">Delivered to your door</b><p>If treatment is right for you, it ships to your home.</p></div></div>'+
+'</div><div class="tb"><button class="on">About you</button><button>Prescribed online</button><button>Delivered</button></div>';
+old.after(s);
+var sl=s.querySelector(".sl"),sd=s.querySelectorAll(".sd"),tb=s.querySelectorAll(".tb button");
+tb.forEach(function(b,i){b.onclick=function(){sl.scrollTo({left:sd[i].offsetLeft-sd[0].offsetLeft,behavior:"smooth"})}});
+sl.addEventListener("scroll",function(){var w=sd[1].offsetLeft-sd[0].offsetLeft,i=Math.min(2,Math.round(sl.scrollLeft/w));tb.forEach(function(x,j){x.classList.toggle("on",i==j)})},{passive:true});
+document.querySelectorAll('a[href="#how"]').forEach(function(a){a.setAttribute("href","#how-it-works")});
 },100)})();</script>
 </body></html>
