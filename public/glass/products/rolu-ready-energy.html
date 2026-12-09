@@ -135,6 +135,12 @@ To restore: remove the .k1 slide and thumb, put the third slide and thumb back f
 .gt>div.k1,.th button.k1{background:#fff;overflow:hidden}
 @media(min-width:761px){.gt>div.k1 img{transform:scale(1.04)}}
 @media(max-width:760px){.gt>div.k1 img{object-fit:contain}}
+</style><style>/* 8 Dec 2026: the first gallery photo plays the pill explosion film once (black background of the film replaced with white), then holds its last frame.
+To restore the still photo only: delete the <video> in the .k1 slide, this block and the script marked "boom" */
+.gt>div.k1 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff;opacity:0}
+.gt>div.k1.bzp video{opacity:1}.gt>div.k1.bzw img{opacity:0}
+@media(min-width:761px){.gt>div.k1 video{transform:scale(1.04)}}
+@media(max-width:760px){.gt>div.k1 video{object-fit:contain}}
 </style></head><body data-gl="l" data-gs="m" data-rc="12">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="cr"><path d="M-5 143H450V335H200V700H-5Z"/></clipPath><clipPath id="cn"><rect x="-5" y="143" width="560" height="560"/></clipPath></defs><symbol id="rolu" viewBox="0 0 1835 690"><g clip-path="url(#cr)"><path d="M0 663C0 662 0 513 0 331L0 0L94 0L188 -0L188 71L188 143L281 143C384 144 384 144 412 151C489 171 530 229 537 328C538 337 538 404 538 503L538 664L444 664L350 664L350 503C350 320 350 329 342 308C317 245 218 251 194 318C188 334 189 323 188 501L188 664L94 664C21 664 1 664 0 663Z"/></g><path fill-rule="evenodd" transform="translate(-1496 0)" d="M2227 673C2070 663 1954 542 1958 394C1963 225 2128 102 2303 137C2400 156 2480 224 2513 314C2530 361 2533 416 2520 466C2488 593 2361 683 2227 673ZM2270 509C2347 488 2374 386 2319 326C2280 283 2215 281 2172 320C2121 368 2128 458 2187 496C2211 511 2243 516 2270 509Z"/><path transform="translate(-654 0)" d="M1729 663C1729 662 1729 513 1729 331L1730 0L1821 0L1913 -0L1913 332L1913 664L1821 664C1749 664 1730 664 1729 663Z"/><g transform="translate(1297 0) rotate(180 269 403.5)"><g clip-path="url(#cn)"><path d="M0 663C0 662 0 513 0 331L0 0L94 0L188 -0L188 71L188 143L281 143C384 144 384 144 412 151C489 171 530 229 537 328C538 337 538 404 538 503L538 664L444 664L350 664L350 503C350 320 350 329 342 308C317 245 218 251 194 318C188 334 189 323 188 501L188 664L94 664C21 664 1 664 0 663Z"/></g></g></symbol><symbol id="mk" viewBox="-100 -100 200 200"><path fill-rule="evenodd" d="M-12 -50A56 56 0 1 0 -12 62A56 56 0 1 0 -12 -50ZM-12 -18A24 24 0 1 1 -12 30A24 24 0 1 1 -12 -18Z"/><g transform="translate(52 -34) rotate(28)"><path d="M8.5 8.9L20.8 -26.9A22 22 0 1 0 -20.8 -26.9L-8.5 8.9A9 9 0 0 0 8.5 8.9Z"/></g></symbol></svg>
 
@@ -144,7 +150,7 @@ To restore: remove the .k1 slide and thumb, put the third slide and thumb back f
 <section class="hero w">
  <div class="gw">
   <div class="gl"><div class="gt">
-    <div class="k1"><img src="/glass/assets/crumble-energy.webp" alt="Rolu Ready Energy™"></div>
+    <div class="k1"><img src="/glass/assets/crumble-energy.webp" alt="Rolu Ready Energy™"><video src="/glass/assets/boom-energy.mp4" muted playsinline preload="auto"></video></div>
     <div><img src="/glass/assets/pouch-rolu-ready-energy-white.webp" alt="Rolu Ready Energy™ with the Rolu pouch"></div>
     <div><img src="/glass/assets/hero-energy.webp" alt="Rolu Ready Energy™" style="object-position:50% 62%"></div>
     <div><img src="/glass/assets/delivery-door-pouch-1.webp" alt="" style="object-position:40% 45%"></div>
@@ -236,7 +242,7 @@ const EM=new URLSearchParams(location.search).has("embed");if(EM)document.body.c
 const $$=s=>[...document.querySelectorAll(s)];
 // gallery
 let gtm=0;const gt=document.querySelector(".gt"),th=$$(".th button"),dt=$$(".dots i");let gi=0;
-const gv=document.querySelector(".gt video");const gset=i=>{if(i===gi)return;if(gv&&i==2){gv.currentTime=0;gv.play().catch(()=>{})}gi=i;clearTimeout(gtm);gtm=setTimeout(()=>ggo(gi+1),5400);th.forEach((x,j)=>x.classList.toggle("on",i==j));dt.forEach((x,j)=>x.classList.toggle("on",i==j))};
+const gv=document.querySelector(".gt video");const gset=i=>{if(i===gi)return;if(gv&&i==0){gv.currentTime=0;gv.play().catch(()=>{})}gi=i;clearTimeout(gtm);gtm=setTimeout(()=>ggo(gi+1),5400);th.forEach((x,j)=>x.classList.toggle("on",i==j));dt.forEach((x,j)=>x.classList.toggle("on",i==j))};
 const ggo=i=>{i=(i+6)%6;gt.scrollTo({left:i*gt.clientWidth,behavior:"smooth"})};
 gt.addEventListener("scroll",()=>gset(Math.round(gt.scrollLeft/gt.clientWidth)),{passive:true});
 th.forEach((b,i)=>b.onclick=()=>ggo(i));dt.forEach((b,i)=>b.onclick=()=>ggo(i));gtm=setTimeout(()=>ggo(1),5400);document.querySelector(".ar.p").onclick=()=>ggo(gi-1);document.querySelector(".ar.n").onclick=()=>ggo(gi+1);
@@ -254,4 +260,6 @@ sl.addEventListener("scroll",()=>{const w=sd[1].offsetLeft-sd[0].offsetLeft,i=Ma
 // products arrows
 const ps=document.querySelector(".ps");$$(".pa button").forEach(b=>b.onclick=()=>ps.scrollBy({left:+b.dataset.d*410,behavior:"smooth"}));
 </script>
-</body></html>
+<script>/* boom */(function(){var s=document.querySelector(".gt>div.k1"),v=s&&s.querySelector("video");if(!v||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+s.classList.add("bzw");var ok=false;v.addEventListener("playing",function(){ok=true;s.classList.add("bzp")},{once:true});
+var p=v.play();if(p&&p.catch)p.catch(function(){s.classList.remove("bzw")});setTimeout(function(){if(!ok)s.classList.remove("bzw")},3000);})();</script></body></html>
