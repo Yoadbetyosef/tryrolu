@@ -1087,6 +1087,24 @@ body[data-hair="free-r"] #hair .sec-in{grid-template-columns:minmax(0,1fr) var(-
 .tb9 .cta{left:20px;right:20px;bottom:28px;display:flex;justify-content:center}}
 
 @media(prefers-reduced-motion:reduce){.tb9{height:auto!important}.tb9 .st{position:relative}}
+</style><style id="tl9">
+/* 9 Dec 2026 - tablets section: the statement leads. "With you in every moment." sits on top as the section header (one line on a computer),
+   the tag and product name sit under the tablet at the normal headline size, and the button is in the middle.
+   Before this the name was the big line on top and the statement sat small at the bottom left (style#tb9 above, unchanged).
+   Delete this style to go back to that layout. */
+.tb9 .t9{left:0;right:0;top:7.5%;bottom:auto;max-width:none;justify-items:center;text-align:center;gap:14px}
+.tb9 .t9 br{display:none}
+.tb9 .hd9{top:auto;bottom:15.5%;gap:12px}
+.tb9 .nm{font-size:var(--h2,37px)}
+.tb9 canvas{top:49%;height:68%}
+.tb9 .cta{left:0;right:0;bottom:5.5%;display:flex;justify-content:center}
+@media(max-width:760px){
+.tb9 .t9{left:20px;right:20px;top:9%;bottom:auto;gap:12px}
+.tb9 .t9 br{display:inline}
+.tb9 .hd9{left:0;top:auto;bottom:112px;gap:10px}
+.tb9 .nm{font-size:7vw}
+.tb9 canvas{top:50%;height:auto}
+.tb9 .cta{left:20px;right:20px;bottom:28px}}
 </style>
 <style id="stk9">
 /* 9 Dec 2026 */
@@ -1351,7 +1369,7 @@ document.addEventListener("touchend",off,{passive:true});document.addEventListen
 <script id="tb9js">
 /* tablets scroll section - see style#tb9 */
 (function(){function go(){var a=document.getElementById("hair");if(!a)return setTimeout(go,300);if(document.getElementById("tablets"))return;
-var s=document.createElement("section");s.className="tb9";s.id="tablets";s.innerHTML="<div class=\"st\"><canvas aria-hidden=\"true\"></canvas><div class=\"hd9\"><span class=\"stag cat\">have better sex</span><div class=\"nm\"><span>Rolu Ready\u2122</span></div></div><div class=\"t9\"><div class=\"sp9\" aria-hidden=\"true\"><img src=\"/glass/assets/portrait-1.jpg\" alt=\"\"><img src=\"/glass/assets/portrait-2.jpg\" alt=\"\"><img src=\"/glass/assets/portrait-3.jpg\" alt=\"\"><img src=\"/glass/assets/portrait-4.jpg\" alt=\"\"></div><h2 class=\"h2\">With you in<br>every moment.</h2><p class=\"tx\">For a better quality of life.</p></div><div class=\"cta\"><a class=\"btn\" href=\"#\">Get started</a></div></div>";a.after(s);
+var s=document.createElement("section");s.className="tb9";s.id="tablets";s.innerHTML="<div class=\"st\"><canvas aria-hidden=\"true\"></canvas><div class=\"hd9\"><span class=\"stag cat\">have better sex</span><div class=\"nm\"><span>Rolu Ready\u2122</span></div></div><div class=\"t9\"><div class=\"sp9\" aria-hidden=\"true\"><img src=\"/glass/assets/portrait-1.jpg\" alt=\"\"><img src=\"/glass/assets/portrait-2.jpg\" alt=\"\"><img src=\"/glass/assets/portrait-3.jpg\" alt=\"\"><img src=\"/glass/assets/portrait-4.jpg\" alt=\"\"></div><h2 class=\"h2\">With you in <br>every moment.</h2><p class=\"tx\">For a better quality of life.</p></div><div class=\"cta\"><a class=\"btn\" href=\"#\">Get started</a></div></div>";a.after(s);
 var N=168,PER=12,NM=[["Rolu Ready™", 0], ["Viagra®", 0], ["Sildenafil", 0], ["Rolu Steady™", 0], ["Rolu Desire™", 0], ["Cialis®", 0], ["Tadalafil", 0], ["Rolu Ready Energy™", 0], ["Rolu Daily Energy™", 0], ["Rolu Grow™", 1], ["Finasteride", 1], ["Oral Minoxidil", 1], ["Semaglutide Tablets", 2], ["Tirzepatide Tablets", 2]],CT=["have better sex","hair regrowth","weight loss"],cv=s.querySelector("canvas"),cx=cv.getContext("2d"),nm=s.querySelector(".nm span"),ct=s.querySelector(".cat"),im=[],cur=0,tg=0,dr=-1,raf=0,seg=0,cat=0;
 var ld=false;function load(){if(ld)return;ld=true;for(var i=0;i<N;i++){(function(i){var m=new Image();m.decoding="async";m.onload=function(){if(dr<0||i===Math.round(cur*(N-1)))draw(Math.round(cur*(N-1)))};m.src="/glass/assets/tablets/f"+("00"+i).slice(-3)+".webp";im[i]=m})(i)}}
 function draw(k){var m=im[k];if(!m||!m.complete||!m.naturalWidth){for(var j=k-1;j>=0;j--){if(im[j]&&im[j].complete&&im[j].naturalWidth){m=im[j];break}}if(!m||!m.complete||!m.naturalWidth)return}if(cv.width!==m.naturalWidth){cv.width=m.naturalWidth;cv.height=m.naturalHeight}cx.drawImage(m,0,0);dr=k}
