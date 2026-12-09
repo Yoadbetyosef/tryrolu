@@ -949,14 +949,16 @@ body[data-hair^="free"] #hair .plist .p .tags{margin-top:auto!important}
 .hw9 .tb button{height:44px;padding:0 11px;font-size:11px;line-height:12px;max-width:82px}
 .hw9 .tb{padding:4px;gap:2px}
 }
-/* 9 Dec 2026 - on a computer the section stays in place while scrolling down and the page scroll moves through the four photos; then the page continues.
-   Remove this block (and the "pin" part of the script) to go back to the free sideways slider. */
+/* 9 Dec 2026 - on a computer the photos stay in place while scrolling down and the page scroll glides through the four photos; then the page continues.
+   The heading scrolls by normally; only the photos and the tabs are held. Remove this block (and the "pin" part of the script) to go back to the free sideways slider. */
 @media(min-width:761px) and (min-height:560px){
-.hw9.pinned{padding:0;height:calc(100vh + 240vh)}
-.hw9.pinned .pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:76px 0 24px;box-sizing:border-box}
-.hw9.pinned .sl{scroll-snap-type:none;margin-top:28px;overflow-x:hidden}
-.hw9.pinned .sd{flex:0 0 min(78.47vw,calc((100vh - 330px)*1.7656));scroll-snap-align:none}
-.hw9.pinned .tb{margin-top:26px}
+.hw9.pinned{padding:110px 0 60px}
+.hw9.pinned .trk{height:calc(100vh + 255vh)}
+.hw9.pinned .pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:72px 0 20px;box-sizing:border-box;overflow:hidden}
+.hw9.pinned .sl{scroll-snap-type:none;margin-top:0;overflow:visible;will-change:transform}
+.hw9.pinned .sd{flex:0 0 min(78.47vw,calc((100vh - 196px)*1.7656));scroll-snap-align:none}
+.hw9.pinned .tb{margin-top:24px}
+.hw9.pinned .hd{margin-bottom:-28px}
 }
 </style>
 </head>
@@ -1000,7 +1002,7 @@ ${sec("sex",D.sex,"01")}${sec("wl",D.wl,"02")}${sec("hair",D.hair,"03")}
 <p class="fn">Prescription products require an online consultation with a licensed provider, who decides whether treatment is appropriate. Compounded drug products are not approved or evaluated for safety, effectiveness, or quality by the FDA.</p>`;
 // her / him
 document.querySelectorAll(".sec").forEach(s=>{const show=w=>{s.querySelectorAll(".media picture").forEach((im,i)=>im.classList.toggle("off",i!==w));if(s.id==="sex")s.querySelectorAll(".p").forEach(p=>p.classList.toggle("hide",+p.dataset.w!==w));s.querySelectorAll(".who button").forEach((b,i)=>b.classList.toggle("on",i===w))};
- s.querySelectorAll(".who button").forEach(b=>b.onclick=()=>show(+b.dataset.i));if(s.id==="hair")show(1)});
+ s.querySelectorAll(".who button").forEach(b=>b.onclick=()=>show(+b.dataset.i));/* until 9 Dec 2026 the hair section opened on "for him": if(s.id==="hair")show(1) */});
 // index: image follows the cursor
 const fol=document.getElementById("follow"),fimg=fol.querySelector("img");
 document.addEventListener("pointermove",e=>{if(!(document.body.classList.contains("motion")&&document.body.classList.contains("lab"))||e.pointerType!=="mouse"||innerWidth<761)return;const p=e.target.closest&&e.target.closest(".p");fol.style.left=e.clientX+"px";fol.style.top=e.clientY+"px";if(p){fimg.src=p.dataset.img;fol.classList.add("on")}else fol.classList.remove("on")});
@@ -1168,16 +1170,20 @@ s.innerHTML='<div class="hd"><div><span class="stag">How it works</span><h2 clas
 '<div class="sd"><img src="'+A+'delivery-door-box-1.webp" alt="" style="object-position:50% 50%;--mx:66%"><div class="c"><b class="h3">2-day shipping</b><p>Once your prescription is approved, your order is packed and reaches you in two days.</p></div></div>'+
 '<div class="sd"><img src="'+A+'delivery-door-pouch-1.webp" alt="" style="object-position:50% 45%;--mx:40%"><div class="c"><b class="h3">Delivered to your door</b><p>If treatment is right for you, it ships to your home.</p></div></div>'+
 '</div><div class="tb"><button class="on">About you</button><button>Prescribed online</button><button>Shipping</button><button>Delivered</button></div>';
-var pin=document.createElement("div");pin.className="pin";while(s.firstChild)pin.appendChild(s.firstChild);s.appendChild(pin);s.classList.add("pinned");old.after(s);
+var trk=document.createElement("div");trk.className="trk";var pin=document.createElement("div");pin.className="pin";pin.appendChild(s.querySelector(".sl"));pin.appendChild(s.querySelector(".tb"));trk.appendChild(pin);s.appendChild(trk);s.classList.add("pinned");old.after(s);
 var sl=s.querySelector(".sl"),sd=s.querySelectorAll(".sd"),tb=s.querySelectorAll(".tb button");
-var mq=matchMedia("(min-width:761px) and (min-height:560px)");
-function setTab(){var w=sd[1].offsetLeft-sd[0].offsetLeft,i=Math.min(sd.length-1,Math.round(sl.scrollLeft/w));if(sl.scrollLeft>=sl.scrollWidth-sl.clientWidth-4)i=sd.length-1;tb.forEach(function(x,j){x.classList.toggle("on",i==j)})}
-function range(){return s.offsetHeight-innerHeight}
-function top0(){return s.getBoundingClientRect().top+scrollY}
-function pinScroll(){if(!mq.matches)return;var p=Math.max(0,Math.min(1,(scrollY-top0())/range()));sl.scrollLeft=p*(sl.scrollWidth-sl.clientWidth);setTab()}
-tb.forEach(function(b,i){b.onclick=function(){if(mq.matches){scrollTo({top:top0()+range()*i/(sd.length-1),behavior:"smooth"})}else{sl.scrollTo({left:sd[i].offsetLeft-sd[0].offsetLeft,behavior:"smooth"})}}});
+var mq=matchMedia("(min-width:761px) and (min-height:560px)"),n=sd.length,cur=0,tgt=0,raf=0;
+function setTabI(i){tb.forEach(function(x,j){x.classList.toggle("on",i==j)})}
+function setTab(){var w=sd[1].offsetLeft-sd[0].offsetLeft,i=Math.min(n-1,Math.round(sl.scrollLeft/w));if(sl.scrollLeft>=sl.scrollWidth-sl.clientWidth-4)i=n-1;setTabI(i)}
+function stops(){var hp=sd[0].offsetLeft,step=sd[1].offsetLeft-sd[0].offsetLeft,mx=Math.max(0,sd[n-1].offsetLeft+sd[n-1].offsetWidth+hp-document.documentElement.clientWidth),a=[];for(var i=0;i<n;i++)a.push(Math.min(i*step,mx));return a}
+function range(){return trk.offsetHeight-innerHeight}
+function top0(){return trk.getBoundingClientRect().top+scrollY}
+function want(){var p=Math.max(0,Math.min(1,(scrollY-top0())/range())),st=stops(),f=p*(n-1),k=Math.min(n-2,Math.floor(f)),t=f-k;t=t*t*t*(t*(t*6-15)+10);return {x:st[k]+(st[k+1]-st[k])*t,i:Math.round(f)}}
+function tick(){raf=0;if(!mq.matches){sl.style.transform="";return}cur+=(tgt-cur)*.14;if(Math.abs(tgt-cur)<.3)cur=tgt;sl.style.transform="translate3d("+(-cur)+"px,0,0)";if(cur!=tgt)raf=requestAnimationFrame(tick)}
+function pinScroll(){if(!mq.matches){sl.style.transform="";return}var w=want();tgt=w.x;setTabI(w.i);if(!raf)raf=requestAnimationFrame(tick)}
+tb.forEach(function(b,i){b.onclick=function(){if(mq.matches){scrollTo({top:top0()+range()*i/(n-1),behavior:"smooth"})}else{sl.scrollTo({left:sd[i].offsetLeft-sd[0].offsetLeft,behavior:"smooth"})}}});
 sl.addEventListener("scroll",function(){if(!mq.matches)setTab()},{passive:true});
-addEventListener("scroll",pinScroll,{passive:true});addEventListener("resize",pinScroll);pinScroll();
+addEventListener("scroll",pinScroll,{passive:true});addEventListener("resize",function(){var w=want();cur=tgt=w.x;pinScroll()});(function(){var w=want();cur=tgt=w.x;pinScroll()})();
 document.querySelectorAll('a[href="#how"]').forEach(function(a){a.setAttribute("href","#how-it-works")});
 },100)})();</script>
 </body></html>
