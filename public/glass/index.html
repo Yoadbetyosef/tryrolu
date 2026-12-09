@@ -1062,21 +1062,23 @@ body[data-hair="free-r"] #hair .sec-in{grid-template-columns:minmax(0,1fr) var(-
 </style>
 <style id="tb9">
 /* 9 Dec 2026 - after the hair section: the screen holds and the scroll runs through every tablet Rolu offers (one edited film of the ten tablet films, drawn frame by frame),
-   with the product name in big type and the category tag above it. Delete this style, script#tb9js and assets/tablets/ to remove it. */
-.tb9{position:relative;margin:20px;height:520vh}
+   with the product name in big type and the category tag above it. Delete this style, script#tb9js and assets/tablets/ to remove it.
+   Shortened and reduced the same day: two screens of scroll (was 520vh on a computer, 460vh on a phone) and the tablet and name 25% smaller
+   (canvas was height:100% / 230vw on a phone, name was min(6.6vw,12vh) / 8.4vw). */
+.tb9{position:relative;margin:20px;height:300vh}
 .tb9 .st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#fff;border-radius:40px}
-.tb9 canvas{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:100%;aspect-ratio:16/9;max-width:none;display:block}
+.tb9 canvas{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:75%;aspect-ratio:16/9;max-width:none;display:block}
 .tb9 .hd9{position:absolute;z-index:2;left:0;right:0;top:9%;display:grid;gap:18px;justify-items:center;text-align:center}
-.tb9 .nm{font-family:"Sohne Breit";font-weight:400;font-size:min(6.6vw,12vh);line-height:1;letter-spacing:-.03em;color:var(--ink,#242424);white-space:nowrap}
+.tb9 .nm{font-family:"Sohne Breit";font-weight:400;font-size:min(5.2vw,9.6vh);line-height:1;letter-spacing:-.03em;color:var(--ink,#242424);white-space:nowrap}
 .tb9 .nm span,.tb9 .cat{display:inline-block;transition:opacity .22s,transform .32s cubic-bezier(0,0,.2,1)}
 .tb9 .out{opacity:0!important;transform:translateY(12px)}
 .tb9 .hd9 .cat{justify-self:center!important;margin:0 auto!important;position:static!important}
 .tb9 .t9{position:absolute;z-index:2;left:5%;bottom:8%;max-width:34%;display:grid;gap:16px;justify-items:start}
 .tb9 .t9 .tx{margin:0}
 .tb9 .cta{position:absolute;z-index:2;right:5%;bottom:8%}
-@media(max-width:760px){.tb9{margin:20px 0;height:460vh}
-.tb9 canvas{height:auto;width:230vw;top:46%}
-.tb9 .hd9{top:11%;gap:12px}.tb9 .nm{font-size:8.4vw}
+@media(max-width:760px){.tb9{margin:20px 0;height:300vh}
+.tb9 canvas{height:auto;width:172vw;top:46%}
+.tb9 .hd9{top:11%;gap:12px}.tb9 .nm{font-size:7vw}
 .tb9 .t9{left:20px;right:20px;bottom:92px;max-width:none;justify-items:center;text-align:center}
 .tb9 .cta{left:20px;right:20px;bottom:28px;display:flex;justify-content:center}}
 
