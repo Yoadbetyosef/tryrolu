@@ -780,13 +780,14 @@ body.mo-open .m1{transform:none}
 }
 }
 </style><style id="sx9">
+/* photo corners: 8px since 9 Dec 2026 (were 16px), measured from the reference site */
 /* 9 Dec 2026 - "have better sex" and "hair regrowth" rebuilt free on the page (no card around them).
    Earlier designs stay above in this file and in git (e78cb51 = photo behind the text; 7e75298 = before).
    Choices: photo right 530px, corners 16px; her product wide beside her; his products one row to the screen edge;
    green switch; soft white fade; hair = free, photo right. Options not chosen are kept below, switched by the body data-* values set in the script. */
 /* r52: section free on the page, photo on the right (530px, corners 16px), no auto switch.
    Her product sits beside her; the headline block never moves between her and him. */
-#sex{--pw:530px;--pr:16px}
+#sex{--pw:530px;--pr:8px}
 #sex:has(.media picture:first-child:not(.x9)) .sec-in{background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important;min-height:0!important;overflow:visible!important;border-radius:0!important}
 #sex:has(.media picture:first-child:not(.x9)) .media{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;aspect-ratio:2480/3312!important;margin:0!important;border-radius:var(--pr)!important;overflow:hidden;-webkit-mask-image:none!important;mask-image:none!important;background:none!important}
 #sex .media picture img{width:100%;height:100%;object-fit:cover;object-position:50% 50%!important;transform:none!important}
@@ -897,7 +898,7 @@ body[data-sw="tint"] #sex .who button.on{background:#fff!important;color:var(--i
 #hair .who button.on{background:var(--g)!important;color:var(--ink)!important}
 #hair .media picture:last-of-type img{transform:none!important;object-position:50% 30%!important}
 body[data-hair^="free"] #hair .sec-in{background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important;min-height:0!important;overflow:visible!important;border-radius:0!important}
-body[data-hair^="free"] #hair .media{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;aspect-ratio:2480/3312!important;margin:0!important;border-radius:16px!important;overflow:hidden;-webkit-mask-image:none!important;mask-image:none!important;background:none!important}
+body[data-hair^="free"] #hair .media{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;aspect-ratio:2480/3312!important;margin:0!important;border-radius:8px!important;overflow:hidden;-webkit-mask-image:none!important;mask-image:none!important;background:none!important}
 body[data-hair^="free"] #hair .media picture img{width:100%;height:100%;object-fit:cover;transform:none!important}
 body[data-hair^="free"] #hair .media picture:first-of-type img{object-position:50% 50%!important}
 body[data-hair^="free"] #hair .media picture:last-of-type img{object-position:50% 50%!important}
@@ -928,7 +929,7 @@ body[data-hair^="free"] #hair .plist .p .tags{margin-top:auto!important}
 .hw9 .hd .btn{width:178px;justify-content:center;padding:0}
 .hw9 .sl{display:flex;gap:25px;margin-top:40px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 var(--hp);scroll-padding:0 var(--hp)}
 .hw9 .sl::-webkit-scrollbar{display:none}
-.hw9 .sd{position:relative;flex:0 0 78.47vw;aspect-ratio:1130/640;border-radius:16px;overflow:hidden;scroll-snap-align:start;color:#fff}
+.hw9 .sd{position:relative;flex:0 0 78.47vw;aspect-ratio:1130/640;border-radius:8px;overflow:hidden;scroll-snap-align:start;color:#fff}
 .hw9 .sd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hw9 .sd::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.5),transparent 42%)}
 .hw9 .sd .c{position:absolute;z-index:2;left:40px;bottom:36px;display:grid;gap:10px;max-width:420px}
@@ -954,10 +955,10 @@ body[data-hair^="free"] #hair .plist .p .tags{margin-top:auto!important}
 @media(min-width:761px) and (min-height:560px){
 .hw9.pinned{padding:110px 0 60px}
 .hw9.pinned .trk{height:calc(100vh + 255vh)}
-.hw9.pinned .pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:72px 0 20px;box-sizing:border-box;overflow:hidden}
+.hw9.pinned .pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:64px 0 12px;box-sizing:border-box;overflow:hidden}
 .hw9.pinned .sl{scroll-snap-type:none;margin-top:0;overflow:visible;will-change:transform}
-.hw9.pinned .sd{flex:0 0 min(78.47vw,calc((100vh - 196px)*1.7656));scroll-snap-align:none}
-.hw9.pinned .tb{margin-top:24px}
+.hw9.pinned .sd{flex:0 0 min(78.47vw,calc((100vh - 148px)*1.7656));scroll-snap-align:none}
+.hw9.pinned .tb{margin-top:16px}
 .hw9.pinned .hd{margin-bottom:-28px}
 }
 </style>
