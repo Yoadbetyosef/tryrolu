@@ -1262,7 +1262,7 @@ document.querySelectorAll('a[href="#how"]').forEach(function(a){a.setAttribute("
 },100)})();</script>
 <script id="wlm9js">
 /* weight-loss product row on a phone - see style#wlm9. The chosen option is set here. */
-(function(){var W="",D="";/* W: "" (as before) | "peek" | "free"; D: "" | "1" */
+(function(){var W="peek",D="";/* W: "" (as before) | "peek" | "free"; D: "" | "1" */
 var q=new URLSearchParams(location.search);if(q.has("wlm"))W=q.get("wlm");if(q.has("wld"))D=q.get("wld");
 if(W)document.body.dataset.wlm=W;if(D)document.body.dataset.wld=D;
 function go(){var l=document.querySelector("#wl .plist");if(!l||l.nextElementSibling&&l.nextElementSibling.classList.contains("wdots"))return;
