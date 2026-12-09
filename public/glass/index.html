@@ -1099,11 +1099,11 @@ body[data-hair="free-r"] #hair .sec-in{grid-template-columns:minmax(0,1fr) var(-
 /* the sheet also ends on rounded corners (was a straight edge: border-radius:40px 40px 0 0 and no overflow:clip). The hair section is hidden once it is fully covered, so the page shows behind those corners. */
 .stk9.on.cov>#hair{visibility:hidden}
 </style>
-</head>
+<link rel="stylesheet" href="/glass/assets/menu9.css"><link rel="stylesheet" href="/glass/assets/type9-home.css"></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="cr"><path d="M-5 143H450V335H200V700H-5Z"/></clipPath><clipPath id="cn"><rect x="-5" y="143" width="560" height="560"/></clipPath></defs><symbol id="rolu" viewBox="0 0 1835 690"><g clip-path="url(#cr)"><path d="M0 663C0 662 0 513 0 331L0 0L94 0L188 -0L188 71L188 143L281 143C384 144 384 144 412 151C489 171 530 229 537 328C538 337 538 404 538 503L538 664L444 664L350 664L350 503C350 320 350 329 342 308C317 245 218 251 194 318C188 334 189 323 188 501L188 664L94 664C21 664 1 664 0 663Z"/></g><path fill-rule="evenodd" transform="translate(-1496 0)" d="M2227 673C2070 663 1954 542 1958 394C1963 225 2128 102 2303 137C2400 156 2480 224 2513 314C2530 361 2533 416 2520 466C2488 593 2361 683 2227 673ZM2270 509C2347 488 2374 386 2319 326C2280 283 2215 281 2172 320C2121 368 2128 458 2187 496C2211 511 2243 516 2270 509Z"/><path transform="translate(-654 0)" d="M1729 663C1729 662 1729 513 1729 331L1730 0L1821 0L1913 -0L1913 332L1913 664L1821 664C1749 664 1730 664 1729 663Z"/><g transform="translate(1297 0) rotate(180 269 403.5)"><g clip-path="url(#cn)"><path d="M0 663C0 662 0 513 0 331L0 0L94 0L188 -0L188 71L188 143L281 143C384 144 384 144 412 151C489 171 530 229 537 328C538 337 538 404 538 503L538 664L444 664L350 664L350 503C350 320 350 329 342 308C317 245 218 251 194 318C188 334 189 323 188 501L188 664L94 664C21 664 1 664 0 663Z"/></g></g></symbol><symbol id="mk" viewBox="-100 -100 200 200"><path fill-rule="evenodd" d="M-12 -50A56 56 0 1 0 -12 62A56 56 0 1 0 -12 -50ZM-12 -18A24 24 0 1 1 -12 30A24 24 0 1 1 -12 -18Z"/><g transform="translate(52 -34) rotate(28)"><path d="M8.5 8.9L20.8 -26.9A22 22 0 1 0 -20.8 -26.9L-8.5 8.9A9 9 0 0 0 8.5 8.9Z"/></g></symbol></svg>
 <div id="prog"></div><div id="follow"><img alt=""></div>
-<header class="top"><a class="logo" href="#"><svg viewBox="0 0 1835 690"><use href="#rolu"/></svg></a><nav class="mo"><a href="#">Menu</a><a href="#">Log in</a></nav></header>
+<header class="top"><a class="logo" href="#"><svg viewBox="0 0 1835 690"><use href="#rolu"/></svg></a><div class="hl9"></div><nav class="mo"><a href="#">Menu</a><a href="#">Log in</a></nav></header>
 <main id="page"></main>
 <div class="phw"><div class="phone"><iframe title="phone"></iframe></div></div>
 <div id="bar"></div>
@@ -1370,4 +1370,4 @@ function lay(){a.style.top=Math.min(0,innerHeight-a.offsetHeight)+"px"}
 function cov(){w.classList.toggle("cov",t.getBoundingClientRect().top<=0)}
 addEventListener("scroll",cov,{passive:true});addEventListener("resize",function(){lay();cov()});if(window.ResizeObserver)new ResizeObserver(lay).observe(a);lay();cov()}go()})();
 </script>
-</body></html>
+<script src="/glass/assets/menu9.js"></script></body></html>

@@ -1,0 +1,9 @@
+/* Home page type by the brand type book (Dec 2026): H1 Breit sentence case, tracking -2% | eyebrow Supreme lower case | H2 Mono caps +9.5% |
+   body Supreme -3% | CTA Mono caps -1%. Agreed exceptions: product names in the cards stay in the headline font, the legal paragraph stays in
+   sentence case, the how-it-works tabs stay in Supreme on phones. Removing this file restores the earlier type. */
+.h1,.h2,.h3,.hd9 .nm span{letter-spacing:-.02em!important}
+.tx,.pd,.sd .c p{letter-spacing:-.03em!important}
+.stag{text-transform:lowercase!important}
+.ping,.cl,.cv,.cn i,.lab,.topics span,.who-row,.sp small{letter-spacing:.095em!important}
+.btn,.pg,.cta-m,.who button,.top nav a,.chip{letter-spacing:-.01em!important}
+@media(min-width:761px){.hw9 .tb button{font-family:"Mono"!important;font-size:12px!important;text-transform:uppercase!important;letter-spacing:.095em!important;font-weight:400!important}}

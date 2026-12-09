@@ -1,0 +1,10 @@
+/* Product pages type by the brand type book (Dec 2026). Same rules and the same agreed exceptions as type9-home.css:
+   product names stay in the headline font; the how-it-works tabs stay in Supreme on phones. Removing this file restores the earlier type. */
+.h2,.h3,.h4,.fq summary{letter-spacing:-.02em!important}
+body,p,li,summary{letter-spacing:-.03em}
+.hd .tag,.hc .tag{text-transform:lowercase!important}
+.top nav a,p.s.mut,.fg>div>span{font-family:"Mono"!important;font-size:12px!important;text-transform:uppercase!important;letter-spacing:.095em!important;font-weight:400!important}
+.top .si{font-family:"Mono"!important;font-size:12px!important;text-transform:uppercase!important;letter-spacing:-.01em!important;font-weight:400!important}
+.btn{letter-spacing:-.01em!important}
+footer .fb span,footer .fb nav a{text-transform:uppercase!important;font-size:12px!important;letter-spacing:0!important}
+@media(min-width:761px){.sec .tb button{font-family:"Mono"!important;font-size:12px!important;text-transform:uppercase!important;letter-spacing:.095em!important;font-weight:400!important}}
