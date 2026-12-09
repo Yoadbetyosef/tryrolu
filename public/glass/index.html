@@ -946,7 +946,8 @@ body[data-hair^="free"] #hair .plist .p .tags{margin-top:auto!important}
 .hw9 .sd img{object-position:var(--mx,50%) 50%!important}
 .hw9 .sd .h3{font-size:24px;line-height:26.4px}
 .hw9 .tb{margin:26px auto 0;max-width:calc(100vw - 40px)}
-.hw9 .tb button{height:44px;padding:0 14px;font-size:11px;line-height:12px;max-width:86px}
+.hw9 .tb button{height:44px;padding:0 11px;font-size:11px;line-height:12px;max-width:82px}
+.hw9 .tb{padding:4px;gap:2px}
 }
 </style>
 </head>
@@ -1156,11 +1157,12 @@ s.innerHTML='<div class="hd"><div><span class="stag">How it works</span><h2 clas
 '<div class="sd"><img src="'+A+'how-phone-start-2.webp" alt="" style="object-position:50% 22%"><div class="c"><b class="h3">Let\u2019s start with you</b><p>Answer a few questions about your health and your goals.</p></div></div>'+
 '<div class="sd"><img src="'+A+'care-doctor-laptop-1.webp" alt="" style="object-position:50% 30%;--mx:62%"><div class="c"><b class="h3">Get prescribed online</b><p>A licensed doctor reviews you online and decides whether treatment is right for you.</p></div></div>'+
 '<div class="sd"><img src="'+A+'delivery-door-box-1.webp" alt="" style="object-position:50% 50%;--mx:66%"><div class="c"><b class="h3">2-day shipping</b><p>If treatment is right for you, it ships to your home.</p></div></div>'+
-'</div><div class="tb"><button class="on">About you</button><button>Prescribed online</button><button>Delivered</button></div>';
+'<div class="sd"><img src="'+A+'delivery-door-pouch-1.webp" alt="" style="object-position:50% 45%;--mx:40%"><div class="c"><b class="h3">Delivered to your door</b><p>If treatment is right for you, it ships to your home.</p></div></div>'+
+'</div><div class="tb"><button class="on">About you</button><button>Prescribed online</button><button>Shipping</button><button>Delivered</button></div>';
 old.after(s);
 var sl=s.querySelector(".sl"),sd=s.querySelectorAll(".sd"),tb=s.querySelectorAll(".tb button");
 tb.forEach(function(b,i){b.onclick=function(){sl.scrollTo({left:sd[i].offsetLeft-sd[0].offsetLeft,behavior:"smooth"})}});
-sl.addEventListener("scroll",function(){var w=sd[1].offsetLeft-sd[0].offsetLeft,i=Math.min(2,Math.round(sl.scrollLeft/w));tb.forEach(function(x,j){x.classList.toggle("on",i==j)})},{passive:true});
+sl.addEventListener("scroll",function(){var w=sd[1].offsetLeft-sd[0].offsetLeft,i=Math.min(sd.length-1,Math.round(sl.scrollLeft/w));if(sl.scrollLeft>=sl.scrollWidth-sl.clientWidth-4)i=sd.length-1;tb.forEach(function(x,j){x.classList.toggle("on",i==j)})},{passive:true});
 document.querySelectorAll('a[href="#how"]').forEach(function(a){a.setAttribute("href","#how-it-works")});
 },100)})();</script>
 </body></html>
