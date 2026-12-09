@@ -969,6 +969,35 @@ body[data-hair^="free"] #hair .plist .p .tags{margin-top:auto!important}
 .p .pi{border-radius:16px!important}
 @media(min-width:761px){.sec:not(#sex):not(#hair) .sec-in{border-radius:40px!important}}
 </style>
+<style id="mob9">
+/* 9 Dec 2026 - phone layout of the sex, hair and how-it-works sections, following the reference site on a phone:
+   one big rounded panel per section, everything centred, the photo as a card with the switch on it, products in a swipe row with the next card peeking,
+   tabs above the how-it-works photos and a full-width button under them. Delete this block (and the "phone" part of script#sx9js) to go back. */
+@media(max-width:760px){
+#sex,#hair{padding-left:0!important;padding-right:0!important}
+body #sex:has(.media picture:first-child:not(.x9)) .sec-in,body[data-hair] #hair:has(.media picture:first-child:not(.x9)) .sec-in{display:flex!important;flex-direction:column!important;align-items:stretch!important;background:rgba(255,255,255,.62)!important;border-radius:40px!important;padding:56px 0 34px!important;gap:0!important;overflow:hidden!important;min-height:0!important}
+body #sex:has(.media picture:first-child:not(.x9)) .meta,body[data-hair] #hair:has(.media picture:first-child:not(.x9)) .meta{display:grid!important;grid-template-columns:1fr!important;justify-items:center!important;text-align:center!important;gap:14px!important;padding:0 20px!important;position:static!important}
+body #sex:has(.media picture:first-child:not(.x9)) .meta>*,body[data-hair] #hair:has(.media picture:first-child:not(.x9)) .meta>*{grid-column:1!important;grid-row:auto!important;justify-self:center!important}
+body #sex:has(.media picture:first-child:not(.x9)) .meta .btn,body[data-hair] #hair:has(.media picture:first-child:not(.x9)) .meta .btn{margin-top:6px}
+body #sex:has(.media picture:first-child:not(.x9)) .media,body[data-hair] #hair:has(.media picture:first-child:not(.x9)) .media{order:2;position:relative!important;width:auto!important;height:auto!important;margin:30px 20px 0!important;aspect-ratio:2480/3312!important;border-radius:20px!important;overflow:hidden!important}
+body #sex:has(.media picture:first-child:not(.x9)) .media .who,body[data-hair] #hair:has(.media picture:first-child:not(.x9)) .media .who{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:5;margin:0;background:rgba(255,255,255,.8)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-color:rgba(255,255,255,.9)!important;white-space:nowrap}
+body #sex:has(.media picture:first-child:not(.x9)) .media .who button,body[data-hair] #hair:has(.media picture:first-child:not(.x9)) .media .who button{padding:12px 22px}
+body #sex:has(.media picture:first-child:not(.x9)) .plist,body[data-hair] #hair:has(.media picture:first-child:not(.x9)) .plist{order:3;display:flex!important;gap:12px!important;overflow-x:auto!important;padding:22px 20px 4px!important;margin:0!important;width:auto!important;scroll-snap-type:x mandatory;scroll-padding-left:20px;scrollbar-width:none;background:none!important;border:0!important;position:static!important}
+body #sex:has(.media picture:first-child:not(.x9)) .plist .p:not(.hide),body[data-hair] #hair:has(.media picture:first-child:not(.x9)) .plist .p:not(.hide){flex:0 0 280px!important;scroll-snap-align:start;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;padding:12px!important;height:auto!important;min-height:0!important}
+body #sex:has(.media picture:first-child:not(.x9)) .plist:not(:has(.p:not(.hide)~.p:not(.hide))) .p:not(.hide),body[data-hair] #hair:has(.media picture:first-child:not(.x9)) .plist:not(:has(.p:not(.hide)~.p:not(.hide))) .p:not(.hide){flex-basis:100%!important}
+body #sex:has(.media picture:first-child:not(.x9)) .plist .p .pi,body[data-hair] #hair:has(.media picture:first-child:not(.x9)) .plist .p .pi{height:240px!important;width:auto!important;margin:0 0 4px!important}
+body #sex:has(.media picture:first-child:not(.x9)) .plist .p .tags,body[data-hair] #hair:has(.media picture:first-child:not(.x9)) .plist .p .tags{margin-top:auto!important}
+body #sex:has(.media picture:first-child:not(.x9)) .plist .p .pg,body[data-hair] #hair:has(.media picture:first-child:not(.x9)) .plist .p .pg{display:flex!important;justify-content:center!important;align-items:center;gap:10px;height:46px;margin:10px 0 0!important;padding:0 20px!important;border:0!important;border-radius:99px!important;background:var(--ink,#242424)!important;color:#fff!important;font-size:var(--mo)!important}
+.hw9 .pin{display:flex;flex-direction:column}
+.hw9 .tb{order:-1;display:flex;width:auto;max-width:none;margin:22px 20px 0!important;padding:5px!important;gap:2px!important}
+.hw9 .tb button{flex:1 1 0;max-width:none!important;height:46px!important;padding:0 4px!important;font-size:11px!important;line-height:12px!important}
+.hw9 .sl{margin-top:16px!important}
+.hw9 .sd{flex:0 0 325px!important;aspect-ratio:325/427!important}
+.hw9 .cta-m{display:flex!important;justify-content:center;align-items:center;margin:22px 20px 0;height:48px;border-radius:99px;background:var(--ink,#242424);color:#fff;font-family:"Mono";font-size:var(--mo);letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+#wl .sec-in{border-radius:40px!important}
+}
+.hw9 .cta-m{display:none}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="cr"><path d="M-5 143H450V335H200V700H-5Z"/></clipPath><clipPath id="cn"><rect x="-5" y="143" width="560" height="560"/></clipPath></defs><symbol id="rolu" viewBox="0 0 1835 690"><g clip-path="url(#cr)"><path d="M0 663C0 662 0 513 0 331L0 0L94 0L188 -0L188 71L188 143L281 143C384 144 384 144 412 151C489 171 530 229 537 328C538 337 538 404 538 503L538 664L444 664L350 664L350 503C350 320 350 329 342 308C317 245 218 251 194 318C188 334 189 323 188 501L188 664L94 664C21 664 1 664 0 663Z"/></g><path fill-rule="evenodd" transform="translate(-1496 0)" d="M2227 673C2070 663 1954 542 1958 394C1963 225 2128 102 2303 137C2400 156 2480 224 2513 314C2530 361 2533 416 2520 466C2488 593 2361 683 2227 673ZM2270 509C2347 488 2374 386 2319 326C2280 283 2215 281 2172 320C2121 368 2128 458 2187 496C2211 511 2243 516 2270 509Z"/><path transform="translate(-654 0)" d="M1729 663C1729 662 1729 513 1729 331L1730 0L1821 0L1913 -0L1913 332L1913 664L1821 664C1749 664 1730 664 1729 663Z"/><g transform="translate(1297 0) rotate(180 269 403.5)"><g clip-path="url(#cn)"><path d="M0 663C0 662 0 513 0 331L0 0L94 0L188 -0L188 71L188 143L281 143C384 144 384 144 412 151C489 171 530 229 537 328C538 337 538 404 538 503L538 664L444 664L350 664L350 503C350 320 350 329 342 308C317 245 218 251 194 318C188 334 189 323 188 501L188 664L94 664C21 664 1 664 0 663Z"/></g></g></symbol><symbol id="mk" viewBox="-100 -100 200 200"><path fill-rule="evenodd" d="M-12 -50A56 56 0 1 0 -12 62A56 56 0 1 0 -12 -50ZM-12 -18A24 24 0 1 1 -12 30A24 24 0 1 1 -12 -18Z"/><g transform="translate(52 -34) rotate(28)"><path d="M8.5 8.9L20.8 -26.9A22 22 0 1 0 -20.8 -26.9L-8.5 8.9A9 9 0 0 0 8.5 8.9Z"/></g></symbol></svg>
@@ -1161,7 +1190,11 @@ sec.querySelectorAll(".who button").forEach(function(b,i){b.addEventListener("cl
 var pl=s.querySelector(".plist"),si=s.querySelector(".sec-in");
 function bleed(){s.style.setProperty("--bleed",Math.max(0,document.documentElement.clientWidth-si.getBoundingClientRect().right)+"px")}
 s.dataset.w=veil(s,function(i){s.dataset.w=i;pl.scrollLeft=0;setTimeout(bleed,30);setTimeout(bleed,400)});
-veil(hs);bleed();addEventListener("resize",function(){bleed();setTimeout(bleed,250)});
+veil(hs);bleed();
+/* phone: the switch sits on the photo */
+var mqm=matchMedia("(max-width:760px)");function place(){[s,hs].forEach(function(sec){var w=sec.querySelector(".who"),me=sec.querySelector(".meta"),md=sec.querySelector(".media");if(!w)return;if(mqm.matches){if(w.parentNode!==md)md.appendChild(w)}else if(w.parentNode!==me){me.insertBefore(w,me.lastElementChild)}})}
+place();(mqm.addEventListener?mqm.addEventListener("change",place):mqm.addListener(place));
+addEventListener("resize",function(){bleed();setTimeout(bleed,250)});
 /* his row can be dragged with the mouse */
 var d=null;pl.addEventListener("pointerdown",function(e){if(e.pointerType=="mouse"&&s.dataset.w=="1"&&innerWidth>760)d={x:e.clientX,l:pl.scrollLeft,m:false}});
 addEventListener("pointermove",function(e){if(!d)return;var dx=e.clientX-d.x;if(Math.abs(dx)>5){d.m=true;pl.classList.add("drag")}if(d.m)pl.scrollLeft=d.l-dx});
@@ -1177,8 +1210,8 @@ s.innerHTML='<div class="hd"><div><span class="stag">How it works</span><h2 clas
 '<div class="sd"><img src="'+A+'care-doctor-laptop-1.webp" alt="" style="object-position:50% 30%;--mx:62%"><div class="c"><b class="h3">Get prescribed online</b><p>A licensed doctor reviews you online and decides whether treatment is right for you.</p></div></div>'+
 '<div class="sd"><img src="'+A+'delivery-door-box-1.webp" alt="" style="object-position:50% 50%;--mx:66%"><div class="c"><b class="h3">2-day shipping</b><p>Once your prescription is approved, your order is packed and reaches you in two days.</p></div></div>'+
 '<div class="sd"><img src="'+A+'delivery-door-pouch-1.webp" alt="" style="object-position:50% 45%;--mx:40%"><div class="c"><b class="h3">Delivered to your door</b><p>If treatment is right for you, it ships to your home.</p></div></div>'+
-'</div><div class="tb"><button class="on">About you</button><button>Prescribed online</button><button>Shipping</button><button>Delivered</button></div>';
-var trk=document.createElement("div");trk.className="trk";var pin=document.createElement("div");pin.className="pin";pin.appendChild(s.querySelector(".sl"));pin.appendChild(s.querySelector(".tb"));trk.appendChild(pin);s.appendChild(trk);s.classList.add("pinned");old.after(s);
+'</div><div class="tb"><button class="on">About you</button><button>Prescribed online</button><button>Shipping</button><button>Delivered</button></div><a class="cta-m" href="#">Get started</a>';
+var trk=document.createElement("div");trk.className="trk";var pin=document.createElement("div");pin.className="pin";pin.appendChild(s.querySelector(".sl"));pin.appendChild(s.querySelector(".tb"));pin.appendChild(s.querySelector(".cta-m"));trk.appendChild(pin);s.appendChild(trk);s.classList.add("pinned");old.after(s);
 var sl=s.querySelector(".sl"),sd=s.querySelectorAll(".sd"),tb=s.querySelectorAll(".tb button");
 var mq=matchMedia("(min-width:761px) and (min-height:560px)"),n=sd.length,cur=0,tgt=0,raf=0;
 function setTabI(i){tb.forEach(function(x,j){x.classList.toggle("on",i==j)})}
