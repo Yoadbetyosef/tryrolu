@@ -142,6 +142,29 @@ The earlier gallery (pill photo, delivery, lifestyle and doctor photos) is in gi
 .th button.kw{background:#fff}.th button.kw img{object-position:50% 16%}
 .gt>div.kw{background:#fff}.gt>div.kw img{object-fit:contain}
 </style><style id="rad9">/* 9 Dec 2026 - corner sizes follow the reference site: gallery 8px, slides and reviews 12px, product cards and the care panel 16px. Before: all 12px. */@media(min-width:761px){.gl{border-radius:8px}}.cd,.cr{border-radius:16px}</style>
+<style id="in9">
+/* 9 Dec 2026 - "Inside" section: the screen holds on a white stage and the scroll crumbles the tablet (frames of the film drawn on a canvas).
+   The tablet has the same size and the same place on every product page. Delete this style, section#inside and script#in9js to remove it. */
+.in9{position:relative;height:260vh;background:#fdfcfc}
+.in9 .st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#fdfcfc}
+.in9 canvas{position:absolute;left:0;top:0;display:block;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 7%,#000 93%,transparent);-webkit-mask-composite:source-in;
+ mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
+.in9 .tx{position:absolute;z-index:2;left:var(--pad);top:118px;display:grid;gap:18px;justify-items:start;max-width:360px}
+.in9 .cs{position:absolute;z-index:2;left:var(--pad);bottom:64px;display:grid;gap:18px;max-width:220px}
+.in9 .c1{display:grid;gap:6px;justify-items:start;font-weight:600;line-height:19px;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s cubic-bezier(0,0,.2,1)}
+.in9 .c1.on{opacity:1;transform:none}
+.in9 .c1 .tag{font-weight:400}
+@media(max-width:760px){
+.in9{height:230vh}
+.in9 .tx{left:20px;right:20px;top:92px;max-width:none;justify-items:center;text-align:center;gap:14px}
+.in9 .tx .btn{display:none}
+.in9 .cs{left:20px;right:20px;bottom:40px;max-width:none;grid-template-columns:repeat(3,1fr);gap:10px;font-size:13px}
+.in9 .c1{line-height:16px}
+.in9 .cs.n2,.in9 .cs.n4{grid-template-columns:repeat(2,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.in9{height:auto}.in9 .st{position:relative}.in9 .c1{opacity:1;transform:none}}
+</style>
 </head><body data-gl="l" data-gs="m" data-rc="12">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="cr"><path d="M-5 143H450V335H200V700H-5Z"/></clipPath><clipPath id="cn"><rect x="-5" y="143" width="560" height="560"/></clipPath></defs><symbol id="rolu" viewBox="0 0 1835 690"><g clip-path="url(#cr)"><path d="M0 663C0 662 0 513 0 331L0 0L94 0L188 -0L188 71L188 143L281 143C384 144 384 144 412 151C489 171 530 229 537 328C538 337 538 404 538 503L538 664L444 664L350 664L350 503C350 320 350 329 342 308C317 245 218 251 194 318C188 334 189 323 188 501L188 664L94 664C21 664 1 664 0 663Z"/></g><path fill-rule="evenodd" transform="translate(-1496 0)" d="M2227 673C2070 663 1954 542 1958 394C1963 225 2128 102 2303 137C2400 156 2480 224 2513 314C2530 361 2533 416 2520 466C2488 593 2361 683 2227 673ZM2270 509C2347 488 2374 386 2319 326C2280 283 2215 281 2172 320C2121 368 2128 458 2187 496C2211 511 2243 516 2270 509Z"/><path transform="translate(-654 0)" d="M1729 663C1729 662 1729 513 1729 331L1730 0L1821 0L1913 -0L1913 332L1913 664L1821 664C1749 664 1730 664 1729 663Z"/><g transform="translate(1297 0) rotate(180 269 403.5)"><g clip-path="url(#cn)"><path d="M0 663C0 662 0 513 0 331L0 0L94 0L188 -0L188 71L188 143L281 143C384 144 384 144 412 151C489 171 530 229 537 328C538 337 538 404 538 503L538 664L444 664L350 664L350 503C350 320 350 329 342 308C317 245 218 251 194 318C188 334 189 323 188 501L188 664L94 664C21 664 1 664 0 663Z"/></g></g></symbol><symbol id="mk" viewBox="-100 -100 200 200"><path fill-rule="evenodd" d="M-12 -50A56 56 0 1 0 -12 62A56 56 0 1 0 -12 -50ZM-12 -18A24 24 0 1 1 -12 30A24 24 0 1 1 -12 -18Z"/><g transform="translate(52 -34) rotate(28)"><path d="M8.5 8.9L20.8 -26.9A22 22 0 1 0 -20.8 -26.9L-8.5 8.9A9 9 0 0 0 8.5 8.9Z"/></g></symbol></svg>
 
@@ -188,6 +211,10 @@ The earlier gallery (pill photo, delivery, lifestyle and doctor photos) is in gi
  
 </div></section>
 
+<section class="in9" id="inside" data-k="viagra" data-n="97" data-f="0.302" data-cx="0.381" data-cy="0.483" data-ar="1.3333" data-xs="0.88"><div class="st"><canvas aria-hidden="true"></canvas>
+<div class="tx"><span class="tag">Inside the tablet</span><h2 class="h2">Inside<br>Viagra®</h2><a class="btn" href="#">Get started</a></div>
+<div class="cs n3"><div class="c1" data-at="0.16">The brand-name<br>tablet<span class="tag">Viagra®</span></div><div class="c1" data-at="0.49">Its active<br>ingredient<span class="tag">Sildenafil</span></div><div class="c1" data-at="0.82">Taken when<br>you need it<span class="tag">As needed</span></div></div>
+</div></section>
 <section class="sec w">
  <div class="hd"><div><span class="tag">Behind the ingredients</span><h2 class="h2">How Viagra®<br>works</h2></div><a class="btn" href="#">Get started</a></div>
  <div class="c3"><article class="cd"><div class="tags pn"><span>Sildenafil</span><span>Tadalafil</span></div><h3 class="h3">Blood flow,<br>when it counts</h3><svg viewBox="0 0 429 250" class="il"><g fill="none" stroke="#7F9FD6" stroke-width="1"><path d="M0 88C120 88 150 60 240 60h189" opacity=".9"/><path d="M0 162C120 162 150 190 240 190h189" opacity=".9"/><path d="M0 100C130 100 160 82 250 82h179" opacity=".45"/><path d="M0 150C130 150 160 168 250 168h179" opacity=".45"/><path d="M0 125h429" opacity=".25"/></g><path d="M0 88C120 88 150 60 240 60h189v130H240C150 190 120 162 0 162z" fill="#7F9FD6" opacity=".14"/><g fill="#7F9FD6"><circle cx="42" cy="125" r="8"/><circle cx="112" cy="110" r="5"/><circle cx="170" cy="140" r="7"/><circle cx="232" cy="96" r="4"/><circle cx="262" cy="150" r="8"/><circle cx="318" cy="112" r="5"/><circle cx="350" cy="166" r="6"/><circle cx="398" cy="84" r="8"/><circle cx="296" cy="74" r="3"/><circle cx="140" cy="170" r="3"/></g></svg><p>Sildenafil and tadalafil are PDE5 inhibitors. They increase blood flow when you are sexually aroused.</p></article><article class="cd"><div class="tags pn"><span>Rx</span><span>Online</span></div><h3 class="h3">Prescribed<br>for you</h3><svg viewBox="0 0 429 250" class="il"><circle cx="214" cy="125" r="96" fill="#7F9FD6" opacity=".14"/><circle cx="214" cy="125" r="96" fill="none" stroke="#7F9FD6"/><path d="M118 125h192M214 29v192" stroke="#7F9FD6" opacity=".25"/><g fill="#7F9FD6"><circle cx="176" cy="92" r="8"/><circle cx="238" cy="78" r="5"/><circle cx="262" cy="118" r="9"/><circle cx="196" cy="140" r="6"/><circle cx="232" cy="164" r="5"/><circle cx="160" cy="150" r="4"/><circle cx="276" cy="158" r="4"/><circle cx="214" cy="110" r="4"/><circle cx="184" cy="184" r="3"/><circle cx="250" cy="196" r="3"/></g></svg><p>A licensed doctor reviews your health online and prescribes what fits you.</p></article><article class="cd"><div class="tags pn"><span>Private</span><span>Delivered</span></div><h3 class="h3">Made to fit<br>your life</h3><svg viewBox="0 0 429 250" class="il"><path d="M20 222C120 222 110 60 230 50C300 44 340 44 409 44V222z" fill="#7F9FD6" opacity=".14"/><path d="M20 222C120 222 110 60 230 50C300 44 340 44 409 44" fill="none" stroke="#7F9FD6"/><path d="M20 222C150 222 200 150 409 140" fill="none" stroke="#7F9FD6" stroke-dasharray="2 5" opacity=".7"/><g stroke="#7F9FD6" opacity=".6"><path d="M108 210v-80m-5 6l5-6 5 6M230 150v-60m-5 6l5-6 5 6M352 136v-60m-5 6l5-6 5 6" fill="none"/></g><g fill="#7F9FD6"><circle cx="108" cy="110" r="8"/><circle cx="230" cy="50" r="8"/><circle cx="352" cy="45" r="8"/><circle cx="40" cy="214" r="4"/></g></svg><p>The brand-name tablet, taken when you need it.</p></article></div>
@@ -258,5 +285,21 @@ tb.forEach((b,i)=>b.onclick=()=>sl.scrollTo({left:sd[i].offsetLeft-sd[0].offsetL
 sl.addEventListener("scroll",()=>{const w=sd[1].offsetLeft-sd[0].offsetLeft,i=Math.min(2,Math.round(sl.scrollLeft/w));tb.forEach((x,j)=>x.classList.toggle("on",i==j))},{passive:true});
 // products arrows
 const ps=document.querySelector(".ps");$$(".pa button").forEach(b=>b.onclick=()=>ps.scrollBy({left:+b.dataset.d*410,behavior:"smooth"}));
+</script>
+<script id="in9js">
+/* "Inside" section - see style#in9. Frames load only when the section comes near the screen. */
+(function(){var sec=document.getElementById("inside");if(!sec)return;var st=sec.querySelector(".st"),cv=sec.querySelector("canvas"),cx=cv.getContext("2d"),
+d=sec.dataset,K=d.k,N=+d.n,F=+d.f,CX=+d.cx,CY=+d.cy,AR=+d.ar,XS=+d.xs,im=[],cur=0,tg=0,drawn=-1,raf=0,loaded=false,cos=sec.querySelectorAll("[data-at]");
+function lay(){var W=st.clientWidth,H=st.clientHeight,ph=W<=760,
+ p=(ph?W*.52:Math.min(H*.44,W*.30))*XS,vw=p/F,vh=vw/AR,x=ph?.40:.47,y=.5;
+ cv.style.width=vw+"px";cv.style.height=vh+"px";cv.style.left=(x*W-CX*vw)+"px";cv.style.top=(y*H-CY*vh)+"px"}
+function draw(k){var m=im[k];if(!m||!m.complete||!m.naturalWidth){for(var j=k-1;j>=0;j--){if(im[j]&&im[j].complete&&im[j].naturalWidth){m=im[j];break}}if(!m||!m.complete||!m.naturalWidth)return}
+ if(cv.width!==m.naturalWidth){cv.width=m.naturalWidth;cv.height=m.naturalHeight}cx.drawImage(m,0,0);drawn=k}
+function load(){if(loaded)return;loaded=true;for(var i=0;i<N;i++){(function(i){var m=new Image();m.decoding="async";m.onload=function(){if(drawn<0||i===Math.round(cur*(N-1)))draw(Math.round(cur*(N-1)))};m.src="/glass/assets/burst/"+K+"/f"+("00"+i).slice(-3)+".webp";im[i]=m})(i)}}
+function tick(){raf=0;cur+=(tg-cur)*.16;if(Math.abs(tg-cur)<.002)cur=tg;var k=Math.round(cur*(N-1));if(k!==drawn)draw(k);
+ for(var i=0;i<cos.length;i++)cos[i].classList.toggle("on",cur>=+cos[i].dataset.at);if(cur!==tg)raf=requestAnimationFrame(tick)}
+function on(){var r=sec.getBoundingClientRect(),dd=sec.offsetHeight-innerHeight;if(r.top<innerHeight*2.5&&r.bottom>-innerHeight)load();
+ tg=Math.max(0,Math.min(1,-r.top/(dd||1)));if(!raf)raf=requestAnimationFrame(tick)}
+addEventListener("scroll",on,{passive:true});addEventListener("resize",function(){lay();on()});lay();on()})();
 </script>
 </body></html>
