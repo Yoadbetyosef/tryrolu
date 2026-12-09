@@ -1105,6 +1105,15 @@ body[data-hair="free-r"] #hair .sec-in{grid-template-columns:minmax(0,1fr) var(-
 .tb9 .nm{font-size:7vw}
 .tb9 canvas{top:50%;height:auto}
 .tb9 .cta{left:20px;right:20px;bottom:28px}}
+</style><style id="hs9">
+/* 9 Dec 2026 - a small heart after "With you in every moment.", drawn in one thin line like a signature when the section comes into view.
+   Delete this style, script#hs9js and the span.hs9 inside script#tb9js to remove it. */
+.tb9 .hs9{display:inline-block;vertical-align:-.06em;margin-left:.28em;line-height:0}
+.tb9 .hs9 svg{height:.86em;width:auto;display:block;overflow:visible}
+.tb9 .hs9 path{stroke-dasharray:100;stroke-dashoffset:100}
+#tablets.hin .hs9 path{animation:hs9d 1.1s .25s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes hs9d{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.tb9 .hs9 path{stroke-dashoffset:0;animation:none!important}}
 </style>
 <style id="stk9">
 /* 9 Dec 2026 */
@@ -1369,7 +1378,7 @@ document.addEventListener("touchend",off,{passive:true});document.addEventListen
 <script id="tb9js">
 /* tablets scroll section - see style#tb9 */
 (function(){function go(){var a=document.getElementById("hair");if(!a)return setTimeout(go,300);if(document.getElementById("tablets"))return;
-var s=document.createElement("section");s.className="tb9";s.id="tablets";s.innerHTML="<div class=\"st\"><canvas aria-hidden=\"true\"></canvas><div class=\"hd9\"><span class=\"stag cat\">have better sex</span><div class=\"nm\"><span>Rolu Ready\u2122</span></div></div><div class=\"t9\"><div class=\"sp9\" aria-hidden=\"true\"><img src=\"/glass/assets/portrait-1.jpg\" alt=\"\"><img src=\"/glass/assets/portrait-2.jpg\" alt=\"\"><img src=\"/glass/assets/portrait-3.jpg\" alt=\"\"><img src=\"/glass/assets/portrait-4.jpg\" alt=\"\"></div><h2 class=\"h2\">With you in <br>every moment.</h2><p class=\"tx\">For a better quality of life.</p></div><div class=\"cta\"><a class=\"btn\" href=\"#\">Get started</a></div></div>";a.after(s);
+var s=document.createElement("section");s.className="tb9";s.id="tablets";s.innerHTML="<div class=\"st\"><canvas aria-hidden=\"true\"></canvas><div class=\"hd9\"><span class=\"stag cat\">have better sex</span><div class=\"nm\"><span>Rolu Ready\u2122</span></div></div><div class=\"t9\"><div class=\"sp9\" aria-hidden=\"true\"><img src=\"/glass/assets/portrait-1.jpg\" alt=\"\"><img src=\"/glass/assets/portrait-2.jpg\" alt=\"\"><img src=\"/glass/assets/portrait-3.jpg\" alt=\"\"><img src=\"/glass/assets/portrait-4.jpg\" alt=\"\"></div><h2 class=\"h2\">With you in <br>every moment.<span class=\"hs9\" aria-hidden=\"true\"><svg viewBox=\"0 0 26 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path pathLength=\"100\" d=\"M12.2 21.6C5.4 16.4 1.6 12 2.3 7.6 2.9 3.6 8.3 1.9 12.6 7.2c2.9-4.6 8.9-5.6 10.6-1.6 1.8 4.3-3.2 10-12.6 16.6\"/></svg></span></h2><p class=\"tx\">For a better quality of life.</p></div><div class=\"cta\"><a class=\"btn\" href=\"#\">Get started</a></div></div>";a.after(s);
 var N=168,PER=12,NM=[["Rolu Ready™", 0], ["Viagra®", 0], ["Sildenafil", 0], ["Rolu Steady™", 0], ["Rolu Desire™", 0], ["Cialis®", 0], ["Tadalafil", 0], ["Rolu Ready Energy™", 0], ["Rolu Daily Energy™", 0], ["Rolu Grow™", 1], ["Finasteride", 1], ["Oral Minoxidil", 1], ["Semaglutide Tablets", 2], ["Tirzepatide Tablets", 2]],CT=["have better sex","hair regrowth","weight loss"],cv=s.querySelector("canvas"),cx=cv.getContext("2d"),nm=s.querySelector(".nm span"),ct=s.querySelector(".cat"),im=[],cur=0,tg=0,dr=-1,raf=0,seg=0,cat=0;
 var ld=false;function load(){if(ld)return;ld=true;for(var i=0;i<N;i++){(function(i){var m=new Image();m.decoding="async";m.onload=function(){if(dr<0||i===Math.round(cur*(N-1)))draw(Math.round(cur*(N-1)))};m.src="/glass/assets/tablets/f"+("00"+i).slice(-3)+".webp";im[i]=m})(i)}}
 function draw(k){var m=im[k];if(!m||!m.complete||!m.naturalWidth){for(var j=k-1;j>=0;j--){if(im[j]&&im[j].complete&&im[j].naturalWidth){m=im[j];break}}if(!m||!m.complete||!m.naturalWidth)return}if(cv.width!==m.naturalWidth){cv.width=m.naturalWidth;cv.height=m.naturalHeight}cx.drawImage(m,0,0);dr=k}
@@ -1379,7 +1388,7 @@ function tick(){raf=0;cur+=(tg-cur)*.14;if(Math.abs(tg-cur)<.0012)cur=tg;var k=M
  if(cur!==tg)raf=requestAnimationFrame(tick)}
 function on(){var r=s.getBoundingClientRect(),d=s.offsetHeight-innerHeight;if(r.top<innerHeight*2.5&&r.bottom>-innerHeight)load();tg=Math.max(0,Math.min(1,-r.top/(d||1)));if(!raf)raf=requestAnimationFrame(tick)}
 addEventListener("scroll",on,{passive:true});addEventListener("resize",on);on()}go()})();
-</script>
+</script><script id="hs9js">(function w(){var s=document.getElementById("tablets");if(!s)return setTimeout(w,300);if(!("IntersectionObserver" in window)){s.classList.add("hin");return}new IntersectionObserver(function(e){s.classList.toggle("hin",e[0].isIntersecting)},{threshold:.35}).observe(s.querySelector(".st")||s)})();</script>
 <script id="stk9js">
 /* hair section holds, tablets section climbs over it - see style#stk9 */
 (function(){function go(){var a=document.getElementById("hair"),t=document.getElementById("tablets");if(!a||!t)return setTimeout(go,300);if(a.parentNode.classList.contains("stk9"))return;
