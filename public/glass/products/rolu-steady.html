@@ -273,7 +273,7 @@ const ps=document.querySelector(".ps");$$(".pa button").forEach(b=>b.onclick=()=
 <script id="bv9js">
 /* gallery film - see style#bv9: sizes the film so the tablet is the same size and in the same place on every page */
 (function(){var v=document.querySelector("video.bv9");if(!v)return;var st=v.parentNode,d=v.dataset,F=+d.f,CX=+d.cx,CY=+d.cy,AR=+d.ar,XS=+d.xs;
-function lay(){var W=st.clientWidth,H=st.clientHeight;if(!W)return;var ph=innerWidth<=760,p=(ph?W*.46:Math.min(H*.40,W*.30))*XS,vw=p/F,vh=vw/AR,x=ph?.40:.42;
+function lay(){var W=st.clientWidth,H=st.clientHeight;if(!W)return;var ph=innerWidth<=760,p=(ph?W*.46:Math.min(H*.34,W*.255))*XS,vw=p/F,vh=vw/AR,x=ph?.40:.42;
  v.style.width=vw+"px";v.style.height=vh+"px";v.style.left=(x*W-CX*vw)+"px";v.style.top=(.5*H-CY*vh)+"px"}
 addEventListener("resize",lay);lay();setTimeout(lay,300);
 if(!matchMedia("(prefers-reduced-motion:reduce)").matches){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}})();
