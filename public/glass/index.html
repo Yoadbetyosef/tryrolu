@@ -1075,6 +1075,10 @@ body[data-hair="free-r"] #hair .sec-in{grid-template-columns:minmax(0,1fr) var(-
 .tb9 .hd9 .cat{justify-self:center!important;margin:0 auto!important;position:static!important}
 .tb9 .t9{position:absolute;z-index:2;left:5%;bottom:8%;max-width:34%;display:grid;gap:16px;justify-items:start}
 .tb9 .t9 .tx{margin:0}
+/* four small round portraits above the headline (generated pictures of invented people, brand imagery only - no rating beside them). Delete these 3 lines and the div.sp9 in script#tb9js to remove. */
+.tb9 .sp9{display:flex}
+.tb9 .sp9 img{width:32px;height:32px;border-radius:99px;border:2px solid #fff;margin-left:-10px;display:block;object-fit:cover}
+.tb9 .sp9 img:first-child{margin-left:0}
 .tb9 .cta{position:absolute;z-index:2;right:5%;bottom:8%}
 @media(max-width:760px){.tb9{margin:20px 0;height:300vh}
 .tb9 canvas{height:auto;width:172vw;top:46%}
@@ -1347,7 +1351,7 @@ document.addEventListener("touchend",off,{passive:true});document.addEventListen
 <script id="tb9js">
 /* tablets scroll section - see style#tb9 */
 (function(){function go(){var a=document.getElementById("hair");if(!a)return setTimeout(go,300);if(document.getElementById("tablets"))return;
-var s=document.createElement("section");s.className="tb9";s.id="tablets";s.innerHTML="<div class=\"st\"><canvas aria-hidden=\"true\"></canvas><div class=\"hd9\"><span class=\"stag cat\">have better sex</span><div class=\"nm\"><span>Rolu Ready\u2122</span></div></div><div class=\"t9\"><h2 class=\"h2\">With you in<br>every moment.</h2><p class=\"tx\">For a better quality of life.</p></div><div class=\"cta\"><a class=\"btn\" href=\"#\">Get started</a></div></div>";a.after(s);
+var s=document.createElement("section");s.className="tb9";s.id="tablets";s.innerHTML="<div class=\"st\"><canvas aria-hidden=\"true\"></canvas><div class=\"hd9\"><span class=\"stag cat\">have better sex</span><div class=\"nm\"><span>Rolu Ready\u2122</span></div></div><div class=\"t9\"><div class=\"sp9\" aria-hidden=\"true\"><img src=\"/glass/assets/portrait-1.jpg\" alt=\"\"><img src=\"/glass/assets/portrait-2.jpg\" alt=\"\"><img src=\"/glass/assets/portrait-3.jpg\" alt=\"\"><img src=\"/glass/assets/portrait-4.jpg\" alt=\"\"></div><h2 class=\"h2\">With you in<br>every moment.</h2><p class=\"tx\">For a better quality of life.</p></div><div class=\"cta\"><a class=\"btn\" href=\"#\">Get started</a></div></div>";a.after(s);
 var N=168,PER=12,NM=[["Rolu Ready™", 0], ["Viagra®", 0], ["Sildenafil", 0], ["Rolu Steady™", 0], ["Rolu Desire™", 0], ["Cialis®", 0], ["Tadalafil", 0], ["Rolu Ready Energy™", 0], ["Rolu Daily Energy™", 0], ["Rolu Grow™", 1], ["Finasteride", 1], ["Oral Minoxidil", 1], ["Semaglutide Tablets", 2], ["Tirzepatide Tablets", 2]],CT=["have better sex","hair regrowth","weight loss"],cv=s.querySelector("canvas"),cx=cv.getContext("2d"),nm=s.querySelector(".nm span"),ct=s.querySelector(".cat"),im=[],cur=0,tg=0,dr=-1,raf=0,seg=0,cat=0;
 var ld=false;function load(){if(ld)return;ld=true;for(var i=0;i<N;i++){(function(i){var m=new Image();m.decoding="async";m.onload=function(){if(dr<0||i===Math.round(cur*(N-1)))draw(Math.round(cur*(N-1)))};m.src="/glass/assets/tablets/f"+("00"+i).slice(-3)+".webp";im[i]=m})(i)}}
 function draw(k){var m=im[k];if(!m||!m.complete||!m.naturalWidth){for(var j=k-1;j>=0;j--){if(im[j]&&im[j].complete&&im[j].naturalWidth){m=im[j];break}}if(!m||!m.complete||!m.naturalWidth)return}if(cv.width!==m.naturalWidth){cv.width=m.naturalWidth;cv.height=m.naturalHeight}cx.drawImage(m,0,0);dr=k}
