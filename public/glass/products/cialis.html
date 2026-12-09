@@ -165,6 +165,16 @@ The earlier gallery (pill photo, delivery, lifestyle and doctor photos) is in gi
 }
 @media(prefers-reduced-motion:reduce){.in9{height:auto}.in9 .st{position:relative}.in9 .c1{opacity:1;transform:none}}
 </style>
+<style id="bv9">
+/* 9 Dec 2026 - first picture of the gallery is the film of the tablet crumbling (was the still crumble-*.webp, kept in a comment next to it).
+   The tablet has the same size and place on every product page; script#bv9js sets it. To go back: put the commented <img> back in .k1 and in the first thumb, delete this style and script#bv9js. */
+.gt>div.k1{background:#fdfcfc!important}
+.gt>div.k1 video.bv9{position:absolute;left:0;top:0;display:block;max-width:none;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;
+ mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
+.th button.k1{background:#fdfcfc!important}
+.th button.k1 img{object-fit:cover;transform:scale(1.5)}
+</style>
 </head><body data-gl="l" data-gs="m" data-rc="12">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="cr"><path d="M-5 143H450V335H200V700H-5Z"/></clipPath><clipPath id="cn"><rect x="-5" y="143" width="560" height="560"/></clipPath></defs><symbol id="rolu" viewBox="0 0 1835 690"><g clip-path="url(#cr)"><path d="M0 663C0 662 0 513 0 331L0 0L94 0L188 -0L188 71L188 143L281 143C384 144 384 144 412 151C489 171 530 229 537 328C538 337 538 404 538 503L538 664L444 664L350 664L350 503C350 320 350 329 342 308C317 245 218 251 194 318C188 334 189 323 188 501L188 664L94 664C21 664 1 664 0 663Z"/></g><path fill-rule="evenodd" transform="translate(-1496 0)" d="M2227 673C2070 663 1954 542 1958 394C1963 225 2128 102 2303 137C2400 156 2480 224 2513 314C2530 361 2533 416 2520 466C2488 593 2361 683 2227 673ZM2270 509C2347 488 2374 386 2319 326C2280 283 2215 281 2172 320C2121 368 2128 458 2187 496C2211 511 2243 516 2270 509Z"/><path transform="translate(-654 0)" d="M1729 663C1729 662 1729 513 1729 331L1730 0L1821 0L1913 -0L1913 332L1913 664L1821 664C1749 664 1730 664 1729 663Z"/><g transform="translate(1297 0) rotate(180 269 403.5)"><g clip-path="url(#cn)"><path d="M0 663C0 662 0 513 0 331L0 0L94 0L188 -0L188 71L188 143L281 143C384 144 384 144 412 151C489 171 530 229 537 328C538 337 538 404 538 503L538 664L444 664L350 664L350 503C350 320 350 329 342 308C317 245 218 251 194 318C188 334 189 323 188 501L188 664L94 664C21 664 1 664 0 663Z"/></g></g></symbol><symbol id="mk" viewBox="-100 -100 200 200"><path fill-rule="evenodd" d="M-12 -50A56 56 0 1 0 -12 62A56 56 0 1 0 -12 -50ZM-12 -18A24 24 0 1 1 -12 30A24 24 0 1 1 -12 -18Z"/><g transform="translate(52 -34) rotate(28)"><path d="M8.5 8.9L20.8 -26.9A22 22 0 1 0 -20.8 -26.9L-8.5 8.9A9 9 0 0 0 8.5 8.9Z"/></g></symbol></svg>
 
@@ -174,7 +184,7 @@ The earlier gallery (pill photo, delivery, lifestyle and doctor photos) is in gi
 <section class="hero w">
  <div class="gw">
   <div class="gl"><div class="gt">
-    <div class="k1"><img src="/glass/assets/crumble-tadalafil.webp" alt="Cialis®"></div>
+    <div class="k1"><!-- still, before the film: <img src="/glass/assets/crumble-tadalafil.webp" alt="Cialis®"> --><video class="bv9" src="/glass/assets/burst/tadalafil.mp4" poster="/glass/assets/burst/tadalafil-poster.jpg" muted playsinline preload="auto" aria-label="Cialis®" data-f="0.281" data-cx="0.429" data-cy="0.472" data-ar="1.3333" data-xs="0.9"></video></div>
     <div><img src="/glass/assets/pouch-cialis-white.webp" alt="Cialis® with the Rolu pouch"></div>
     <div class="vd"><video src="/glass/assets/spin-green-white-2.mp4" poster="/glass/assets/spin-green-white-2-poster.jpg" muted playsinline preload="auto"></video></div>
     <div class="kw"><img src="/glass/assets/life-pouch-stool-1.webp" alt=""></div>
@@ -182,7 +192,7 @@ The earlier gallery (pill photo, delivery, lifestyle and doctor photos) is in gi
    <button class="ar p" aria-label="Previous"><svg viewBox="0 0 12 18"><path d="M10 1L2 9l8 8"/></svg></button><button class="ar n" aria-label="Next"><svg viewBox="0 0 12 18"><path d="M2 1l8 8-8 8"/></svg></button>
    <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
   </div>
-  <div class="th"><button class="on k1"><img src="/glass/assets/crumble-tadalafil.webp" alt=""></button><button><img src="/glass/assets/pouch-cialis-white.webp" alt=""></button><button style="background:#fff"><img src="/glass/assets/spin-green-white-2-poster.jpg" alt="" style="object-fit:contain"></button><button class="kw"><img src="/glass/assets/life-pouch-stool-1.webp" alt=""></button></div>
+  <div class="th"><button class="on k1"><!-- <img src="/glass/assets/crumble-tadalafil.webp" alt=""> --><img src="/glass/assets/burst/tadalafil-poster.jpg" alt="" style="object-position:42% 47%;transform-origin:42% 47%"></button><button><img src="/glass/assets/pouch-cialis-white.webp" alt=""></button><button style="background:#fff"><img src="/glass/assets/spin-green-white-2-poster.jpg" alt="" style="object-fit:contain"></button><button class="kw"><img src="/glass/assets/life-pouch-stool-1.webp" alt=""></button></div>
  </div>
  <div class="inf">
   <div class="tags"><span>Rx</span></div>
@@ -301,5 +311,13 @@ function tick(){raf=0;cur+=(tg-cur)*.16;if(Math.abs(tg-cur)<.002)cur=tg;var k=Ma
 function on(){var r=sec.getBoundingClientRect(),dd=sec.offsetHeight-innerHeight;if(r.top<innerHeight*2.5&&r.bottom>-innerHeight)load();
  tg=Math.max(0,Math.min(1,-r.top/(dd||1)));if(!raf)raf=requestAnimationFrame(tick)}
 addEventListener("scroll",on,{passive:true});addEventListener("resize",function(){lay();on()});lay();on()})();
+</script>
+<script id="bv9js">
+/* gallery film - see style#bv9: sizes the film so the tablet is the same size and in the same place on every page */
+(function(){var v=document.querySelector("video.bv9");if(!v)return;var st=v.parentNode,d=v.dataset,F=+d.f,CX=+d.cx,CY=+d.cy,AR=+d.ar,XS=+d.xs;
+function lay(){var W=st.clientWidth,H=st.clientHeight;if(!W)return;var ph=innerWidth<=760,p=(ph?W*.46:Math.min(H*.40,W*.30))*XS,vw=p/F,vh=vw/AR,x=ph?.40:.42;
+ v.style.width=vw+"px";v.style.height=vh+"px";v.style.left=(x*W-CX*vw)+"px";v.style.top=(.5*H-CY*vh)+"px"}
+addEventListener("resize",lay);lay();setTimeout(lay,300);
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}})();
 </script>
 </body></html>
