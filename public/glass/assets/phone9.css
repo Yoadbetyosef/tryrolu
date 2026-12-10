@@ -1,0 +1,35 @@
+/* 10 Dec 2026 - product pages on the phone, in the home page's phone language:
+   stacked rounded sheets (white / grey), section intro centred with the photo after the text, step tabs above the pictures,
+   every product picture in the gallery shown whole. Phone only; computers are untouched. Remove the <link> to this file to go back. */
+@media(max-width:760px){
+/* gallery: the pouch-and-bottle picture is shown whole instead of being cut at the sides */
+.gt>div:has(>img[src*="pouch-"]){background:#fff;overflow:hidden}
+.gt>div>img[src*="pouch-"]{object-fit:contain;transform:translate(1%,-3%) scale(1.2)}
+/* the two small questions under the button repeat the open block right below them */
+.inf .ac{display:none}
+.hero{padding-bottom:6px}
+/* sheets */
+.in9{padding-top:54px;padding-bottom:100px}
+.sec.band:has(.cr),.sec.sc9,.sec:has(.ps),.sec.band:has(.fq){position:relative;z-index:1;border-radius:28px 28px 0 0;margin-top:-28px;padding-top:60px}
+.sec.band:has(.cr){background:var(--bg);padding-bottom:100px}
+.sec.sc9{background:#fff}
+.sec:has(.ps){background:var(--bg);padding-bottom:100px}
+.sec.band:has(.fq){background:#fff;padding-bottom:40px}
+.sec:has(.sl){padding-bottom:100px;background:#fff}
+.cl9{padding-top:40px}
+/* intro block: text centred, photo after it (as the home page sections do) */
+.in9 .r,.in9 .r.tl{display:flex;flex-direction:column}
+.in9 .t{order:1;padding:0;justify-items:center;text-align:center}
+.in9 .t p{max-width:340px}
+.in9 .hw{justify-items:center}
+.in9 .im,.in9 .r.tl .im{order:2;margin-top:36px;width:100%}
+/* steps: tabs above the pictures, like the home page */
+.sec:has(.sl){display:flex;flex-direction:column}
+.sec:has(.sl) .tb{order:1;margin:22px var(--pad) 0;align-self:flex-start}
+.sec:has(.sl) .sl{order:2;margin-top:16px}
+/* "better care" photo: the woman and the pouch are in the frame; the four points sit at the bottom over a soft shade */
+.cr img{object-position:37% 50%}
+.cr ul{top:auto;bottom:20px;transform:none;gap:11px}
+.cr i{width:32px;height:32px}
+.cr::after{background:linear-gradient(180deg,rgba(0,0,0,0) 48%,rgba(0,0,0,.78) 100%)}
+}
