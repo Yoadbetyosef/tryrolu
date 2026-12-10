@@ -7,7 +7,7 @@ var C=[{n:"Weight loss",id:"wl",cards:[["Get started","wl-her-mag-wide-1","w"]],
 /* how each photo sits in its card: [x %, y %, zoom] for computer (d) and phone (m) */
 var P={wl0:{d:[50,30,1],m:[50,22,1]},sex0:{d:[50,50,1],m:[50,14,1]},sex1:{d:[50,50,1],m:[50,14,1]},hair0:{d:[50,50,1],m:[50,30,1]},hair1:{d:[50,50,1],m:[50,25,1]}};
 function slug(x){return "/products/"+x.toLowerCase().replace(/[™®]/g,"").trim().replace(/\s+/g,"-")}
-function body(c){return'<div class="mv-cards">'+c.cards.map(function(k,j){return'<a class="mv-card '+k[2]+'" href="'+H+'#'+c.id+'"><img data-k="'+c.id+j+'" src="'+A_+k[1]+'.webp" alt="" loading="lazy"><span>'+k[0]+'</span><i>'+ar+'</i></a>'}).join("")+'</div><div class="mv-cols">'+c.cols.map(function(k){return'<div class="mv-col"><p>'+k[0]+'</p><div>'+k[1].map(function(x){return'<a href="'+slug(x)+'">'+x+'</a>'}).join("")+'</div></div>'}).join("")+'</div>'}
+function body(c){return'<div class="mv-cards">'+c.cards.map(function(k,j){return'<a class="mv-card '+k[2]+'" href="'+H+'#'+c.id+'"><img data-k="'+c.id+j+'" data-s="'+A_+k[1]+'-sm.webp" alt=""><span>'+k[0]+'</span><i>'+ar+'</i></a>'}).join("")+'</div><div class="mv-cols">'+c.cols.map(function(k){return'<div class="mv-col"><p>'+k[0]+'</p><div>'+k[1].map(function(x){return'<a href="'+slug(x)+'">'+x+'</a>'}).join("")+'</div></div>'}).join("")+'</div>'}
 var trig;
 if(prod){trig=[].slice.call(top.querySelectorAll("nav a"));trig.forEach(function(a,i){a.dataset.c=i;a.insertAdjacentHTML("beforeend",dn)});var si=top.querySelector(".si");if(si)si.textContent="Log in"}
 else{var hl=top.querySelector(".hl9");if(!hl){hl=document.createElement("div");hl.className="hl9";top.querySelector(".logo").after(hl)}
@@ -17,8 +17,11 @@ document.body.insertAdjacentHTML("beforeend",'<div class="mvb"></div><div class=
 var mvb=document.querySelector(".mvb"),mvp=document.querySelector(".mvp"),mvm=document.querySelector(".mvm"),cur=-1;
 function ap(){var m=matchMedia("(max-width:760px)").matches?"m":"d";document.querySelectorAll(".mv-card img").forEach(function(g){var v=P[g.dataset.k][m];g.style.objectPosition=v[0]+"% "+v[1]+"%";g.style.transformOrigin=v[0]+"% "+v[1]+"%";g.style.transform="scale("+v[2]+")"})}
 ap();addEventListener("resize",ap);
-function desk(i){cur=i;var o=i>=0;mvp.classList.toggle("on",o);mvb.classList.toggle("on",o);top.classList.toggle("mvo",o);trig.forEach(function(b){b.classList.toggle("on",+b.dataset.c===i)});if(o)mvp.querySelectorAll(".pn").forEach(function(p){p.classList.toggle("on",+p.dataset.c===i)})}
-function phone(o){mvm.classList.toggle("on",o);top.classList.toggle("mvo",o);if(!o)mvm.classList.remove("sub");document.documentElement.style.overflow=o?"hidden":""}
+/* 10 Dec 2026: the menu photos are small copies (-sm) and are fetched only when the menu is first opened, not on every page load */
+var LD=0;function ld(){if(LD)return;LD=1;document.querySelectorAll(".mv-card img").forEach(function(g){g.src=g.dataset.s})}
+top.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse")ld()});
+function desk(i){cur=i;var o=i>=0;if(o)ld();mvp.classList.toggle("on",o);mvb.classList.toggle("on",o);top.classList.toggle("mvo",o);trig.forEach(function(b){b.classList.toggle("on",+b.dataset.c===i)});if(o)mvp.querySelectorAll(".pn").forEach(function(p){p.classList.toggle("on",+p.dataset.c===i)})}
+function phone(o){if(o)ld();mvm.classList.toggle("on",o);top.classList.toggle("mvo",o);if(!o)mvm.classList.remove("sub");document.documentElement.style.overflow=o?"hidden":""}
 document.addEventListener("click",function(e){
  var m=e.target.closest(MS);if(m){e.preventDefault();e.stopPropagation();phone(!mvm.classList.contains("on"));return}
  var b=e.target.closest(TS);if(b&&b.dataset.c!=null){e.preventDefault();e.stopPropagation();desk(cur===+b.dataset.c?-1:+b.dataset.c);return}
