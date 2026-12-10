@@ -1,0 +1,32 @@
+/* "Meet ..." on the tablet pages (Dec 2026): the film behind darkens as before; the tablet's own explosion film (shot on black) appears
+   already in the middle, small, and bursts with the scroll, with the short facts around it. The film is laid over with
+   mix-blend-mode:screen so its black disappears; the film itself is not changed, only its edge is feathered where the powder leaves the frame.
+   Everything here applies only once boom9.js has added body.bx9. Removing boom9.css + boom9.js brings back the still tablet picture. */
+.ms canvas.bx,.ms video.bxv,.ms .fx{display:none}
+@media(min-width:761px){
+body.bx9 .meet{height:420vh}
+body.bx9 .ms .pill,body.bx9 .ms .cos{display:none}
+body.bx9 .ms{--D:min(19vw,280px);--tx:50vw;--ty:52vh}
+body.bx9 .ms canvas.bx{display:block;position:absolute;z-index:1;mix-blend-mode:screen;pointer-events:none;max-width:none;
+ --W:calc(var(--D)/var(--f));width:var(--W);height:calc(var(--W)*.75);left:calc(var(--tx) - var(--cx)*var(--W));top:calc(var(--ty) - var(--cy)*var(--W)*.75);
+ opacity:var(--p3,0);transform:scale(calc(.9 + var(--p3,0)*.1));transform-origin:calc(var(--cx)*100%) calc(var(--cy)*100%);
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 86%,transparent),linear-gradient(180deg,transparent,#000 10%,#000 88%,transparent);-webkit-mask-composite:source-in;
+ mask-image:linear-gradient(90deg,transparent,#000 9%,#000 86%,transparent),linear-gradient(180deg,transparent,#000 10%,#000 88%,transparent);mask-composite:intersect}
+body.bx9 .ms .tx{z-index:2;inset:0;left:0;top:0;transform:none;display:block;text-align:center;padding-top:13vh;pointer-events:none}
+body.bx9 .ms .tx .h2{margin-left:auto;margin-right:auto}
+body.bx9 .ms .tx br{display:none}
+body.bx9 .ms .tx .btn{position:absolute;left:50%;bottom:8vh;transform:translateX(-50%);pointer-events:auto}
+body.bx9 .ms .fx{display:block;position:absolute;inset:0;z-index:2;margin:0;padding:0;list-style:none;pointer-events:none}
+.ms .fx li{position:absolute;display:grid;gap:7px;width:200px;font-weight:600;line-height:17px;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
+.ms .fx li.on{opacity:1;transform:none}
+.ms .fx .tag{font-weight:400;font-size:10px;padding:2px 8px}
+.ms .fx li::after{content:"";position:absolute;top:18px;height:1px;background:rgba(255,255,255,.6)}
+.ms .fx li.l{right:calc(50vw + var(--D)*.5 + 11vw);justify-items:end;text-align:right}
+.ms .fx li.l::after{left:calc(100% + 16px);width:8vw;transform-origin:0 50%;transform:rotate(var(--a))}
+.ms .fx li.r{left:calc(50vw + var(--D)*2.05);justify-items:start}
+.ms .fx li.r::after{right:calc(100% + 16px);width:5vw;transform-origin:100% 50%;transform:rotate(var(--a))}
+}
+@media(max-width:760px){
+body.bx9 .ms .pill{display:none!important}
+body.bx9 .ms video.bxv{display:block;position:relative;z-index:1;mix-blend-mode:screen;width:150%;max-width:none;margin:-40px 0 -48px 14%;aspect-ratio:4/3;pointer-events:none}
+}
