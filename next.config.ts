@@ -8,8 +8,9 @@ const nextConfig: NextConfig = {
   // When a picture is replaced, give the new file a new name so everyone gets it straight away.
   // Home page = the Glass design (public/glass). The previous home stays at /classic.
   // Product pages = public/glass/products/<name>.html, opened as /products/<name>.
+  // Legal pages = public/glass/legal/<name>.html, opened as /terms-of-use and /privacy-policy.
   async rewrites() {
-    return { beforeFiles: [{ source: "/", destination: "/glass/index.html" }, { source: "/products/:slug", destination: "/glass/products/:slug.html" }], afterFiles: [], fallback: [] };
+    return { beforeFiles: [{ source: "/", destination: "/glass/index.html" }, { source: "/products/:slug", destination: "/glass/products/:slug.html" }, { source: "/terms-of-use", destination: "/glass/legal/terms-of-use.html" }, { source: "/privacy-policy", destination: "/glass/legal/privacy-policy.html" }], afterFiles: [], fallback: [] };
   },
   async headers() {
     return [
