@@ -6,6 +6,8 @@
 .gt .ct.wv9 img{position:absolute;left:50%;top:50%;width:auto;height:56%;padding:0;transform:translate(-50%,-50%);object-fit:contain}
 .th .ct.wv9{background:#fff}
 .th .ct.wv9 img{padding:0}
+/* gallery dots can be tapped (larger touch area than the dot itself) */
+.dots{pointer-events:auto;padding:14px 0;translate:0 14px;cursor:pointer}
 .fs9{display:flex;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);font-family:"Mono";font-size:12px;letter-spacing:.095em;text-transform:uppercase}
 .fs9 span{display:flex;align-items:center;gap:10px;white-space:nowrap}
 .fs9 span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--g)}
