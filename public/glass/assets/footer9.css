@@ -1,0 +1,26 @@
+/* Footer (Dec 2026), on the model of the Graza footer in the Rolu colours: a line and the sign-up at the left, three link columns
+   at the right, dashed rules, then the name across the whole width. Used by the home page and the product pages.
+   The earlier product-page footer is kept in each page inside an HTML comment; the home page had only the legal paragraph (p.fn, now hidden). */
+.ft9{margin:20px;border-radius:40px;padding:72px var(--pad,40px) 30px;background:#DAE9AD;color:#242424;overflow:hidden;--dl:1.5px dashed rgba(36,36,36,.45)}
+.ft9 .lg{fill:currentColor;display:block;width:100%;height:auto}
+.ft9 .top2{display:grid;grid-template-columns:1fr 1fr}
+.ft9 .fl{display:grid;gap:26px;align-content:space-between;padding:0 48px 34px 0}
+.ft9 .say{margin:0;font-family:"Sohne Breit";font-size:37px;line-height:1.08;letter-spacing:-.02em;max-width:11.5em}
+.ft9 .fr{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding:0 0 34px 48px;border-left:var(--dl)}
+.ft9 .fc{display:grid;gap:12px;align-content:start}
+.ft9 .fc p{margin:0 0 6px;font-family:"Mono";font-size:12px;letter-spacing:.095em;text-transform:uppercase;opacity:.6}
+.ft9 .fc a{color:inherit;text-decoration:none;font-family:"Supreme";font-size:15px;letter-spacing:-.03em}
+.ft9 .fc a:hover{text-decoration:underline;text-underline-offset:4px}
+.ft9 .em{display:flex;align-items:center;gap:8px;border:1.5px solid currentColor;border-radius:99px;padding:5px 5px 5px 20px;max-width:420px;margin:0}
+.ft9 .em input{flex:1;min-width:0;border:0;background:none;outline:0;font-family:"Supreme";font-size:15px;color:inherit}
+.ft9 .em input::placeholder{color:inherit;opacity:.55}
+.ft9 .em button{display:flex;align-items:center;gap:10px;height:40px;padding:0 8px 0 18px;border:0;border-radius:99px;background:#242424;color:#fff;font-family:"Mono";font-size:12px;letter-spacing:-.01em;text-transform:uppercase;cursor:pointer}
+.ft9 .em button i{width:26px;height:26px;border-radius:99px;background:#DAE9AD;color:#242424;display:grid;place-items:center}.ft9 .em button svg{width:11px;height:11px;fill:none}
+.ft9 .wm{border-top:var(--dl);padding:34px 0 26px}
+.ft9 .lr{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:var(--dl);padding-top:18px;font-family:"Supreme";font-size:12px;text-transform:uppercase;letter-spacing:0}
+.ft9 .lr nav{display:flex;gap:22px}.ft9 .lr a{color:inherit;text-decoration:none;font-size:12px}
+.ft9 .fnn{font-family:"Supreme";font-size:12px;line-height:1.5;opacity:.6;margin:14px 0 0;max-width:900px;letter-spacing:0}
+@media(max-width:760px){.ft9{margin:20px 0;border-radius:28px;padding:48px 20px 28px}
+.ft9 .top2{grid-template-columns:1fr}.ft9 .fl{padding:0 0 30px}.ft9 .say{font-size:28px}
+.ft9 .fr{grid-template-columns:1fr 1fr;padding:30px 0;border-left:0;border-top:var(--dl);gap:34px 20px}
+.ft9 .lr{flex-direction:column;gap:12px}.ft9 .lr nav{flex-wrap:wrap;gap:8px 18px}}
