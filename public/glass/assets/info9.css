@@ -9,6 +9,9 @@
 .in9 .im{background:var(--bg);border-radius:var(--r);overflow:hidden;min-height:520px;min-width:0;position:relative}
 .in9 .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:multiply}
 .in9 .im.ph img{object-fit:cover;mix-blend-mode:normal}
+/* .tl = a tall (portrait) photo beside the text, shown whole */
+.in9 .r.tl{grid-template-columns:5fr 7fr}
+.in9 .r.tl .im{min-height:0;aspect-ratio:1800/2700}
 .in9 .t{display:grid;align-content:center;justify-items:start;padding:40px 9% 40px 11%}
 .in9 .t .h2{margin-top:14px}
 .in9 .t p{margin-top:18px;line-height:20.8px;max-width:500px}
@@ -39,10 +42,15 @@
 .in9 .r{grid-template-columns:1fr;gap:0}
 .in9 .r+.r{margin-top:44px}
 .in9 .im{min-height:0;aspect-ratio:350/300}
+.in9 .r.tl{grid-template-columns:1fr}
+.in9 .r.tl .im{aspect-ratio:1800/2700}
 .in9 .t{padding:22px 0 0}
 .in9 .t .h2{margin-top:12px}
 .cl9 .btn{width:100%}
 }
 /* 9 Dec 2026 - first screen: the three points are plain lines, without the round marks. Delete these 2 lines to bring the marks back. */
 .cks .ck{display:none}
-.cks li{gap:0}
+.cks li{gap:0
+/* four step tabs fit one row on a phone */
+.tb button{padding:0 9px;max-width:80px}
+}

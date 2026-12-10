@@ -211,9 +211,11 @@ The earlier gallery (pill photo, delivery, lifestyle and doctor photos) is in gi
  <div class="sl">
   <div class="sd"><img src="/glass/assets/how-phone-start-2.webp" alt="" style="object-position:50% 22%"><div class="c"><b class="h3">Let’s start with you</b><p>Answer a few questions about your health and your goals.</p></div></div>
   <div class="sd"><img src="/glass/assets/care-doctor-laptop-1.webp" alt="" style="object-position:50% 30%;--mx:62%"><div class="c"><b class="h3">Get prescribed online</b><p>A licensed doctor reviews you online and decides whether treatment is right for you.</p></div></div>
+  <!-- 9 Dec 2026: fourth step added (2-day shipping), same four steps and words as the home page -->
+  <div class="sd"><img src="/glass/assets/delivery-door-box-1.webp" alt="" style="object-position:50% 50%;--mx:66%"><div class="c"><b class="h3">2-day shipping</b><p>Once your prescription is approved, your order is packed and reaches you in two days.</p></div></div>
   <div class="sd"><img src="/glass/assets/delivery-door-pouch-1.webp" alt="" style="object-position:50% 45%;--mx:40%"><div class="c"><b class="h3">Delivered to your door</b><p>If treatment is right for you, it ships to your home.</p></div></div>
  </div>
- <div class="tb"><button class="on">About you</button><button>Prescribed online</button><button>Delivered</button></div>
+ <div class="tb"><button class="on">About you</button><button>Prescribed online</button><button>Shipping</button><button>Delivered</button></div>
 </section>
 <section class="sec">
  <div class="w hd"><div><span class="tag">Better sex treatments</span><h2 class="h2">Ready when you<br>both are.</h2></div></div>
@@ -274,7 +276,7 @@ addEventListener("scroll",mt,{passive:true});addEventListener("resize",mt);mt();
 // steps slider + tabs
 const sl=document.querySelector(".sl"),sd=$$(".sd"),tb=$$(".tb button");
 tb.forEach((b,i)=>b.onclick=()=>sl.scrollTo({left:sd[i].offsetLeft-sd[0].offsetLeft,behavior:"smooth"}));
-sl.addEventListener("scroll",()=>{const w=sd[1].offsetLeft-sd[0].offsetLeft,i=Math.min(2,Math.round(sl.scrollLeft/w));tb.forEach((x,j)=>x.classList.toggle("on",i==j))},{passive:true});
+sl.addEventListener("scroll",()=>{const w=sd[1].offsetLeft-sd[0].offsetLeft,i=Math.min(sd.length-1,Math.round(sl.scrollLeft/w));tb.forEach((x,j)=>x.classList.toggle("on",i==j))},{passive:true});
 // products arrows
 const ps=document.querySelector(".ps");$$(".pa button").forEach(b=>b.onclick=()=>ps.scrollBy({left:+b.dataset.d*410,behavior:"smooth"}));
 </script>
