@@ -43,3 +43,6 @@
 .in9 .t .h2{margin-top:12px}
 .cl9 .btn{width:100%}
 }
+/* 9 Dec 2026 - first screen: the three points are plain lines, without the round marks. Delete these 2 lines to bring the marks back. */
+.cks .ck{display:none}
+.cks li{gap:0}

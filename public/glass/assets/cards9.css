@@ -1,0 +1,27 @@
+/* 9 Dec 2026 - product pages, "other treatments" row: the home page product card (values read from the live home page).
+   Card 285 x 440 on computers, 250 x 380 on phones; product stands on its shadow; one hop when the mouse enters. */
+.ps.hp9{gap:12px;align-items:stretch;padding-bottom:46px;margin-bottom:-46px}
+.p9{flex:0 0 285px;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:flex-end;min-height:440px;padding:22px;gap:10px;border-radius:16px;border:1px solid rgba(255,255,255,.55);background:linear-gradient(180deg,rgba(60,80,100,.16) 0%,rgba(255,255,255,.42) 48%,rgba(255,255,255,.92) 82%,#fff 100%);box-shadow:0 24px 50px -30px rgba(40,70,110,.35);color:var(--ink);text-decoration:none}
+.p9 .pi9{height:230px;display:grid;place-items:end center;position:relative;margin-bottom:auto;padding-bottom:30px;box-sizing:border-box}
+.p9 .pi9 img{height:110px;width:auto;position:relative;z-index:1;filter:drop-shadow(0 14px 14px rgba(0,0,0,.12))}
+.p9 .pi9 img[src*="vial"],.p9 .pi9 img[src*="bottle"]{height:170px}
+.p9 .pi9::after{content:"";position:absolute;left:50%;bottom:22px;width:110px;height:10px;margin-left:-55px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.34),transparent)}
+.p9 .pn9{font-family:"Sohne Breit";font-weight:400;font-size:clamp(16px,1.15vw,19px);line-height:1.1;letter-spacing:-.02em}
+.p9 .tg9{display:flex;gap:5px;flex-wrap:wrap}
+.p9 .tg9 i{font-style:normal;font-size:12.5px;padding:5px 10px;border-radius:99px;border:1px solid rgba(36,36,36,.12)}
+.p9 .tg9 i:first-child{background:var(--g);border-color:var(--g)}
+.p9 .pg9{font-family:"Mono";font-size:12px;letter-spacing:-.01em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;margin:0 -10px;padding:13px 16px;border-radius:99px;border-top:1px solid rgba(36,36,36,.1);transition:background .35s,color .35s,border-color .35s}
+.p9 .pg9::after{content:"→";transition:transform .35s}
+@media(hover:hover){.p9:hover .pg9{background:var(--ink);color:#fff;border-top-color:transparent}.p9:hover .pg9::after{transform:translateX(4px)}}
+.p9.jp .pi9 img{animation:pj9 1.05s linear both}
+.p9.jp .pi9::after{animation:ps9 1.05s linear both}
+@keyframes pj9{0%{translate:0 0;rotate:0deg;animation-timing-function:cubic-bezier(.2,.7,.3,1)}19%{translate:0 -18%;rotate:-6.4deg;animation-timing-function:ease-in-out}30%{translate:0 -18.4%;rotate:-5deg;animation-timing-function:cubic-bezier(.5,0,.9,.5)}61%{translate:0 0;rotate:0deg;animation-timing-function:cubic-bezier(.2,.7,.3,1)}74%{translate:0 -2.3%;rotate:1.1deg;animation-timing-function:ease-in}90%{translate:0 0;rotate:0deg}100%{translate:0 0;rotate:0deg}}
+@keyframes ps9{0%{transform:scale(1,1);opacity:1;animation-timing-function:cubic-bezier(.2,.7,.3,1)}19%{transform:scale(1.31,2.66);opacity:.34}30%{transform:scale(1.31,2.66);opacity:.34;animation-timing-function:cubic-bezier(.5,0,.9,.5)}61%{transform:scale(1,1);opacity:1}74%{transform:scale(1.04,1.2);opacity:.92}90%,100%{transform:scale(1,1);opacity:1}}
+.pa.nx9{display:none}
+@media(max-width:760px){
+.p9{flex:0 0 250px;min-height:380px}
+.p9 .pi9{height:190px;padding-bottom:10px}
+.p9 .pi9 img[src*="vial"],.p9 .pi9 img[src*="bottle"]{height:160px}
+.p9 .pi9::after{bottom:2px}
+.p9 .pn9{font-size:18px}
+}
