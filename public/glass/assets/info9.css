@@ -1,0 +1,45 @@
+/* 9 Dec 2026 - product pages: facts strip, open "What is / How do I take it" section, closing block. See build note in the page (info9). */
+/* gallery film that fills the slide like a photo */
+.gt .lv9 video{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}
+.fs9{display:flex;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);font-family:"Mono";font-size:12px;letter-spacing:.095em;text-transform:uppercase}
+.fs9 span{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.fs9 span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--g)}
+.in9 .r{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+.in9 .r+.r{margin-top:16px}
+.in9 .im{background:var(--bg);border-radius:var(--r);overflow:hidden;min-height:520px;min-width:0;position:relative}
+.in9 .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:multiply}
+.in9 .im.ph img{object-fit:cover;mix-blend-mode:normal}
+.in9 .t{display:grid;align-content:center;justify-items:start;padding:40px 9% 40px 11%}
+.in9 .t .h2{margin-top:14px}
+.in9 .t p{margin-top:18px;line-height:20.8px;max-width:500px}
+.in9 .t p.s{margin-top:14px;line-height:18.2px}
+.in9 .t .lk{margin-top:22px;font-size:14px;text-decoration:underline;color:var(--mut)}
+.cl9{display:grid;justify-items:center;text-align:center;gap:6px}
+.cl9 .pr9{display:flex;align-items:baseline;gap:8px;margin:8px 0 0;font-family:"Mono"}
+.cl9 .pr9 b{font-weight:400;font-size:32px;line-height:1;letter-spacing:-.04em}
+.cl9 .pr9 span{font-size:12px;letter-spacing:.095em;text-transform:uppercase;color:var(--mut)}
+.cl9 .btn{display:inline-flex;width:250px;margin-top:22px}
+.in9 .hw{display:grid;justify-items:start;margin-top:36px;padding-top:32px;border-top:1px solid var(--ln);width:100%}
+.in9 .hw .h3{margin-top:14px}
+/* "How it works" without drawings: the three facts as a list with lines */
+.sc9 .rs{margin-top:40px;border-top:1px solid var(--ln)}
+.sc9 .rw{display:grid;grid-template-columns:22% 1fr 36%;gap:16px;align-items:start;padding:36px 0;border-bottom:1px solid var(--ln)}
+.sc9 .rw .tags{justify-content:flex-start}
+.sc9 .rw .h3{margin-top:0}
+.sc9 .rw p{line-height:20.8px}
+@media(max-width:760px){
+.sc9 .rs{margin-top:26px}
+.sc9 .rw{display:block;padding:24px 0}
+.sc9 .rw .h3{margin-top:16px!important}
+.sc9 .rw p{margin-top:12px}
+.in9 .hw{margin-top:28px;padding-top:26px}
+.fs9{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;padding-top:16px;padding-bottom:16px;margin-top:28px}
+.fs9 span{white-space:normal;align-items:flex-start;line-height:1.35}
+.fs9 span::before{flex:none;margin-top:4px}
+.in9 .r{grid-template-columns:1fr;gap:0}
+.in9 .r+.r{margin-top:44px}
+.in9 .im{min-height:0;aspect-ratio:350/300}
+.in9 .t{padding:22px 0 0}
+.in9 .t .h2{margin-top:12px}
+.cl9 .btn{width:100%}
+}
