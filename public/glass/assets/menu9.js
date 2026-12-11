@@ -3,7 +3,7 @@
 ar='<svg viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.5"><path d="M4 1.5l4.5 4.5L4 10.5"/></svg>',dn='<svg viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.5"><path d="M1.5 4l4.5 4.5L10.5 4"/></svg>',bk='<svg viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.5"><path d="M8 1.5L3.5 6 8 10.5"/></svg>';
 var C=[{n:"Weight loss",id:"wl",cards:[["Get started","wl-her-mag-wide-1","w"]],cols:[["Treatments",["Semaglutide Tablets","Semaglutide Injection","Tirzepatide Tablets","Tirzepatide Injection"]]]},
 {n:"Have better sex",id:"sex",cards:[["For her","sex-her-bath-orig-1",""],["For him","sex-him-bath-same-1",""]],cols:[["For him",["Rolu Ready™","Rolu Ready Energy™","Rolu Steady™","Rolu Daily Energy™","Sildenafil","Tadalafil","Viagra®","Cialis®"]],["For her",["Rolu Desire™"]]]},
-{n:"Hair regrowth",id:"hair",cards:[["For her","hair-her-braids-1",""],["For him","hair-him-pill-1",""]],cols:[["Treatments",["Rolu Grow™","Finasteride","Oral Minoxidil"]]]}];
+{n:"Hair regrowth",id:"hair",cards:[["For her","hair-her-braids-1",""],["For him","hair-him-pill-1",""]],cols:[["For him",["Rolu Grow™","Finasteride","Oral Minoxidil"]],["For her",["Rolu Grow™","Oral Minoxidil"]]]/* until 11 Dec 2026: one column "Treatments" with all three */}];
 /* how each photo sits in its card: [x %, y %, zoom] for computer (d) and phone (m) */
 var P={wl0:{d:[50,30,1],m:[50,22,1]},sex0:{d:[50,50,1],m:[50,14,1]},sex1:{d:[50,50,1],m:[50,14,1]},hair0:{d:[50,50,1],m:[50,30,1]},hair1:{d:[50,50,1],m:[50,25,1]}};
 function slug(x){return "/products/"+x.toLowerCase().replace(/[™®]/g,"").trim().replace(/\s+/g,"-")}
