@@ -20,7 +20,17 @@
 .ft9 .lr{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:var(--dl);padding-top:18px;font-family:"Supreme";font-size:12px;text-transform:uppercase;letter-spacing:0}
 .ft9 .lr nav{display:flex;gap:22px}.ft9 .lr a{color:inherit;text-decoration:none;font-size:12px}
 .ft9 .fnn{font-family:"Supreme";font-size:12px;line-height:1.5;opacity:.6;margin:14px 0 0;max-width:900px;letter-spacing:0}
+/* Footer film (11 Dec 2026): a small tall film, third column of the top row on computer (240px, the "biggest" he chose). */
+.ft9 .top2{grid-template-columns:1fr 1fr auto}
+.ft9 .fv9{width:240px;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#cfdca6;margin:0 0 34px 30px;align-self:start}
+.ft9 .fv9 video{display:block;width:100%;height:100%;object-fit:cover}
 @media(max-width:760px){.ft9{margin:20px 0;border-radius:28px;padding:48px 20px 28px}
 .ft9 .top2{grid-template-columns:1fr}.ft9 .fl{padding:0 0 30px}.ft9 .say{font-size:28px}
 .ft9 .fr{grid-template-columns:1fr 1fr;padding:30px 0;border-left:0;border-top:var(--dl);gap:34px 20px}
-.ft9 .lr{flex-direction:column;gap:12px}.ft9 .lr nav{flex-wrap:wrap;gap:8px 18px}}
+.ft9 .lr{flex-direction:column;gap:12px}.ft9 .lr nav{flex-wrap:wrap;gap:8px 18px}
+/* Footer film on phone: beside the line and the sign-up, at the top. */
+.ft9 .top2{grid-template-columns:minmax(0,1fr) auto;column-gap:16px}
+.ft9 .fl{grid-column:1;grid-row:1;grid-template-columns:minmax(0,1fr)}
+.ft9 .fv9{grid-column:2;grid-row:1;width:96px;margin:0 0 30px;border-radius:14px}
+.ft9 .fr{grid-column:1/-1;grid-row:2}
+}
