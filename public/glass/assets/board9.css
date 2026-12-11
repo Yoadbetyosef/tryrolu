@@ -23,7 +23,7 @@
 @media(max-width:760px){
 .dr9{padding:64px 20px 72px;border-radius:28px 28px 0 0;margin-top:-28px}
 .dr9 .hd9,.d3 .dl9{text-align:center;max-width:none}
-.d1 .dcs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:34px -20px 0;padding:0 20px;scrollbar-width:none}
+.d1 .dcs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;margin:34px -20px 0;padding:0 20px;scrollbar-width:none}
 .d1 .dc{flex:0 0 78%;scroll-snap-align:start}
 .dr9 .lk9{display:flex;justify-content:center;width:100%;margin-top:28px}
 .d2 .dft9,.d3 .in3{display:block}
