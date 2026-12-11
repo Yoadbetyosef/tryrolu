@@ -1,0 +1,44 @@
+/* The board section on product pages (11 Dec 2026). Same design as the home page section (style id="dr9" in index.html). */
+.dr9{--pad:6vw;--h2:clamp(26px,2.6vw,44px);--ln:rgba(36,36,36,.12)}
+/* The board section (added 10 Dec 2026): three portrait cards, short biography with Read more. Other designs tried: preview rounds r109 and r110. */
+.dr9{display:none;padding:110px var(--pad);background:#fff;position:relative;z-index:2}
+.dr9.d1{display:block}
+.dr9 .stag{display:inline-block;background:var(--g);border-radius:99px;padding:6px 12px;font-size:13px;letter-spacing:-.03em}
+.dr9 .h2{margin:16px 0 0;font-family:"Sohne Breit";font-weight:400;font-size:var(--h2);line-height:1.08;letter-spacing:-.02em}
+.dr9 .dsb9{margin:14px 0 0;font-size:16px;letter-spacing:-.03em;color:rgba(36,36,36,.7)}
+.dr9 .dph9{position:relative;background:linear-gradient(180deg,#E9EDF1,#F6F7F8);border-radius:16px;overflow:hidden;display:grid;place-items:end center}
+.dr9 .dph9 svg{width:62%;fill:rgba(36,36,36,.13);display:block}
+.dr9 .dph9 em{position:absolute;left:12px;top:12px;font-style:normal;font-family:"Mono";font-size:10px;letter-spacing:.095em;text-transform:uppercase;color:rgba(36,36,36,.45)}
+.dr9 .dph9.sm{width:52px;height:52px;border-radius:50%;flex:none}.dr9 .dph9.sm svg{width:70%}
+.dr9 .dnm9{display:block;font-family:"Sohne Breit";font-weight:400;font-size:19px;letter-spacing:-.02em;line-height:1.15}
+.dr9 .drl9{display:block;margin-top:6px;font-family:"Mono";font-size:12px;letter-spacing:.095em;text-transform:uppercase;color:rgba(36,36,36,.55)}
+.dr9 .tg9x{display:flex;gap:5px;flex-wrap:wrap;margin-top:12px}.dr9 .tg9x i{font-style:normal;font-size:12.5px;padding:5px 10px;border-radius:99px;border:1px solid rgba(36,36,36,.12)}.dr9 .tg9x i:first-child{background:var(--g);border-color:var(--g)}
+.dr9 .lk9{display:inline-flex;align-items:center;gap:8px;margin-top:34px;font-family:"Mono";font-size:12px;letter-spacing:-.01em;text-transform:uppercase;color:inherit;text-decoration:none;border:1px solid var(--ink);border-radius:99px;height:44px;padding:0 20px}
+.dr9 .lk9::after{content:"→"}
+/* 1 - three portrait cards */
+.d1 .hd9{max-width:640px}
+.d1 .dcs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.d1 .dc .dph9{aspect-ratio:4/4.6;margin-bottom:20px}
+.d1 .dc p{margin:16px 0 0;font-size:16px;line-height:1.3;letter-spacing:-.03em;max-width:340px}
+@media(max-width:760px){
+.dr9{padding:64px 20px 72px;border-radius:28px 28px 0 0;margin-top:-28px}
+.dr9 .hd9,.d3 .dl9{text-align:center;max-width:none}
+.d1 .dcs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:34px -20px 0;padding:0 20px;scrollbar-width:none}
+.d1 .dc{flex:0 0 78%;scroll-snap-align:start}
+.dr9 .lk9{display:flex;justify-content:center;width:100%;margin-top:28px}
+.d2 .dft9,.d3 .in3{display:block}
+.d2 .dft9{margin-top:30px}
+.d2 .dtx9{padding:26px 0 0;justify-items:center;text-align:center}
+.d2 .dtb9x{max-width:100%;overflow-x:auto}.d2 .dtb9x button{flex:none;font-size:11px;padding-right:12px}
+.d3 .drows9{margin-top:30px}.d3 .rw9{gap:14px}.d3 .rw9 .dsp9{display:none}
+}
+.d1 .dc .dph9 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 10%}
+.d1 .dc .dbio9{max-width:none;font-size:16px;line-height:1.35;color:rgba(36,36,36,.78)}
+.dmore9{display:none;margin-top:12px;font-family:"Mono";font-size:12px;letter-spacing:-.01em;text-transform:uppercase;color:inherit;border-bottom:1px solid currentColor;padding:0 0 2px;background:none;cursor:pointer}
+.dmore9::after{content:"Read more"}.dc.open .dmore9::after{content:"Show less"}
+.dc:not(.open) .dbio9{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dc:has(img) .dmore9{display:inline-block}
+
+/* small print under the treatment cards */
+.fn12{margin:26px var(--pad,6vw) 0;font-size:12px;line-height:1.4;letter-spacing:-.01em;color:rgba(36,36,36,.55);max-width:760px;text-transform:uppercase}
+@media(max-width:760px){.fn12{margin:20px 20px 0}}
