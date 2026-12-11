@@ -1126,7 +1126,46 @@ body[data-hair="free-r"] #hair .sec-in{grid-template-columns:minmax(0,1fr) var(-
 /* the sheet also ends on rounded corners (was a straight edge: border-radius:40px 40px 0 0 and no overflow:clip). The hair section is hidden once it is fully covered, so the page shows behind those corners. */
 .stk9.on.cov>#hair{visibility:hidden}
 </style>
-<link rel="stylesheet" href="/glass/assets/menu9.css"><link rel="stylesheet" href="/glass/assets/type9-home.css"><link rel="stylesheet" href="/glass/assets/footer9.css"><style id="ft9h">/* the legal paragraph now sits inside the footer */p.fn{display:none}</style></head>
+<link rel="stylesheet" href="/glass/assets/menu9.css"><link rel="stylesheet" href="/glass/assets/type9-home.css"><link rel="stylesheet" href="/glass/assets/footer9.css"><style id="ft9h">/* the legal paragraph now sits inside the footer */p.fn{display:none}</style><style id="dr9">
+/* The board section (added 10 Dec 2026): three portrait cards, short biography with Read more. Other designs tried: preview rounds r109 and r110. */
+.dr9{display:none;padding:110px var(--pad);background:#fff;position:relative;z-index:2}
+body[data-dr="1"] .d1,body[data-dr="2"] .d2,body[data-dr="3"] .d3{display:block}
+.dr9 .stag{display:inline-block;background:var(--g);border-radius:99px;padding:6px 12px;font-size:13px;letter-spacing:-.03em}
+.dr9 .h2{margin:16px 0 0;font-family:"Sohne Breit";font-weight:400;font-size:var(--h2);line-height:1.08;letter-spacing:-.02em}
+.dr9 .dsb9{margin:14px 0 0;font-size:16px;letter-spacing:-.03em;color:rgba(36,36,36,.7)}
+.dr9 .dph9{position:relative;background:linear-gradient(180deg,#E9EDF1,#F6F7F8);border-radius:16px;overflow:hidden;display:grid;place-items:end center}
+.dr9 .dph9 svg{width:62%;fill:rgba(36,36,36,.13);display:block}
+.dr9 .dph9 em{position:absolute;left:12px;top:12px;font-style:normal;font-family:"Mono";font-size:10px;letter-spacing:.095em;text-transform:uppercase;color:rgba(36,36,36,.45)}
+.dr9 .dph9.sm{width:52px;height:52px;border-radius:50%;flex:none}.dr9 .dph9.sm svg{width:70%}
+.dr9 .dnm9{display:block;font-family:"Sohne Breit";font-weight:400;font-size:19px;letter-spacing:-.02em;line-height:1.15}
+.dr9 .drl9{display:block;margin-top:6px;font-family:"Mono";font-size:12px;letter-spacing:.095em;text-transform:uppercase;color:rgba(36,36,36,.55)}
+.dr9 .tg9x{display:flex;gap:5px;flex-wrap:wrap;margin-top:12px}.dr9 .tg9x i{font-style:normal;font-size:12.5px;padding:5px 10px;border-radius:99px;border:1px solid rgba(36,36,36,.12)}.dr9 .tg9x i:first-child{background:var(--g);border-color:var(--g)}
+.dr9 .lk9{display:inline-flex;align-items:center;gap:8px;margin-top:34px;font-family:"Mono";font-size:12px;letter-spacing:-.01em;text-transform:uppercase;color:inherit;text-decoration:none;border:1px solid var(--ink);border-radius:99px;height:44px;padding:0 20px}
+.dr9 .lk9::after{content:"→"}
+/* 1 - three portrait cards */
+.d1 .hd9{max-width:640px}
+.d1 .dcs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.d1 .dc .dph9{aspect-ratio:4/4.6;margin-bottom:20px}
+.d1 .dc p{margin:16px 0 0;font-size:16px;line-height:1.3;letter-spacing:-.03em;max-width:340px}
+@media(max-width:760px){
+.dr9{padding:64px 20px 72px;border-radius:28px 28px 0 0;margin-top:-28px}
+.dr9 .hd9,.d3 .dl9{text-align:center;max-width:none}
+.d1 .dcs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:34px -20px 0;padding:0 20px;scrollbar-width:none}
+.d1 .dc{flex:0 0 78%;scroll-snap-align:start}
+.dr9 .lk9{display:flex;justify-content:center;width:100%;margin-top:28px}
+.d2 .dft9,.d3 .in3{display:block}
+.d2 .dft9{margin-top:30px}
+.d2 .dtx9{padding:26px 0 0;justify-items:center;text-align:center}
+.d2 .dtb9x{max-width:100%;overflow-x:auto}.d2 .dtb9x button{flex:none;font-size:11px;padding-right:12px}
+.d3 .drows9{margin-top:30px}.d3 .rw9{gap:14px}.d3 .rw9 .dsp9{display:none}
+}
+.d1 .dc .dph9 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 10%}
+.d1 .dc .dbio9{max-width:none;font-size:16px;line-height:1.35;color:rgba(36,36,36,.78)}
+.dmore9{display:none;margin-top:12px;font-family:"Mono";font-size:12px;letter-spacing:-.01em;text-transform:uppercase;color:inherit;border-bottom:1px solid currentColor;padding:0 0 2px;background:none;cursor:pointer}
+.dmore9::after{content:"Read more"}.dc.open .dmore9::after{content:"Show less"}
+body[data-bio="short"] .dc:not(.open) .dbio9{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+body[data-bio="short"] .dc:has(img) .dmore9{display:inline-block}
+</style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="cr"><path d="M-5 143H450V335H200V700H-5Z"/></clipPath><clipPath id="cn"><rect x="-5" y="143" width="560" height="560"/></clipPath></defs><symbol id="rolu" viewBox="0 0 1835 690"><g clip-path="url(#cr)"><path d="M0 663C0 662 0 513 0 331L0 0L94 0L188 -0L188 71L188 143L281 143C384 144 384 144 412 151C489 171 530 229 537 328C538 337 538 404 538 503L538 664L444 664L350 664L350 503C350 320 350 329 342 308C317 245 218 251 194 318C188 334 189 323 188 501L188 664L94 664C21 664 1 664 0 663Z"/></g><path fill-rule="evenodd" transform="translate(-1496 0)" d="M2227 673C2070 663 1954 542 1958 394C1963 225 2128 102 2303 137C2400 156 2480 224 2513 314C2530 361 2533 416 2520 466C2488 593 2361 683 2227 673ZM2270 509C2347 488 2374 386 2319 326C2280 283 2215 281 2172 320C2121 368 2128 458 2187 496C2211 511 2243 516 2270 509Z"/><path transform="translate(-654 0)" d="M1729 663C1729 662 1729 513 1729 331L1730 0L1821 0L1913 -0L1913 332L1913 664L1821 664C1749 664 1730 664 1729 663Z"/><g transform="translate(1297 0) rotate(180 269 403.5)"><g clip-path="url(#cn)"><path d="M0 663C0 662 0 513 0 331L0 0L94 0L188 -0L188 71L188 143L281 143C384 144 384 144 412 151C489 171 530 229 537 328C538 337 538 404 538 503L538 664L444 664L350 664L350 503C350 320 350 329 342 308C317 245 218 251 194 318C188 334 189 323 188 501L188 664L94 664C21 664 1 664 0 663Z"/></g></g></symbol><symbol id="mk" viewBox="-100 -100 200 200"><path fill-rule="evenodd" d="M-12 -50A56 56 0 1 0 -12 62A56 56 0 1 0 -12 -50ZM-12 -18A24 24 0 1 1 -12 30A24 24 0 1 1 -12 -18Z"/><g transform="translate(52 -34) rotate(28)"><path d="M8.5 8.9L20.8 -26.9A22 22 0 1 0 -20.8 -26.9L-8.5 8.9A9 9 0 0 0 8.5 8.9Z"/></g></symbol></svg>
 <div id="prog"></div><div id="follow"><img alt=""></div>
@@ -1397,4 +1436,4 @@ function lay(){a.style.top=Math.min(0,innerHeight-a.offsetHeight)+"px"}
 function cov(){w.classList.toggle("cov",t.getBoundingClientRect().top<=0)}
 addEventListener("scroll",cov,{passive:true});addEventListener("resize",function(){lay();cov()});if(window.ResizeObserver)new ResizeObserver(lay).observe(a);lay();cov()}go()})();
 </script>
-<script src="/glass/assets/menu9.js"></script></body></html>
+<script src="/glass/assets/menu9.js"></script><script>(function(){var q=new URLSearchParams(location.search);document.body.dataset.dr="1";document.body.dataset.bio=q.get("bio")||"short";function put(){var t=document.querySelector("#tablets"),hw=document.querySelector("#how");var at=hw||null;if(!at&&!t)return setTimeout(put,200);var d=document.createElement("div");d.innerHTML='<section class="dr9 d1"><div class="hd9"><span class="stag">our board</span><h2 class="h2">The board behind Rolu.</h2><p class="dsb9">The founders and specialists behind Rolu.</p></div><div class="dcs"><article class="dc"><div class="dph9"><img loading="lazy" decoding="async" src="/glass/assets/board-brittany-cohen-1.webp" alt="Dr. Brittany Cohen"></div><b class="dnm9">Dr. Brittany Cohen</b><span class="drl9">Physician · Pharmacist</span><span class="tg9x"><i>Telemedicine</i><i>30 years</i></span><p class="dbio9">Dr. Brittany Cohen is a physician and pharmacist with 30 years of experience and a specialty in telemedicine. At Rolu, she helps make sure every patient is understood as an individual, and she focuses on finding new formulations and bringing the most advanced technology into our care.</p><button class="dmore9" type="button" onclick="this.parentNode.classList.toggle(\'open\')"></button></article><article class="dc"><div class="dph9"><img loading="lazy" decoding="async" src="/glass/assets/board-orit-ben-david-2.webp" alt="Orit Ben David"></div><b class="dnm9">Orit Ben David</b><span class="drl9">Clinical operations · Patient experience</span><span class="tg9x"><i>Patient care</i><i>10+ years</i></span><p class="dbio9">Orit Ben David leads clinical operations and patient experience at Rolu, ensuring every patient receives seamless, personalized, and attentive care throughout their treatment journey.<br><br>Before joining Rolu, Orit co-founded BENITAH in 2016, where she served as Co-CEO, Clinic Director, and Head of Professional Operations. With a B.Sc. in Engineering and over a decade of healthcare leadership experience, she specialized in building end-to-end patient care workflows, managing day-to-day clinic operations, and overseeing personalized treatment protocols.<br><br>Her commitment to patient-centered care stems from her own firsthand experience navigating complex medical treatments—a journey that inspired her to build streamlined, supportive clinical environments. At Rolu, she combines her engineering background with deep operational expertise to elevate the patient experience and maintain the highest standards of care.</p><button class="dmore9" type="button" onclick="this.parentNode.classList.toggle(\'open\')"></button></article><article class="dc"><div class="dph9"><img loading="lazy" decoding="async" src="/glass/assets/board-yoram-benita-1.webp" alt="Yoram Benita"></div><b class="dnm9">Yoram Benita</b><span class="drl9">Co-founder · Certified trichologist</span><span class="tg9x"><i>Hair health</i><i>35+ years</i></span><p class="dbio9">With over 35 years of specialized experience in hair restoration and scalp health, Yoram Benita is a globally recognized trichologist and co-founder of the renowned ANEW clinic. Over the course of his career, he has helped thousands of clients address hair thinning and loss through personalized, science-backed protocols. As Co-Founder, Yoram leads our hair-health strategy, bringing decades of hands-on trichological expertise to our product development.</p><button class="dmore9" type="button" onclick="this.parentNode.classList.toggle(\'open\')"></button></article></div></section>';while(d.firstChild){(at?at.parentNode.insertBefore(d.firstChild,at):t.after(d.firstChild))}}put()})()</script></body></html>
