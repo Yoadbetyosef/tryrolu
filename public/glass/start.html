@@ -1,0 +1,100 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Get started · Rolu</title><meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"Sohne Breit";src:url(/glass/assets/soehne-breit-buch.woff2) format("woff2")}
+@font-face{font-family:"Supreme";src:url(/glass/assets/SupremeLLWeb-Regular.woff2) format("woff2")}
+@font-face{font-family:"Mono";src:url(/glass/assets/PPSupplyMono-Light.woff2) format("woff2")}
+/* The questionnaire behind "Get started" (14 Dec 2026), opened as /start?f=<wl|sexm|sexw|hairm|hairw|sex|hair>. Add &l=b for the layout with a photo at the side. Uses the site's own pieces: green tag, Sohne Breit headline, Supreme text, dark Mono button, 12px corners. */
+:root{--ink:#1d1d1b;--g:#DAE9AD;--mut:#8a8a86;--ln:#d6d6d2;--bg:#f6f6f6;--pad:4.1667vw}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}
+body{font-family:"Supreme";font-size:16px;line-height:1.3;letter-spacing:-.01em;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}
+.app{min-height:100%;display:grid;grid-template-columns:1fr}
+body[data-l="b"] .app{grid-template-columns:minmax(0,1fr) 42vw}
+.side{display:none;position:sticky;top:0;height:100vh;padding:20px 20px 20px 0}body[data-l="b"] .side{display:block}
+.side img{width:100%;height:100%;object-fit:cover;border-radius:16px;display:block}
+.col{display:grid;grid-template-rows:auto 1fr;min-height:100vh}
+.top{height:60px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--pad)}
+.top .bk{justify-self:start;font-family:"Mono";font-size:12px;letter-spacing:.06em;text-transform:uppercase;display:flex;gap:8px;align-items:center}
+.top .bk svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.5}.top .bk[hidden]{display:flex;visibility:hidden}
+.top .lg{height:22px;width:auto;fill:currentColor;display:block}
+.top .ct{justify-self:end;font-family:"Mono";font-size:12px;letter-spacing:.06em;color:var(--mut)}
+.bar{height:3px;background:#ededea;margin:0 var(--pad);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink);border-radius:99px;width:0;transition:width .35s}
+main{padding:56px var(--pad) 80px;display:grid;justify-items:center;align-content:start}
+.q{width:100%;max-width:560px;display:grid;gap:0;justify-items:start}
+.tag{display:inline-block;font-size:12px;line-height:14.4px;padding:4px 10px;border-radius:99px;background:var(--g)}
+h1{font-family:"Sohne Breit";font-weight:400;font-size:40px;line-height:44px;letter-spacing:-.03em;margin-top:16px}
+.hp{margin-top:12px;color:#5c5c58;line-height:20.8px;max-width:34em}
+.os{display:grid;gap:10px;width:100%;margin-top:30px}
+.o{display:flex;align-items:center;gap:14px;text-align:left;width:100%;padding:17px 18px;border:1px solid var(--ln);border-radius:12px;background:#fff;line-height:20.8px;transition:background .15s,border-color .15s}
+.o:hover{border-color:var(--ink)}.o.on{background:var(--g);border-color:var(--ink)}
+.o .mk{flex:none;width:20px;height:20px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center}.o.sq .mk{border-radius:5px}
+.o.on .mk{background:var(--ink)}.o .mk svg{width:10px;height:10px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:0}.o.on .mk svg{opacity:1}
+.f{display:grid;gap:12px;width:100%;margin-top:30px}.f.two{grid-template-columns:1fr 1fr}.f.three{grid-template-columns:1.2fr 1fr 1fr}
+.f label{display:grid;gap:6px;font-size:14px;color:#5c5c58}.f label.w{grid-column:1/-1}
+.in{width:100%;height:54px;padding:0 16px;border:1px solid var(--ln);border-radius:12px;background:#fff;font-size:16px;color:var(--ink);outline:0;-webkit-appearance:none;appearance:none}
+textarea.in{height:120px;padding:14px 16px;resize:vertical;line-height:20.8px}.in:focus{border-color:var(--ink)}
+select.in{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%231d1d1b' stroke-width='1.5'%3E%3Cpath d='M2.5 4.5L6 8l3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:12px}
+.bmi{margin-top:14px;font-size:14px;color:#5c5c58}
+.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 40px;border-radius:99px;background:var(--ink);color:#fff;font-family:"Mono";font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-top:30px}
+.btn[disabled]{opacity:.3;cursor:default}
+.sm{margin-top:18px;font-size:12px;line-height:1.5;color:var(--mut);max-width:40em}
+.done .hp{max-width:30em}.sum{width:100%;margin-top:28px;border-top:1px solid var(--ln)}.sum div{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--ln);font-size:14px;line-height:18.2px}.sum div span:first-child{color:#5c5c58}
+@media(max-width:760px){:root{--pad:20px}
+ body[data-l="b"] .app{grid-template-columns:1fr}body[data-l="b"] .side{display:none}
+ main{padding:34px var(--pad) 60px}h1{font-size:32px;line-height:35.2px}.btn{width:100%}.f.three{grid-template-columns:1fr 1fr 1fr}
+ .sum div{grid-template-columns:1fr}
+}
+</style></head><body data-l="a">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="cr"><path d="M-5 143H450V335H200V700H-5Z"/></clipPath><clipPath id="cn"><rect x="-5" y="143" width="560" height="560"/></clipPath></defs><symbol id="rolu" viewBox="0 0 1835 690"><g clip-path="url(#cr)"><path d="M0 663C0 662 0 513 0 331L0 0L94 0L188 -0L188 71L188 143L281 143C384 144 384 144 412 151C489 171 530 229 537 328C538 337 538 404 538 503L538 664L444 664L350 664L350 503C350 320 350 329 342 308C317 245 218 251 194 318C188 334 189 323 188 501L188 664L94 664C21 664 1 664 0 663Z"/></g><path fill-rule="evenodd" transform="translate(-1496 0)" d="M2227 673C2070 663 1954 542 1958 394C1963 225 2128 102 2303 137C2400 156 2480 224 2513 314C2530 361 2533 416 2520 466C2488 593 2361 683 2227 673ZM2270 509C2347 488 2374 386 2319 326C2280 283 2215 281 2172 320C2121 368 2128 458 2187 496C2211 511 2243 516 2270 509Z"/><path transform="translate(-654 0)" d="M1729 663C1729 662 1729 513 1729 331L1730 0L1821 0L1913 -0L1913 332L1913 664L1821 664C1749 664 1730 664 1729 663Z"/><g transform="translate(1297 0) rotate(180 269 403.5)"><g clip-path="url(#cn)"><path d="M0 663C0 662 0 513 0 331L0 0L94 0L188 -0L188 71L188 143L281 143C384 144 384 144 412 151C489 171 530 229 537 328C538 337 538 404 538 503L538 664L444 664L350 664L350 503C350 320 350 329 342 308C317 245 218 251 194 318C188 334 189 323 188 501L188 664L94 664C21 664 1 664 0 663Z"/></g></g></symbol><symbol id="mk" viewBox="-100 -100 200 200"><path fill-rule="evenodd" d="M-12 -50A56 56 0 1 0 -12 62A56 56 0 1 0 -12 -50ZM-12 -18A24 24 0 1 1 -12 30A24 24 0 1 1 -12 -18Z"/><g transform="translate(52 -34) rotate(28)"><path d="M8.5 8.9L20.8 -26.9A22 22 0 1 0 -20.8 -26.9L-8.5 8.9A9 9 0 0 0 8.5 8.9Z"/></g></symbol></svg>
+<div class="app"><div class="col">
+ <div><header class="top"><button class="bk" id="bk" type="button"><svg viewBox="0 0 12 12"><path d="M7.5 2.5L4 6l3.5 3.5"/></svg>Back</button><a href="/" aria-label="Rolu home" style="color:inherit"><svg class="lg" viewBox="0 0 1835 690"><use href="#rolu"/></svg></a><span class="ct" id="ct"></span></header><div class="bar"><i id="pg"></i></div></div>
+ <main id="m"></main>
+</div><div class="side"><img id="si" alt=""></div></div>
+<script src="/glass/assets/start-flows.js?v=1"></script>
+<script>
+(function(){
+var P=new URLSearchParams(location.search),K=P.get("f"),F=FLOWS[K];document.body.dataset.l=P.get("l")||"a";
+if(!F){ /* no questionnaire chosen yet (the general Get started buttons): ask what for, and for sex / hair, for whom */
+ var mm=document.getElementById("m"),PK={sex:["better sex","sexm","sexw"],hair:["hair regrowth","hairm","hairw"]};document.getElementById("bk").hidden=true;
+ var to=function(k){P.set("f",k);location.replace(location.pathname+"?"+P.toString())};
+ var ask=function(tag,q,os){mm.innerHTML='<div class="q"><span class="tag">'+tag+'</span><h1>'+q+'</h1><div class="os">'+os.map(function(o,k){return '<button type="button" class="o" data-k="'+k+'"><span class="mk"></span>'+o[0]+'</button>'}).join("")+'</div></div>';
+  [].forEach.call(mm.querySelectorAll(".o"),function(b){b.onclick=function(){os[+b.dataset.k][1]()}})};
+ var who=function(g){ask(PK[g][0],"Who is the treatment for?",[["For him",function(){to(PK[g][1])}],["For her",function(){to(PK[g][2])}]])};
+ if(PK[K])who(K);else ask("get started","What would you like help with?",[["Weight loss",function(){to("wl")}],["Better sex",function(){who("sex")}],["Hair regrowth",function(){who("hair")}]]);
+ return}
+var si=document.getElementById("si");si.src=F.img;si.style.objectPosition=F.pos;
+var A={},i=-1,m=document.getElementById("m"),CK='<svg viewBox="0 0 12 12"><path d="M2.5 6.3l2.3 2.3 4.7-5"/></svg>';
+function show(q){if(!q.if)return true;for(var k in q.if){var v=q.if[k],a=A[k];if(Array.isArray(v)?v.indexOf(a)<0:a!==v)return false}return true}
+function list(){return F.qs.filter(show)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function head(q){return '<span class="tag">'+esc(F.tag)+'</span><h1>'+esc(q.q)+'</h1>'+(q.h?'<p class="hp">'+esc(q.h)+'</p>':'')}
+function go(d){var L=list();i+=d;if(i<-1)i=-1;render()}
+function render(){var L=list(),n=L.length;document.getElementById("bk").hidden=i<0;
+ document.getElementById("ct").textContent=i<0||i>=n?"":(i+1)+" / "+n;document.getElementById("pg").style.width=(i<0?0:Math.min(100,(i+(i>=n?0:1))/n*100))+"%";
+ scrollTo(0,0);
+ if(i<0){m.innerHTML='<div class="q">'+head(F.intro)+'<button class="btn" id="nx" type="button">Start</button><p class="sm">Prescription treatment is only available after an online consultation with a licensed provider, who decides whether it is appropriate for you.</p></div>';document.getElementById("nx").onclick=function(){go(1)};return}
+ if(i>=n){var rows=L.filter(function(q){return q.type!=="contact"}).map(function(q){var a=A[q.id];if(a&&typeof a==="object"&&!Array.isArray(a))a=q.type==="hw"?a.ft+" ft "+a.inch+" in, "+a.lb+" lb":Object.values(a).join(" ");return '<div><span>'+esc(q.q)+'</span><span>'+esc(Array.isArray(a)?a.join(", "):a||"")+'</span></div>'}).join("");
+  m.innerHTML='<div class="q done"><span class="tag">'+esc(F.tag)+'</span><h1>Thank you'+(A.contact&&A.contact.first?", "+esc(A.contact.first):"")+'.</h1><p class="hp">Rolu is not open to new patients yet, so your answers were not saved or sent anywhere. Please come back soon.</p><a class="btn" href="/">Back to Rolu</a><div class="sum">'+rows+'</div></div>';return}
+ var q=L[i],h='<div class="q">'+head(q),a=A[q.id];
+ if(q.type==="one"||q.type==="many"){h+='<div class="os">'+q.o.map(function(o,k){var t=o.t||o,on=q.type==="one"?a===t:(a||[]).indexOf(t)>=0;return '<button type="button" class="o'+(q.type==="many"?" sq":"")+(on?" on":"")+'" data-k="'+k+'"><span class="mk">'+CK+'</span>'+esc(t)+'</button>'}).join("")+'</div>'}
+ else if(q.type==="state"){h+='<div class="f"><select class="in" id="v"><option value="">Choose your state</option>'+STATES.map(function(s){return '<option'+(a===s?" selected":"")+'>'+s+'</option>'}).join("")+'</select></div>'}
+ else if(q.type==="dob"){a=a||{};h+='<div class="f three"><label>Month<input class="in" id="d1" inputmode="numeric" maxlength="2" placeholder="MM" value="'+esc(a.m||"")+'"></label><label>Day<input class="in" id="d2" inputmode="numeric" maxlength="2" placeholder="DD" value="'+esc(a.d||"")+'"></label><label>Year<input class="in" id="d3" inputmode="numeric" maxlength="4" placeholder="YYYY" value="'+esc(a.y||"")+'"></label></div>'}
+ else if(q.type==="hw"){a=a||{};h+='<div class="f three"><label>Feet<input class="in" id="h1" inputmode="numeric" maxlength="1" placeholder="5" value="'+esc(a.ft||"")+'"></label><label>Inches<input class="in" id="h2" inputmode="numeric" maxlength="2" placeholder="6" value="'+esc(a.inch||"")+'"></label><label>Weight (lb)<input class="in" id="h3" inputmode="numeric" maxlength="3" placeholder="180" value="'+esc(a.lb||"")+'"></label></div><p class="bmi" id="bmi"></p>'}
+ else if(q.type==="text"){h+='<div class="f">'+(q.short?'<input class="in" id="v" inputmode="numeric" placeholder="'+esc(q.ph||"")+'" value="'+esc(a||"")+'">':'<textarea class="in" id="v" placeholder="'+esc(q.ph||"")+'">'+esc(a||"")+'</textarea>')+'</div>'}
+ else if(q.type==="contact"){a=a||{};h+='<div class="f two"><label>First name<input class="in" id="c1" autocomplete="given-name" value="'+esc(a.first||"")+'"></label><label>Last name<input class="in" id="c2" autocomplete="family-name" value="'+esc(a.last||"")+'"></label><label class="w">Email<input class="in" id="c3" type="email" autocomplete="email" value="'+esc(a.email||"")+'"></label><label class="w">Mobile phone<input class="in" id="c4" type="tel" autocomplete="tel" value="'+esc(a.phone||"")+'"></label></div>'}
+ if(q.type!=="one")h+='<button class="btn" id="nx" type="button" disabled>'+(q.type==="contact"?"Finish":"Continue")+'</button>';
+ h+='</div>';m.innerHTML=h;
+ var nx=document.getElementById("nx"),$=function(x){return document.getElementById(x)};
+ function ok(v){if(nx)nx.disabled=!v}
+ if(q.type==="one"){[].forEach.call(m.querySelectorAll(".o"),function(b){b.onclick=function(){var o=q.o[+b.dataset.k];A[q.id]=o.t||o;[].forEach.call(m.querySelectorAll(".o"),function(x){x.classList.toggle("on",x===b)});setTimeout(function(){go(1)},220)}})}
+ if(q.type==="many"){var cur=(A[q.id]||[]).slice();ok(cur.length);[].forEach.call(m.querySelectorAll(".o"),function(b){b.onclick=function(){var o=q.o[+b.dataset.k],t=o.t||o,p=cur.indexOf(t);if(p>=0)cur.splice(p,1);else{if(o.x)cur=[t];else{cur=cur.filter(function(c){return !q.o.some(function(z){return z.x&&z.t===c})});cur.push(t)}}
+   [].forEach.call(m.querySelectorAll(".o"),function(x){var z=q.o[+x.dataset.k];x.classList.toggle("on",cur.indexOf(z.t||z)>=0)});A[q.id]=cur.slice();ok(cur.length)}})}
+ if(q.type==="state"||q.type==="text"){var v=$("v"),f=function(){A[q.id]=v.value.trim();ok(A[q.id])};v.oninput=v.onchange=f;f()}
+ if(q.type==="dob"){var f2=function(){var mm=+$("d1").value,dd=+$("d2").value,yy=+$("d3").value;A[q.id]={m:$("d1").value,d:$("d2").value,y:$("d3").value};var good=mm>=1&&mm<=12&&dd>=1&&dd<=31&&yy>=1900;if(good){var b=new Date(yy,mm-1,dd),t=new Date(),age=t.getFullYear()-yy-((t.getMonth()<mm-1||(t.getMonth()===mm-1&&t.getDate()<dd))?1:0);good=age>=18&&age<120}ok(good)};["d1","d2","d3"].forEach(function(x){$(x).oninput=f2});f2()}
+ if(q.type==="hw"){var f3=function(){var ft=+$("h1").value,inch=+$("h2").value||0,lb=+$("h3").value;A[q.id]={ft:$("h1").value,inch:$("h2").value||"0",lb:$("h3").value};var good=ft>=3&&ft<=8&&inch<12&&lb>=60;$("bmi").textContent=good?"Your BMI is about "+(lb*703/Math.pow(ft*12+inch,2)).toFixed(1)+".":"";ok(good)};["h1","h2","h3"].forEach(function(x){$(x).oninput=f3});f3()}
+ if(q.type==="contact"){var f4=function(){A[q.id]={first:$("c1").value.trim(),last:$("c2").value.trim(),email:$("c3").value.trim(),phone:$("c4").value.trim()};var c=A[q.id];ok(c.first&&c.last&&/^[^@ ]+@[^@ ]+\.[^@ ]+$/.test(c.email)&&c.phone.replace(/\D/g,"").length>=10)};["c1","c2","c3","c4"].forEach(function(x){$(x).oninput=f4});f4()}
+ if(nx)nx.onclick=function(){if(!nx.disabled)go(1)};
+}
+document.getElementById("bk").onclick=function(){go(-1)};render();
+})();
+</script></body></html>
