@@ -7,7 +7,7 @@ var C=[{n:"Weight loss",id:"wl",cards:[["Get started","wl-her-mag-wide-1","w"]],
 /* how each photo sits in its card: [x %, y %, zoom] for computer (d) and phone (m) */
 var P={wl0:{d:[50,30,1],m:[50,22,1]},sex0:{d:[50,50,1],m:[50,14,1]},sex1:{d:[50,50,1],m:[50,14,1]},hair0:{d:[50,50,1],m:[50,30,1]},hair1:{d:[50,50,1],m:[50,25,1]}};
 function slug(x){return "/products/"+x.toLowerCase().replace(/[™®]/g,"").trim().replace(/\s+/g,"-")}
-function body(c){return'<div class="mv-cards">'+c.cards.map(function(k,j){return'<a class="mv-card '+k[2]+'" href="'+H+'#'+c.id+'"><img data-k="'+c.id+j+'" data-s="'+A_+k[1]+'-sm.webp" alt=""><span>'+k[0]+'</span><i>'+ar+'</i></a>'}).join("")+'</div><div class="mv-cols">'+c.cols.map(function(k){return'<div class="mv-col"><p>'+k[0]+'</p><div>'+k[1].map(function(x){return'<a href="'+slug(x)+'">'+x+'</a>'}).join("")+'</div></div>'}).join("")+'</div>'}
+function body(c){return'<div class="mv-cards">'+c.cards.map(function(k,j){return'<a class="mv-card '+k[2]+'" href="'+(k[0]==="Get started"?"/start?f="+c.id:H+"#"+c.id)+'"><img data-k="'+c.id+j+'" data-s="'+A_+k[1]+'-sm.webp" alt=""><span>'+k[0]+'</span><i>'+ar+'</i></a>'}).join("")+'</div><div class="mv-cols">'+c.cols.map(function(k){return'<div class="mv-col"><p>'+k[0]+'</p><div>'+k[1].map(function(x){return'<a href="'+slug(x)+'">'+x+'</a>'}).join("")+'</div></div>'}).join("")+'</div>'}
 var trig;
 if(prod){trig=[].slice.call(top.querySelectorAll("nav a"));trig.forEach(function(a,i){a.dataset.c=i;a.insertAdjacentHTML("beforeend",dn)});var si=top.querySelector(".si");if(si)si.textContent="Log in"}
 else{var hl=top.querySelector(".hl9");if(!hl){hl=document.createElement("div");hl.className="hl9";top.querySelector(".logo").after(hl)}
