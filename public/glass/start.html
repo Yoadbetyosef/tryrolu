@@ -39,6 +39,15 @@ select.in{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 .btn[disabled]{opacity:.3;cursor:default}
 .sm{margin-top:18px;font-size:12px;line-height:1.5;color:var(--mut);max-width:40em}
 .done .hp{max-width:30em}.sum{width:100%;margin-top:28px;border-top:1px solid var(--ln)}.sum div{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--ln);font-size:14px;line-height:18.2px}.sum div span:first-child{color:#5c5c58}
+/* 15 Dec 2026 - opening picture for the sex questionnaires (him, her, and the "who is it for" step): his photo fills the screen with the Rolu name over it
+   for a moment, then fades to the questions - the way hims opens its questionnaire. The photo is only cropped to fill the screen. To remove: delete "splash" in the script. */
+.sp9{position:fixed;inset:0;z-index:100;background:#cfcaf0;overflow:hidden;opacity:1;transition:opacity .6s ease}
+.sp9.go9{opacity:0;pointer-events:none}
+.sp9 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transition:opacity .35s}
+.sp9.sh9 img{opacity:1}
+.sp9 svg{position:absolute;left:50%;top:50%;width:min(46vw,300px);height:auto;transform:translate(-50%,-50%);fill:#fff;opacity:0;transition:opacity .5s .15s}
+.sp9.sh9 svg{opacity:1}
+@media(max-width:760px){.sp9 img{object-position:54% 30%}.sp9 svg{width:46vw}}
 @media(max-width:760px){:root{--pad:20px}
  body[data-l="b"] .app{grid-template-columns:1fr}body[data-l="b"] .side{display:none}
  main{padding:34px var(--pad) 60px}h1{font-size:32px;line-height:35.2px}.btn{width:100%}.f.three{grid-template-columns:1fr 1fr 1fr}
@@ -54,9 +63,12 @@ select.in{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 <script>
 (function(){
 var P=new URLSearchParams(location.search),K=P.get("f"),F=FLOWS[K];document.body.dataset.l=P.get("l")||"a";
+if(/^sex/.test(K||"")&&P.get("s")!=="0"){(function(){var d=document.createElement("div");d.className="sp9";d.innerHTML='<img alt="" src="/glass/assets/sex-start-couple-1.webp"><svg viewBox="0 0 1835 690" aria-label="rolu"><use href="#rolu"/></svg>';document.body.appendChild(d);
+ var g=d.querySelector("img"),done=0,go=function(){if(done)return;done=1;d.classList.add("sh9");setTimeout(function(){d.classList.add("go9");setTimeout(function(){d.remove()},700)},matchMedia("(prefers-reduced-motion:reduce)").matches?900:1900)};
+ if(g.complete&&g.naturalWidth)go();else{g.onload=go;g.onerror=go;setTimeout(go,2500)}})()}
 if(!F){ /* no questionnaire chosen yet (the general Get started buttons): ask what for, and for sex / hair, for whom */
  var mm=document.getElementById("m"),PK={sex:["better sex","sexm","sexw"],hair:["hair regrowth","hairm","hairw"]};document.getElementById("bk").hidden=true;
- var to=function(k){P.set("f",k);location.replace(location.pathname+"?"+P.toString())};
+ var to=function(k){P.set("f",k);if(/^sex/.test(K||""))P.set("s","0");location.replace(location.pathname+"?"+P.toString())};
  var ask=function(tag,q,os){mm.innerHTML='<div class="q"><span class="tag">'+tag+'</span><h1>'+q+'</h1><div class="os">'+os.map(function(o,k){return '<button type="button" class="o" data-k="'+k+'"><span class="mk"></span>'+o[0]+'</button>'}).join("")+'</div></div>';
   [].forEach.call(mm.querySelectorAll(".o"),function(b){b.onclick=function(){os[+b.dataset.k][1]()}})};
  var who=function(g){ask(PK[g][0],"Who is the treatment for?",[["For him",function(){to(PK[g][1])}],["For her",function(){to(PK[g][2])}]])};
