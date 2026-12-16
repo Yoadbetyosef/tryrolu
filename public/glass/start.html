@@ -78,6 +78,24 @@ var P=new URLSearchParams(location.search),K=P.get("f"),F=FLOWS[K];document.body
 /* 15 Dec 2026: the same opening for weight loss and hair as for sex. One entry per area: w = photo on computer, t = photo on phone,
    sd / sp = which part of the photo shows while it fills the screen (computer / phone), pd / pp = which part shows once it sits beside the questions.
    The weight loss and hair photos are stand-ins taken from the site until he sends photos made for this. */
+/* 15 Dec 2026 - "Smooth glide" (his choice from preview r118): the opening photo shrinks and glides to its place beside the questions in one continuous
+   move, on transforms and a closing clip only. Where the photo beside the questions is a different one (weight loss, hair), the two dissolve into each
+   other on the way. Before this the box was moved with top / left / width / height and the crop was swapped in one step, which jumped (commit 6c4ade4). */
+function pc(s){var a=s.split(" ");return [parseFloat(a[0])/100,parseFloat(a[1])/100]}
+function cov(b,nw,nh,p){var s=Math.max(b.w/nw,b.h/nh),w=nw*s,h=nh*s;return {x:b.x+(b.w-w)*p[0],y:b.y+(b.h-h)*p[1],w:w,h:h}}
+function tf(base,q){return "translate("+q.x+"px,"+q.y+"px) scale("+(q.w/base.w)+")"}
+function place(el,q){el.style.cssText="position:absolute;left:0;top:0;width:"+q.w+"px;height:"+q.h+"px;max-width:none;object-fit:fill;opacity:1;transform-origin:0 0;transform:translate("+q.x+"px,"+q.y+"px);transition:none"}
+function TR(d,g){var ph=PH(),si=document.getElementById("si"),r=si.getBoundingClientRect(),V={x:0,y:0,w:innerWidth,h:innerHeight},B={x:r.left,y:r.top,w:r.width,h:r.height},end=function(){d.remove()};
+ if(!d.animate||!g.naturalWidth||!r.width){d.classList.add("go9");setTimeout(end,700);return}   /* old browsers or a photo that failed to load: plain fade */
+ [].forEach.call(d.querySelectorAll("svg,.ld9"),function(x){x.animate([{opacity:1},{opacity:0}],{duration:260,fill:"forwards"})});
+ var p0=pc(ph?OP.sp:OP.sd),p1=pc(ph?OP.pp:OP.pd),a0=cov(V,g.naturalWidth,g.naturalHeight,p0);
+ if(OP.zp&&ph){var zo=pc(OP.zo),ox=a0.x+a0.w*zo[0],oy=a0.y+a0.h*zo[1];a0={x:ox-(ox-a0.x)*OP.zp,y:oy-(oy-a0.y)*OP.zp,w:a0.w*OP.zp,h:a0.h*OP.zp}}
+ place(g,a0);
+ var same=si.getAttribute("src")===g.getAttribute("src"),a1=cov(B,g.naturalWidth,g.naturalHeight,same?p1:p0),opt={duration:950,easing:"cubic-bezier(.65,0,.2,1)",fill:"forwards"};
+ g.animate([{transform:tf(a0,a0)},{transform:tf(a0,a1)}],opt);
+ if(!same&&si.naturalWidth){var b=document.createElement("img");b.alt="";b.src=si.getAttribute("src");var b0=cov(V,si.naturalWidth,si.naturalHeight,p1),b1=cov(B,si.naturalWidth,si.naturalHeight,p1);place(b,b0);b.style.opacity=0;d.insertBefore(b,g.nextSibling);
+  b.animate([{transform:tf(b0,b0),opacity:0},{transform:tf(b0,b1),opacity:1}],opt)}
+ var an=d.animate([{clipPath:"inset(0px 0px 0px 0px round 0px)"},{clipPath:"inset("+B.y+"px "+(V.w-B.x-B.w)+"px "+(V.h-B.y-B.h)+"px "+B.x+"px round 16px)"}],opt);an.onfinish=end;setTimeout(end,1400)}
 var OPEN={sex:{w:"sex-start-couple-1.webp",t:"sex-start-couple-tall-1.webp",sd:"50% 30%",sp:"50% 50%",pd:"46% 30%",pp:"50% 24%"},
  /* weight loss (his photos, 15 Dec 2026): beside the questions the computer shows the tall photo and the phone the wide one, so she is seen whole in both; ly = height of the name on the phone opening */
  /* -2 files: the white patch behind the chair base painted out with the wall and floor beside it (he asked, 15 Dec 2026); the untouched photos are the -1 files */
@@ -88,11 +106,9 @@ var CAT=/^sex/.test(K||"")?"sex":K==="wl"?"wl":/^hair/.test(K||"")?"hair":"",OP=
 if(SX){document.body.dataset.sx="1";document.body.dataset.l="b";
  var sideSet=function(){var x=document.getElementById("si"),ph=PH(),u="/glass/assets/"+(ph?(OP.sideP||OP.t):(OP.sideD||OP.w));if(x.getAttribute("src")!==u)x.src=u;x.style.objectPosition=ph?OP.pp:OP.pd};sideSet();addEventListener("resize",sideSet);
  if(P.get("s")!=="0"){(function(){var d=document.createElement("div");d.className="sp9";d.innerHTML='<img alt="" style="object-position:'+(PH()?OP.sp:OP.sd)+'" src="/glass/assets/'+(PH()?OP.t:OP.w)+'"><svg viewBox="0 0 1835 690" aria-label="rolu"><use href="#rolu"/></svg><i class="ld9"><b></b></i>';document.body.appendChild(d);if(OP.ly&&PH())d.style.setProperty("--ly",OP.ly);if(OP.lyD&&!PH())d.style.setProperty("--ly",OP.lyD);if(OP.zp&&PH()){var gz=d.querySelector("img");gz.style.transformOrigin=OP.zo;gz.style.transform="scale("+OP.zp+")"}
-  var rm=matchMedia("(prefers-reduced-motion:reduce)").matches,hold=rm?900:1900;SPD=hold+450;
+  var rm=matchMedia("(prefers-reduced-motion:reduce)").matches,hold=rm?900:1900;SPD=hold+380;
   var g=d.querySelector("img"),done=0,go=function(){if(done)return;done=1;d.classList.add("sh9");
-   setTimeout(function(){var si=document.getElementById("si"),r0=d.getBoundingClientRect();d.style.top="0px";d.style.left="0px";d.style.width=r0.width+"px";d.style.height=r0.height+"px";d.classList.add("mv9");g.style.objectPosition=si.style.objectPosition;g.style.transition="transform .8s cubic-bezier(.7,0,.2,1),opacity .35s";g.style.transform="none";
-    requestAnimationFrame(function(){requestAnimationFrame(function(){var r=si.getBoundingClientRect();d.style.top=r.top+"px";d.style.left=r.left+"px";d.style.width=r.width+"px";d.style.height=r.height+"px";d.style.borderRadius="16px";setTimeout(function(){d.classList.add("go9");setTimeout(function(){d.remove()},450)},820)})})
-   },hold)};
+   setTimeout(function(){TR(d,g)},hold)};
   if(g.complete&&g.naturalWidth)go();else{g.onload=go;g.onerror=go;setTimeout(go,2500)}})()}
  /* questions appear one by one; the first screen starts with a greeting by the hour (not repeated after choosing for him / for her) */
  (function(){var m=document.getElementById("m"),first=1,greet=P.get("s")!=="0";function ap(){var q=m.querySelector(".q");if(!q||q.dataset.rv)return;q.dataset.rv=1;q.classList.add("rv9");var t=first?SPD:0,gr="";
