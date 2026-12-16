@@ -75,10 +75,16 @@ select.in{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 <script>
 (function(){
 var P=new URLSearchParams(location.search),K=P.get("f"),F=FLOWS[K];document.body.dataset.l=P.get("l")||"a";
-var SX=/^sex/.test(K||""),SPD=0,PH=function(){return matchMedia("(max-width:760px)").matches};
+/* 15 Dec 2026: the same opening for weight loss and hair as for sex. One entry per area: w = photo on computer, t = photo on phone,
+   sd / sp = which part of the photo shows while it fills the screen (computer / phone), pd / pp = which part shows once it sits beside the questions.
+   The weight loss and hair photos are stand-ins taken from the site until he sends photos made for this. */
+var OPEN={sex:{w:"sex-start-couple-1.webp",t:"sex-start-couple-tall-1.webp",sd:"50% 30%",sp:"50% 50%",pd:"46% 30%",pp:"50% 24%"},
+ wl:{w:"wl-duo-street-1.webp",t:"wl-duo-street-1.webp",sd:"50% 26%",sp:"50% 40%",pd:"50% 30%",pp:"50% 24%"},
+ hair:{w:"hair-duo-chair-1.webp",t:"hair-duo-chair-1.webp",sd:"50% 24%",sp:"50% 40%",pd:"50% 30%",pp:"50% 18%"}};
+var CAT=/^sex/.test(K||"")?"sex":K==="wl"?"wl":/^hair/.test(K||"")?"hair":"",OP=OPEN[CAT],SX=!!OP,SPD=0,PH=function(){return matchMedia("(max-width:760px)").matches};
 if(SX){document.body.dataset.sx="1";document.body.dataset.l="b";
- var sideSet=function(){var x=document.getElementById("si"),ph=PH(),u="/glass/assets/sex-start-couple-"+(ph?"tall-":"")+"1.webp";if(x.getAttribute("src")!==u)x.src=u;x.style.objectPosition=ph?"50% 24%":"46% 30%"};sideSet();addEventListener("resize",sideSet);
- if(P.get("s")!=="0"){(function(){var d=document.createElement("div");d.className="sp9";d.innerHTML='<img alt="" src="/glass/assets/sex-start-couple-'+(PH()?"tall-":"")+'1.webp"><svg viewBox="0 0 1835 690" aria-label="rolu"><use href="#rolu"/></svg><i class="ld9"><b></b></i>';document.body.appendChild(d);
+ var sideSet=function(){var x=document.getElementById("si"),ph=PH(),u="/glass/assets/"+(ph?OP.t:OP.w);if(x.getAttribute("src")!==u)x.src=u;x.style.objectPosition=ph?OP.pp:OP.pd};sideSet();addEventListener("resize",sideSet);
+ if(P.get("s")!=="0"){(function(){var d=document.createElement("div");d.className="sp9";d.innerHTML='<img alt="" style="object-position:'+(PH()?OP.sp:OP.sd)+'" src="/glass/assets/'+(PH()?OP.t:OP.w)+'"><svg viewBox="0 0 1835 690" aria-label="rolu"><use href="#rolu"/></svg><i class="ld9"><b></b></i>';document.body.appendChild(d);
   var rm=matchMedia("(prefers-reduced-motion:reduce)").matches,hold=rm?900:1900;SPD=hold+450;
   var g=d.querySelector("img"),done=0,go=function(){if(done)return;done=1;d.classList.add("sh9");
    setTimeout(function(){var si=document.getElementById("si"),r0=d.getBoundingClientRect();d.style.top="0px";d.style.left="0px";d.style.width=r0.width+"px";d.style.height=r0.height+"px";d.classList.add("mv9");g.style.objectPosition=si.style.objectPosition;
@@ -98,7 +104,7 @@ if(SX){document.body.dataset.sx="1";document.body.dataset.l="b";
   new MutationObserver(ap).observe(m,{childList:true});ap()})()}
 if(!F){ /* no questionnaire chosen yet (the general Get started buttons): ask what for, and for sex / hair, for whom */
  var mm=document.getElementById("m"),PK={sex:["better sex","sexm","sexw"],hair:["hair regrowth","hairm","hairw"]};document.getElementById("bk").hidden=true;
- var to=function(k){P.set("f",k);if(/^sex/.test(K||""))P.set("s","0");location.replace(location.pathname+"?"+P.toString())};
+ var to=function(k){P.set("f",k);if(SX)P.set("s","0");location.replace(location.pathname+"?"+P.toString())};
  var ask=function(tag,q,os){mm.innerHTML='<div class="q"><span class="tag">'+tag+'</span><h1>'+q+'</h1><div class="os">'+os.map(function(o,k){return '<button type="button" class="o" data-k="'+k+'"><span class="mk"></span>'+o[0]+'</button>'}).join("")+'</div></div>';
   [].forEach.call(mm.querySelectorAll(".o"),function(b){b.onclick=function(){os[+b.dataset.k][1]()}})};
  var who=function(g){ask(PK[g][0],"Who is the treatment for?",[["For him",function(){to(PK[g][1])}],["For her",function(){to(PK[g][2])}]])};
