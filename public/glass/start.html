@@ -80,7 +80,8 @@ var P=new URLSearchParams(location.search),K=P.get("f"),F=FLOWS[K];document.body
    The weight loss and hair photos are stand-ins taken from the site until he sends photos made for this. */
 var OPEN={sex:{w:"sex-start-couple-1.webp",t:"sex-start-couple-tall-1.webp",sd:"50% 30%",sp:"50% 50%",pd:"46% 30%",pp:"50% 24%"},
  /* weight loss (his photos, 15 Dec 2026): beside the questions the computer shows the tall photo and the phone the wide one, so she is seen whole in both; ly = height of the name on the phone opening */
- wl:{w:"wl-start-chair-1.webp",t:"wl-start-chair-tall-1.webp",sideD:"wl-start-chair-tall-1.webp",sideP:"wl-start-chair-1.webp",sd:"50% 30%",sp:"50% 60%",pd:"50% 78%",pp:"40% 22%",ly:"61%",zp:1.45,zo:"33% 74%"} /* zp / zo: on the phone opening the photo is zoomed in on her (he asked; the chair is cut a little) */
+ /* -2 files: the white patch behind the chair base painted out with the wall and floor beside it (he asked, 15 Dec 2026); the untouched photos are the -1 files */
+ wl:{w:"wl-start-chair-2.webp",t:"wl-start-chair-tall-2.webp",sideD:"wl-start-chair-tall-2.webp",sideP:"wl-start-chair-2.webp",sd:"50% 30%",sp:"50% 60%",pd:"50% 78%",pp:"40% 22%",ly:"61%",zp:1.45,zo:"33% 74%"} /* zp / zo: on the phone opening the photo is zoomed in on her (he asked; the chair is cut a little) */
  ,/* hair (his photos, 15 Dec 2026): same arrangement as weight loss; the name sits low so it does not cover the two faces (lyD = its height on computer). Stand-in before: hair-duo-chair-1.webp */
  hair:{w:"hair-start-duo-1.webp",t:"hair-start-duo-tall-1.webp",sideD:"hair-start-duo-tall-1.webp",sideP:"hair-start-duo-1.webp",sd:"50% 20%",sp:"50% 40%",pd:"50% 40%",pp:"50% 22%",ly:"80%",lyD:"80%"}};
 var CAT=/^sex/.test(K||"")?"sex":K==="wl"?"wl":/^hair/.test(K||"")?"hair":"",OP=OPEN[CAT],SX=!!OP,SPD=0,PH=function(){return matchMedia("(max-width:760px)").matches};
