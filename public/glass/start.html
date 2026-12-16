@@ -45,15 +45,15 @@ select.in{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 .sp9.go9{opacity:0;pointer-events:none}
 .sp9 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transition:opacity .35s}
 .sp9.sh9 img{opacity:1}
-.sp9 svg{position:absolute;left:50%;top:50%;width:min(46vw,300px);height:auto;transform:translate(-50%,-50%);fill:#fff;opacity:0;transition:opacity .5s .15s}
+.sp9 svg{position:absolute;left:50%;top:var(--ly,50%);width:min(46vw,300px);height:auto;transform:translate(-50%,-50%);fill:#fff;opacity:0;transition:opacity .5s .15s}
 .sp9.sh9 svg{opacity:1}
 @media(max-width:760px){.sp9 img{object-position:50% 50%}.sp9 svg{width:46vw}}
 /* 15 Dec 2026 (second step, his choices from preview r117): a loading line in the Rolu green under the name; the photo does not disappear but glides
    beside the questions (computer: right side, phone: top) and stays through the whole questionnaire; and the questions appear one by one, starting with a
    greeting by the hour. Phones use his tall version of the photo. Before this the photo simply faded out (commit f24d250). */
-.ld9{position:absolute;left:50%;top:calc(50% + min(46vw,300px)*.27);width:min(30vw,170px);height:3px;border-radius:99px;background:rgba(255,255,255,.4);transform:translateX(-50%);overflow:hidden;opacity:0;transition:opacity .4s .2s}
+.ld9{position:absolute;left:50%;top:calc(var(--ly,50%) + min(46vw,300px)*.27);width:min(30vw,170px);height:3px;border-radius:99px;background:rgba(255,255,255,.4);transform:translateX(-50%);overflow:hidden;opacity:0;transition:opacity .4s .2s}
 .sp9.sh9 .ld9{opacity:1}.ld9 b{display:block;height:100%;width:0;background:#DAE9AD;border-radius:99px}.sp9.sh9 .ld9 b{animation:ld9 1.6s .25s cubic-bezier(.5,0,.2,1) forwards}@keyframes ld9{to{width:100%}}
-.sp9.mv9{inset:auto;transition:top .8s cubic-bezier(.7,0,.2,1),left .8s cubic-bezier(.7,0,.2,1),width .8s cubic-bezier(.7,0,.2,1),height .8s cubic-bezier(.7,0,.2,1),border-radius .8s}
+.sp9.mv9{inset:auto;transition:top .8s cubic-bezier(.7,0,.2,1),left .8s cubic-bezier(.7,0,.2,1),width .8s cubic-bezier(.7,0,.2,1),height .8s cubic-bezier(.7,0,.2,1),border-radius .8s,opacity .4s}
 .sp9.mv9 svg,.sp9.mv9 .ld9{opacity:0;transition:opacity .3s}
 @media(max-width:760px){body[data-sx][data-l="b"] .app{grid-template-columns:1fr}body[data-sx][data-l="b"] .side{display:block;position:static;height:28vh;padding:12px 20px 0;order:-1}body[data-sx] .col{min-height:0}body[data-sx] main{padding-top:26px}}
 .gr9{color:var(--mut)}.rv9 h1 .gr9.rvi{display:block}
@@ -79,16 +79,17 @@ var P=new URLSearchParams(location.search),K=P.get("f"),F=FLOWS[K];document.body
    sd / sp = which part of the photo shows while it fills the screen (computer / phone), pd / pp = which part shows once it sits beside the questions.
    The weight loss and hair photos are stand-ins taken from the site until he sends photos made for this. */
 var OPEN={sex:{w:"sex-start-couple-1.webp",t:"sex-start-couple-tall-1.webp",sd:"50% 30%",sp:"50% 50%",pd:"46% 30%",pp:"50% 24%"},
- wl:{w:"wl-duo-street-1.webp",t:"wl-duo-street-1.webp",sd:"50% 26%",sp:"50% 40%",pd:"50% 30%",pp:"50% 24%"},
- hair:{w:"hair-duo-chair-1.webp",t:"hair-duo-chair-1.webp",sd:"50% 24%",sp:"50% 40%",pd:"50% 30%",pp:"50% 18%"}};
+ /* weight loss (his photos, 15 Dec 2026): beside the questions the computer shows the tall photo and the phone the wide one, so she is seen whole in both; ly = height of the name on the phone opening */
+ wl:{w:"wl-start-chair-1.webp",t:"wl-start-chair-tall-1.webp",sideD:"wl-start-chair-tall-1.webp",sideP:"wl-start-chair-1.webp",sd:"50% 30%",sp:"50% 60%",pd:"50% 78%",pp:"40% 22%",ly:"61%",zp:1.45,zo:"33% 74%"} /* zp / zo: on the phone opening the photo is zoomed in on her (he asked; the chair is cut a little) */
+ /* hair: waiting for his photos. With stand-ins it was: hair:{w:"hair-duo-chair-1.webp",t:"hair-duo-chair-1.webp",sd:"50% 24%",sp:"50% 40%",pd:"50% 30%",pp:"50% 18%"} */};
 var CAT=/^sex/.test(K||"")?"sex":K==="wl"?"wl":/^hair/.test(K||"")?"hair":"",OP=OPEN[CAT],SX=!!OP,SPD=0,PH=function(){return matchMedia("(max-width:760px)").matches};
 if(SX){document.body.dataset.sx="1";document.body.dataset.l="b";
- var sideSet=function(){var x=document.getElementById("si"),ph=PH(),u="/glass/assets/"+(ph?OP.t:OP.w);if(x.getAttribute("src")!==u)x.src=u;x.style.objectPosition=ph?OP.pp:OP.pd};sideSet();addEventListener("resize",sideSet);
- if(P.get("s")!=="0"){(function(){var d=document.createElement("div");d.className="sp9";d.innerHTML='<img alt="" style="object-position:'+(PH()?OP.sp:OP.sd)+'" src="/glass/assets/'+(PH()?OP.t:OP.w)+'"><svg viewBox="0 0 1835 690" aria-label="rolu"><use href="#rolu"/></svg><i class="ld9"><b></b></i>';document.body.appendChild(d);
+ var sideSet=function(){var x=document.getElementById("si"),ph=PH(),u="/glass/assets/"+(ph?(OP.sideP||OP.t):(OP.sideD||OP.w));if(x.getAttribute("src")!==u)x.src=u;x.style.objectPosition=ph?OP.pp:OP.pd};sideSet();addEventListener("resize",sideSet);
+ if(P.get("s")!=="0"){(function(){var d=document.createElement("div");d.className="sp9";d.innerHTML='<img alt="" style="object-position:'+(PH()?OP.sp:OP.sd)+'" src="/glass/assets/'+(PH()?OP.t:OP.w)+'"><svg viewBox="0 0 1835 690" aria-label="rolu"><use href="#rolu"/></svg><i class="ld9"><b></b></i>';document.body.appendChild(d);if(OP.ly&&PH())d.style.setProperty("--ly",OP.ly);if(OP.zp&&PH()){var gz=d.querySelector("img");gz.style.transformOrigin=OP.zo;gz.style.transform="scale("+OP.zp+")"}
   var rm=matchMedia("(prefers-reduced-motion:reduce)").matches,hold=rm?900:1900;SPD=hold+450;
   var g=d.querySelector("img"),done=0,go=function(){if(done)return;done=1;d.classList.add("sh9");
-   setTimeout(function(){var si=document.getElementById("si"),r0=d.getBoundingClientRect();d.style.top="0px";d.style.left="0px";d.style.width=r0.width+"px";d.style.height=r0.height+"px";d.classList.add("mv9");g.style.objectPosition=si.style.objectPosition;
-    requestAnimationFrame(function(){requestAnimationFrame(function(){var r=si.getBoundingClientRect();d.style.top=r.top+"px";d.style.left=r.left+"px";d.style.width=r.width+"px";d.style.height=r.height+"px";d.style.borderRadius="16px";setTimeout(function(){d.remove()},900)})})
+   setTimeout(function(){var si=document.getElementById("si"),r0=d.getBoundingClientRect();d.style.top="0px";d.style.left="0px";d.style.width=r0.width+"px";d.style.height=r0.height+"px";d.classList.add("mv9");g.style.objectPosition=si.style.objectPosition;g.style.transition="transform .8s cubic-bezier(.7,0,.2,1),opacity .35s";g.style.transform="none";
+    requestAnimationFrame(function(){requestAnimationFrame(function(){var r=si.getBoundingClientRect();d.style.top=r.top+"px";d.style.left=r.left+"px";d.style.width=r.width+"px";d.style.height=r.height+"px";d.style.borderRadius="16px";setTimeout(function(){d.classList.add("go9");setTimeout(function(){d.remove()},450)},820)})})
    },hold)};
   if(g.complete&&g.naturalWidth)go();else{g.onload=go;g.onerror=go;setTimeout(go,2500)}})()}
  /* questions appear one by one; the first screen starts with a greeting by the hour (not repeated after choosing for him / for her) */
