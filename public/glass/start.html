@@ -57,6 +57,10 @@ select.in{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 .sp9.mv9 svg,.sp9.mv9 .ld9{opacity:0;transition:opacity .3s}
 @media(max-width:760px){body[data-sx][data-l="b"] .app{grid-template-columns:1fr}body[data-sx][data-l="b"] .side{display:block;position:static;height:28vh;padding:12px 20px 0;order:-1}body[data-sx] .col{min-height:0}body[data-sx] main{padding-top:26px}}
 .gr9{color:var(--mut)}.rv9 h1 .gr9.rvi{display:block}
+/* 16 Dec 2026 - the first screen after a general Get started ("what would you like help with"): a greeting by the hour and three rows, each with a small
+   photo of its area (his choice from preview r119, "Choice with small photos"). Before: three plain rows, no greeting, no photos. */
+.o.rw9{padding:10px 18px 10px 10px}.o .tb9{flex:none;width:58px;height:58px;border-radius:12px;overflow:hidden;background:#eee}.o .tb9 img{width:100%;height:100%;object-fit:cover;display:block}
+.o.rw9 .ar9{margin-left:auto;width:7px;height:7px;border-right:1.5px solid currentColor;border-top:1.5px solid currentColor;transform:rotate(45deg)}
 .rv9 .rvi{opacity:0;transform:translateY(7px);animation:rv9 .5s cubic-bezier(.2,.7,.2,1) forwards}.rv9 h1 .rvi{display:inline-block;transform:translateY(4px)}
 @keyframes rv9{to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.rv9 .rvi{animation-duration:.01s}}
@@ -127,6 +131,11 @@ if(!F){ /* no questionnaire chosen yet (the general Get started buttons): ask wh
  var ask=function(tag,q,os){mm.innerHTML='<div class="q"><span class="tag">'+tag+'</span><h1>'+q+'</h1><div class="os">'+os.map(function(o,k){return '<button type="button" class="o" data-k="'+k+'"><span class="mk"></span>'+o[0]+'</button>'}).join("")+'</div></div>';
   [].forEach.call(mm.querySelectorAll(".o"),function(b){b.onclick=function(){os[+b.dataset.k][1]()}})};
  var who=function(g){ask(PK[g][0],"Who is the treatment for?",[["For him",function(){to(PK[g][1])}],["For her",function(){to(PK[g][2])}]])};
+ if(!PK[K]){var IT=[["Weight loss","wl",function(){to("wl")}],["Better sex","sex",function(){who("sex")}],["Hair regrowth","hair",function(){who("hair")}]],hr=new Date().getHours(),gr=hr<12?"Good morning.":hr<18?"Good afternoon.":"Good evening.";
+  mm.innerHTML='<div class="q rv9"><span class="tag rvi">get started</span><h1><span class="gr9 rvi" style="animation-delay:120ms">'+gr+'</span><span class="rvi" style="animation-delay:480ms;display:block">What would you like help with?</span></h1><div class="os">'+
+   IT.map(function(o,k){return '<button type="button" class="o rw9 rvi" style="animation-delay:'+(820+k*90)+'ms" data-k="'+k+'"><span class="tb9"><img alt="" src="/glass/assets/start-thumb-'+o[1]+'-1.webp"></span>'+o[0]+'<span class="ar9"></span></button>'}).join("")+'</div></div>';
+  [].forEach.call(mm.querySelectorAll("[data-k]"),function(b){b.onclick=function(){IT[+b.dataset.k][2]()}});return}
+ /* the plain version, kept for going back: */
  if(PK[K])who(K);else ask("get started","What would you like help with?",[["Weight loss",function(){to("wl")}],["Better sex",function(){who("sex")}],["Hair regrowth",function(){who("hair")}]]);
  return}
 var si=document.getElementById("si");if(!SX){si.src=F.img;si.style.objectPosition=F.pos}
