@@ -47,7 +47,19 @@ select.in{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 .sp9.sh9 img{opacity:1}
 .sp9 svg{position:absolute;left:50%;top:50%;width:min(46vw,300px);height:auto;transform:translate(-50%,-50%);fill:#fff;opacity:0;transition:opacity .5s .15s}
 .sp9.sh9 svg{opacity:1}
-@media(max-width:760px){.sp9 img{object-position:54% 30%}.sp9 svg{width:46vw}}
+@media(max-width:760px){.sp9 img{object-position:50% 50%}.sp9 svg{width:46vw}}
+/* 15 Dec 2026 (second step, his choices from preview r117): a loading line in the Rolu green under the name; the photo does not disappear but glides
+   beside the questions (computer: right side, phone: top) and stays through the whole questionnaire; and the questions appear one by one, starting with a
+   greeting by the hour. Phones use his tall version of the photo. Before this the photo simply faded out (commit f24d250). */
+.ld9{position:absolute;left:50%;top:calc(50% + min(46vw,300px)*.27);width:min(30vw,170px);height:3px;border-radius:99px;background:rgba(255,255,255,.4);transform:translateX(-50%);overflow:hidden;opacity:0;transition:opacity .4s .2s}
+.sp9.sh9 .ld9{opacity:1}.ld9 b{display:block;height:100%;width:0;background:#DAE9AD;border-radius:99px}.sp9.sh9 .ld9 b{animation:ld9 1.6s .25s cubic-bezier(.5,0,.2,1) forwards}@keyframes ld9{to{width:100%}}
+.sp9.mv9{inset:auto;transition:top .8s cubic-bezier(.7,0,.2,1),left .8s cubic-bezier(.7,0,.2,1),width .8s cubic-bezier(.7,0,.2,1),height .8s cubic-bezier(.7,0,.2,1),border-radius .8s}
+.sp9.mv9 svg,.sp9.mv9 .ld9{opacity:0;transition:opacity .3s}
+@media(max-width:760px){body[data-sx][data-l="b"] .app{grid-template-columns:1fr}body[data-sx][data-l="b"] .side{display:block;position:static;height:28vh;padding:12px 20px 0;order:-1}body[data-sx] .col{min-height:0}body[data-sx] main{padding-top:26px}}
+.gr9{color:var(--mut)}.rv9 h1 .gr9.rvi{display:block}
+.rv9 .rvi{opacity:0;transform:translateY(7px);animation:rv9 .5s cubic-bezier(.2,.7,.2,1) forwards}.rv9 h1 .rvi{display:inline-block;transform:translateY(4px)}
+@keyframes rv9{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.rv9 .rvi{animation-duration:.01s}}
 @media(max-width:760px){:root{--pad:20px}
  body[data-l="b"] .app{grid-template-columns:1fr}body[data-l="b"] .side{display:none}
  main{padding:34px var(--pad) 60px}h1{font-size:32px;line-height:35.2px}.btn{width:100%}.f.three{grid-template-columns:1fr 1fr 1fr}
@@ -63,9 +75,27 @@ select.in{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 <script>
 (function(){
 var P=new URLSearchParams(location.search),K=P.get("f"),F=FLOWS[K];document.body.dataset.l=P.get("l")||"a";
-if(/^sex/.test(K||"")&&P.get("s")!=="0"){(function(){var d=document.createElement("div");d.className="sp9";d.innerHTML='<img alt="" src="/glass/assets/sex-start-couple-1.webp"><svg viewBox="0 0 1835 690" aria-label="rolu"><use href="#rolu"/></svg>';document.body.appendChild(d);
- var g=d.querySelector("img"),done=0,go=function(){if(done)return;done=1;d.classList.add("sh9");setTimeout(function(){d.classList.add("go9");setTimeout(function(){d.remove()},700)},matchMedia("(prefers-reduced-motion:reduce)").matches?900:1900)};
- if(g.complete&&g.naturalWidth)go();else{g.onload=go;g.onerror=go;setTimeout(go,2500)}})()}
+var SX=/^sex/.test(K||""),SPD=0,PH=function(){return matchMedia("(max-width:760px)").matches};
+if(SX){document.body.dataset.sx="1";document.body.dataset.l="b";
+ var sideSet=function(){var x=document.getElementById("si"),ph=PH(),u="/glass/assets/sex-start-couple-"+(ph?"tall-":"")+"1.webp";if(x.getAttribute("src")!==u)x.src=u;x.style.objectPosition=ph?"50% 24%":"46% 30%"};sideSet();addEventListener("resize",sideSet);
+ if(P.get("s")!=="0"){(function(){var d=document.createElement("div");d.className="sp9";d.innerHTML='<img alt="" src="/glass/assets/sex-start-couple-'+(PH()?"tall-":"")+'1.webp"><svg viewBox="0 0 1835 690" aria-label="rolu"><use href="#rolu"/></svg><i class="ld9"><b></b></i>';document.body.appendChild(d);
+  var rm=matchMedia("(prefers-reduced-motion:reduce)").matches,hold=rm?900:1900;SPD=hold+450;
+  var g=d.querySelector("img"),done=0,go=function(){if(done)return;done=1;d.classList.add("sh9");
+   setTimeout(function(){var si=document.getElementById("si"),r0=d.getBoundingClientRect();d.style.top="0px";d.style.left="0px";d.style.width=r0.width+"px";d.style.height=r0.height+"px";d.classList.add("mv9");g.style.objectPosition=si.style.objectPosition;
+    requestAnimationFrame(function(){requestAnimationFrame(function(){var r=si.getBoundingClientRect();d.style.top=r.top+"px";d.style.left=r.left+"px";d.style.width=r.width+"px";d.style.height=r.height+"px";d.style.borderRadius="16px";setTimeout(function(){d.remove()},900)})})
+   },hold)};
+  if(g.complete&&g.naturalWidth)go();else{g.onload=go;g.onerror=go;setTimeout(go,2500)}})()}
+ /* questions appear one by one; the first screen starts with a greeting by the hour (not repeated after choosing for him / for her) */
+ (function(){var m=document.getElementById("m"),first=1,greet=P.get("s")!=="0";function ap(){var q=m.querySelector(".q");if(!q||q.dataset.rv)return;q.dataset.rv=1;q.classList.add("rv9");var t=first?SPD:0,gr="";
+   if(first&&greet){var hr=new Date().getHours();gr=hr<12?"Good morning.":hr<18?"Good afternoon.":"Good evening."}first=0;
+   var h1=q.querySelector("h1");function put(el,step){el.classList.add("rvi");el.style.animationDelay=t+"ms";t+=step}
+   [].forEach.call(q.children,function(c){
+    if(c===h1){var ws=h1.textContent.split(" ");h1.textContent="";
+     if(gr){var s=document.createElement("span");s.className="gr9";s.textContent=gr;h1.appendChild(s);put(s,420)}
+     ws.forEach(function(w,k){var s=document.createElement("span");s.textContent=w;h1.appendChild(s);if(k<ws.length-1)h1.appendChild(document.createTextNode(" "));put(s,55)});t+=120}
+    else if(c.classList.contains("os")||c.classList.contains("f")||c.classList.contains("sum")){[].forEach.call(c.children,function(x){put(x,70)})}
+    else put(c,110)})}
+  new MutationObserver(ap).observe(m,{childList:true});ap()})()}
 if(!F){ /* no questionnaire chosen yet (the general Get started buttons): ask what for, and for sex / hair, for whom */
  var mm=document.getElementById("m"),PK={sex:["better sex","sexm","sexw"],hair:["hair regrowth","hairm","hairw"]};document.getElementById("bk").hidden=true;
  var to=function(k){P.set("f",k);if(/^sex/.test(K||""))P.set("s","0");location.replace(location.pathname+"?"+P.toString())};
@@ -74,7 +104,7 @@ if(!F){ /* no questionnaire chosen yet (the general Get started buttons): ask wh
  var who=function(g){ask(PK[g][0],"Who is the treatment for?",[["For him",function(){to(PK[g][1])}],["For her",function(){to(PK[g][2])}]])};
  if(PK[K])who(K);else ask("get started","What would you like help with?",[["Weight loss",function(){to("wl")}],["Better sex",function(){who("sex")}],["Hair regrowth",function(){who("hair")}]]);
  return}
-var si=document.getElementById("si");si.src=F.img;si.style.objectPosition=F.pos;
+var si=document.getElementById("si");if(!SX){si.src=F.img;si.style.objectPosition=F.pos}
 var A={},i=-1,m=document.getElementById("m"),CK='<svg viewBox="0 0 12 12"><path d="M2.5 6.3l2.3 2.3 4.7-5"/></svg>';
 function show(q){if(!q.if)return true;for(var k in q.if){var v=q.if[k],a=A[k];if(Array.isArray(v)?v.indexOf(a)<0:a!==v)return false}return true}
 function list(){return F.qs.filter(show)}
