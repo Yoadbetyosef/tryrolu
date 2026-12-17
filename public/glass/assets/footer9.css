@@ -34,3 +34,6 @@
 .ft9 .fv9{grid-column:2;grid-row:1;width:96px;margin:0 0 30px;border-radius:14px}
 .ft9 .fr{grid-column:1/-1;grid-row:2}
 }
+
+/* NO_WL - weight loss hidden for now (17 Dec 2026): its links in the footer (Treatments and Popular) */
+.ft9 a[href$="#wl"],.ft9 a[href*="semaglutide"],.ft9 a[href*="tirzepatide"]{display:none!important}

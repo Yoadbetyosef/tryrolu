@@ -4,6 +4,8 @@ ar='<svg viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.5"><path d="M
 var C=[{n:"Weight loss",id:"wl",cards:[["Get started","wl-her-mag-wide-1","w"]],cols:[["Treatments",["Semaglutide Tablets","Semaglutide Injection","Tirzepatide Tablets","Tirzepatide Injection"]]]},
 {n:"Have better sex",id:"sex",cards:[["For her","sex-her-bath-orig-1",""],["For him","sex-him-bath-same-1",""]],cols:[["For him",["Rolu Ready™","Rolu Ready Energy™","Rolu Steady™","Rolu Daily Energy™","Sildenafil","Tadalafil","Viagra®","Cialis®"]],["For her",["Rolu Desire™"]]]},
 {n:"Hair regrowth",id:"hair",cards:[["For her","hair-her-braids-1",""],["For him","hair-him-pill-1",""]],cols:[["For him",["Rolu Grow™","Finasteride","Oral Minoxidil"]],["For her",["Rolu Grow™","Oral Minoxidil"]]]/* until 11 Dec 2026: one column "Treatments" with all three */}];
+/* NO_WL - 17 Dec 2026: weight loss (GLP-1) is hidden from the site for now, at his request. To bring it back, undo the pieces marked NO_WL: set NO_WL to false here (menu), remove the NO_WL block in footer9.css and menu9.css, the data-nowl line in the home page, NO_WL in start.html, the redirects in next.config.ts, and put the four weight loss cards back on the Rolu Desire page. */
+var NO_WL=true;if(NO_WL)C=C.filter(function(c){return c.id!=="wl"});
 /* how each photo sits in its card: [x %, y %, zoom] for computer (d) and phone (m) */
 var P={wl0:{d:[50,30,1],m:[50,22,1]},sex0:{d:[50,50,1],m:[50,14,1]},sex1:{d:[50,50,1],m:[50,14,1]},hair0:{d:[50,50,1],m:[50,30,1]},hair1:{d:[50,50,1],m:[50,25,1]}};
 function slug(x){return "/products/"+x.toLowerCase().replace(/[™®]/g,"").trim().replace(/\s+/g,"-")}
