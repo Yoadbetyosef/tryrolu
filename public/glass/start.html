@@ -78,9 +78,7 @@ select.in{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 <script src="/glass/assets/start-flows.js?v=1"></script>
 <script>
 (function(){
-/* NO_WL - 17 Dec 2026: weight loss (GLP-1) is hidden from the site for now, at his request. To bring it back, undo the pieces marked NO_WL: set NO_WL to false on the next line. */
-var NO_WL=true;
-var P=new URLSearchParams(location.search),K=P.get("f");if(NO_WL&&K==="wl"){K=null;P.delete("f")}var F=FLOWS[K];document.body.dataset.l=P.get("l")||"a";
+var P=new URLSearchParams(location.search),K=P.get("f"),F=FLOWS[K];document.body.dataset.l=P.get("l")||"a";
 /* 15 Dec 2026: the same opening for weight loss and hair as for sex. One entry per area: w = photo on computer, t = photo on phone,
    sd / sp = which part of the photo shows while it fills the screen (computer / phone), pd / pp = which part shows once it sits beside the questions.
    The weight loss and hair photos are stand-ins taken from the site until he sends photos made for this. */
@@ -133,7 +131,7 @@ if(!F){ /* no questionnaire chosen yet (the general Get started buttons): ask wh
  var ask=function(tag,q,os){mm.innerHTML='<div class="q"><span class="tag">'+tag+'</span><h1>'+q+'</h1><div class="os">'+os.map(function(o,k){return '<button type="button" class="o" data-k="'+k+'"><span class="mk"></span>'+o[0]+'</button>'}).join("")+'</div></div>';
   [].forEach.call(mm.querySelectorAll(".o"),function(b){b.onclick=function(){os[+b.dataset.k][1]()}})};
  var who=function(g){ask(PK[g][0],"Who is the treatment for?",[["For him",function(){to(PK[g][1])}],["For her",function(){to(PK[g][2])}]])};
- if(!PK[K]){var IT=[["Weight loss","wl",function(){to("wl")}],["Better sex","sex",function(){who("sex")}],["Hair regrowth","hair",function(){who("hair")}]].filter(function(o){return !(NO_WL&&o[1]==="wl")}),hr=new Date().getHours(),gr=hr<12?"Good morning.":hr<18?"Good afternoon.":"Good evening.";
+ if(!PK[K]){var IT=[["Weight loss","wl",function(){to("wl")}],["Better sex","sex",function(){who("sex")}],["Hair regrowth","hair",function(){who("hair")}]],hr=new Date().getHours(),gr=hr<12?"Good morning.":hr<18?"Good afternoon.":"Good evening.";
   mm.innerHTML='<div class="q rv9"><span class="tag rvi">get started</span><h1><span class="gr9 rvi" style="animation-delay:120ms">'+gr+'</span><span class="rvi" style="animation-delay:480ms;display:block">What would you like help with?</span></h1><div class="os">'+
    IT.map(function(o,k){return '<button type="button" class="o rw9 rvi" style="animation-delay:'+(820+k*90)+'ms" data-k="'+k+'"><span class="tb9"><img alt="" src="/glass/assets/start-thumb-'+o[1]+'-1.webp"></span>'+o[0]+'<span class="ar9"></span></button>'}).join("")+'</div></div>';
   [].forEach.call(mm.querySelectorAll("[data-k]"),function(b){b.onclick=function(){IT[+b.dataset.k][2]()}});return}
