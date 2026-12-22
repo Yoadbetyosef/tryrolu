@@ -7,7 +7,7 @@ var C=[{n:"Weight loss",id:"wl",cards:[["Get started","wl-her-mag-wide-1","w"]],
 /* how each photo sits in its card: [x %, y %, zoom] for computer (d) and phone (m) */
 /* NEW9 - 22 Dec 2026: three new categories in the menu. Their product names lead to the category's section on the home page until product pages exist. */
 var N9={};
-var NC=[{n:"Peptides",id:"pep",cards:[["Peptides","life-peptides",""]],cols:[["Longevity",["Sermorelin Injection","NAD+ Injection","NAD+ Capsules","Glutathione Injection","L-Carnitine Injection","Vitamin B12 Injection"]],["Peptides",["BPC-157","MOTS-c","Epithalon","Semax","KPV","TB-500"]]]},
+var NC=[{n:"Peptides",id:"pep",cards:[["Peptides","life-peptides",""]],cols:[["Longevity",["Sermorelin Injection","NAD+ Injection","NAD+ Tablets","Glutathione Injection"]],["Peptides",["BPC-157","MOTS-c","Epithalon","Semax","KPV","TB-500"]]]},
 {n:"Skin",id:"skin",cards:[["Skin","life-hormones",""]],cols:[["Anti-aging",["Estriol Face Cream","Anti-Aging Cream"]],["Skin concerns",["Melasma Cream","Rosacea Cream","Acne Cream","Nail Fungus Treatment"]]]},
 {n:"Hormones",id:"hrt",cards:[["For her","life-longevity",""]],cols:[["Hormone balance",["Hormone Balance Cream","Estradiol Patch","Estradiol Tablets","Progesterone Capsules","Vaginal Estradiol Cream"]]]}];
 NC.forEach(function(c){c.cols.forEach(function(k){k[1].forEach(function(x){N9[x]=c.id})})});C=C.concat(NC);
