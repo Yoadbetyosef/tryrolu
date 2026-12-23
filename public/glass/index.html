@@ -1344,7 +1344,13 @@ html body.glass:not(.lab) #page #hrt.sec .plist .p{background:linear-gradient(18
  html body #page #pep.sec .row9{margin-top:0!important}
  /* the whole card, as on computer */
  html body.glass:not(.lab) #page :is(#pep,#skin,#hrt).sec .plist .p{background:linear-gradient(180deg,rgba(60,80,100,.16) 0%,rgba(255,255,255,.42) 48%,rgba(255,255,255,.92) 82%,#fff 100%),#e0e1e5!important;border:1px solid rgba(255,255,255,.55)!important;border-radius:26px!important;padding:10px 12px 14px!important;box-shadow:0 24px 50px -30px rgba(40,70,110,.35)!important;color:#242424!important;flex:0 0 272px!important}
- html body #page :is(#pep,#skin,#hrt).sec .plist .p .pi{background:transparent!important;height:210px!important}
+ /* r133 "In between": taller picture area, the product a little smaller and floating over its floor shadow, so it stays inside the card when it hops */
+ html body #page :is(#pep,#skin,#hrt).sec .plist .p .pi{background:transparent!important;height:236px!important}
+ html body #page :is(#pep,#skin,#hrt).sec .plist .p .pi img{height:172px!important}
+ html body #page :is(#pep,#skin,#hrt).sec .plist .p .pi::after{bottom:16px!important;width:130px!important;margin-left:-65px!important}
+ /* buttons as in the weight-loss cards on the phone: light on the waiting cards, black on the card in front */
+ html body.glass:not(.lab) #page :is(#pep,#skin,#hrt).sec .plist .p .pg{background:transparent!important;color:#242424!important;border:0!important;border-top:1px solid rgba(36,36,36,.1)!important;padding:13px 16px!important;justify-content:space-between!important;transition:background .4s,color .4s,border-color .4s!important}
+ html body.glass:not(.lab) #page :is(#pep,#skin,#hrt).sec .plist .p.act .pg{background:#242424!important;color:#fff!important;border-top-color:transparent!important}
  html body #page #pep.sec .plist .p :is(.pn,.pd){color:#242424!important}
  html body #page #pep.sec .plist .p .ping{color:rgba(36,36,36,.55)!important}
  html body #page :is(#pep,#skin,#hrt).sec .plist{padding-bottom:30px!important}
