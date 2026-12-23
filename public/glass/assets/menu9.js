@@ -13,7 +13,7 @@ var NC=[{n:"Peptides",id:"pep",cards:[["Peptides","pep-athlete-menu-1",""]],cols
 {n:"Hormones",id:"hrt",cards:[["For her","hrt-joy-menu-1",""]],cols:[["Hormone balance",["Hormone Balance Cream","Estradiol Patch","Estradiol Tablets","Progesterone Capsules","Vaginal Estradiol Cream"]]]}];
 NC.forEach(function(c){c.cols.forEach(function(k){k[1].forEach(function(x){N9[x]=c.id})})});C=C.concat(NC);
 var P={pep0:{d:[76,50,1],m:[50,18,1]},skin0:{d:[50,30,1],m:[50,16,1]},hrt0:{d:[100,50,1],m:[50,30,1]},wl0:{d:[50,30,1],m:[50,22,1]},sex0:{d:[50,50,1],m:[50,14,1]},sex1:{d:[50,50,1],m:[50,14,1]},hair0:{d:[50,50,1],m:[50,30,1]},hair1:{d:[50,50,1],m:[50,25,1]}};
-function slug(x){if(N9[x])return H+"#"+N9[x];return "/products/"+x.toLowerCase().replace(/[™®]/g,"").trim().replace(/\s+/g,"-")}
+/* 22 Dec 2026 (night): the new categories' products have their own pages now, so their names open the page (before: if(N9[x])return H+"#"+N9[x], the home section) */function slug(x){return "/products/"+x.toLowerCase().replace(/[™®+]/g,"").trim().replace(/\s+/g,"-")}
 function body(c){return'<div class="mv-cards">'+c.cards.map(function(k,j){return'<a class="mv-card '+k[2]+'" href="'+(k[0]==="Get started"?"/start?f="+c.id:H+"#"+c.id)+'"><img data-k="'+c.id+j+'" data-s="'+A_+k[1]+'-sm.webp" alt=""><span>'+k[0]+'</span><i>'+ar+'</i></a>'}).join("")+'</div><div class="mv-cols">'+c.cols.map(function(k){return'<div class="mv-col"><p>'+k[0]+'</p><div>'+k[1].map(function(x){return'<a href="'+slug(x)+'">'+x+'</a>'}).join("")+'</div></div>'}).join("")+'</div>'}
 var trig;
 if(prod){trig=[].slice.call(top.querySelectorAll("nav a"));trig.forEach(function(a,i){a.dataset.c=i;a.insertAdjacentHTML("beforeend",dn)});var si=top.querySelector(".si");if(si)si.textContent="Log in"}
