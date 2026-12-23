@@ -33,6 +33,8 @@
 .mv-col div{display:grid;grid-auto-flow:column;grid-template-rows:repeat(5,auto);gap:0 48px}
 .mv-col a{display:block;padding:9px 0;color:var(--ink,#111);text-decoration:none;white-space:nowrap;font-family:"Mono";font-size:12px;letter-spacing:.095em;text-transform:uppercase}
 .mv-col a:hover{text-decoration:underline;text-underline-offset:4px}
+/* 22 Dec 2026: the six peptides stay in one column (before they broke into 5 + 1) */
+.mvp .pn[data-c="3"] .mv-col div{grid-template-rows:repeat(6,auto)}
 .mvm{display:none}
 @media(max-width:760px){
 .top:not(.w){display:flex}.top:not(.w) .hl9{display:none}

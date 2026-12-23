@@ -6,12 +6,13 @@ var C=[{n:"Weight loss",id:"wl",cards:[["Get started","wl-her-mag-wide-1","w"]],
 {n:"Hair regrowth",id:"hair",cards:[["For her","hair-her-braids-1",""],["For him","hair-him-pill-1",""]],cols:[["For him",["Rolu Grow™","Finasteride","Oral Minoxidil"]],["For her",["Rolu Grow™","Oral Minoxidil"]]]/* until 11 Dec 2026: one column "Treatments" with all three */}];
 /* how each photo sits in its card: [x %, y %, zoom] for computer (d) and phone (m) */
 /* NEW9 - 22 Dec 2026: three new categories in the menu. Their product names lead to the category's section on the home page until product pages exist. */
+/* 22 Dec 2026 (evening): the three cards show the photos of their sections (athlete, skin cream, hormones) instead of the stand-ins life-peptides, life-hormones, life-longevity; before: P pep0 [50,40,1], skin0 and hrt0 d [50,25,1] m [50,20,1] */
 var N9={};
-var NC=[{n:"Peptides",id:"pep",cards:[["Peptides","life-peptides",""]],cols:[["Longevity",["Sermorelin Injection","NAD+ Injection","NAD+ Tablets","Glutathione Injection"]],["Peptides",["BPC-157","MOTS-c","Epithalon","Semax","KPV","TB-500"]]]},
-{n:"Skin",id:"skin",cards:[["Skin","life-hormones",""]],cols:[["Anti-aging",["Estriol Face Cream","Anti-Aging Cream"]],["Skin concerns",["Melasma Cream","Rosacea Cream","Acne Cream","Nail Fungus Treatment"]]]},
-{n:"Hormones",id:"hrt",cards:[["For her","life-longevity",""]],cols:[["Hormone balance",["Hormone Balance Cream","Estradiol Patch","Estradiol Tablets","Progesterone Capsules","Vaginal Estradiol Cream"]]]}];
+var NC=[{n:"Peptides",id:"pep",cards:[["Peptides","pep-athlete-menu-1",""]],cols:[["Longevity",["Sermorelin Injection","NAD+ Injection","NAD+ Tablets","Glutathione Injection"]],["Peptides",["BPC-157","MOTS-c","Epithalon","Semax","KPV","TB-500"]]]},
+{n:"Skin",id:"skin",cards:[["Skin","skin-cream-menu-1",""]],cols:[["Anti-aging",["Estriol Face Cream","Anti-Aging Cream"]],["Skin concerns",["Melasma Cream","Rosacea Cream","Acne Cream","Nail Fungus Treatment"]]]},
+{n:"Hormones",id:"hrt",cards:[["For her","hrt-joy-menu-1",""]],cols:[["Hormone balance",["Hormone Balance Cream","Estradiol Patch","Estradiol Tablets","Progesterone Capsules","Vaginal Estradiol Cream"]]]}];
 NC.forEach(function(c){c.cols.forEach(function(k){k[1].forEach(function(x){N9[x]=c.id})})});C=C.concat(NC);
-var P={pep0:{d:[50,40,1],m:[50,40,1]},skin0:{d:[50,25,1],m:[50,20,1]},hrt0:{d:[50,25,1],m:[50,20,1]},wl0:{d:[50,30,1],m:[50,22,1]},sex0:{d:[50,50,1],m:[50,14,1]},sex1:{d:[50,50,1],m:[50,14,1]},hair0:{d:[50,50,1],m:[50,30,1]},hair1:{d:[50,50,1],m:[50,25,1]}};
+var P={pep0:{d:[76,50,1],m:[50,18,1]},skin0:{d:[50,30,1],m:[50,16,1]},hrt0:{d:[100,50,1],m:[50,30,1]},wl0:{d:[50,30,1],m:[50,22,1]},sex0:{d:[50,50,1],m:[50,14,1]},sex1:{d:[50,50,1],m:[50,14,1]},hair0:{d:[50,50,1],m:[50,30,1]},hair1:{d:[50,50,1],m:[50,25,1]}};
 function slug(x){if(N9[x])return H+"#"+N9[x];return "/products/"+x.toLowerCase().replace(/[™®]/g,"").trim().replace(/\s+/g,"-")}
 function body(c){return'<div class="mv-cards">'+c.cards.map(function(k,j){return'<a class="mv-card '+k[2]+'" href="'+(k[0]==="Get started"?"/start?f="+c.id:H+"#"+c.id)+'"><img data-k="'+c.id+j+'" data-s="'+A_+k[1]+'-sm.webp" alt=""><span>'+k[0]+'</span><i>'+ar+'</i></a>'}).join("")+'</div><div class="mv-cols">'+c.cols.map(function(k){return'<div class="mv-col"><p>'+k[0]+'</p><div>'+k[1].map(function(x){return'<a href="'+slug(x)+'">'+x+'</a>'}).join("")+'</div></div>'}).join("")+'</div>'}
 var trig;
