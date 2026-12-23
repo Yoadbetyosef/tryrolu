@@ -1348,6 +1348,9 @@ html body.glass:not(.lab) #page #hrt.sec .plist .p{background:linear-gradient(18
  html body #page #pep.sec .plist .p :is(.pn,.pd){color:#242424!important}
  html body #page #pep.sec .plist .p .ping{color:rgba(36,36,36,.55)!important}
  html body #page :is(#pep,#skin,#hrt).sec .plist{padding-bottom:30px!important}
+ /* the card in front lights up to white, as a card does under the mouse on computer */
+ html body.glass:not(.lab) #page :is(#pep,#skin,#hrt).sec .plist .p{transition:background .5s,border-color .5s,box-shadow .5s!important}
+ html body.glass:not(.lab) #page :is(#pep,#skin,#hrt).sec .plist .p.act{background:linear-gradient(rgba(255,255,255,.7),rgba(255,255,255,.7)),#e0e1e5!important;border-color:rgba(255,255,255,.95)!important}
 }
 </style></head>
 <body>
