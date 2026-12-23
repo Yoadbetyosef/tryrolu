@@ -45,13 +45,13 @@ select.in{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 .sp9.go9{opacity:0;pointer-events:none}
 .sp9 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transition:opacity .35s}
 .sp9.sh9 img{opacity:1}
-.sp9 svg{position:absolute;left:50%;top:var(--ly,50%);width:min(46vw,300px);height:auto;transform:translate(-50%,-50%);fill:#fff;opacity:0;transition:opacity .5s .15s}
+.sp9 svg{position:absolute;left:var(--lx,50%);top:var(--ly,50%);width:min(46vw,300px);height:auto;transform:translate(-50%,-50%);fill:#fff;opacity:0;transition:opacity .5s .15s}
 .sp9.sh9 svg{opacity:1}
 @media(max-width:760px){.sp9 img{object-position:50% 50%}.sp9 svg{width:46vw}}
 /* 15 Dec 2026 (second step, his choices from preview r117): a loading line in the Rolu green under the name; the photo does not disappear but glides
    beside the questions (computer: right side, phone: top) and stays through the whole questionnaire; and the questions appear one by one, starting with a
    greeting by the hour. Phones use his tall version of the photo. Before this the photo simply faded out (commit f24d250). */
-.ld9{position:absolute;left:50%;top:calc(var(--ly,50%) + min(46vw,300px)*.27);width:min(30vw,170px);height:3px;border-radius:99px;background:rgba(255,255,255,.4);transform:translateX(-50%);overflow:hidden;opacity:0;transition:opacity .4s .2s}
+.ld9{position:absolute;left:var(--lx,50%);top:calc(var(--ly,50%) + min(46vw,300px)*.27);width:min(30vw,170px);height:3px;border-radius:99px;background:rgba(255,255,255,.4);transform:translateX(-50%);overflow:hidden;opacity:0;transition:opacity .4s .2s}
 .sp9.sh9 .ld9{opacity:1}.ld9 b{display:block;height:100%;width:0;background:#DAE9AD;border-radius:99px}.sp9.sh9 .ld9 b{animation:ld9 1.6s .25s cubic-bezier(.5,0,.2,1) forwards}@keyframes ld9{to{width:100%}}
 .sp9.mv9{inset:auto;transition:top .8s cubic-bezier(.7,0,.2,1),left .8s cubic-bezier(.7,0,.2,1),width .8s cubic-bezier(.7,0,.2,1),height .8s cubic-bezier(.7,0,.2,1),border-radius .8s,opacity .4s}
 .sp9.mv9 svg,.sp9.mv9 .ld9{opacity:0;transition:opacity .3s}
@@ -107,13 +107,14 @@ var OPEN={sex:{w:"sex-start-couple-1.webp",t:"sex-start-couple-tall-1.webp",sd:"
  ,/* hair (his photos, 15 Dec 2026): same arrangement as weight loss; the name sits low so it does not cover the two faces (lyD = its height on computer). Stand-in before: hair-duo-chair-1.webp */
  hair:{w:"hair-start-duo-1.webp",t:"hair-start-duo-tall-1.webp",sideD:"hair-start-duo-tall-1.webp",sideP:"hair-start-duo-1.webp",sd:"50% 20%",sp:"50% 40%",pd:"50% 40%",pp:"50% 22%",ly:"80%",lyD:"80%"}
  ,/* 22 Dec 2026: openings for the new categories, with the photos of their home sections (not photos made for the questionnaire) */
- pep:{w:"pep-athlete-wide-1.webp",t:"pep-athlete-tall-1.webp",sideD:"pep-athlete-tall-1.webp",sideP:"pep-athlete-wide-1.webp",sd:"50% 30%",sp:"50% 30%",pd:"50% 30%",pp:"60% 25%",ly:"78%",lyD:"80%"},
- skin:{w:"skin-cream-wide-2.webp",t:"skin-cream-2.webp",sideD:"skin-cream-2.webp",sideP:"skin-cream-2.webp",sd:"100% 30%",sp:"60% 30%",pd:"60% 30%",pp:"60% 22%",ly:"82%",lyD:"50%"},
- hrt:{w:"hrt-joy-wide-1.webp",t:"hrt-joy-tall-1.webp",sideD:"hrt-joy-tall-1.webp",sideP:"hrt-joy-wide-1.webp",sd:"50% 30%",sp:"50% 30%",pd:"50% 30%",pp:"80% 22%",ly:"82%",lyD:"50%"}};
+ /* 22 Dec 2026 (night): his own opening photos for the three new categories (same models, studio gradient, made in Higgsfield, resized only). lxD = where the name sits across the screen on computer, so it stands on the empty side of the photo. Before: the section photos -  pep:{w:"pep-athlete-wide-1.webp",t:"pep-athlete-tall-1.webp",sideD:"pep-athlete-tall-1.webp",sideP:"pep-athlete-wide-1.webp",sd:"50% 30%",sp:"50% 30%",pd:"50% 30%",pp:"60% 25%",ly:"78%",lyD:"80%"}, skin:{w:"skin-cream-wide-2.webp",t:"skin-cream-2.webp",sideD:"skin-cream-2.webp",sideP:"skin-cream-2.webp",sd:"100% 30%",sp:"60% 30%",pd:"60% 30%",pp:"60% 22%",ly:"82%",lyD:"50%"}, hrt:{w:"hrt-joy-wide-1.webp",t:"hrt-joy-tall-1.webp",sideD:"hrt-joy-tall-1.webp",sideP:"hrt-joy-wide-1.webp",sd:"50% 30%",sp:"50% 30%",pd:"50% 30%",pp:"80% 22%",ly:"82%",lyD:"50%"}}; */
+ pep:{w:"pep-start-jump-1.webp",t:"pep-start-jump-tall-1.webp",sideD:"pep-start-jump-tall-1.webp",sideP:"pep-start-jump-1.webp",sd:"50% 40%",sp:"50% 50%",pd:"50% 35%",pp:"70% 18%",ly:"66%",lyD:"50%",lxD:"25%"},
+ skin:{w:"skin-start-laugh-1.webp",t:"skin-start-laugh-tall-1.webp",sideD:"skin-start-laugh-tall-1.webp",sideP:"skin-start-laugh-1.webp",sd:"50% 30%",sp:"50% 50%",pd:"50% 20%",pp:"85% 25%",ly:"38%",lyD:"50%",lxD:"25%"},
+ hrt:{w:"hrt-start-twirl-1.webp",t:"hrt-start-twirl-tall-1.webp",sideD:"hrt-start-twirl-tall-1.webp",sideP:"hrt-start-twirl-1.webp",sd:"50% 30%",sp:"50% 50%",pd:"50% 40%",pp:"75% 15%",ly:"68%",lyD:"50%",lxD:"18%"}};
 var CAT=/^sex/.test(K||"")?"sex":K==="wl"?"wl":/^hair/.test(K||"")?"hair":OPEN[K]?K:"",OP=OPEN[CAT],SX=!!OP,SPD=0,PH=function(){return matchMedia("(max-width:760px)").matches};
 if(SX){document.body.dataset.sx="1";document.body.dataset.l="b";
  var sideSet=function(){var x=document.getElementById("si"),ph=PH(),u="/glass/assets/"+(ph?(OP.sideP||OP.t):(OP.sideD||OP.w));if(x.getAttribute("src")!==u)x.src=u;x.style.objectPosition=ph?OP.pp:OP.pd};sideSet();addEventListener("resize",sideSet);
- if(P.get("s")!=="0"){(function(){var d=document.createElement("div");d.className="sp9";d.innerHTML='<img alt="" style="object-position:'+(PH()?OP.sp:OP.sd)+'" src="/glass/assets/'+(PH()?OP.t:OP.w)+'"><svg viewBox="0 0 1835 690" aria-label="rolu"><use href="#rolu"/></svg><i class="ld9"><b></b></i>';document.body.appendChild(d);if(OP.ly&&PH())d.style.setProperty("--ly",OP.ly);if(OP.lyD&&!PH())d.style.setProperty("--ly",OP.lyD);if(OP.zp&&PH()){var gz=d.querySelector("img");gz.style.transformOrigin=OP.zo;gz.style.transform="scale("+OP.zp+")"}
+ if(P.get("s")!=="0"){(function(){var d=document.createElement("div");d.className="sp9";d.innerHTML='<img alt="" style="object-position:'+(PH()?OP.sp:OP.sd)+'" src="/glass/assets/'+(PH()?OP.t:OP.w)+'"><svg viewBox="0 0 1835 690" aria-label="rolu"><use href="#rolu"/></svg><i class="ld9"><b></b></i>';document.body.appendChild(d);if(OP.ly&&PH())d.style.setProperty("--ly",OP.ly);if(OP.lyD&&!PH())d.style.setProperty("--ly",OP.lyD);if(OP.lxD&&!PH())d.style.setProperty("--lx",OP.lxD);if(OP.zp&&PH()){var gz=d.querySelector("img");gz.style.transformOrigin=OP.zo;gz.style.transform="scale("+OP.zp+")"}
   var rm=matchMedia("(prefers-reduced-motion:reduce)").matches,hold=rm?900:1900;SPD=hold+380;
   var g=d.querySelector("img"),done=0,go=function(){if(done)return;done=1;d.classList.add("sh9");
    setTimeout(function(){TR(d,g)},hold)};
